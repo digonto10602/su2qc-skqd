@@ -45,10 +45,7 @@ def test_other_stubs():
         fenc.skqd_run.subspace("lsh", 2, {}, 0, [])
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
-    # twelve and spinnet implement their terms step by step (their own unit tests cover them); every step() is a stub
-    for name in ("twelve", "spinnet", "lsh"):
-        with pytest.raises(NotImplementedError):
-            fenc.terms.build_step(name, 2, 0.1, 4.0)
+    # terms and steps are implemented (steps 3.2-3.8; tests/unit/test_terms_*.py, test_steps.py)
     # lsh terms and preparation are implemented since step 3.7 (tests/unit/test_terms_lsh.py); its compressed variant does not exist
     for name in ("twelve", "spinnet", "lsh"):
         with pytest.raises(NotImplementedError):

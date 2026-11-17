@@ -74,4 +74,10 @@ def build_prepare(Lx, basis_index):
 
 
 def build_step(Lx, theta, g2, m=None, variant="general"):
-    raise NotImplementedError("spinnet step: plan 002 step 3.8")
+    """Coarse step = the term circuits in the order of `fenc.ks.group_names` (diag, hop_*, plaq_*), first group first."""
+    from . import _plain_step
+
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+    for tc in tcs:
+        tc.meta["step_construction"] = "terms in group order, no frame change"
+    return tcs

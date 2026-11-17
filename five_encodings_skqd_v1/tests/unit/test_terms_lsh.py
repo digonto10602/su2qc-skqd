@@ -122,8 +122,8 @@ def test_build_prepare_is_x_on_the_codeword_bits():
             assert counts.logical(tc.circuit)["cx"] == 0
 
 
-def test_only_the_general_variant_exists_and_step_is_step_3_8():
+def test_only_the_general_variant_exists():
     with pytest.raises(NotImplementedError):
         build_term("lsh", 2, "hop", 0, 0.1, 4.0, variant="compressed")
     with pytest.raises(NotImplementedError):
-        lsh.build_step(2, 0.1, 4.0)
+        lsh.build_step(2, 0.1, 4.0, variant="compressed")

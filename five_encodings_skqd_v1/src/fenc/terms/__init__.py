@@ -38,9 +38,34 @@ def build_prepare(name, Lx, basis_index) -> TermCircuit:
     return _builder(name).build_prepare(Lx, basis_index)
 
 
+def term_sequence(Lx) -> list:
+    """[(kind, index)] in the order of `fenc.ks.group_names(Lx)` = skqd.krylov.term_groups ('diag', 'hop0', ..., 'plaq0', ...); every group is
+    one term (one link or one plaquette), so there is no ordering inside a group."""
+    from .. import ks
+
+    out = []
+    for g in ks.group_names(int(Lx)):
+        if g == "diag":
+            out.append(("diag", 0))
+        elif g.startswith("hop"):
+            out.append(("hop", int(g[3:])))
+        elif g.startswith("plaq"):
+            out.append(("plaq", int(g[4:])))
+        else:
+            raise ValueError(f"unknown term group {g!r}")
+    return out
+
+
 def build_step(name, Lx, theta, g2, m=None, variant="general") -> list:
-    """The coarse step as a list of TermCircuit applied in list order (diag, hop_*, plaq_*)."""
+    """The coarse step as a list of TermCircuit applied in list order (diag, hop_*, plaq_*; first group acts first, as
+    skqd.krylov.apply_groups).  twelve and spinnet: the term circuits in that order.  lsh: transcoder T, the spin-network terms on the
+    transcoded wires, T^dagger (`fenc.terms.lsh.build_step`)."""
     return _builder(name).build_step(Lx, theta, g2, m, variant)
 
 
-__all__ = ["TermCircuit", "build_term", "build_prepare", "build_step"]
+def _plain_step(name, Lx, theta, g2, m, variant) -> list:
+    """One TermCircuit per group of `term_sequence`, in order."""
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+
+
+__all__ = ["TermCircuit", "build_term", "build_prepare", "build_step", "term_sequence"]

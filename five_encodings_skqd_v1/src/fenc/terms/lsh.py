@@ -276,4 +276,22 @@ def build_prepare(Lx, basis_index):
 
 
 def build_step(Lx, theta, g2, m=None, variant="general"):
-    raise NotImplementedError("lsh step: plan 002 step 3.8 (transcoder once at each end)")
+    """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+    transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+    spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+    from . import _plain_step
+
+    if variant != "general":
+        raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+    Lx = int(Lx)
+    T = transcoder(Lx, None, True, False)
+    Td = transcoder(Lx, None, True, True)
+    sw = T.meta["spin_wire"]
+    T.meta["step_construction"] = "transcoder once at the start"
+    Td.meta["step_construction"] = "transcoder^dagger once at the end"
+    mid = []
+    for tc in _plain_step("spinnet", Lx, theta, g2, m, "general"):
+        meta = dict(tc.meta, encoding="lsh", step_construction="spin-network term on the transcoded wires",
+                    construction="C_spinnet between T and T^dagger of the step: " + str(tc.meta.get("construction")))
+        mid.append(TermCircuit(circuit=tc.circuit, qubits=[sw[q] for q in tc.qubits], n_anc=tc.n_anc, meta=meta))
+    return [T] + mid + [Td]
