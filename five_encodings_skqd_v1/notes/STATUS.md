@@ -13,7 +13,7 @@ Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use 
 
 ## Current milestone / step
 M0 DONE (0.1 folder/vendor; 0.2-0.3 planner kickoff: R001, plan 002, METHODS, tests m1-m3 = 191 collected, 50 slow).
-M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor PASS WITH NOTES (reports/audits/001); notes N1-N3, N5 → builder step 1.5 after 2.2, then regenerate ks_references.json on a clean tree, benchmark, tag. M2 steps 2.1-2.2 DONE (tester PASS, reports/tests/003, 004). Step 1.5 (audit notes) DONE (tester PASS, reports/tests/005). Step 2.3 (twelve encode) DONE (tester PASS, reports/tests/006). Step 2.4 (twelve decoder) next; M1 close-out: regenerate ks_references.json on clean tree → benchmark → tag.
+M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor PASS WITH NOTES (reports/audits/001); notes N1-N3, N5 → builder step 1.5 after 2.2, then regenerate ks_references.json on a clean tree, benchmark, tag. M2 steps 2.1-2.2 DONE (tester PASS, reports/tests/003, 004). Step 1.5 (audit notes) DONE (tester PASS, reports/tests/005). Step 2.3 (twelve encode) DONE (tester PASS, reports/tests/006). **M1 CLOSED** (tag fenc-milestone-1: tester full 002, audit 001 PASS WITH NOTES, fixes 005, benchmark 001 PASS). Steps 2.4 (twelve decoder) and 2.5 (decoder stats) built; testers running (007, 008).
 
 ## Open failures (attempt counters)
 | Check | Builder attempts | Tester rounds w/o progress | Fixer runs | Notes |
@@ -62,3 +62,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-16: step 2.2 LSH codec 12/24/36; tester PASS; rules-accepted strings at 2x4 counted by transfer sum = 37165 = basis dim (rules ⇔ codewords proved); single flips detected exactly 1 at 2x2/2x3 (reports/tests/004).
 - 2026-11-16: step 1.5 audit follow-ups N1/N2-code/N3/N5; tester PASS incl. perturbed-input FAIL checks (reports/tests/005). ks_references.json still to be regenerated on a clean tree.
 - 2026-11-16: step 2.3 twelve encode; tester PASS, independent 2^20 qubit operators at 2x2 reproduce package terms to ≤1.3e-15, controls 0.7-2.0 (reports/tests/006).
+- 2026-11-16: ks_references.json regenerated on clean 317de47f (8645db6b); M1 benchmark PASS, all costs ≤ plan §11 (F1 177 s, 1.9 GiB) (reports/benchmarks/001); tag fenc-milestone-1.
