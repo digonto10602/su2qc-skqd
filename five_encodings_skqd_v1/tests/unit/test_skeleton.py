@@ -41,8 +41,7 @@ def test_other_stubs():
     import fenc.counts, fenc.decoder_stats, fenc.sim, fenc.skqd_run, fenc.terms
     # skqd_run.circuit_rng / sample are implemented since plan 003 step 5.2 (tests/unit/test_skqd_sample.py)
     # subspace / solve are implemented since plan 003 step 5.3 (tests/unit/test_skqd_solve.py)
-    with pytest.raises(NotImplementedError):
-        fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
+    # run_cell is implemented since plan 003 step 5.4 (tests/unit/test_skqd_solve.py)
     # terms and steps are implemented (steps 3.2-3.8; tests/unit/test_terms_*.py, test_steps.py)
     # variant "compressed" exists since plan 003 steps 4.1-4.5; variant "m7" is a stub until plan 003 step 7.6
     for name in ("twelve", "spinnet", "lsh"):

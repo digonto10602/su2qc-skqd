@@ -90,3 +90,72 @@ def test_whole_sector_recall_and_weights():
     out = skqd_run.solve(3, 2.0, 2, sec)
     assert out["recall"] == 1.0 and out["rH"] <= 1e-10 and abs(out["error"]) <= 1e-10 and out["gap_assumption_holds"] is True
     assert out["weinstein_contains_E0"] is True and abs(out["captured_weight"] - 1.0) <= 1e-10
+
+
+# ---- plan 003 step 5.4: sparse route and run_cell -----------------------------------------------------------------------
+def test_route_choice_and_validation():
+    sec = [int(i) for i in ks.model(3).basis.sector(0)]
+    assert skqd_run.solve(3, 4.0, 0, sec[:50])["route"] == "dense"
+    assert skqd_run.solve(3, 4.0, 0, sec[:50], route="sparse")["route"] == "sparse"
+    assert skqd_run.DENSE_MAX == 4000
+    with pytest.raises(ValueError):
+        skqd_run.solve(3, 4.0, 0, sec[:50], route="lanczos")
+
+
+def test_sparse_equals_dense_small_blocks():
+    rng = np.random.default_rng(8)
+    sec = np.asarray(ks.model(3).basis.sector(0))
+    for n in (60, 300, 677):
+        B = np.sort(rng.choice(sec, n, replace=False))
+        d, s = skqd_run.solve(3, 4.0, 0, B, route="dense"), skqd_run.solve(3, 4.0, 0, B, route="sparse")
+        assert s["route"] == "sparse" and d["route"] == "dense"
+        assert abs(d["ER"] - s["ER"]) <= 1e-10 and abs(d["rH"] - s["rH"]) <= 1e-8
+        assert d["indices_sha256"] == s["indices_sha256"] and d["recall"] == s["recall"]
+        if d["kato_temple"] is not None:
+            assert abs(d["kato_temple"][0] - s["kato_temple"][0]) <= 1e-8
+
+
+def test_sparse_degenerate_lowest_uses_the_packages_vector():
+    import scipy.sparse as sp
+    h = sp.diags([-3.0, -3.0, -3.0, 1.0, 2.0] + [3.0] * 55).tocsr()           # triply degenerate lowest value
+    w, v, deg = skqd_run._lowest_two_sparse(h)
+    wf, vf = np.linalg.eigh(h.toarray())
+    assert deg is True and np.allclose(w, wf[:2], atol=1e-12) and np.array_equal(v, vf[:, 0])
+    h2 = sp.diags([-3.0, -1.0, 1.0] + [3.0] * 57).tocsr()
+    w, v, deg = skqd_run._lowest_two_sparse(h2)
+    assert deg is False and np.allclose(w, [-3.0, -1.0], atol=1e-12)
+
+
+def test_sparse_matches_dense_on_a_2x4_subspace_above_4000():
+    """Plan 003 step 5.4 / T19: 4000 < |B| < 6000 at 2x4: E_R to 1e-10, r_H to 1e-8 (about 25 s: the dense side)."""
+    sec = np.asarray(ks.model(4).basis.sector(2))
+    B = np.sort(np.random.default_rng(11).choice(sec, 4100, replace=False))
+    d = skqd_run.solve(4, 4.0, 2, B, route="dense")
+    s = skqd_run.solve(4, 4.0, 2, B)                                     # automatic: sparse
+    assert s["route"] == "sparse" and d["route"] == "dense" and s["size"] == 4100
+    assert abs(d["ER"] - s["ER"]) <= 1e-10 and abs(d["rH"] - s["rH"]) <= 1e-8
+    assert abs(d["kato_temple"][0] - s["kato_temple"][0]) <= 1e-8 and d["recall"] == s["recall"]
+
+
+def test_run_cell_record_determinism_and_keep():
+    import json
+    a = skqd_run.run_cell("spinnet", 2, 4.0, 0, 50, 7)
+    b = skqd_run.run_cell("spinnet", 2, 4.0, 0, 50, 7, keep=True)
+    assert "indices" not in a and np.array_equal(b["indices"], np.sort(b["indices"])) and b["indices"].dtype == np.int64
+    json.dumps(a)
+    assert {k: v for k, v in b.items() if k != "indices"} == a                    # same (seed, shots, c) -> same record
+    assert a["n_circuits"] == 20 and a["shots_total"] == 1000 == a["accepted"] and a["m"] == 0.75 and a["route"] == "dense"
+    assert a["strings"] <= 1000 and a["size"] == len(b["indices"])
+    assert skqd_run.run_cell("spinnet", 2, 4.0, 0, 50, 8)["indices_sha256"] != "" and sum(a["rejected"].values()) == 0
+
+
+def test_run_cell_merges_circuit_streams():
+    """The merged counts are exactly the sum of sample() over c with circuit_rng(seed, shots, c)."""
+    refs, states = skqd_run._states(2, 4.0, 2, 0.75)
+    merged = {}
+    for c, psi in enumerate(states):
+        for k, n in skqd_run.sample("lsh", 2, psi, 40, skqd_run.circuit_rng(5, 40, c)).items():
+            merged[k] = merged.get(k, 0) + n
+    idx, info = skqd_run.subspace("lsh", 2, merged, 2, refs)
+    out = skqd_run.run_cell("lsh", 2, 4.0, 2, 40, 5, keep=True)
+    assert np.array_equal(out["indices"], idx) and out["strings"] == info["strings"] == len(merged) and out["n_circuits"] == 8

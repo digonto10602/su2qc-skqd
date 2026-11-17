@@ -1,5 +1,5 @@
 """M5 -- noiseless SKQD comparison (plan 003 section 4.2, METHODS section 11); signatures fixed with the m5 tests.
-Steps 5.2-5.3: circuit_rng, sample, subspace and solve (dense route) are implemented; run_cell is a stub until step 5.4."""
+Steps 5.2-5.4: circuit_rng, sample, subspace, solve (dense and sparse routes) and run_cell."""
 from __future__ import annotations
 
 import functools
@@ -7,9 +7,11 @@ import hashlib
 
 import numpy as np
 import scipy.linalg as sla
+import scipy.sparse.linalg as spl
 
 from . import ks
 from .codecs import Reject, get_codec
+from .params import KMAX, SEED
 
 
 TOL_NORM = 1e-9
@@ -134,10 +136,16 @@ def _H(Lx: int, g2: float, m: float):
 
 
 DEGENERATE_TOL = 1e-8             # relative gap below which the lowest Ritz value counts as degenerate
+DENSE_MAX = ks.DENSE_MAX          # |B| above this: sparse route (the package's own switch for exact references, 4000)
+SPARSE_TOL = 1e-12                # ARPACK tolerance of the sparse route (the stopping residual; plan 003 T19 asks 1e-10 / 1e-8)
+
+
+def _is_degenerate(w) -> bool:
+    return len(w) > 1 and w[1] - w[0] <= DEGENERATE_TOL * max(1.0, abs(w[0]))
 
 
 def _lowest_two(hb: np.ndarray):
-    """(w[:2], v[:, 0]) of the Hermitian matrix hb: the two lowest eigenvalues and the lowest eigenvector.
+    """(w[:2], v[:, 0], degenerate) of the Hermitian matrix hb: the two lowest eigenvalues and the lowest eigenvector.
 
     Normal route: LAPACK ?evr with subset_by_index = [0, 1] -- the same eigenpairs as the full `eigh`, found without the O(n^3)
     full solve (E_R, the second Ritz value alpha of the Kato-Temple interval and psi_R are all that is used).
@@ -146,15 +154,31 @@ def _lowest_two(hb: np.ndarray):
     (skqd.skqd.ritz: numpy.linalg.eigh, column 0) is then used, so that r_H is the package's number.  Such blocks are tiny."""
     n = hb.shape[0]
     if n == 1:
-        return np.array([float(np.real(hb[0, 0]))]), np.ones(1, dtype=hb.dtype)
+        return np.array([float(np.real(hb[0, 0]))]), np.ones(1, dtype=hb.dtype), False
     w, v = sla.eigh(hb, subset_by_index=[0, 1], driver="evr", check_finite=False)
-    if w[1] - w[0] <= DEGENERATE_TOL * max(1.0, abs(w[0])):
+    if _is_degenerate(w):
         wf, vf = np.linalg.eigh(hb)
-        return wf[:2], vf[:, 0]
-    return w, v[:, 0]
+        return wf[:2], vf[:, 0], True
+    return w, v[:, 0], False
 
 
-def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
+def _lowest_two_sparse(hb):
+    """Same triple for a sparse Hermitian block: ARPACK eigsh(k=2, which="SA", tol=SPARSE_TOL) with the fixed start vector
+    v0 = default_rng(SEED).standard_normal(n) (as fenc.ks; deterministic at a fixed thread count).  If the two lowest values
+    are degenerate the eigenvector is not unique and ARPACK's pick differs from the package convention (numpy.linalg.eigh,
+    column 0), so the block is diagonalised densely (route "dense-degenerate"; needs 16 n^2 bytes -- memory of a dense block)."""
+    n = hb.shape[0]
+    v0 = np.random.default_rng(SEED).standard_normal(n)
+    w, v = spl.eigsh(hb, k=2, which="SA", tol=SPARSE_TOL, v0=v0, ncv=min(n, 40))
+    o = np.argsort(w)
+    w, v = w[o], v[:, o]
+    if _is_degenerate(w):
+        wf, vf = np.linalg.eigh(hb.toarray())
+        return wf[:2], vf[:, 0], True
+    return w, v[:, 0], False
+
+
+def solve(Lx: int, g2: float, twoB: int, indices, m=None, route=None) -> dict:
     """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2), dense route.
 
     E_R = lowest eigenvalue of P_B H P_B, psi_R its eigenvector, r_H = ||(H - E_R) psi_R|| with the exact H; E_0, E_1 and the
@@ -162,7 +186,10 @@ def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
     false_positives, exact_support_size (support metrics of skqd.skqd.support_metrics, eps = 1e-3), rH, weinstein = [ER - rH, ER],
     kato_temple = [ER - rH^2 / (alpha - ER), ER] with alpha = second Ritz value (None if alpha - ER <= 1e-6, package rule),
     kato_temple_exact_E1 (same with alpha = E1, None if E1 - ER <= 1e-6), variational_ok (ER >= E0 - 1e-10),
-    weinstein_contains_E0 (ER - rH <= E0 + 1e-10), gap_assumption_holds (rH < E1 - ER), indices_sha256.
+    weinstein_contains_E0 (ER - rH <= E0 + 1e-10), gap_assumption_holds (rH < E1 - ER), indices_sha256, route.
+    route=None chooses by size: |B| <= DENSE_MAX (4000) dense, larger sparse (ARPACK, seeded v0); "dense" / "sparse" force one.
+    The output key "route" is "dense", "sparse", or "dense-degenerate" (the two lowest Ritz values coincide: numpy.linalg.eigh
+    column 0 is used, as skqd.skqd.ritz; on the sparse route this means a dense diagonalisation of that block).
     ValueError for an index outside the sector (or outside the basis) and for an empty set."""
     from skqd.skqd import support_metrics
 
@@ -178,11 +205,19 @@ def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
         raise ValueError(f"indices outside the sector 2B = {twoB}")
     H = _H(Lx, float(g2), float(mm))
     ref = ks._reference(Lx, float(g2), twoB, float(mm))
-    hb = H[idx][:, idx].toarray()
-    if np.iscomplexobj(hb) and not np.any(hb.imag):
-        hb = np.ascontiguousarray(hb.real)                              # a real symmetric block: half the memory, same spectrum
-    hb = (hb + hb.conj().T) / 2
-    w, v0 = _lowest_two(hb)
+    if route not in (None, "dense", "sparse"):
+        raise ValueError(f"route must be None, 'dense' or 'sparse', got {route!r}")
+    use_sparse = (len(idx) > DENSE_MAX) if route is None else route == "sparse"
+    hs = H[idx][:, idx]
+    if np.iscomplexobj(hs.data) and not np.any(hs.data.imag):
+        hs = hs.real.tocsr()                                            # a real symmetric block: half the memory, same spectrum
+    hs = ((hs + hs.conj().T) / 2).tocsr()
+    if use_sparse:
+        w, v0, degenerate = _lowest_two_sparse(hs)
+        used = "dense-degenerate" if degenerate else "sparse"
+    else:
+        w, v0, degenerate = _lowest_two(hs.toarray())
+        used = "dense-degenerate" if degenerate else "dense"
     ER = float(w[0])
     psi = np.zeros(M.basis.dim, dtype=complex)
     psi[idx] = v0
@@ -199,9 +234,34 @@ def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
             "false_positives": int(met["false_positives"]), "exact_support_size": int(met["exact_support_size"]),
             "rH": rH, "weinstein": [ER - rH, ER], "kato_temple": kt, "kato_temple_exact_E1": kt1,
             "variational_ok": bool(ER >= E0 - 1e-10), "weinstein_contains_E0": bool(ER - rH <= E0 + 1e-10),
-            "gap_assumption_holds": bool(rH < E1 - ER), "indices_sha256": indices_sha256(idx)}
+            "gap_assumption_holds": bool(rH < E1 - ER), "indices_sha256": indices_sha256(idx), "route": used}
+
+
+@functools.lru_cache(maxsize=4)
+def _states(Lx: int, g2: float, twoB: int, m: float):
+    """(refs, [state of circuit c]) with c = 4 i + (k - 1): references in the order of skqd.krylov.references, k = 1..KMAX."""
+    refs, states = ks.coarse_states(Lx, g2, twoB, m, KMAX)
+    return [int(r) for r in refs], [states[(r, k)] for r in refs for k in range(1, KMAX + 1)]
 
 
 def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
-    """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
-    raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+    """One cell of the grid (plan 003 sections 3.2, 4.2): every circuit c = 4 i + (k - 1) (reference i, coarse step k = 1..4) is
+    sampled with `sample(name, Lx, state_c, shots, circuit_rng(seed, shots, c))`; the counts of all circuits are merged, then
+    `subspace` (decoded labels + references), then `solve`.  Returns solve's dict plus name, Lx, g2, m, twoB, shots, seed,
+    n_circuits, shots_total, accepted, rejected {reason: shots}, strings (distinct strings of the merged counts); keep=True adds
+    "indices" (np.ndarray int64); without keep the dict is JSON-serialisable."""
+    Lx, twoB, shots, seed = int(Lx), int(twoB), int(shots), int(seed)
+    mm = ks._mass(g2, m)
+    refs, states = _states(Lx, float(g2), twoB, float(mm))
+    counts: dict = {}
+    for c, psi in enumerate(states):
+        for key, n in sample(name, Lx, psi, shots, circuit_rng(seed, shots, c)).items():
+            counts[key] = counts.get(key, 0) + n
+    idx, info = subspace(name, Lx, counts, twoB, refs)
+    out = solve(Lx, g2, twoB, idx, m=mm)
+    out.update({"name": name, "Lx": Lx, "g2": float(g2), "m": float(mm), "twoB": twoB, "shots": shots, "seed": seed,
+                "n_circuits": len(states), "shots_total": int(info["shots"]), "accepted": int(info["accepted"]),
+                "rejected": info["rejected"], "strings": int(info["strings"])})
+    if keep:
+        out["indices"] = idx
+    return out
