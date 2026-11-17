@@ -1,0 +1,939 @@
+bringing up nodes...
+bringing up nodes...
+
+......................FFFFFFFFF............FFFFFFFFF.F.F..F.........     [100%]
+=================================== FAILURES ===================================
+_ test_M4_S1_compressed_step_equals_the_package_coarse_state[2-ks0-None-twelve] _
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:342: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+_ test_M4_S1_compressed_step_equals_the_package_coarse_state[2-ks0-None-spinnet] _
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:101: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+__ test_M4_S1_compressed_step_equals_the_package_coarse_state[2-ks0-None-lsh] __
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, theta = 0.24501194722475933, g2 = 4.0, m = None, variant = 'compressed'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant != "general":
+>           raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+E           NotImplementedError: no compressed LSH circuit exists in su2qc-encoding; variant 'general' only
+
+../../src/fenc/terms/lsh.py:294: NotImplementedError
+_ test_M4_S1_compressed_step_equals_the_package_coarse_state[3-ks1-None-twelve] _
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:342: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+_ test_M4_S1_compressed_step_equals_the_package_coarse_state[3-ks1-None-spinnet] _
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:101: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+__ test_M4_S1_compressed_step_equals_the_package_coarse_state[3-ks1-None-lsh] __
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, theta = 0.15644331744992485, g2 = 4.0, m = None, variant = 'compressed'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant != "general":
+>           raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+E           NotImplementedError: no compressed LSH circuit exists in su2qc-encoding; variant 'general' only
+
+../../src/fenc/terms/lsh.py:294: NotImplementedError
+__ test_M4_S1_compressed_step_equals_the_package_coarse_state[4-ks2-1-twelve] __
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 4, ks = (1,), nref = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:342: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, kind = 'diag', index = 0, theta = 0.1146982034207829, g2 = 4.0, m = None
+variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+_ test_M4_S1_compressed_step_equals_the_package_coarse_state[4-ks2-1-spinnet] __
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 4, ks = (1,), nref = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:101: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, kind = 'diag', index = 0, theta = 0.1146982034207829, g2 = 4.0, m = None
+variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+___ test_M4_S1_compressed_step_equals_the_package_coarse_state[4-ks2-1-lsh] ____
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 4, ks = (1,), nref = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M4_S1_compressed_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The step assembled with variant "compressed" on the encoded references equals the encoding of
+        skqd.krylov.apply_groups (as test_M3_S1 for the general variant)."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="compressed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, theta = 0.1146982034207829, g2 = 4.0, m = None, variant = 'compressed'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant != "general":
+>           raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+E           NotImplementedError: no compressed LSH circuit exists in su2qc-encoding; variant 'general' only
+
+../../src/fenc/terms/lsh.py:294: NotImplementedError
+___________ test_M4_N1_other_terms_are_the_general_circuits[twelve] ____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M4_N1_other_terms_are_the_general_circuits(name):
+        """Variant "compressed" changes the plaquette only: the diagonal and every hopping circuit are those of variant
+        "general", gate for gate, on the same qubits (2x2 and 2x3)."""
+        for Lx in (2, 3):
+            theta = _dt(Lx)
+            for kind, index in term_list(Lx):
+                if kind == "plaq":
+                    continue
+>               a = _build(name, Lx, kind, index, theta, variant="compressed")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m4/test_compressed.py:48: in _build
+    return fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+___________ test_M4_N1_other_terms_are_the_general_circuits[spinnet] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M4_N1_other_terms_are_the_general_circuits(name):
+        """Variant "compressed" changes the plaquette only: the diagonal and every hopping circuit are those of variant
+        "general", gate for gate, on the same qubits (2x2 and 2x3)."""
+        for Lx in (2, 3):
+            theta = _dt(Lx)
+            for kind, index in term_list(Lx):
+                if kind == "plaq":
+                    continue
+>               a = _build(name, Lx, kind, index, theta, variant="compressed")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m4/test_compressed.py:48: in _build
+    return fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+_____________ test_M4_N1_other_terms_are_the_general_circuits[lsh] _____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M4_N1_other_terms_are_the_general_circuits(name):
+        """Variant "compressed" changes the plaquette only: the diagonal and every hopping circuit are those of variant
+        "general", gate for gate, on the same qubits (2x2 and 2x3)."""
+        for Lx in (2, 3):
+            theta = _dt(Lx)
+            for kind, index in term_list(Lx):
+                if kind == "plaq":
+                    continue
+>               a = _build(name, Lx, kind, index, theta, variant="compressed")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m4/test_compressed.py:48: in _build
+    return fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop
+        and "m7": not yet (plan 003 steps 4.5 / M7)."""
+        if variant == "compressed" and kind != "plaq":
+>           raise NotImplementedError("lsh compressed diag/hop: plan 003 step 4.5")
+E           NotImplementedError: lsh compressed diag/hop: plan 003 step 4.5
+
+../../src/fenc/terms/lsh.py:258: NotImplementedError
+_______________________ test_M4_N2_step_counts[2-twelve] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:342: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+______________________ test_M4_N2_step_counts[2-spinnet] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:101: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+________________________ test_M4_N2_step_counts[2-lsh] _________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, theta = 0.24501194722475933, g2 = 4.0, m = None, variant = 'compressed'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant != "general":
+>           raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+E           NotImplementedError: no compressed LSH circuit exists in su2qc-encoding; variant 'general' only
+
+../../src/fenc/terms/lsh.py:294: NotImplementedError
+_______________________ test_M4_N2_step_counts[3-twelve] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:342: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+______________________ test_M4_N2_step_counts[3-spinnet] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:101: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+________________________ test_M4_N2_step_counts[3-lsh] _________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, theta = 0.15644331744992485, g2 = 4.0, m = None, variant = 'compressed'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant != "general":
+>           raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+E           NotImplementedError: no compressed LSH circuit exists in su2qc-encoding; variant 'general' only
+
+../../src/fenc/terms/lsh.py:294: NotImplementedError
+_______________________ test_M4_N2_step_counts[4-twelve] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:342: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, kind = 'diag', index = 0, theta = 0.1146982034207829, g2 = 4.0, m = None
+variant = 'compressed', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/twelve.py:40: NotImplementedError
+________________________ test_M4_N2_step_counts[4-lsh] _________________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, theta = 0.1146982034207826, g2 = 4.0, m = None, variant = 'compressed'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant != "general":
+>           raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+E           NotImplementedError: no compressed LSH circuit exists in su2qc-encoding; variant 'general' only
+
+../../src/fenc/terms/lsh.py:294: NotImplementedError
+______________________ test_M4_N2_step_counts[4-spinnet] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M4_N2_step_counts(name, Lx):
+        """CX of the compressed step = CX of the general step - (number of plaquettes) x (294 - 111) for the 12-qubit
+        encoding and x (54 - 31) for the spin network and LSH; the step has the same number of circuits in the same order."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sg = fenc("terms").build_step(name, Lx, theta, G2, variant="general")
+>       sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m4/test_compressed.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:101: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, kind = 'diag', index = 0, theta = 0.1146982034207829, g2 = 4.0, m = None
+variant = 'compressed'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+E           NotImplementedError: spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)
+
+../../src/fenc/terms/spinnet.py:45: NotImplementedError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[2-ks0-None-twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[2-ks0-None-spinnet]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[2-ks0-None-lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[3-ks1-None-twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[3-ks1-None-spinnet]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[3-ks1-None-lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[4-ks2-1-twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[4-ks2-1-spinnet]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_S1_compressed_step_equals_the_package_coarse_state[4-ks2-1-lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N1_other_terms_are_the_general_circuits[twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N1_other_terms_are_the_general_circuits[spinnet]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N1_other_terms_are_the_general_circuits[lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[2-twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[2-spinnet]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[2-lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[3-twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[3-spinnet]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[3-lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[4-twelve]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[4-lsh]
+FAILED ../../tests/acceptance/m4/test_compressed.py::test_M4_N2_step_counts[4-spinnet]
+21 failed, 47 passed in 44.38s

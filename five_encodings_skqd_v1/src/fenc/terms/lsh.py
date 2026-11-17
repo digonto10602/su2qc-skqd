@@ -249,14 +249,23 @@ def _wrap(Lx: int, sp: TermCircuit, sites, clear, meta: dict) -> TermCircuit:
 
 
 def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
-    if variant != "general":
-        raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding (plan 002 section 4.3 / R001 c.4); variant 'general' only")
+    """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+    DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+    spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+    spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop
+    and "m7": not yet (plan 003 steps 4.5 / M7)."""
+    if variant == "compressed" and kind != "plaq":
+        raise NotImplementedError("lsh compressed diag/hop: plan 003 step 4.5")
+    if variant not in ("general", "compressed"):
+        raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
     from . import build_term as _build
 
     Lx = int(Lx)
-    sp = _build("spinnet", Lx, kind, index, theta, g2, m, "general")
+    sp = _build("spinnet", Lx, kind, index, theta, g2, m, variant)
     codec = get_codec("lsh", Lx)
     meta = {"kind": kind, "index": int(index), "theta": float(theta), "g2": float(g2), "m": sp.meta.get("m"), "variant": variant}
+    if variant == "compressed":
+        meta.update({"derived": True, "archive_id": None, "derived_from": "spinnet compressed plaquette " + str(sp.meta.get("archive_id"))})
     return _wrap(Lx, sp, _term_sites(codec, kind, index), _changed_links(codec, kind, index), meta)
 
 

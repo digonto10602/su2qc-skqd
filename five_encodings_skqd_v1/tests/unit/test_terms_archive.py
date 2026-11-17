@@ -289,3 +289,31 @@ def test_strip_outer_refuses_a_gate_on_an_outer_wire():
     out, n_anc = archive.strip_outer(qc2, 8, 8)
     assert n_anc == 1 and out.num_qubits == 9 and abs(out.global_phase - 0.3) < 1e-15
     assert [out.find_bit(q).index for q in out.data[0].qubits] == [0, 8]
+
+
+# ------------------------------------------------------------------------------------------------ step 4.4: lsh (derived)
+LSH_CX = {(2, 0): 107, (3, 0): 229, (3, 1): 229, (4, 0): 229, (4, 1): 351, (4, 2): 229}
+
+
+@pytest.mark.parametrize("Lx,P", sorted(LSH_CX))
+def test_lsh_compressed_is_the_general_transcoder_around_the_compressed_spinnet_circuit(Lx, P):
+    c = build_term("lsh", Lx, "plaq", P, 0.4, 4.0, variant="compressed")
+    g = build_term("lsh", Lx, "plaq", P, 0.4, 4.0, variant="general")
+    s_c = build_term("spinnet", Lx, "plaq", P, 0.4, 4.0, variant="compressed")
+    s_g = build_term("spinnet", Lx, "plaq", P, 0.4, 4.0, variant="general")
+    cx = lambda tc: counts.logical(tc.circuit)["cx"]
+    assert cx(c) == LSH_CX[(Lx, P)]
+    assert cx(c) - cx(s_c) == cx(g) - cx(s_g)            # the transcoder part is the same
+    assert list(c.qubits) == list(g.qubits)              # same transcoded sites and wires
+    assert c.n_anc == s_c.n_anc
+    assert c.meta["variant"] == "compressed" and c.meta["derived"] is True and c.meta["archive_id"] is None
+    assert c.meta["inner"]["archive_id"] == SN and c.meta["inner"]["program_sha256"] == s_c.meta["program_sha256"]
+    assert g.meta["variant"] == "general" and "derived" not in g.meta
+
+
+def test_lsh_compressed_other_kinds_and_m7_are_not_in_this_step():
+    for kind in ("diag", "hop"):
+        with pytest.raises(NotImplementedError):
+            build_term("lsh", 2, kind, 0, 0.4, 4.0, variant="compressed")
+    with pytest.raises(NotImplementedError):
+        build_term("lsh", 2, "plaq", 0, 0.4, 4.0, variant="m7")
