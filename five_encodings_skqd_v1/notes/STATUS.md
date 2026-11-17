@@ -75,8 +75,7 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
 
 ## Next action
 M1-M5 CLOSED (tags fenc-milestone-1..5; M5 at 11f933ea). M6 step 6.1 (scripts/m6_report.py): builder R1-R4 wording
-fixes done; tester re-check reports/tests/037 PASS; script committed → render results/report/ on a clean worktree
-(out dir outside the worktree) → M6 gate (tester full m1-m5, auditor on report claims vs JSON/METHODS, tag
+fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6); results/report/ rendered on clean 468196c6 and committed → M6 gate (tester full m1-m5, auditor on report claims vs JSON/METHODS, tag
 fenc-milestone-6, report to Digonto) → before M7: planner on audit 003 N1 (pattern-complete cover, METHODS §8).
 
 ## Log
@@ -130,3 +129,4 @@ fenc-milestone-6, report to Digonto) → before M7: planner on audit 003 N1 (pat
 - 2026-11-17: audit reports/audits/004-m5-gate.md PASS WITH NOTES (no blockers; independent package-only recomputation of 1040 records exact). Constraints for M6 (must honour): N1 recall tie-dependent → captured weight primary or recall as tie-closed range; N2 kato_temple key must NOT appear; quote variational_ok, weinstein only where gap_assumption_holds, kato_temple_exact_E1 labelled simulator-only; state 2x4 B=1 has no certified lower bound in grid; N4 shots are per circuit → also give total shots, "first value" is max over 5 seeds; N5 decoder no-sector caveats (operational = sector-known; denominator; 2x4 twelve sampled). N3 twelve 1e-33 reproducibility: documented OK. N6/N7 cosmetic. Benchmark 004 next.
 - 2026-11-17: benchmark reports/benchmarks/004-m5-skqd.md PASS (grid 9.6 min one core vs plan ~2 h; longest job 149 s; output identical; no regression >20% except ks.reference 2x4 +16-22% from seeded ARPACK, ~0.05 s). Advisory: sparse switch at ~1000 would cut grid to ~145 s (not changed). M5 gate complete → tag fenc-milestone-5.
 - 2026-11-17: M6 step 6.1 report script — tester reports/tests/036 PASS after fixes; builder R1-R4 wording (association not cause; rule of three per sector 3/2000 computed; false positive = package support_metrics thresholds read from source; rounding-floor exclusion counts 2x2 60/60, 2x3 5/60, 2x4 0/30). Coordinator: --check PASS (18 files), unit 15/15. Tester re-check reports/tests/037 PASS (R1-R4 recomputed; support_constants ReportError by monkeypatch; render deterministic). Optional W1 (print equal sector values once), W2 (support = at least 1-1e-3) → to M6 auditor. Committed.
+- 2026-11-17: results/report/ (report + 15 CSV tables + 3 PDF figures) rendered on clean worktree of 468196c6, out dir outside the worktree; --check PASS there and in the repo. Next: M6 gate.
