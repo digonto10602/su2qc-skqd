@@ -113,9 +113,12 @@ def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer
     (the program's data wires 0-11); the program's ancillas come last, in order.
     outer "none":  the 16 outer wires are removed; ValueError if the program has any instruction on one;
     outer "zero":  program unchanged, the outer wires are kept (after the 12 data wires) as ancilla wires in |0> (n_anc = 16 + 3);
-    outer "gauss": every cx(outer wire, target) on the four read wires 13, 15, 21, 23 is replaced by cx's from the qubits of
-                   `gauss_rewiring` (parity of the Gauss law); these qubits follow the 12 link qubits in tc.qubits; ValueError
-                   if the program has any other instruction on an outer wire."""
+    outer "gauss": valid only for programs that read the outer wires in the form the rewiring assumes: every instruction on an
+                   outer wire is one of an ADJACENT pair cx(13, t), cx(15, t) or cx(21, t), cx(23, t) (either order, same
+                   target t, t not an outer wire); each pair is replaced by cx's from the qubits of `gauss_rewiring` (parity of
+                   the Gauss law); these qubits follow the 12 link qubits in tc.qubits.  ValueError if any outer-wire instruction
+                   is not part of such a pair, and ValueError if the program has no outer read at all (an outer-blind entry such
+                   as r05-F4-005: use outer="none"; no unused read qubits are appended)."""
     from qiskit import QuantumCircuit
 
     from . import archive
@@ -140,19 +143,36 @@ def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer
         ne = len(extra)
         out = QuantumCircuit(nd + ne + n_prog_anc)
         new_anc = lambda i: i if i < nd else nd + ne + (i - nd - no)
-        for inst in qc.data:
+        partner = {w: v for pair in GAUSS_READS.values() for w, v in (pair, pair[::-1])}
+        data = list(qc.data)
+        n_reads, pos = 0, 0
+        while pos < len(data):
+            inst = data[pos]
             idx = [qc.find_bit(q).index for q in inst.qubits]
             if not any(is_outer(i) for i in idx):
                 out.append(inst.operation, [new_anc(i) for i in idx], [])
+                pos += 1
                 continue
             name = inst.operation.name
-            if outer == "gauss" and name == "cx" and is_outer(idx[0]) and not is_outer(idx[1]) and idx[0] in wire_map:
-                for q in wire_map[idx[0]]:
-                    out.cx(nd + extra.index(q), new_anc(idx[1]))
-                continue
+            if outer == "gauss" and name == "cx" and idx[0] in partner and not is_outer(idx[1]):
+                # the rewiring replaces the XOR q_a ^ q_b of a pair of reads: the two cx must be adjacent instructions of the
+                # program, onto the same target, on the two wires of one corner (GAUSS_READS); a lone read would need j_a alone
+                nxt = data[pos + 1] if pos + 1 < len(data) else None
+                nidx = [qc.find_bit(q).index for q in nxt.qubits] if nxt is not None else []
+                if nxt is not None and nxt.operation.name == "cx" and nidx == [partner[idx[0]], idx[1]]:
+                    for w in (idx[0], nidx[0]):
+                        for q in wire_map[w]:
+                            out.cx(nd + extra.index(q), new_anc(idx[1]))
+                    n_reads += 1
+                    pos += 2
+                    continue
             raise ValueError(f"archive program {entry_id} has a {name!r} instruction on outer wires "
                              f"{[i for i in idx if is_outer(i)]}" + ("; use outer='zero' or 'gauss'" if outer == "none" else
-                                                                      " that the Gauss-law rewiring does not cover"))
+                                                                      " that the Gauss-law rewiring does not cover (it needs "
+                                                                      "adjacent cx pairs onto one target from wires 13/15 or 21/23)"))
+        if outer == "gauss" and n_reads == 0:
+            raise ValueError(f"archive program {entry_id} reads no outer wire: outer='gauss' has nothing to rewire "
+                             "(use outer='none')")
     meta = _meta("plaq", index, theta, g2, m, "compressed", f"archive-{entry_id}-outer-{outer}")
     meta.update({"archive_id": entry_id, "program_sha256": e["program_sha256"], "outer": outer})
     return TermCircuit(circuit=out, qubits=qubits + extra, n_anc=out.num_qubits - nd - len(extra), meta=meta)

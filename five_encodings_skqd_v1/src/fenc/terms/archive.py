@@ -56,3 +56,18 @@ def program_circuit(encoding: str, entry_id: str, alpha: float, beta: float):
     enc = get_encoding(encoding)
     qc = mod.build(default_spec(encoding, "step").with_angles(float(alpha), float(beta))).circuit()
     return qc, int(enc.n_data), int(enc.n_outer)
+
+
+def strip_outer(qc, n_data: int, n_outer: int):
+    """(circuit on n_data + n_ancillas wires, n_ancillas): `qc` without its outer wires n_data .. n_data + n_outer - 1; the
+    program's ancillas follow the data wires in order, instruction order and global phase are kept.  ValueError if any
+    instruction touches an outer wire."""
+    from qiskit import QuantumCircuit
+
+    out = QuantumCircuit(qc.num_qubits - n_outer, global_phase=qc.global_phase)
+    for inst in qc.data:
+        idx = [qc.find_bit(q).index for q in inst.qubits]
+        if any(n_data <= i < n_data + n_outer for i in idx):
+            raise ValueError(f"program has a {inst.operation.name!r} instruction on an outer wire; it is not outer-blind")
+        out.append(inst.operation, [i if i < n_data else i - n_outer for i in idx], [])
+    return out, qc.num_qubits - n_data - n_outer

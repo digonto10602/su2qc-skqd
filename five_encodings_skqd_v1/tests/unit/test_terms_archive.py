@@ -176,3 +176,116 @@ def test_plaquette_archive_gauss_refuses_a_program_that_is_not_read_only_on_oute
     monkeypatch.setattr(archive, "program_circuit", lambda *a, **k: (qc, 12, 16))
     with pytest.raises(ValueError, match="rewiring"):
         twelve.plaquette_archive(2, 0, 0.4, 4.0, entry_id=F2, outer="gauss")
+
+
+# ------------------------------------------------------------------------------------------------ step 4.2 follow-up (N1)
+def _fake_program(monkeypatch, gates, n_anc=3):
+    """Patch archive.program_circuit to return a 12 + 16 + n_anc wire circuit with the given (name, wires) gates."""
+    from qiskit import QuantumCircuit
+
+    qc = QuantumCircuit(12 + 16 + n_anc)
+    for name, w in gates:
+        getattr(qc, name)(*w)
+    monkeypatch.setattr(archive, "program_circuit", lambda *a, **k: (qc, 12, 16))
+
+
+@pytest.mark.parametrize("gates", [
+    [("cx", (13, 5))],                                   # lone read
+    [("cx", (13, 5)), ("cx", (15, 6))],                  # pair on different targets
+    [("cx", (13, 5)), ("h", (5,)), ("cx", (15, 5))],     # not adjacent
+    [("cx", (13, 5)), ("cx", (21, 5))],                  # wires of different corners
+    [("cx", (13, 5)), ("cx", (13, 5))],                  # same wire twice
+    [("cx", (13, 28))],                                  # target is an ancilla but the read is alone
+])
+def test_gauss_refuses_reads_that_are_not_adjacent_same_target_pairs(monkeypatch, gates):
+    _fake_program(monkeypatch, gates)
+    with pytest.raises(ValueError, match="rewiring"):
+        twelve.plaquette_archive(2, 0, 0.4, 4.0, entry_id=F2, outer="gauss")
+
+
+@pytest.mark.parametrize("pair", [((13, 5), (15, 5)), ((15, 28), (13, 28)), ((21, 5), (23, 5)), ((23, 6), (21, 6))])
+def test_gauss_accepts_adjacent_pairs_in_either_order(monkeypatch, pair):
+    _fake_program(monkeypatch, [("cx", pair[0]), ("cx", pair[1])])
+    tc = twelve.plaquette_archive(2, 0, 0.4, 4.0, entry_id=F2, outer="gauss")
+    assert len(tc.qubits) == 16 and tc.n_anc == 3
+    assert len(_cx_ops(tc.circuit)) == 2                 # 2x2: the corners are 2-valent: one mode qubit per read wire
+
+
+def test_gauss_on_an_outer_blind_entry_is_a_value_error_not_unused_wires():
+    with pytest.raises(ValueError, match="no outer wire"):
+        twelve.plaquette_archive(3, 0, 0.4, 4.0, entry_id=ENTRY, outer="gauss")
+
+
+def test_gauss_parity_exhaustive_on_every_valid_state_2x2_2x3():
+    """j_b xor j_l = (read wires 13, 15 of corner c00) and j_r xor j_t = (21, 23 of c11), with j taken from the basis label and
+    the rewired bits from every key of every encoded state of both sectors (tester 023, check 3a, 2x2 and 2x3)."""
+    from fenc.codecs import get_codec
+    from fenc.ks import model
+
+    for Lx in (2, 3):
+        M = model(Lx)
+        codec = get_codec("twelve", Lx)
+        states = [int(c) for t in (0, 2) for c in M.basis.sector(t)]
+        for P in range(Lx - 1):
+            pl = M.lat.plaquettes[P]
+            _, wmap = twelve.gauss_rewiring(codec, P)
+            for c in states:
+                j2 = M.basis.labels[c][0]
+                e0 = (j2[pl["b"]] & 1) ^ (j2[pl["l"]] & 1)
+                e2 = (j2[pl["r"]] & 1) ^ (j2[pl["t"]] & 1)
+                keys, _ = codec.encode(c)
+                for k in keys:
+                    par = lambda ws: sum((int(k) >> q) & 1 for w in ws for q in wmap[w]) & 1
+                    assert par((13, 15)) == e0 and par((21, 23)) == e2
+
+
+# ------------------------------------------------------------------------------------------------ step 4.3: spinnet
+SN = "r02-F1-002"
+SN_CX = {(2, 0): 35, (3, 0): 105, (3, 1): 105, (4, 0): 105, (4, 1): 175, (4, 2): 105}
+
+
+@pytest.mark.parametrize("Lx,P", sorted(SN_CX))
+def test_spinnet_compressed_counts_and_meta(Lx, P):
+    from fenc.params import ARCHIVE
+
+    assert ARCHIVE["spinnet"] == SN
+    tc = build_term("spinnet", Lx, "plaq", P, 0.4, 4.0, variant="compressed")
+    assert counts.logical(tc.circuit)["cx"] == SN_CX[(Lx, P)]
+    assert tc.meta["variant"] == "compressed" and tc.meta["archive_id"] == SN
+    assert tc.meta["program_sha256"] == archive.entry("spinnet", SN)["program_sha256"]
+    start, stop = tc.meta["inner_span"]
+    assert 0 < start < stop < len(tc.circuit.data)
+    wires = tc.meta["inner_wires"]
+    assert len(wires) == 8 + 1 and len(set(wires)) == 9            # 8 data wires + the program's single ancilla
+    assert all(w >= len(tc.qubits) for w in wires[4:])
+    # the inner span is the program, gate for gate (outer wires removed): count of instructions and of cx
+    qc, nd, no = archive.program_circuit("spinnet", SN, 0.0, -0.4 / 8.0)
+    assert stop - start == len(qc.data)
+    inner = [tc.circuit.data[i] for i in range(start, stop)]
+    assert [i.operation.name for i in inner] == [i.operation.name for i in qc.data]
+
+
+def test_spinnet_general_meta_has_no_inner_span():
+    tc = build_term("spinnet", 2, "plaq", 0, 0.4, 4.0)
+    assert "inner_span" not in tc.meta and tc.meta["variant"] == "general"
+
+
+def test_spinnet_compressed_other_kinds_and_m7_are_not_in_this_step():
+    with pytest.raises(NotImplementedError):
+        build_term("spinnet", 2, "hop", 0, 0.4, 4.0, variant="compressed")
+    with pytest.raises(NotImplementedError):
+        build_term("spinnet", 2, "plaq", 0, 0.4, 4.0, variant="m7")
+
+
+def test_strip_outer_refuses_a_gate_on_an_outer_wire():
+    from qiskit import QuantumCircuit
+
+    qc = QuantumCircuit(8 + 8 + 1)
+    qc.cx(0, 8)
+    with pytest.raises(ValueError, match="outer"):
+        archive.strip_outer(qc, 8, 8)
+    qc2 = QuantumCircuit(17, global_phase=0.3)
+    qc2.cx(0, 16)
+    out, n_anc = archive.strip_outer(qc2, 8, 8)
+    assert n_anc == 1 and out.num_qubits == 9 and abs(out.global_phase - 0.3) < 1e-15
+    assert [out.find_bit(q).index for q in out.data[0].qubits] == [0, 8]

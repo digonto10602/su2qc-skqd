@@ -39,8 +39,10 @@ def _local(gates, support):
 
 
 def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+    if variant == "compressed" and kind == "plaq":
+        return _plaquette_compressed(Lx, index, theta, g2, m)
     if variant != "general":
-        raise NotImplementedError("spinnet compressed variant: plan 002 step 4.3")
+        raise NotImplementedError("spinnet variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
     m = ks._mass(g2, m)
     codec = get_codec("spinnet", Lx)
     n = codec.n_qubits
@@ -62,6 +64,25 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
         tc.meta["m"] = float(m)
         return tc
     raise ValueError(kind)
+
+
+def _plaquette_compressed(Lx, index, theta, g2, m):
+    """exp(-i theta H_plaq_P) = V_P^dag U^{r02-F1-002}(0, -beta) V_P, beta = theta / (2 g^2), the archive program inserted gate for
+    gate into the wrapper of `fenc.terms.spinnet_wrap` (plan 003 section 3.1; METHODS sections 5, 7); its 8 outer wires carry no
+    gate and are removed.  meta: archive_id, program_sha256, inner_span, inner_wires (see `build_wrapped`)."""
+    from ..params import ARCHIVE
+    from . import archive
+    from .spinnet_wrap import build_wrapped
+
+    eid = ARCHIVE["spinnet"]
+    e = archive.entry("spinnet", eid)
+    qc, nd, no = archive.program_circuit("spinnet", eid, 0.0, -float(theta) / (2.0 * float(g2)))
+    inner, n_anc = archive.strip_outer(qc, nd, no)
+    tc = build_wrapped(int(Lx), int(index), float(theta), float(g2),
+                       inner=(inner, list(range(nd)), list(range(nd, nd + n_anc))))
+    tc.meta.update({"m": float(ks._mass(g2, m)), "variant": "compressed", "archive_id": eid,
+                    "program_sha256": e["program_sha256"], "construction": f"wrapped su2qc archive {eid} at (alpha, beta) = (0, -theta/2g^2)"})
+    return tc
 
 
 def build_prepare(Lx, basis_index):

@@ -271,6 +271,7 @@ def build_wrapped(Lx: int, P: int, theta: float, g2: float, inner=None):
     fwd = wrapper_fragment(lay)
     qc = QuantumCircuit(lay.n_wires)
     qc.compose(fwd, inplace=True)
+    span_start = len(qc.data)
     qmap = {}
     for i in range(4):
         qmap[dq[i]] = lay.wire[lay.w["plinks"][i]]
@@ -280,9 +281,16 @@ def build_wrapped(Lx: int, P: int, theta: float, g2: float, inner=None):
     for inst in qc_in.data:
         qc.append(inst.operation, [qmap[qc_in.find_bit(q).index] for q in inst.qubits])
     qc.global_phase += qc_in.global_phase
+    span_stop = len(qc.data)
     qc.compose(fwd.inverse(), inplace=True)
-    return TermCircuit(circuit=qc, qubits=list(lay.qubits), n_anc=lay.n_wires - len(lay.qubits),
+    tc = TermCircuit(circuit=qc, qubits=list(lay.qubits), n_anc=lay.n_wires - len(lay.qubits),
                        meta={"encoding": "spinnet", "kind": "plaq", "index": int(P), "theta": float(theta), "g2": float(g2),
                              "variant": "general", "construction": construction,
                              "interior_corners": len(lay.w["interior"]), "gauge_const": lay.w["const"],
                              "gauge_links": list(lay.w["links"]), "sign_choice": list(lay.w["choice"])})
+    if inner is not None:
+        # instruction indices [start, stop) of the inner circuit in tc.circuit.data; circuit wire of inner data wire 0..7
+        # (links b, r, t, l; corner qubits), then of the inner circuit's ancillas
+        tc.meta["inner_span"] = [span_start, span_stop]
+        tc.meta["inner_wires"] = [qmap[q] for q in list(dq) + list(aq)]
+    return tc
