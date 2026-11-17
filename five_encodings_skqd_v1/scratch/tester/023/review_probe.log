@@ -1,0 +1,32 @@
+cz(13,3) non-cx, outer control             outer=gauss -> ValueError: archive program r05-F2-005 has a 'cz' instruction on outer wires [13] that the Gauss-law r
+cz(13,3) non-cx, outer control             outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+cz(13,3) non-cx, outer control             outer=zero  -> built (no error)
+cx(3,13) outer target                      outer=gauss -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13] that the Gauss-law r
+cx(3,13) outer target                      outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+cx(3,13) outer target                      outer=zero  -> built (no error)
+h(13)                                      outer=gauss -> ValueError: archive program r05-F2-005 has a 'h' instruction on outer wires [13] that the Gauss-law re
+h(13)                                      outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+h(13)                                      outer=zero  -> built (no error)
+cx(14,5) outer wire not in GAUSS_READS     outer=gauss -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [14] that the Gauss-law r
+cx(14,5) outer wire not in GAUSS_READS     outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+cx(14,5) outer wire not in GAUSS_READS     outer=zero  -> built (no error)
+cx(13,15) outer-outer                      outer=gauss -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13, 15] that the Gauss-l
+cx(13,15) outer-outer                      outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+cx(13,15) outer-outer                      outer=zero  -> built (no error)
+ccx(13,15,5) 3-qubit                       outer=gauss -> ValueError: archive program r05-F2-005 has a 'ccx' instruction on outer wires [13, 15] that the Gauss-
+ccx(13,15,5) 3-qubit                       outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+ccx(13,15,5) 3-qubit                       outer=zero  -> built (no error)
+rz on 21                                   outer=gauss -> ValueError: archive program r05-F2-005 has a 'rz' instruction on outer wires [21] that the Gauss-law r
+rz on 21                                   outer=none  -> ValueError: archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or
+rz on 21                                   outer=zero  -> built (no error)
+r05-F4-005 gauss: qubits 16 n_anc 4 wires 20
+r05-F4-005 zero: qubits 12 n_anc 20 wires 32
+2 0 extra 4 CX 111 n_anc 3 map {13: [12], 15: [13], 21: [18], 23: [19]}
+3 0 extra 5 CX 113 n_anc 3 map {13: [21], 15: [22], 21: [27], 23: [28, 17]}
+3 1 extra 5 CX 113 n_anc 3 map {13: [25], 15: [26, 2], 21: [31], 23: [32]}
+4 0 extra 5 CX 113 n_anc 3 map {13: [30], 15: [31], 21: [36], 23: [37, 17]}
+4 1 extra 6 CX 115 n_anc 3 map {13: [34], 15: [35, 2], 21: [40], 23: [41, 26]}
+4 2 extra 5 CX 113 n_anc 3 map {13: [38], 15: [39, 11], 21: [44], 23: [45]}
+true map violations: 0
+map without third-link q_j (wire 15) violations: 38376
+wire 15 -> mode0 again violations: 13920

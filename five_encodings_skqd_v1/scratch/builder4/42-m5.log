@@ -1,0 +1,1504 @@
+bringing up nodes...
+bringing up nodes...
+
+..FFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                      [100%]
+=================================== FAILURES ===================================
+__________ test_M5_U1_unit_sampler_is_the_package_sampler[2-spinnet] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_U1_unit_sampler_is_the_package_sampler(name, Lx):
+        """Unit codecs: sample() is skqd.krylov.sample_counts through the codec -- same generator, same draws, exactly."""
+        from skqd.krylov import sample_counts
+        codec = _codec(name, Lx)
+        _, states = _states(Lx, G2, 0)
+        for psi, shots, seed in ((states[1], 1000, 5), (states[-1], 37, 6), (_random_state(Lx, 2, 7), 2000, 8)):
+>           got = _run().sample(name, Lx, psi, shots, np.random.default_rng(seed))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  5.20...459231e-04j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j])
+shots = 1000, rng = Generator(PCG64) at 0x7FD77496F060
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+____________ test_M5_U1_unit_sampler_is_the_package_sampler[2-lsh] _____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_U1_unit_sampler_is_the_package_sampler(name, Lx):
+        """Unit codecs: sample() is skqd.krylov.sample_counts through the codec -- same generator, same draws, exactly."""
+        from skqd.krylov import sample_counts
+        codec = _codec(name, Lx)
+        _, states = _states(Lx, G2, 0)
+        for psi, shots, seed in ((states[1], 1000, 5), (states[-1], 37, 6), (_random_state(Lx, 2, 7), 2000, 8)):
+>           got = _run().sample(name, Lx, psi, shots, np.random.default_rng(seed))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 2
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  5.20...459231e-04j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j])
+shots = 1000, rng = Generator(PCG64) at 0x7FD77496DD20
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+__________ test_M5_D1_unit_codecs_without_sector_knowledge[2-spinnet] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_D1_unit_codecs_without_sector_knowledge(name, Lx):
+        """A flip is undetected iff the flipped string is a codeword of ANY sector (brute force over all codewords)."""
+        codec, allw, per = _codewords(name, Lx)
+        for twoB in (0, 2):
+            flips = [w ^ (1 << q) for w in per[twoB] for q in range(codec.n_qubits)]
+            undetected = sum(1 for f in flips if f in allw)
+>           out = _stats(name, Lx, twoB, sector_known=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_decoder_sector.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m5/test_decoder_sector.py:20: in _stats
+    return fenc("decoder_stats").single_flip(name, Lx, twoB, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2, twoB = 0, sample = None, seed = 20261116
+sector_known = False
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, sector_known: bool = True) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
+        n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
+        detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
+        detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
+        target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
+        if not sector_known:
+>           raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
+E           NotImplementedError: fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1
+
+../../src/fenc/decoder_stats.py:92: NotImplementedError
+____________ test_M5_D1_unit_codecs_without_sector_knowledge[2-lsh] ____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_D1_unit_codecs_without_sector_knowledge(name, Lx):
+        """A flip is undetected iff the flipped string is a codeword of ANY sector (brute force over all codewords)."""
+        codec, allw, per = _codewords(name, Lx)
+        for twoB in (0, 2):
+            flips = [w ^ (1 << q) for w in per[twoB] for q in range(codec.n_qubits)]
+            undetected = sum(1 for f in flips if f in allw)
+>           out = _stats(name, Lx, twoB, sector_known=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_decoder_sector.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m5/test_decoder_sector.py:20: in _stats
+    return fenc("decoder_stats").single_flip(name, Lx, twoB, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 2, twoB = 0, sample = None, seed = 20261116
+sector_known = False
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, sector_known: bool = True) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
+        n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
+        detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
+        detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
+        target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
+        if not sector_known:
+>           raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
+E           NotImplementedError: fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1
+
+../../src/fenc/decoder_stats.py:92: NotImplementedError
+__________ test_M5_U1_unit_sampler_is_the_package_sampler[3-spinnet] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_U1_unit_sampler_is_the_package_sampler(name, Lx):
+        """Unit codecs: sample() is skqd.krylov.sample_counts through the codec -- same generator, same draws, exactly."""
+        from skqd.krylov import sample_counts
+        codec = _codec(name, Lx)
+        _, states = _states(Lx, G2, 0)
+        for psi, shots, seed in ((states[1], 1000, 5), (states[-1], 37, 6), (_random_state(Lx, 2, 7), 2000, 8)):
+>           got = _run().sample(name, Lx, psi, shots, np.random.default_rng(seed))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 1000, rng = Generator(PCG64) at 0x7FD7845FEF80
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+____________ test_M5_U1_unit_sampler_is_the_package_sampler[3-lsh] _____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_U1_unit_sampler_is_the_package_sampler(name, Lx):
+        """Unit codecs: sample() is skqd.krylov.sample_counts through the codec -- same generator, same draws, exactly."""
+        from skqd.krylov import sample_counts
+        codec = _codec(name, Lx)
+        _, states = _states(Lx, G2, 0)
+        for psi, shots, seed in ((states[1], 1000, 5), (states[-1], 37, 6), (_random_state(Lx, 2, 7), 2000, 8)):
+>           got = _run().sample(name, Lx, psi, shots, np.random.default_rng(seed))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 1000, rng = Generator(PCG64) at 0x7FD784591460
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+___________________ test_M5_U2_sampler_input_checks[twelve] ____________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_U2_sampler_input_checks(name):
+        """A state that is not normalised is refused; zero shots give no counts; keys and counts are Python/NumPy ints."""
+        psi = _random_state(2, 0, 11)
+        with pytest.raises(ValueError):
+>           _run().sample(name, 2, 1.01 * psi, 10, np.random.default_rng(1))
+
+../../tests/acceptance/m5/test_skqd.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2
+psi = array([ 0.        +0.j        ,  0.        +0.j        ,
+        0.        +0.j        ,  0.00460732-0.02788643j,
+    ...   ,
+        0.14052269+0.2413527j ,  0.        +0.j        ,
+        0.        +0.j        ,  0.        +0.j        ])
+shots = 10, rng = Generator(PCG64) at 0x7FD77496DEE0
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+___________________ test_M5_U2_sampler_input_checks[spinnet] ___________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_U2_sampler_input_checks(name):
+        """A state that is not normalised is refused; zero shots give no counts; keys and counts are Python/NumPy ints."""
+        psi = _random_state(2, 0, 11)
+        with pytest.raises(ValueError):
+>           _run().sample(name, 2, 1.01 * psi, 10, np.random.default_rng(1))
+
+../../tests/acceptance/m5/test_skqd.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2
+psi = array([ 0.        +0.j        ,  0.        +0.j        ,
+        0.        +0.j        ,  0.00460732-0.02788643j,
+    ...   ,
+        0.14052269+0.2413527j ,  0.        +0.j        ,
+        0.        +0.j        ,  0.        +0.j        ])
+shots = 10, rng = Generator(PCG64) at 0x7FD77496FAE0
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+_____________________ test_M5_U2_sampler_input_checks[lsh] _____________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_U2_sampler_input_checks(name):
+        """A state that is not normalised is refused; zero shots give no counts; keys and counts are Python/NumPy ints."""
+        psi = _random_state(2, 0, 11)
+        with pytest.raises(ValueError):
+>           _run().sample(name, 2, 1.01 * psi, 10, np.random.default_rng(1))
+
+../../tests/acceptance/m5/test_skqd.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 2
+psi = array([ 0.        +0.j        ,  0.        +0.j        ,
+        0.        +0.j        ,  0.00460732-0.02788643j,
+    ...   ,
+        0.14052269+0.2413527j ,  0.        +0.j        ,
+        0.        +0.j        ,  0.        +0.j        ])
+shots = 10, rng = Generator(PCG64) at 0x7FD76C3CC200
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+___________ test_M5_T1_twelve_class_counts_are_the_label_draw[2-500] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, shots = 500
+
+    @pytest.mark.parametrize("Lx,shots", [(2, 500), (3, 5000), pytest.param(4, 3000, marks=pytest.mark.slow)])
+    def test_M5_T1_twelve_class_counts_are_the_label_draw(Lx, shots):
+        """12-qubit encoding: the number of sampled strings in each class (fluxes, occupations) equals the number of labels
+        of that class in skqd.krylov.sample_counts with the same generator -- exactly (the class is sampled by the label
+        draw; sum_{s in C} p(s) = sum_{b in C} |psi_b|^2, R001 section a.5)."""
+        from skqd.krylov import sample_counts
+        codec = _codec("twelve", Lx); M = skqd_model(Lx)
+        _, states = _states(Lx, G2, 0)
+        for psi, seed in ((states[2], 21), (states[-1], 22)):
+>           got = _run().sample("twelve", Lx, psi, shots, np.random.default_rng(seed))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2
+psi = array([ 0.        +0.j        ,  0.        +0.j        ,
+        0.        +0.j        , -0.05705046+0.07754174j,
+    ...   ,
+        0.01654784+0.01217489j,  0.        +0.j        ,
+        0.        +0.j        ,  0.        +0.j        ])
+shots = 500, rng = Generator(PCG64) at 0x7FD76C3CCE40
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+__________ test_M5_D1_unit_codecs_without_sector_knowledge[3-spinnet] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_D1_unit_codecs_without_sector_knowledge(name, Lx):
+        """A flip is undetected iff the flipped string is a codeword of ANY sector (brute force over all codewords)."""
+        codec, allw, per = _codewords(name, Lx)
+        for twoB in (0, 2):
+            flips = [w ^ (1 << q) for w in per[twoB] for q in range(codec.n_qubits)]
+            undetected = sum(1 for f in flips if f in allw)
+>           out = _stats(name, Lx, twoB, sector_known=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_decoder_sector.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m5/test_decoder_sector.py:20: in _stats
+    return fenc("decoder_stats").single_flip(name, Lx, twoB, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, twoB = 0, sample = None, seed = 20261116
+sector_known = False
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, sector_known: bool = True) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
+        n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
+        detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
+        detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
+        target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
+        if not sector_known:
+>           raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
+E           NotImplementedError: fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1
+
+../../src/fenc/decoder_stats.py:92: NotImplementedError
+____________ test_M5_D1_unit_codecs_without_sector_knowledge[3-lsh] ____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ("spinnet", "lsh"))
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_D1_unit_codecs_without_sector_knowledge(name, Lx):
+        """A flip is undetected iff the flipped string is a codeword of ANY sector (brute force over all codewords)."""
+        codec, allw, per = _codewords(name, Lx)
+        for twoB in (0, 2):
+            flips = [w ^ (1 << q) for w in per[twoB] for q in range(codec.n_qubits)]
+            undetected = sum(1 for f in flips if f in allw)
+>           out = _stats(name, Lx, twoB, sector_known=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_decoder_sector.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m5/test_decoder_sector.py:20: in _stats
+    return fenc("decoder_stats").single_flip(name, Lx, twoB, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3, twoB = 0, sample = None, seed = 20261116
+sector_known = False
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, sector_known: bool = True) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
+        n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
+        detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
+        detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
+        target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
+        if not sector_known:
+>           raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
+E           NotImplementedError: fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1
+
+../../src/fenc/decoder_stats.py:92: NotImplementedError
+_______ test_M5_D2_twelve_detects_every_flip_without_sector_knowledge[2] _______
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, pytest.param(3, marks=pytest.mark.slow)))
+    def test_M5_D2_twelve_detects_every_flip_without_sector_knowledge(Lx):
+        """12-qubit code: exhaustive over every support string of the sector and every qubit; detection stays exactly 1
+        when the sector is not given (a mode-qubit flip changes the occupation parity of its vertex, which no vertex
+        singlet of the same fluxes carries)."""
+        codec = fenc("codecs").get_codec("twelve", Lx)
+        twoBs = sorted(set(int(t) for t in skqd_model(Lx).basis.twoB))
+        for twoB in (0, 2):
+>           out = _stats("twelve", Lx, twoB, sector_known=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_decoder_sector.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m5/test_decoder_sector.py:20: in _stats
+    return fenc("decoder_stats").single_flip(name, Lx, twoB, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2, twoB = 0, sample = None, seed = 20261116
+sector_known = False
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, sector_known: bool = True) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
+        n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
+        detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
+        detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
+        target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
+        if not sector_known:
+>           raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
+E           NotImplementedError: fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1
+
+../../src/fenc/decoder_stats.py:92: NotImplementedError
+__________ test_M5_T1_twelve_class_counts_are_the_label_draw[3-5000] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, shots = 5000
+
+    @pytest.mark.parametrize("Lx,shots", [(2, 500), (3, 5000), pytest.param(4, 3000, marks=pytest.mark.slow)])
+    def test_M5_T1_twelve_class_counts_are_the_label_draw(Lx, shots):
+        """12-qubit encoding: the number of sampled strings in each class (fluxes, occupations) equals the number of labels
+        of that class in skqd.krylov.sample_counts with the same generator -- exactly (the class is sampled by the label
+        draw; sum_{s in C} p(s) = sum_{b in C} |psi_b|^2, R001 section a.5)."""
+        from skqd.krylov import sample_counts
+        codec = _codec("twelve", Lx); M = skqd_model(Lx)
+        _, states = _states(Lx, G2, 0)
+        for psi, seed in ((states[2], 21), (states[-1], 22)):
+>           got = _run().sample("twelve", Lx, psi, shots, np.random.default_rng(seed))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 5000, rng = Generator(PCG64) at 0x7FD76C3CD8C0
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+_______________ test_M5_T2_twelve_string_distribution[2-200000] ________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, shots = 200000
+
+    @pytest.mark.parametrize("Lx,shots", [(2, 200_000), (3, 1_000_000)])
+    def test_M5_T2_twelve_string_distribution(Lx, shots):
+        """12-qubit encoding: sampled strings follow p(s) = |<s|psi>|^2 = |sum_b psi_b <s|enc(b)>|^2 (computed here from
+        codec.encode alone).  (i) no string outside the support; (ii) Pearson chi-square below the 1 - 1e-9 quantile;
+        (iii) at 2x3, where vertices with two intertwiners exist, the same sample REJECTS the incoherent distribution
+        sum_b |psi_b|^2 |<s|enc(b)>|^2: its statistic is at least twice that quantile (prototype: 3.9 times; the sampler adds
+        amplitudes, not probabilities)."""
+        from scipy.stats import chi2
+        codec = _codec("twelve", Lx); M = skqd_model(Lx)
+        psi = _random_state(Lx, 0, 31 + Lx)
+        probs = string_probabilities(codec, psi)
+        assert abs(sum(probs.values()) - 1.0) <= 1e-12
+>       got = _run().sample("twelve", Lx, psi, shots, np.random.default_rng(41 + Lx))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2
+psi = array([ 0.        +0.j        ,  0.        +0.j        ,
+        0.        +0.j        ,  0.05079601-0.02724293j,
+    ...   ,
+       -0.11220985+0.0368995j ,  0.        +0.j        ,
+        0.        +0.j        ,  0.        +0.j        ])
+shots = 200000, rng = Generator(PCG64) at 0x7FD76A379B60
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+_______________ test_M5_T2_twelve_string_distribution[3-1000000] _______________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, shots = 1000000
+
+    @pytest.mark.parametrize("Lx,shots", [(2, 200_000), (3, 1_000_000)])
+    def test_M5_T2_twelve_string_distribution(Lx, shots):
+        """12-qubit encoding: sampled strings follow p(s) = |<s|psi>|^2 = |sum_b psi_b <s|enc(b)>|^2 (computed here from
+        codec.encode alone).  (i) no string outside the support; (ii) Pearson chi-square below the 1 - 1e-9 quantile;
+        (iii) at 2x3, where vertices with two intertwiners exist, the same sample REJECTS the incoherent distribution
+        sum_b |psi_b|^2 |<s|enc(b)>|^2: its statistic is at least twice that quantile (prototype: 3.9 times; the sampler adds
+        amplitudes, not probabilities)."""
+        from scipy.stats import chi2
+        codec = _codec("twelve", Lx); M = skqd_model(Lx)
+        psi = _random_state(Lx, 0, 31 + Lx)
+        probs = string_probabilities(codec, psi)
+        assert abs(sum(probs.values()) - 1.0) <= 1e-12
+>       got = _run().sample("twelve", Lx, psi, shots, np.random.default_rng(41 + Lx))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 1000000, rng = Generator(PCG64) at 0x7FD76A37A500
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+________ test_M5_S1_subspace_is_decoded_labels_and_references[2-twelve] ________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_S1_subspace_is_decoded_labels_and_references(name, Lx):
+        """subspace() = union over the measured strings of the labels they decode to (twelve: every label with non-zero
+        overlap, computed here from codec.encode) united with the references; every noiseless shot is accepted."""
+        codec = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs, states = _states(Lx, G2, twoB)
+            omap = _overlap_map(codec, M.basis.sector(twoB))
+            counts = {}
+            for c in (0, 3, len(states) - 2):
+>               for k, n in _run().sample(name, Lx, states[c], 400, np.random.default_rng([9, c])).items():
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  1.07...964136e-04j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j])
+shots = 400, rng = Generator(PCG64) at 0x7FD76A2C2DC0
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+_______ test_M5_S1_subspace_is_decoded_labels_and_references[2-spinnet] ________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_S1_subspace_is_decoded_labels_and_references(name, Lx):
+        """subspace() = union over the measured strings of the labels they decode to (twelve: every label with non-zero
+        overlap, computed here from codec.encode) united with the references; every noiseless shot is accepted."""
+        codec = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs, states = _states(Lx, G2, twoB)
+            omap = _overlap_map(codec, M.basis.sector(twoB))
+            counts = {}
+            for c in (0, 3, len(states) - 2):
+>               for k, n in _run().sample(name, Lx, states[c], 400, np.random.default_rng([9, c])).items():
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  1.07...964136e-04j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j])
+shots = 400, rng = Generator(PCG64) at 0x7FD76A2B1A80
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+_________ test_M5_S1_subspace_is_decoded_labels_and_references[2-lsh] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_S1_subspace_is_decoded_labels_and_references(name, Lx):
+        """subspace() = union over the measured strings of the labels they decode to (twelve: every label with non-zero
+        overlap, computed here from codec.encode) united with the references; every noiseless shot is accepted."""
+        codec = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs, states = _states(Lx, G2, twoB)
+            omap = _overlap_map(codec, M.basis.sector(twoB))
+            counts = {}
+            for c in (0, 3, len(states) - 2):
+>               for k, n in _run().sample(name, Lx, states[c], 400, np.random.default_rng([9, c])).items():
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 2
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  1.07...964136e-04j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j])
+shots = 400, rng = Generator(PCG64) at 0x7FD76A2C0BA0
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+________ test_M5_S1_subspace_is_decoded_labels_and_references[3-twelve] ________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_S1_subspace_is_decoded_labels_and_references(name, Lx):
+        """subspace() = union over the measured strings of the labels they decode to (twelve: every label with non-zero
+        overlap, computed here from codec.encode) united with the references; every noiseless shot is accepted."""
+        codec = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs, states = _states(Lx, G2, twoB)
+            omap = _overlap_map(codec, M.basis.sector(twoB))
+            counts = {}
+            for c in (0, 3, len(states) - 2):
+>               for k, n in _run().sample(name, Lx, states[c], 400, np.random.default_rng([9, c])).items():
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 400, rng = Generator(PCG64) at 0x7FD7698F1380
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+___________ test_M5_V1_whole_sector_gives_the_exact_ground_energy[2] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_V1_whole_sector_gives_the_exact_ground_energy(Lx):
+        """solve() on the whole sector: E_R = E_0 (stored reference route and an independent dense spectrum), residual at
+        rounding level, recall 1."""
+        for g2, _m in POINTS:
+            for twoB in (0, 2):
+                idx, w, _ = sector_spectrum(Lx, g2, twoB)
+>               out = _run().solve(Lx, g2, twoB, idx)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, g2 = 4.0, twoB = 0
+indices = array([ 3,  5,  6,  9, 10, 12, 17, 18, 21, 22, 25, 26, 29, 30, 32, 34, 35,
+       38, 39, 42, 43, 46, 47, 49, 51, 52, 55, 56, 59, 60, 63, 64, 69, 71,
+       72, 75, 76, 78])
+m = None
+
+    def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
+        """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2)."""
+>       raise NotImplementedError("fenc.skqd_run.solve: plan 003 step 5.3")
+E       NotImplementedError: fenc.skqd_run.solve: plan 003 step 5.3
+
+../../src/fenc/skqd_run.py:24: NotImplementedError
+_______ test_M5_S1_subspace_is_decoded_labels_and_references[3-spinnet] ________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_S1_subspace_is_decoded_labels_and_references(name, Lx):
+        """subspace() = union over the measured strings of the labels they decode to (twelve: every label with non-zero
+        overlap, computed here from codec.encode) united with the references; every noiseless shot is accepted."""
+        codec = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs, states = _states(Lx, G2, twoB)
+            omap = _overlap_map(codec, M.basis.sector(twoB))
+            counts = {}
+            for c in (0, 3, len(states) - 2):
+>               for k, n in _run().sample(name, Lx, states[c], 400, np.random.default_rng([9, c])).items():
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 400, rng = Generator(PCG64) at 0x7F1948FEACE0
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+___________ test_M5_V1_whole_sector_gives_the_exact_ground_energy[3] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_V1_whole_sector_gives_the_exact_ground_energy(Lx):
+        """solve() on the whole sector: E_R = E_0 (stored reference route and an independent dense spectrum), residual at
+        rounding level, recall 1."""
+        for g2, _m in POINTS:
+            for twoB in (0, 2):
+                idx, w, _ = sector_spectrum(Lx, g2, twoB)
+>               out = _run().solve(Lx, g2, twoB, idx)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, g2 = 4.0, twoB = 0
+indices = array([   7,   11,   13,   14,   19,   21,   22,   25,   26,   28,   35,
+         37,   38,   41,   42,   44,   49,   ...4,
+       1685, 1688, 1689, 1692, 1693, 1696, 1697, 1700, 1701, 1704, 1705,
+       1708, 1709, 1711, 1715, 1719, 1723])
+m = None
+
+    def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
+        """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2)."""
+>       raise NotImplementedError("fenc.skqd_run.solve: plan 003 step 5.3")
+E       NotImplementedError: fenc.skqd_run.solve: plan 003 step 5.3
+
+../../src/fenc/skqd_run.py:24: NotImplementedError
+__________ test_M5_V2_solve_against_an_independent_diagonalisation[2] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_V2_solve_against_an_independent_diagonalisation(Lx):
+        """Random subspaces B (seeded) containing the references: E_R is the lowest eigenvalue of H restricted to B with H
+        assembled here from the raw term matrices; r_H = ||(H - E_R) psi_R||; E_R >= E_0 (variational); an exact eigenvalue
+        lies within r_H of E_R (Weinstein); if r_H < E_1 - E_R that eigenvalue is E_0; enlarging B never raises E_R; recall
+        and captured weight follow the exact ground state."""
+        M = skqd_model(Lx)
+        rng = np.random.default_rng(20261117 + Lx)
+        for g2, m in POINTS:
+            H = hamiltonian(Lx, g2, m)
+            for twoB in (0, 2):
+                idx, w, v = sector_spectrum(Lx, g2, twoB)
+                refs, _ = _states(Lx, g2, twoB)
+                prob = np.zeros(M.basis.dim); prob[idx] = np.abs(v[:, 0]) ** 2
+                prev = None
+                for frac in (0.0, 0.2, 0.5, 0.8):
+                    extra = rng.choice(idx, int(frac * len(idx)), replace=False)
+                    B = np.array(sorted(set(refs) | set(int(i) for i in extra) | (set() if prev is None else set(prev))))
+>                   out = _run().solve(Lx, g2, twoB, B)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, g2 = 4.0, twoB = 0, indices = array([ 6, 17, 21, 30, 43]), m = None
+
+    def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
+        """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2)."""
+>       raise NotImplementedError("fenc.skqd_run.solve: plan 003 step 5.3")
+E       NotImplementedError: fenc.skqd_run.solve: plan 003 step 5.3
+
+../../src/fenc/skqd_run.py:24: NotImplementedError
+_________ test_M5_S1_subspace_is_decoded_labels_and_references[3-lsh] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_S1_subspace_is_decoded_labels_and_references(name, Lx):
+        """subspace() = union over the measured strings of the labels they decode to (twelve: every label with non-zero
+        overlap, computed here from codec.encode) united with the references; every noiseless shot is accepted."""
+        codec = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs, states = _states(Lx, G2, twoB)
+            omap = _overlap_map(codec, M.basis.sector(twoB))
+            counts = {}
+            for c in (0, 3, len(states) - 2):
+>               for k, n in _run().sample(name, Lx, states[c], 400, np.random.default_rng([9, c])).items():
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3
+psi = array([0.+0.j, 0.+0.j, 0.+0.j, ..., 0.+0.j, 0.+0.j, 0.+0.j], shape=(1727,))
+shots = 400, rng = Generator(PCG64) at 0x7F1948F55460
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+____________ test_M5_S2_rejected_shots_are_counted_not_used[twelve] ____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_S2_rejected_shots_are_counted_not_used(name):
+        """Strings of the other sector are all rejected with reason "sector"; single-bit-flipped strings are decoded with
+        codec.decode(key, twoB) and either rejected (counted under the decoder's reason) or used; nothing is dropped
+        silently: accepted + rejected = shots."""
+        Lx = 3; codec = _codec(name, Lx)
+        refs0, states0 = _states(Lx, G2, 0)
+        refs2, states2 = _states(Lx, G2, 2)
+>       wrong = _run().sample(name, Lx, states2[1], 300, np.random.default_rng(3))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j, ...,
+....72842115e-04-3.24859484e-04j, -2.43670392e-05+1.10334755e-05j,
+        0.00000000e+00+0.00000000e+00j], shape=(1727,))
+shots = 300, rng = Generator(PCG64) at 0x7F1948F56180
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+__________ test_M5_V2_solve_against_an_independent_diagonalisation[3] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M5_V2_solve_against_an_independent_diagonalisation(Lx):
+        """Random subspaces B (seeded) containing the references: E_R is the lowest eigenvalue of H restricted to B with H
+        assembled here from the raw term matrices; r_H = ||(H - E_R) psi_R||; E_R >= E_0 (variational); an exact eigenvalue
+        lies within r_H of E_R (Weinstein); if r_H < E_1 - E_R that eigenvalue is E_0; enlarging B never raises E_R; recall
+        and captured weight follow the exact ground state."""
+        M = skqd_model(Lx)
+        rng = np.random.default_rng(20261117 + Lx)
+        for g2, m in POINTS:
+            H = hamiltonian(Lx, g2, m)
+            for twoB in (0, 2):
+                idx, w, v = sector_spectrum(Lx, g2, twoB)
+                refs, _ = _states(Lx, g2, twoB)
+                prob = np.zeros(M.basis.dim); prob[idx] = np.abs(v[:, 0]) ** 2
+                prev = None
+                for frac in (0.0, 0.2, 0.5, 0.8):
+                    extra = rng.choice(idx, int(frac * len(idx)), replace=False)
+                    B = np.array(sorted(set(refs) | set(int(i) for i in extra) | (set() if prev is None else set(prev))))
+>                   out = _run().solve(Lx, g2, twoB, B)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, g2 = 4.0, twoB = 0
+indices = array([ 25,  70,  86, 117, 169, 333, 525, 795]), m = None
+
+    def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
+        """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2)."""
+>       raise NotImplementedError("fenc.skqd_run.solve: plan 003 step 5.3")
+E       NotImplementedError: fenc.skqd_run.solve: plan 003 step 5.3
+
+../../src/fenc/skqd_run.py:24: NotImplementedError
+_____________ test_M5_V3_solve_refuses_indices_outside_the_sector ______________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+    def test_M5_V3_solve_refuses_indices_outside_the_sector():
+        M = skqd_model(2)
+        bad = [int(M.basis.sector(0)[0]), int(M.basis.sector(2)[0])]
+        with pytest.raises(ValueError):
+>           _run().solve(2, G2, 0, bad)
+
+../../tests/acceptance/m5/test_skqd.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, g2 = 4.0, twoB = 0, indices = [3, 7], m = None
+
+    def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
+        """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2)."""
+>       raise NotImplementedError("fenc.skqd_run.solve: plan 003 step 5.3")
+E       NotImplementedError: fenc.skqd_run.solve: plan 003 step 5.3
+
+../../src/fenc/skqd_run.py:24: NotImplementedError
+_____ test_M5_R1_run_cell_spinnet_against_the_package_pipeline[2-4.0-0-30] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, g2 = 4.0, twoB = 0, shots = 30
+
+    @pytest.mark.parametrize("Lx,g2,twoB,shots", [(2, 4.0, 0, 30), (2, 2.0, 2, 100), (3, 4.0, 0, 100), (3, 4.0, 2, 1000),
+                                                   (3, 2.0, 0, 300), pytest.param(4, 4.0, 0, 300, marks=pytest.mark.slow),
+                                                   pytest.param(4, 2.0, 2, 1000, marks=pytest.mark.slow)])
+    def test_M5_R1_run_cell_spinnet_against_the_package_pipeline(Lx, g2, twoB, shots):
+        """spinnet: the subspace of run_cell is the union, over the circuits c = 4 i + (k - 1) of the package's coarse
+        family, of skqd.krylov.sample_counts(state_c, shots, default_rng([seed, shots, c])), plus the references; its Ritz
+        value is the lowest eigenvalue of the independently assembled H on that subspace; E_0 is the stored reference."""
+        seed = SEEDS[1]
+>       out = _run().run_cell("spinnet", Lx, g2, twoB, shots, seed, keep=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2, g2 = 4.0, twoB = 0, shots = 30, seed = 20261117
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+____ test_M5_R1_run_cell_spinnet_against_the_package_pipeline[2-2.0-2-100] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, g2 = 2.0, twoB = 2, shots = 100
+
+    @pytest.mark.parametrize("Lx,g2,twoB,shots", [(2, 4.0, 0, 30), (2, 2.0, 2, 100), (3, 4.0, 0, 100), (3, 4.0, 2, 1000),
+                                                   (3, 2.0, 0, 300), pytest.param(4, 4.0, 0, 300, marks=pytest.mark.slow),
+                                                   pytest.param(4, 2.0, 2, 1000, marks=pytest.mark.slow)])
+    def test_M5_R1_run_cell_spinnet_against_the_package_pipeline(Lx, g2, twoB, shots):
+        """spinnet: the subspace of run_cell is the union, over the circuits c = 4 i + (k - 1) of the package's coarse
+        family, of skqd.krylov.sample_counts(state_c, shots, default_rng([seed, shots, c])), plus the references; its Ritz
+        value is the lowest eigenvalue of the independently assembled H on that subspace; E_0 is the stored reference."""
+        seed = SEEDS[1]
+>       out = _run().run_cell("spinnet", Lx, g2, twoB, shots, seed, keep=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2, g2 = 2.0, twoB = 2, shots = 100, seed = 20261117
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+____ test_M5_R1_run_cell_spinnet_against_the_package_pipeline[3-4.0-0-100] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, g2 = 4.0, twoB = 0, shots = 100
+
+    @pytest.mark.parametrize("Lx,g2,twoB,shots", [(2, 4.0, 0, 30), (2, 2.0, 2, 100), (3, 4.0, 0, 100), (3, 4.0, 2, 1000),
+                                                   (3, 2.0, 0, 300), pytest.param(4, 4.0, 0, 300, marks=pytest.mark.slow),
+                                                   pytest.param(4, 2.0, 2, 1000, marks=pytest.mark.slow)])
+    def test_M5_R1_run_cell_spinnet_against_the_package_pipeline(Lx, g2, twoB, shots):
+        """spinnet: the subspace of run_cell is the union, over the circuits c = 4 i + (k - 1) of the package's coarse
+        family, of skqd.krylov.sample_counts(state_c, shots, default_rng([seed, shots, c])), plus the references; its Ritz
+        value is the lowest eigenvalue of the independently assembled H on that subspace; E_0 is the stored reference."""
+        seed = SEEDS[1]
+>       out = _run().run_cell("spinnet", Lx, g2, twoB, shots, seed, keep=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 4.0, twoB = 0, shots = 100, seed = 20261117
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+____ test_M5_R1_run_cell_spinnet_against_the_package_pipeline[3-4.0-2-1000] ____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, g2 = 4.0, twoB = 2, shots = 1000
+
+    @pytest.mark.parametrize("Lx,g2,twoB,shots", [(2, 4.0, 0, 30), (2, 2.0, 2, 100), (3, 4.0, 0, 100), (3, 4.0, 2, 1000),
+                                                   (3, 2.0, 0, 300), pytest.param(4, 4.0, 0, 300, marks=pytest.mark.slow),
+                                                   pytest.param(4, 2.0, 2, 1000, marks=pytest.mark.slow)])
+    def test_M5_R1_run_cell_spinnet_against_the_package_pipeline(Lx, g2, twoB, shots):
+        """spinnet: the subspace of run_cell is the union, over the circuits c = 4 i + (k - 1) of the package's coarse
+        family, of skqd.krylov.sample_counts(state_c, shots, default_rng([seed, shots, c])), plus the references; its Ritz
+        value is the lowest eigenvalue of the independently assembled H on that subspace; E_0 is the stored reference."""
+        seed = SEEDS[1]
+>       out = _run().run_cell("spinnet", Lx, g2, twoB, shots, seed, keep=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 4.0, twoB = 2, shots = 1000, seed = 20261117
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+____ test_M5_R1_run_cell_spinnet_against_the_package_pipeline[3-2.0-0-300] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, g2 = 2.0, twoB = 0, shots = 300
+
+    @pytest.mark.parametrize("Lx,g2,twoB,shots", [(2, 4.0, 0, 30), (2, 2.0, 2, 100), (3, 4.0, 0, 100), (3, 4.0, 2, 1000),
+                                                   (3, 2.0, 0, 300), pytest.param(4, 4.0, 0, 300, marks=pytest.mark.slow),
+                                                   pytest.param(4, 2.0, 2, 1000, marks=pytest.mark.slow)])
+    def test_M5_R1_run_cell_spinnet_against_the_package_pipeline(Lx, g2, twoB, shots):
+        """spinnet: the subspace of run_cell is the union, over the circuits c = 4 i + (k - 1) of the package's coarse
+        family, of skqd.krylov.sample_counts(state_c, shots, default_rng([seed, shots, c])), plus the references; its Ritz
+        value is the lowest eigenvalue of the independently assembled H on that subspace; E_0 is the stored reference."""
+        seed = SEEDS[1]
+>       out = _run().run_cell("spinnet", Lx, g2, twoB, shots, seed, keep=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 2.0, twoB = 0, shots = 300, seed = 20261117
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+__________ test_M5_R2_lsh_and_spinnet_give_the_same_subspace[2-0-100] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, twoB = 0, shots = 100
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R2_lsh_and_spinnet_give_the_same_subspace(Lx, twoB, shots):
+        """Both unit codecs hold the same labels: identical seeds give identical subspaces, hence identical numbers."""
+        for seed in SEEDS[:2]:
+>           a = _run().run_cell("spinnet", Lx, G2, twoB, shots, seed)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2, g2 = 4.0, twoB = 0, shots = 100, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+__________ test_M5_R2_lsh_and_spinnet_give_the_same_subspace[3-0-300] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, twoB = 0, shots = 300
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R2_lsh_and_spinnet_give_the_same_subspace(Lx, twoB, shots):
+        """Both unit codecs hold the same labels: identical seeds give identical subspaces, hence identical numbers."""
+        for seed in SEEDS[:2]:
+>           a = _run().run_cell("spinnet", Lx, G2, twoB, shots, seed)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 4.0, twoB = 0, shots = 300, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+_________ test_M5_R2_lsh_and_spinnet_give_the_same_subspace[3-2-1000] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, twoB = 2, shots = 1000
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R2_lsh_and_spinnet_give_the_same_subspace(Lx, twoB, shots):
+        """Both unit codecs hold the same labels: identical seeds give identical subspaces, hence identical numbers."""
+        for seed in SEEDS[:2]:
+>           a = _run().run_cell("spinnet", Lx, G2, twoB, shots, seed)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 4.0, twoB = 2, shots = 1000, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+____ test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[2-0-30] ____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, twoB = 0, shots = 30
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 30), (2, 2, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level(Lx, twoB, shots):
+        """12-qubit encoding with the same seed: its subspace contains labels of exactly the classes (fluxes, occupations)
+        of the spin-network subspace, and only labels of the sector; at 2x2, where every class has one label, the two
+        subspaces are identical."""
+        M = skqd_model(Lx)
+        for seed in SEEDS[:2]:
+>           t = _run().run_cell("twelve", Lx, G2, twoB, shots, seed, keep=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2, g2 = 4.0, twoB = 0, shots = 30, seed = 20261116
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+___ test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[2-2-100] ____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, twoB = 2, shots = 100
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 30), (2, 2, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level(Lx, twoB, shots):
+        """12-qubit encoding with the same seed: its subspace contains labels of exactly the classes (fluxes, occupations)
+        of the spin-network subspace, and only labels of the sector; at 2x2, where every class has one label, the two
+        subspaces are identical."""
+        M = skqd_model(Lx)
+        for seed in SEEDS[:2]:
+>           t = _run().run_cell("twelve", Lx, G2, twoB, shots, seed, keep=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2, g2 = 4.0, twoB = 2, shots = 100, seed = 20261116
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+___ test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[3-0-300] ____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, twoB = 0, shots = 300
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 30), (2, 2, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level(Lx, twoB, shots):
+        """12-qubit encoding with the same seed: its subspace contains labels of exactly the classes (fluxes, occupations)
+        of the spin-network subspace, and only labels of the sector; at 2x2, where every class has one label, the two
+        subspaces are identical."""
+        M = skqd_model(Lx)
+        for seed in SEEDS[:2]:
+>           t = _run().run_cell("twelve", Lx, G2, twoB, shots, seed, keep=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3, g2 = 4.0, twoB = 0, shots = 300, seed = 20261116
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+___ test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[3-2-1000] ___
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, twoB = 2, shots = 1000
+
+    @pytest.mark.parametrize("Lx,twoB,shots", [(2, 0, 30), (2, 2, 100), (3, 0, 300), (3, 2, 1000), pytest.param(4, 0, 300, marks=pytest.mark.slow)])
+    def test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level(Lx, twoB, shots):
+        """12-qubit encoding with the same seed: its subspace contains labels of exactly the classes (fluxes, occupations)
+        of the spin-network subspace, and only labels of the sector; at 2x2, where every class has one label, the two
+        subspaces are identical."""
+        M = skqd_model(Lx)
+        for seed in SEEDS[:2]:
+>           t = _run().run_cell("twelve", Lx, G2, twoB, shots, seed, keep=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3, g2 = 4.0, twoB = 2, shots = 1000, seed = 20261116
+m = None, keep = True
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+_____________ test_M5_R4_energy_improves_with_shots_at_2x3[twelve] _____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_R4_energy_improves_with_shots_at_2x3(name):
+        """2x3, B = 0, g^2 = 4, the five seeds of the study: E_R - E_0 is in [0, 2e-2] at 100 shots per circuit and in
+        [0, 2e-4] at 10^4, at least 10 times smaller at 10^4 than at 100 for every seed, and the 99.9 % support is recalled
+        to >= 0.99 at 10^4.  Bounds = planner prototype (scratch/planner/proto_m5_grid_2x3_g4.json: 3.6e-3..4.8e-3 and
+        2.9e-5..6.7e-5 over the same seeds, recall 1.000) with a margin of 3-4 beyond the seed range (plan 003 T16)."""
+        for seed in SEEDS:
+>           lo = _run().run_cell(name, 3, G2, 0, 100, seed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:396: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3, g2 = 4.0, twoB = 0, shots = 100, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+____________ test_M5_R4_energy_improves_with_shots_at_2x3[spinnet] _____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_R4_energy_improves_with_shots_at_2x3(name):
+        """2x3, B = 0, g^2 = 4, the five seeds of the study: E_R - E_0 is in [0, 2e-2] at 100 shots per circuit and in
+        [0, 2e-4] at 10^4, at least 10 times smaller at 10^4 than at 100 for every seed, and the 99.9 % support is recalled
+        to >= 0.99 at 10^4.  Bounds = planner prototype (scratch/planner/proto_m5_grid_2x3_g4.json: 3.6e-3..4.8e-3 and
+        2.9e-5..6.7e-5 over the same seeds, recall 1.000) with a margin of 3-4 beyond the seed range (plan 003 T16)."""
+        for seed in SEEDS:
+>           lo = _run().run_cell(name, 3, G2, 0, 100, seed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:396: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 4.0, twoB = 0, shots = 100, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+______________ test_M5_R4_energy_improves_with_shots_at_2x3[lsh] _______________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_R4_energy_improves_with_shots_at_2x3(name):
+        """2x3, B = 0, g^2 = 4, the five seeds of the study: E_R - E_0 is in [0, 2e-2] at 100 shots per circuit and in
+        [0, 2e-4] at 10^4, at least 10 times smaller at 10^4 than at 100 for every seed, and the 99.9 % support is recalled
+        to >= 0.99 at 10^4.  Bounds = planner prototype (scratch/planner/proto_m5_grid_2x3_g4.json: 3.6e-3..4.8e-3 and
+        2.9e-5..6.7e-5 over the same seeds, recall 1.000) with a margin of 3-4 beyond the seed range (plan 003 T16)."""
+        for seed in SEEDS:
+>           lo = _run().run_cell(name, 3, G2, 0, 100, seed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:396: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3, g2 = 4.0, twoB = 0, shots = 100, seed = 20261116, m = None
+keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+______________________ test_M5_R5_run_cell_record[twelve] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_R5_run_cell_record(name):
+        """The record of a cell carries its parameters and is JSON-serialisable; the same call twice gives the same record
+        (the random stream is a function of (seed, shots, circuit) only); another seed gives another sample."""
+>       a = _run().run_cell(name, 3, 2.0, 2, 100, SEEDS[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:408: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3, g2 = 2.0, twoB = 2, shots = 100, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+_____________________ test_M5_R5_run_cell_record[spinnet] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_R5_run_cell_record(name):
+        """The record of a cell carries its parameters and is JSON-serialisable; the same call twice gives the same record
+        (the random stream is a function of (seed, shots, circuit) only); another seed gives another sample."""
+>       a = _run().run_cell(name, 3, 2.0, 2, 100, SEEDS[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:408: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, g2 = 2.0, twoB = 2, shots = 100, seed = 20261116
+m = None, keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+_______________________ test_M5_R5_run_cell_record[lsh] ________________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_R5_run_cell_record(name):
+        """The record of a cell carries its parameters and is JSON-serialisable; the same call twice gives the same record
+        (the random stream is a function of (seed, shots, circuit) only); another seed gives another sample."""
+>       a = _run().run_cell(name, 3, 2.0, 2, 100, SEEDS[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:408: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3, g2 = 2.0, twoB = 2, shots = 100, seed = 20261116, m = None
+keep = False
+
+    def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:
+        """solve(...) of the merged sample plus bookkeeping; keep=True adds "indices"."""
+>       raise NotImplementedError("fenc.skqd_run.run_cell: plan 003 step 5.4")
+E       NotImplementedError: fenc.skqd_run.run_cell: plan 003 step 5.4
+
+../../src/fenc/skqd_run.py:29: NotImplementedError
+___________ test_M5_S2_rejected_shots_are_counted_not_used[spinnet] ____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_S2_rejected_shots_are_counted_not_used(name):
+        """Strings of the other sector are all rejected with reason "sector"; single-bit-flipped strings are decoded with
+        codec.decode(key, twoB) and either rejected (counted under the decoder's reason) or used; nothing is dropped
+        silently: accepted + rejected = shots."""
+        Lx = 3; codec = _codec(name, Lx)
+        refs0, states0 = _states(Lx, G2, 0)
+        refs2, states2 = _states(Lx, G2, 2)
+>       wrong = _run().sample(name, Lx, states2[1], 300, np.random.default_rng(3))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j, ...,
+....72842115e-04-3.24859484e-04j, -2.43670392e-05+1.10334755e-05j,
+        0.00000000e+00+0.00000000e+00j], shape=(1727,))
+shots = 300, rng = Generator(PCG64) at 0x7F1948F56C00
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+_____________ test_M5_S2_rejected_shots_are_counted_not_used[lsh] ______________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M5_S2_rejected_shots_are_counted_not_used(name):
+        """Strings of the other sector are all rejected with reason "sector"; single-bit-flipped strings are decoded with
+        codec.decode(key, twoB) and either rejected (counted under the decoder's reason) or used; nothing is dropped
+        silently: accepted + rejected = shots."""
+        Lx = 3; codec = _codec(name, Lx)
+        refs0, states0 = _states(Lx, G2, 0)
+        refs2, states2 = _states(Lx, G2, 2)
+>       wrong = _run().sample(name, Lx, states2[1], 300, np.random.default_rng(3))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m5/test_skqd.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3
+psi = array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,
+        0.00000000e+00+0.00000000e+00j, ...,
+....72842115e-04-3.24859484e-04j, -2.43670392e-05+1.10334755e-05j,
+        0.00000000e+00+0.00000000e+00j], shape=(1727,))
+shots = 300, rng = Generator(PCG64) at 0x7F1948F57680
+
+    def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
+        """Noiseless sampling of the encoded state: {int key: count}; ValueError if |sum |psi|^2 - 1| > 1e-9."""
+>       raise NotImplementedError("fenc.skqd_run.sample: plan 003 step 5.2")
+E       NotImplementedError: fenc.skqd_run.sample: plan 003 step 5.2
+
+../../src/fenc/skqd_run.py:13: NotImplementedError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U1_unit_sampler_is_the_package_sampler[2-spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U1_unit_sampler_is_the_package_sampler[2-lsh]
+FAILED ../../tests/acceptance/m5/test_decoder_sector.py::test_M5_D1_unit_codecs_without_sector_knowledge[2-spinnet]
+FAILED ../../tests/acceptance/m5/test_decoder_sector.py::test_M5_D1_unit_codecs_without_sector_knowledge[2-lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U1_unit_sampler_is_the_package_sampler[3-spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U1_unit_sampler_is_the_package_sampler[3-lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U2_sampler_input_checks[twelve]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U2_sampler_input_checks[spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_U2_sampler_input_checks[lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_T1_twelve_class_counts_are_the_label_draw[2-500]
+FAILED ../../tests/acceptance/m5/test_decoder_sector.py::test_M5_D1_unit_codecs_without_sector_knowledge[3-spinnet]
+FAILED ../../tests/acceptance/m5/test_decoder_sector.py::test_M5_D1_unit_codecs_without_sector_knowledge[3-lsh]
+FAILED ../../tests/acceptance/m5/test_decoder_sector.py::test_M5_D2_twelve_detects_every_flip_without_sector_knowledge[2]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_T1_twelve_class_counts_are_the_label_draw[3-5000]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_T2_twelve_string_distribution[2-200000]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_T2_twelve_string_distribution[3-1000000]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S1_subspace_is_decoded_labels_and_references[2-twelve]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S1_subspace_is_decoded_labels_and_references[2-spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S1_subspace_is_decoded_labels_and_references[2-lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S1_subspace_is_decoded_labels_and_references[3-twelve]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_V1_whole_sector_gives_the_exact_ground_energy[2]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S1_subspace_is_decoded_labels_and_references[3-spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_V1_whole_sector_gives_the_exact_ground_energy[3]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_V2_solve_against_an_independent_diagonalisation[2]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S1_subspace_is_decoded_labels_and_references[3-lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S2_rejected_shots_are_counted_not_used[twelve]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_V2_solve_against_an_independent_diagonalisation[3]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_V3_solve_refuses_indices_outside_the_sector
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R1_run_cell_spinnet_against_the_package_pipeline[2-4.0-0-30]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R1_run_cell_spinnet_against_the_package_pipeline[2-2.0-2-100]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R1_run_cell_spinnet_against_the_package_pipeline[3-4.0-0-100]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R1_run_cell_spinnet_against_the_package_pipeline[3-4.0-2-1000]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R1_run_cell_spinnet_against_the_package_pipeline[3-2.0-0-300]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R2_lsh_and_spinnet_give_the_same_subspace[2-0-100]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R2_lsh_and_spinnet_give_the_same_subspace[3-0-300]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R2_lsh_and_spinnet_give_the_same_subspace[3-2-1000]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[2-0-30]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[2-2-100]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[3-0-300]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R3_twelve_is_coupled_to_the_unit_codecs_at_class_level[3-2-1000]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R4_energy_improves_with_shots_at_2x3[twelve]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R4_energy_improves_with_shots_at_2x3[spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R4_energy_improves_with_shots_at_2x3[lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R5_run_cell_record[twelve]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R5_run_cell_record[spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_R5_run_cell_record[lsh]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S2_rejected_shots_are_counted_not_used[spinnet]
+FAILED ../../tests/acceptance/m5/test_skqd.py::test_M5_S2_rejected_shots_are_counted_not_used[lsh]
+48 failed, 3 passed in 4.10s

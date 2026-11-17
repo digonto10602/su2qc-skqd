@@ -80,21 +80,48 @@ def _plaquette(codec, index, theta, g2, m, variant):
                        meta=_meta("plaq", index, theta, g2, m, variant, "vendored-build_UB-general"))
 
 
+# outer wires of the archive step programs read by r05-F2-005 (METHODS section 4): outer link k has q_j on wire n_data + 2k + 1;
+# wires 13, 15 = q_j of the two outer links o0, o1 of corner c00; 21, 23 = o4, o5 of corner c11 (the program only uses their XOR).
+GAUSS_READS = {"c00": (13, 15), "c11": (21, 23)}
+
+
+def gauss_rewiring(codec, index):
+    """Gauss-law rewiring of the outer reads (plan 003 section 3.1): (extra, wire_map).  At a corner vertex x the Gauss law gives
+    j_a xor j_b = n_{x,0} xor n_{x,1} xor j_third (j_third = q_j of the link of x outside the plaquette, absent at a 2-valent
+    corner).  `extra` = the codec qubits read, in order of first use; `wire_map[outer wire]` = the codec qubits whose XOR replaces
+    that wire's bit: first wire of a corner -> the first mode qubit; second wire -> the second mode qubit and q_j of the third
+    link (if any)."""
+    lat = codec.lat
+    pl = lat.plaquettes[int(index)]
+    links = {pl[k] for k in "brtl"}
+    extra, wire_map = [], {}
+    for corner, (wa, wb) in GAUSS_READS.items():
+        x = pl[corner]
+        third = [3 * l + 2 for l, _ in lat.ends()[x] if l not in links]
+        srcs = [[codec.mode0 + 2 * x], [codec.mode0 + 2 * x + 1] + third]
+        for w, qs in zip((wa, wb), srcs):
+            wire_map[w] = list(qs)
+            for q in qs:
+                if q not in extra:
+                    extra.append(q)
+    return extra, wire_map
+
+
 def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer="none"):
     """exp(-i theta H_plaq_P) from the su2qc-encoding archive program `entry_id`, built at (alpha, beta) = (0, theta / 2 g^2)
-    (plan 003 section 3.1, METHODS section 4).  Wires: the 12 link qubits 3 l + i of the links (b, r, t, l) of plaquette P (the
-    program's data wires 0-11), then the program's ancillas in order.
-    outer "none": the 16 outer wires are removed; ValueError if the program has any instruction on one;
-    outer "zero": program unchanged, outer wires kept as ancilla wires; outer "gauss": outer reads rewired to the Gauss-law
-    parity (read qubits appended to tc.qubits) -- both plan 003 step 4.2, NotImplementedError until then."""
+    (plan 003 section 3.1, METHODS section 4).  Data wires: the 12 link qubits 3 l + i of the links (b, r, t, l) of plaquette P
+    (the program's data wires 0-11); the program's ancillas come last, in order.
+    outer "none":  the 16 outer wires are removed; ValueError if the program has any instruction on one;
+    outer "zero":  program unchanged, the outer wires are kept (after the 12 data wires) as ancilla wires in |0> (n_anc = 16 + 3);
+    outer "gauss": every cx(outer wire, target) on the four read wires 13, 15, 21, 23 is replaced by cx's from the qubits of
+                   `gauss_rewiring` (parity of the Gauss law); these qubits follow the 12 link qubits in tc.qubits; ValueError
+                   if the program has any other instruction on an outer wire."""
     from qiskit import QuantumCircuit
 
     from . import archive
 
     if outer not in ("none", "zero", "gauss"):
         raise ValueError(f"unknown outer mode {outer!r}; use 'none', 'zero' or 'gauss'")
-    if outer != "none":
-        raise NotImplementedError(f"fenc.terms.twelve.plaquette_archive(outer={outer!r}): plan 003 step 4.2")
     m = ks._mass(g2, m)
     codec = get_codec("twelve", Lx)
     pl = codec.lat.plaquettes[int(index)]
@@ -103,16 +130,32 @@ def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer
     qc, nd, no = archive.program_circuit("twelve", entry_id, 0.0, float(theta) / (2.0 * float(g2)))
     if nd != len(qubits):
         raise AssertionError(f"archive program {entry_id} has {nd} data wires, the plaquette has {len(qubits)} link qubits")
-    out = QuantumCircuit(qc.num_qubits - no)
-    for inst in qc.data:
-        idx = [qc.find_bit(q).index for q in inst.qubits]
-        if any(nd <= i < nd + no for i in idx):
-            raise ValueError(f"archive program {entry_id} has a {inst.operation.name!r} instruction on an outer wire; "
-                             "use outer='zero' or 'gauss'")
-        out.append(inst.operation, [i if i < nd else i - no for i in idx], [])
-    meta = _meta("plaq", index, theta, g2, m, "compressed", "archive-" + entry_id)
+    n_prog_anc = qc.num_qubits - nd - no
+    is_outer = lambda i: nd <= i < nd + no
+    if outer == "zero":
+        out = qc
+        extra = []
+    else:
+        extra, wire_map = gauss_rewiring(codec, index) if outer == "gauss" else ([], {})
+        ne = len(extra)
+        out = QuantumCircuit(nd + ne + n_prog_anc)
+        new_anc = lambda i: i if i < nd else nd + ne + (i - nd - no)
+        for inst in qc.data:
+            idx = [qc.find_bit(q).index for q in inst.qubits]
+            if not any(is_outer(i) for i in idx):
+                out.append(inst.operation, [new_anc(i) for i in idx], [])
+                continue
+            name = inst.operation.name
+            if outer == "gauss" and name == "cx" and is_outer(idx[0]) and not is_outer(idx[1]) and idx[0] in wire_map:
+                for q in wire_map[idx[0]]:
+                    out.cx(nd + extra.index(q), new_anc(idx[1]))
+                continue
+            raise ValueError(f"archive program {entry_id} has a {name!r} instruction on outer wires "
+                             f"{[i for i in idx if is_outer(i)]}" + ("; use outer='zero' or 'gauss'" if outer == "none" else
+                                                                      " that the Gauss-law rewiring does not cover"))
+    meta = _meta("plaq", index, theta, g2, m, "compressed", f"archive-{entry_id}-outer-{outer}")
     meta.update({"archive_id": entry_id, "program_sha256": e["program_sha256"], "outer": outer})
-    return TermCircuit(circuit=out, qubits=qubits, n_anc=out.num_qubits - nd, meta=meta)
+    return TermCircuit(circuit=out, qubits=qubits + extra, n_anc=out.num_qubits - nd - len(extra), meta=meta)
 
 
 # ------------------------------------------------------------------------------------------------ hopping
