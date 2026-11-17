@@ -74,9 +74,8 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
 - `tools/pytest-safe` needs absolute test paths; run with `PYTHONDONTWRITEBYTECODE=1`; `FENC_SRC` must be unset.
 
 ## Next action
-M1-M5 CLOSED (tags fenc-milestone-1..5; M5 at 11f933ea). M6 step 6.1 (scripts/m6_report.py): builder R1-R4 wording
-fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6); results/report/ rendered on clean 468196c6 and committed → M6 gate (tester full m1-m5, auditor on report claims vs JSON/METHODS, tag
-fenc-milestone-6, report to Digonto) → before M7: planner on audit 003 N1 (pattern-complete cover, METHODS §8).
+M1-M6 CLOSED (tags fenc-milestone-1..6). M6 history: step 6.1 (scripts/m6_report.py): builder R1-R4 wording
+fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6); results/report/ rendered on clean 468196c6 and committed → M6 gate done (tests 038, audit 005 + step 6.3, benchmark 005, tag fenc-milestone-6). NEXT before M7: planner on audit 003 N1 (pattern-complete cover, METHODS §8).
 
 ## Log
 - 2026-11-16: plan 001 written, reviewed, approved with scope cut. Vendor copy `vendor/su2qc-encoding-0eb4b72/` (287 files,
@@ -134,3 +133,4 @@ fenc-milestone-6, report to Digonto) → before M7: planner on audit 003 N1 (pat
 - 2026-11-17: M6 step 6.3 (audit 005 notes) built; tester reports/tests/039 FAIL on D1 only (package plaquette CX subtraction mixes raw and lowered cp: 2x3 886 not 882, 2x4 66322 not 66314); all other new numbers verified (gaps, 335/2/23 of 360, 0 of 571982400 rejected, routes 1540/80/0). Back to builder with D1 + W-a..W-d.
 - 2026-11-17: step 6.3 D1 fixed (package step lowered, cp=2 CX from ir_gates.cp: plaquette 14/886/66322) + W-a..W-d; tester reports/tests/040 PASS (mutation tests fail as they should; only D1/W lines changed). Committed (32a9e16e).
 - 2026-11-17: results/report re-rendered on clean 32a9e16e (19 files, 2.1 s, --check PASS in worktree and repo, identical to builder render) and committed. Next: tester benchmark, tag fenc-milestone-6.
+- 2026-11-17: benchmark reports/benchmarks/005-m6-report.md PASS (render median 3.7 s, check 3.5 s, 0.12 GiB; byte-identical; src/acceptance unchanged since M5). M6 gate complete → tag fenc-milestone-6. Next: planner on audit 003 N1 before M7 step 7.1.
