@@ -131,10 +131,10 @@ def test_script_modes(tmp_path, monkeypatch):
     spec.loader.exec_module(mod)
     calls = []
 
-    def dummy(name, Lx, twoB, sample=None, seed=0):
+    def dummy(name, Lx, twoB, sample=None, seed=0, sector_known=True):
         calls.append((name, Lx, sample))
         return {"n_qubits": 1, "strings_tested": 1, "flips": 1, "detected": 1, "detected_fraction": 1.0,
-                "random_acceptance": 0.5, "detected_by": {"x": 1}}
+                "random_acceptance": 0.5, "detected_by": {"x": 1}, "n_strings": 1}
 
     monkeypatch.setattr(mod, "single_flip", dummy)
     monkeypatch.setattr(mod, "OUT", tmp_path)
@@ -143,7 +143,7 @@ def test_script_modes(tmp_path, monkeypatch):
     assert sampled == {("twelve", 4)} and all(smp == 2000 for n, L, smp in calls if smp is not None)
     for f in tmp_path.glob("*.json"):
         d = json.load(open(f))
-        assert d["mode"] == ("sampled" if f.name == "twelve_2x4.json" else "exhaustive")
+        assert d["mode"] == ("sampled" if f.name.startswith("twelve_2x4") else "exhaustive")
         assert d["provenance"]["parameters"]["mode"] == d["mode"]
 
 
@@ -159,3 +159,50 @@ def test_static_charge_lattices_are_rejected(monkeypatch):
         LshCodec(2)
     monkeypatch.undo()
     assert get_codec("twelve", 2).n_qubits == 20
+
+
+# ---- plan 003 step 5.1: sector_known=False -------------------------------------------------------------------------------
+@pytest.mark.parametrize("name", ("twelve", "spinnet", "lsh"))
+def test_sector_known_key_and_default(name):
+    a = single_flip(name, 2, 0)
+    assert a["sector_known"] is True
+    b = single_flip(name, 2, 0, sector_known=True)
+    assert a == b
+
+
+@pytest.mark.parametrize("name", ("twelve", "spinnet", "lsh"))
+def test_no_sector_hand_loop_2x2(name):
+    """Independent loop: strings of the sector, each flip decoded with target_twoB=None through the scalar decoder."""
+    from fenc.codecs import Reject
+    c = get_codec(name, 2)
+    all_sectors = sorted(set(int(t) for t in ks.model(2).basis.twoB))
+    assert {0, 2} < set(all_sectors)                       # the lattice has more sectors than the two that are studied
+    for twoB in (0, 2):
+        out = single_flip(name, 2, twoB, sector_known=False)
+        assert out["sector_known"] is False and set(out["detected_by"]) == set(c.reasons)
+        assert out["detected_by"].get("sector", 0) == 0
+        assert out["n_strings"] == c.support_count(twoB)
+        assert out["random_acceptance"] == sum(c.support_count(t) for t in all_sectors) / 2 ** c.n_qubits
+        assert out["random_acceptance"] >= single_flip(name, 2, twoB)["random_acceptance"]
+        if name == "spinnet":
+            by = {r: 0 for r in c.reasons}
+            for k in ks.model(2).basis.sector(twoB):
+                key = int(c.encode(int(k))[0][0])
+                for q in range(c.n_qubits):
+                    try:
+                        c.decode(key ^ (1 << q), None)
+                    except Reject as e:
+                        by[str(e)] += 1
+            assert out["detected_by"] == by
+    # the sector-knowledge statistic can only detect more (a rejection with sector known includes every one without)
+    for twoB in (0, 2):
+        assert single_flip(name, 2, twoB)["detected"] >= single_flip(name, 2, twoB, sector_known=False)["detected"]
+
+
+def test_no_sector_sampled_is_a_subset_of_the_known_draw():
+    """Sampled mode: same seed draws the same strings; the two statistics differ only in the decoding target."""
+    a = single_flip("spinnet", 3, 0, sample=200, seed=1)
+    b = single_flip("spinnet", 3, 0, sample=200, seed=1, sector_known=False)
+    assert a["strings_tested"] == b["strings_tested"] == 200 and a["flips"] == b["flips"]
+    assert b["detected"] <= a["detected"] and b["detected_by"].get("sector", 0) == 0
+    assert b["detected_fraction_stderr"] is not None

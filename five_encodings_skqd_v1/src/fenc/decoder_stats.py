@@ -86,11 +86,14 @@ def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, se
     """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
     n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
     detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
-    detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
-    target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
-    if not sector_known:
-        raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
+    detected_fraction_stderr_binomial, detected_by_stderr, sector_known.
+    sector_known=True (default): every flip is decoded with target_twoB = twoB (the committed behaviour, METHODS section 10).
+    sector_known=False (plan 003 step 5.1, METHODS section 10 "Sector knowledge"): the strings tested are the same (those of
+    sector twoB) but every flip is decoded with target_twoB=None, so a flip is undetected iff it is accepted as a state of ANY
+    sector (no "sector" rejections), and random_acceptance = (sum over all sectors of support_count) / 2^n_qubits."""
+    sector_known = bool(sector_known)
     c = get_codec(name, Lx)
+    target = int(twoB) if sector_known else None
     n_strings = int(c.support_count(twoB))
     if sample is None:
         strings = _strings_exhaustive(c, twoB)
@@ -101,15 +104,24 @@ def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, se
     nq = c.n_qubits
     bits = np.int64(1) << np.arange(nq, dtype=np.int64)
     flips = (strings[:, None] ^ bits[None, :]).reshape(-1)
-    codes = _reason_codes(c, flips, twoB)
+    codes = _reason_codes(c, flips, target)
     by = {r: int(np.count_nonzero(codes == i)) for i, r in enumerate(c.reasons, start=1)}
     detected = int(sum(by.values()))
     n_flips = int(len(flips))
     if n_flips != len(strings) * nq or detected != int(np.count_nonzero(codes)):
         raise AssertionError("flip count")
     mode = "exhaustive" if sample is None else "sampled"
+    if sector_known:
+        n_accept = n_strings
+        acc_def = "support_count(twoB) / 2^n_qubits (exact count of accepted strings)"
+    else:
+        sectors = sorted(int(t) for t in np.unique(np.asarray(c.basis.twoB)))
+        n_accept = int(sum(int(c.support_count(t)) for t in sectors))
+        acc_def = ("sum over all sectors of support_count(2B') / 2^n_qubits (exact count of strings accepted with "
+                   f"target_twoB=None; sectors 2B' = {sectors})")
     out = {
         "name": name, "Lx": int(Lx), "twoB": int(twoB),
+        "sector_known": sector_known,
         "mode": mode,
         "n_qubits": int(nq),
         "dim": int(len(c.basis.sector(twoB))),
@@ -123,8 +135,8 @@ def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, se
         "detected_by_weighting": ("per support string: every accepted string of the sector once" if mode == "exhaustive" else
                                   "per sampled string: uniform state of the sector, then a string with Born probability, "
                                   "N drawn with replacement"),
-        "random_acceptance": n_strings / 2 ** nq,
-        "random_acceptance_definition": "support_count(twoB) / 2^n_qubits (exact count of accepted strings)",
+        "random_acceptance": n_accept / 2 ** nq,
+        "random_acceptance_definition": acc_def,
         "sample": None if sample is None else int(sample),
         "seed": int(seed),
     }
