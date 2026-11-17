@@ -8,7 +8,8 @@ $B=0$, $B=1$) in the three Kogut–Susskind encodings of su2qc-encoding — 12-q
 general and compressed circuits; compare qubits, gate counts, decoder strength, SKQD energies.
 
 ## Plan in force
-`prompts/002-ks-encodings-ladder-detailed-plan.md` (locked: commit 22706f6c, tag `fenc-acceptance-v1`; replaces 001).
+`prompts/003-compressed-skqd-report-hopping-compression-plan.md` (locked: commit 83402a04, tag `fenc-acceptance-v2`;
+continues 002 for M0–M3, replaces its §4.4 and M4–M7). Plan 002 locked at 22706f6c, tag `fenc-acceptance-v1`.
 Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use plan 002 §9 commands.
 
 ## Current milestone / step
@@ -57,6 +58,12 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
   12/24/36 accepted; Q3 M7 (hopping-circuit compression loop with the proposer) approved — runs after M6 as plan 002 §5;
   the planner run at the M3 gate (prompts/003) also plans M7.
 
+- 2026-11-17 (planner, plan 003, defaults pending owner answer): Q4 M7 cost key CX first (T reported alongside);
+  Q5 shot grid extended by 3e4 and 1e5; Q6 M7 cap 52 proposer runs, LSH tasks kept; Q7 M6 report renders to
+  results/report/five_encodings_report.md. Changes to m1–m3 scope: C1 locked helper merges equal outputs before
+  squaring (report 009 item 3); C2 new helpers; C3 new m1/test_ks_reference_v2.py (audit 001 N4). Audit 002 N2 handled
+  in m5/test_decoder_sector.py. 450 acceptance tests (118 slow).
+
 ## Known issues
 - (fixed 2026-11-17, step 2.6) provenance dirty flag per output file; results regenerated on clean a1bd38a4.
 - Vendored `build_UB` circuits use macro gates (ccx, rccx, mcx); CX counts must come from the lowered circuit
@@ -94,3 +101,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-17: step 3.7 LSH circuits = T† C_spinnet T (T 8 CX/corner, 21/interior, no ancilla); tester PASS: T exact phase +1 on all 37165 2x4 labels, terms ≤6.9e-13 incl. full 2x4, leakage 0, controls 0.03-2.0 (reports/tests/017).
 - 2026-11-17: step 3.8 build_step (LSH: T once each end); tester PASS: all 125 m3 green; repeated steps k≤4 error ≤7.6e-13, controls 0.04-1.41; CX/step twelve 2486/4428/6370, spinnet 298/1756/4370, lsh 370/1918/4622 (reports/tests/018). Watch: timing-dependent flake in builder's test_m3_counts_script.py.
 - 2026-11-17: step 3.9 scripts/m3_counts.py (+ fenc.verify, fenc.timed_cz); tester PASS: 18 JSON PASS, max error 1.7e-12, full-basis 2x3 hop check 1.4e-14, CZ seeds 7/8/9 identical, flake not reproduced (only false-FAIL possible) (reports/tests/019). Flag for planner: at 2x4 local cover of long-range hops reaches fewer data-qubit patterns than the sector (2x3 full-basis check clean).
+- 2026-11-17: planner run → prompts/003, R002, METHODS §14, tests m4/m5/m7 + m1 v2; locked fenc-acceptance-v2 (83402a04). M3 gate tester full running on 0ac5db39 (v1 tests).
