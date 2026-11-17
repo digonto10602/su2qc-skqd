@@ -1,0 +1,3885 @@
+bringing up nodes...
+bringing up nodes...
+
+.FFFF..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFF.FFFFF [ 51%]
+FFFFFFFFFFFFFF...FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFFF.....FFFFFF    [100%]
+=================================== FAILURES ===================================
+______________________ test_M2_C1_qubit_counts[4-twelve] _______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d0b5e58b0>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_C1_qubit_counts[4-spinnet] ______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01233b00>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+________________________ test_M2_C1_qubit_counts[4-lsh] ________________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d0b76d550>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+____________________________ test_M2_C2_layouts[2] _____________________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C2_layouts(Lx):
+        M = skqd_model(Lx); lat = M.lat; nl = lat.n_links; ends = lat.ends()
+>       lay = _codec("twelve", Lx).layout()
+              ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d0124f470>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+____________________________ test_M2_C2_layouts[3] _____________________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C2_layouts(Lx):
+        M = skqd_model(Lx); lat = M.lat; nl = lat.n_links; ends = lat.ends()
+>       lay = _codec("twelve", Lx).layout()
+              ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01276a50>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+____________________________ test_M2_C2_layouts[4] _____________________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 4
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C2_layouts(Lx):
+        M = skqd_model(Lx); lat = M.lat; nl = lat.n_links; ends = lat.ends()
+>       lay = _codec("twelve", Lx).layout()
+              ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01274b90>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_______________ test_M2_S1_spinnet_is_the_package_dedup_codec[2] _______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_S1_spinnet_is_the_package_dedup_codec(Lx):
+        """Bit for bit the codewords of skqd.codec_dedup.DedupCodec (encoding E2 of the candidate list)."""
+        from skqd.codec_dedup import DedupCodec
+        from skqd.reference_sim import bits_to_int
+>       c = _codec("spinnet", Lx); M = skqd_model(Lx); D = DedupCodec(M.basis)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d0124e9f0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+_______________ test_M2_S1_spinnet_is_the_package_dedup_codec[3] _______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_S1_spinnet_is_the_package_dedup_codec(Lx):
+        """Bit for bit the codewords of skqd.codec_dedup.DedupCodec (encoding E2 of the candidate list)."""
+        from skqd.codec_dedup import DedupCodec
+        from skqd.reference_sim import bits_to_int
+>       c = _codec("spinnet", Lx); M = skqd_model(Lx); D = DedupCodec(M.basis)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d012d2630>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+_______________ test_M2_S1_spinnet_is_the_package_dedup_codec[4] _______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 4
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_S1_spinnet_is_the_package_dedup_codec(Lx):
+        """Bit for bit the codewords of skqd.codec_dedup.DedupCodec (encoding E2 of the candidate list)."""
+        from skqd.codec_dedup import DedupCodec
+        from skqd.reference_sim import bits_to_int
+>       c = _codec("spinnet", Lx); M = skqd_model(Lx); D = DedupCodec(M.basis)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d0124d430>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+_____________ test_M2_U1_unit_round_trip_and_injective[2-spinnet] ______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", UNIT)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_U1_unit_round_trip_and_injective(name, Lx):
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d0afb1820>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+_______________ test_M2_U1_unit_round_trip_and_injective[2-lsh] ________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", UNIT)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_U1_unit_round_trip_and_injective(name, Lx):
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d0124dd90>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+_____________ test_M2_U1_unit_round_trip_and_injective[3-spinnet] ______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", UNIT)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_U1_unit_round_trip_and_injective(name, Lx):
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01275160>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+_______________ test_M2_U1_unit_round_trip_and_injective[3-lsh] ________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", UNIT)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_U1_unit_round_trip_and_injective(name, Lx):
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d012d3770>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+_____________ test_M2_U1_unit_round_trip_and_injective[4-spinnet] ______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 4
+
+    @pytest.mark.parametrize("name", UNIT)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_U1_unit_round_trip_and_injective(name, Lx):
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d012763f0>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+_______________ test_M2_U1_unit_round_trip_and_injective[4-lsh] ________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 4
+
+    @pytest.mark.parametrize("name", UNIT)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_U1_unit_round_trip_and_injective(name, Lx):
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d012d0710>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+______________________ test_M2_L1_lsh_quantum_numbers[2] _______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_L1_lsh_quantum_numbers(Lx):
+        """Raychowdhury-Stryker numbers of every state (arXiv:1912.06133 Eqs. 45-48 and Sec. V):
+        corner  |n_l, n_i, n_o>:            N_L = n_l + n_o (1 - n_i) = flux of end 1,  N_R = n_l + n_i (1 - n_o) = flux of end 2
+        interior |l12, l2v, lv1> (x) |n_l, n_i, n_o>:  N_1 = lv1 + l12, N_2 = l12 + l2v, N_v = l2v + lv1 = N_L,  N_R = flux of end 3
+        quark number n = n_i + n_o; intertwiner label iota = [N_v = 2]."""
+>       c = _codec("lsh", Lx); M = skqd_model(Lx); lat = M.lat; ends = lat.ends(); lay = c.layout()
+            ^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d012d3ce0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M2_T3_twelve_decode_is_the_overlap_rule[2-1000000000] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, n = 1000000000
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 120)])
+    def test_M2_T3_twelve_decode_is_the_overlap_rule(Lx, n):
+        """decode(string) returns EVERY basis state with non-zero overlap with the measured string, with the overlaps
+        <string|enc(b)>, and nothing else (plan section 3.1, rule D-overlap)."""
+>       c = _codec("twelve", Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d012d0650>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_____________ test_M2_T3_twelve_decode_is_the_overlap_rule[3-120] ______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, n = 120
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 120)])
+    def test_M2_T3_twelve_decode_is_the_overlap_rule(Lx, n):
+        """decode(string) returns EVERY basis state with non-zero overlap with the measured string, with the overlaps
+        <string|enc(b)>, and nothing else (plan section 3.1, rule D-overlap)."""
+>       c = _codec("twelve", Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb2690>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_T4_twelve_support_count[2] ______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_T4_twelve_support_count(Lx):
+>       c = _codec("twelve", Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb1ee0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_T4_twelve_support_count[3] ______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_T4_twelve_support_count(Lx):
+>       c = _codec("twelve", Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb3440>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_T4_twelve_support_count[4] ______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 4
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_T4_twelve_support_count(Lx):
+>       c = _codec("twelve", Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb0f80>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M2_T5_twelve_single_flips_are_rejected[2-1000000000] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, n = 1000000000
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 60)])
+    def test_M2_T5_twelve_single_flips_are_rejected(Lx, n):
+        """Every single bit flip of every support string is rejected (invalid link code, wrong sector, or G^z != 0 /
+        no singlet: zero overlap with the physical space) -- the measured fact of research 001 section a.4.  All flips are
+        checked through the vectorised `accepts`; a seeded subsample of 400 flips also through `decode` (reason strings)."""
+>       c = _codec("twelve", Lx); M = skqd_model(Lx); Reject = fenc("codecs").Reject
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d0c36deb0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________ test_M2_T5_twelve_single_flips_are_rejected[3-60] _______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, n = 60
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 60)])
+    def test_M2_T5_twelve_single_flips_are_rejected(Lx, n):
+        """Every single bit flip of every support string is rejected (invalid link code, wrong sector, or G^z != 0 /
+        no singlet: zero overlap with the physical space) -- the measured fact of research 001 section a.4.  All flips are
+        checked through the vectorised `accepts`; a seeded subsample of 400 flips also through `decode` (reason strings)."""
+>       c = _codec("twelve", Lx); M = skqd_model(Lx); Reject = fenc("codecs").Reject
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01275a90>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+___________ test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[2] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M2_D1_spinnet_statistics_equal_gate_ENC_compare(Lx):
+        """Golden values with provenance: data/enc_compare/detect.json (gate ENC_compare, commit 3e7251e), dedup rows."""
+        import json
+        from conftest import REPO
+        with open(REPO / "data" / "enc_compare" / "detect.json") as fh:
+            gold = json.load(fh)["lattices"][f"2x{Lx}"]["dedup"]
+        ds = fenc("decoder_stats")
+        for twoB in (0, 2):
+            g = gold[f"B={twoB // 2}"]
+>           s = ds.single_flip("spinnet", Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+___________ test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[3] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M2_D1_spinnet_statistics_equal_gate_ENC_compare(Lx):
+        """Golden values with provenance: data/enc_compare/detect.json (gate ENC_compare, commit 3e7251e), dedup rows."""
+        import json
+        from conftest import REPO
+        with open(REPO / "data" / "enc_compare" / "detect.json") as fh:
+            gold = json.load(fh)["lattices"][f"2x{Lx}"]["dedup"]
+        ds = fenc("decoder_stats")
+        for twoB in (0, 2):
+            g = gold[f"B={twoB // 2}"]
+>           s = ds.single_flip("spinnet", Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+____________ test_M2_D2_exhaustive_single_flip_detection[2-twelve] _____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ("twelve", "lsh"))
+    @pytest.mark.parametrize("Lx", [2, pytest.param(3, marks=pytest.mark.slow)])
+    def test_M2_D2_exhaustive_single_flip_detection(name, Lx):
+        """Exhaustive over (accepted string of the sector, qubit): detection is complete for the 12-qubit and LSH codes;
+        random acceptance = accepted strings / 2^n."""
+>       ds = fenc("decoder_stats"); c = _codec(name, Lx); M = skqd_model(Lx)
+                                        ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb36b0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________ test_M2_D2_exhaustive_single_flip_detection[2-lsh] ______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ("twelve", "lsh"))
+    @pytest.mark.parametrize("Lx", [2, pytest.param(3, marks=pytest.mark.slow)])
+    def test_M2_D2_exhaustive_single_flip_detection(name, Lx):
+        """Exhaustive over (accepted string of the sector, qubit): detection is complete for the 12-qubit and LSH codes;
+        random acceptance = accepted strings / 2^n."""
+>       ds = fenc("decoder_stats"); c = _codec(name, Lx); M = skqd_model(Lx)
+                                        ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d012d17f0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+_________________ test_M2_D3_sampled_statistics_at_2x4[twelve] _________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M2_D3_sampled_statistics_at_2x4(name):
+        """2x4: seeded sample of 500 accepted strings per sector; fields present, sample recorded, fractions in [0, 1];
+        the unit codecs' random acceptance is dim / 2^n exactly."""
+>       ds = fenc("decoder_stats"); c = _codec(name, 4); M = skqd_model(4)
+                                        ^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb3710>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+________________ test_M2_D3_sampled_statistics_at_2x4[spinnet] _________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M2_D3_sampled_statistics_at_2x4(name):
+        """2x4: seeded sample of 500 accepted strings per sector; fields present, sample recorded, fractions in [0, 1];
+        the unit codecs' random acceptance is dim / 2^n exactly."""
+>       ds = fenc("decoder_stats"); c = _codec(name, 4); M = skqd_model(4)
+                                        ^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01ebc980>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+__________________ test_M2_D3_sampled_statistics_at_2x4[lsh] ___________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M2_D3_sampled_statistics_at_2x4(name):
+        """2x4: seeded sample of 500 accepted strings per sector; fields present, sample recorded, fractions in [0, 1];
+        the unit codecs' random acceptance is dim / 2^n exactly."""
+>       ds = fenc("decoder_stats"); c = _codec(name, 4); M = skqd_model(4)
+                                        ^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01ebdbb0>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-diag0-twelve] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d0b621940>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________ test_M3_T1_term_exact_on_the_local_cover[2x2-diag0-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00ff8140>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________ test_M3_T1_term_exact_on_the_local_cover[2x2-diag0-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01ebf230>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop0-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d012778f0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop0-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01274650>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop0-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d0afb3f80>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop1-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb1a00>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop1-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d012d2ba0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop1-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01ebd430>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop2-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00ff9220>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop2-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01ebe810>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop2-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00ff8b30>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop3-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00feb860>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop3-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00ff8c80>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x2-hop3-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fea5d0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x2-plaq0-twelve] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb2a50>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________ test_M3_T1_term_exact_on_the_local_cover[2x2-plaq0-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d0afb3b00>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________ test_M3_T1_term_exact_on_the_local_cover[2x2-plaq0-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01274dd0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-diag0-twelve] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00ffbf20>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________ test_M3_T1_term_exact_on_the_local_cover[2x3-diag0-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00febb00>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________ test_M3_T1_term_exact_on_the_local_cover[2x3-diag0-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00ffb6b0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop0-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fe9850>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop0-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00ff86e0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop0-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00ff9f70>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop1-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fb4650>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop1-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fb4410>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop1-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fb5190>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop2-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d012769f0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop2-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d0c53bcb0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop2-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01eb1790>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop3-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d0aeae240>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop3-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fe92e0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop3-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00ff9730>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop4-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fb5d00>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop4-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fb7ce0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop4-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01074470>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop5-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 5
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d010744d0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop5-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 5
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d010753d0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop5-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 5
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d010767b0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop6-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 6
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d01eb0b90>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop6-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 6
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01277ef0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T1_term_exact_on_the_local_cover[2x3-hop6-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 6
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01075af0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-plaq0-twelve] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fb7d70>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________ test_M3_T1_term_exact_on_the_local_cover[2x3-plaq0-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00ffa0f0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________ test_M3_T1_term_exact_on_the_local_cover[2x3-plaq0-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00ffa9c0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T1_term_exact_on_the_local_cover[2x3-plaq1-twelve] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fb7a70>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________ test_M3_T1_term_exact_on_the_local_cover[2x3-plaq1-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fcf290>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________ test_M3_T1_term_exact_on_the_local_cover[2x3-plaq1-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M3_T1_term_exact_on_the_local_cover(name, Lx, kind, index):
+        """exp(-i theta H_gamma) on a set of basis states of the B = 0 and B = 1 sectors that covers every local label of
+        the term, theta = dt(B = 0), g^2 = 4, m = 0.75; one global phase per term; ancillas clean."""
+        theta = _dt(Lx)
+>       codec = _codec(name, Lx)
+                ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fce0f0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T2_terms_at_a_second_angle_and_coupling[2-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_T2_terms_at_a_second_angle_and_coupling(name, Lx):
+        """Angles are computed, not stored: g^2 = 2, m = 0.375, theta = 2.5 dt; the diagonal term, the first x-link and the
+        first y-link hopping term and every plaquette."""
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2)
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fcc980>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T2_terms_at_a_second_angle_and_coupling[2-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_T2_terms_at_a_second_angle_and_coupling(name, Lx):
+        """Angles are computed, not stored: g^2 = 2, m = 0.375, theta = 2.5 dt; the diagonal term, the first x-link and the
+        first y-link hopping term and every plaquette."""
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2)
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fcecc0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T2_terms_at_a_second_angle_and_coupling[2-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_T2_terms_at_a_second_angle_and_coupling(name, Lx):
+        """Angles are computed, not stored: g^2 = 2, m = 0.375, theta = 2.5 dt; the diagonal term, the first x-link and the
+        first y-link hopping term and every plaquette."""
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2)
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fcfad0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________ test_M3_T2_terms_at_a_second_angle_and_coupling[3-twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_T2_terms_at_a_second_angle_and_coupling(name, Lx):
+        """Angles are computed, not stored: g^2 = 2, m = 0.375, theta = 2.5 dt; the diagonal term, the first x-link and the
+        first y-link hopping term and every plaquette."""
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2)
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00ffbe90>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__________ test_M3_T2_terms_at_a_second_angle_and_coupling[3-spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_T2_terms_at_a_second_angle_and_coupling(name, Lx):
+        """Angles are computed, not stored: g^2 = 2, m = 0.375, theta = 2.5 dt; the diagonal term, the first x-link and the
+        first y-link hopping term and every plaquette."""
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2)
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d0aeae090>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____________ test_M3_T2_terms_at_a_second_angle_and_coupling[3-lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_T2_terms_at_a_second_angle_and_coupling(name, Lx):
+        """Angles are computed, not stored: g^2 = 2, m = 0.375, theta = 2.5 dt; the diagonal term, the first x-link and the
+        first y-link hopping term and every plaquette."""
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2)
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01077410>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+_____________________ test_M3_T3_negative_controls[twelve] _____________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_T3_negative_controls(name):
+        """The error measure detects a wrong angle, a wrong sign of the angle and the wrong term (2x2, plaquette 0 and
+        hopping link 0); a circuit that passes T1 by accident of the measure is excluded."""
+>       Lx = 2; theta = _dt(Lx); codec = _codec(name, Lx)
+                                         ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fe92e0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+____________________ test_M3_T3_negative_controls[spinnet] _____________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_T3_negative_controls(name):
+        """The error measure detects a wrong angle, a wrong sign of the angle and the wrong term (2x2, plaquette 0 and
+        hopping link 0); a circuit that passes T1 by accident of the measure is excluded."""
+>       Lx = 2; theta = _dt(Lx); codec = _codec(name, Lx)
+                                         ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fceea0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+______________________ test_M3_T3_negative_controls[lsh] _______________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_T3_negative_controls(name):
+        """The error measure detects a wrong angle, a wrong sign of the angle and the wrong term (2x2, plaquette 0 and
+        hopping link 0); a circuit that passes T1 by accident of the measure is excluded."""
+>       Lx = 2; theta = _dt(Lx); codec = _codec(name, Lx)
+                                         ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fdce60>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________________ test_M3_P1_reference_preparation[2-twelve] __________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fcfb00>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________________ test_M3_P1_reference_preparation[2-spinnet] __________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fdf920>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________________ test_M3_P1_reference_preparation[2-lsh] ____________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fddcd0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________________ test_M3_P1_reference_preparation[3-twelve] __________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fdf650>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________________ test_M3_P1_reference_preparation[3-spinnet] __________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fc3530>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________________ test_M3_P1_reference_preparation[3-lsh] ____________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fc1610>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__________________ test_M3_P1_reference_preparation[4-twelve] __________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fe9b50>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_________________ test_M3_P1_reference_preparation[4-spinnet] __________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d01ebfcb0>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+___________________ test_M3_P1_reference_preparation[4-lsh] ____________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M3_P1_reference_preparation(name, Lx):
+        """|0...0> -> |enc(reference)> for every reference configuration of skqd.krylov.references (B = 0 and B = 1)."""
+        from skqd.krylov import references
+>       M = skqd_model(Lx); codec = _codec(name, Lx)
+                                    ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01274dd0>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__ test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-twelve] ___
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:105: in _step_error
+    M = skqd_model(Lx); codec = _codec(name, Lx)
+                                ^^^^^^^^^^^^^^^^
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fdd100>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__ test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-spinnet] __
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:105: in _step_error
+    M = skqd_model(Lx); codec = _codec(name, Lx)
+                                ^^^^^^^^^^^^^^^^
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fc1d30>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____ test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-lsh] ____
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:105: in _step_error
+    M = skqd_model(Lx); codec = _codec(name, Lx)
+                                ^^^^^^^^^^^^^^^^
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d01233fb0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+__ test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-twelve] ___
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:105: in _step_error
+    M = skqd_model(Lx); codec = _codec(name, Lx)
+                                ^^^^^^^^^^^^^^^^
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f1d00fc1820>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+__ test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-spinnet] __
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:105: in _step_error
+    M = skqd_model(Lx); codec = _codec(name, Lx)
+                                ^^^^^^^^^^^^^^^^
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f1d00fc2a80>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+____ test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-lsh] ____
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:105: in _step_error
+    M = skqd_model(Lx); codec = _codec(name, Lx)
+                                ^^^^^^^^^^^^^^^^
+../../tests/acceptance/m3/test_circuits.py:28: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f1d00fc3d40>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+_________ test_M3_N1_logical_counts_are_the_vendored_lowering[twelve] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_N1_logical_counts_are_the_vendored_lowering(name):
+        """CX, rotations, fixed T and depth come from the level-0 lowering of su2plaq.metrics.logical (macro gates such as
+        rccx / ccx are counted lowered, never from raw count_ops)."""
+        from su2plaq.metrics.logical import logical_metrics
+        theta = _dt(2)
+        for kind, index in term_list(2):
+>           tc = fenc("terms").build_term(name, 2, kind, index, theta, G2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.twelve.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.twelve.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/twelve.py:6: NotImplementedError
+_________ test_M3_N1_logical_counts_are_the_vendored_lowering[spinnet] _________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_N1_logical_counts_are_the_vendored_lowering(name):
+        """CX, rotations, fixed T and depth come from the level-0 lowering of su2plaq.metrics.logical (macro gates such as
+        rccx / ccx are counted lowered, never from raw count_ops)."""
+        from su2plaq.metrics.logical import logical_metrics
+        theta = _dt(2)
+        for kind, index in term_list(2):
+>           tc = fenc("terms").build_term(name, 2, kind, index, theta, G2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.spinnet.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.spinnet.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/spinnet.py:6: NotImplementedError
+___________ test_M3_N1_logical_counts_are_the_vendored_lowering[lsh] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_N1_logical_counts_are_the_vendored_lowering(name):
+        """CX, rotations, fixed T and depth come from the level-0 lowering of su2plaq.metrics.logical (macro gates such as
+        rccx / ccx are counted lowered, never from raw count_ops)."""
+        from su2plaq.metrics.logical import logical_metrics
+        theta = _dt(2)
+        for kind, index in term_list(2):
+>           tc = fenc("terms").build_term(name, 2, kind, index, theta, G2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.lsh.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.lsh.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/lsh.py:6: NotImplementedError
+________ test_M3_N2_twelve_plaquette_is_the_vendored_general_circuit[2] ________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_N2_twelve_plaquette_is_the_vendored_general_circuit(Lx):
+        """12-qubit encoding: the plaquette term is su2plaq.circuits.twelve.build_UB(beta) on the 12 link qubits of the
+        plaquette, beta = theta / (2 g^2): 294 CX, 6 rotations, 312 fixed T, 22 ancillas on every plaquette
+        (vendored results/twelve/UB.json; reproduced by scratch/planner/proto_twelve_plaq.py); the diagonal term has no CX."""
+        from su2plaq.circuits import twelve as c12
+        from su2plaq.metrics.logical import logical_metrics
+        theta = _dt(Lx); M = skqd_model(Lx)
+        want = logical_metrics(c12.build_UB(theta / (2 * G2)))
+        assert (want["cx"], want["n_rot"], want["t_fixed"]) == (294, 6, 312)
+        for p in range(len(M.lat.plaquettes)):
+>           tc = fenc("terms").build_term("twelve", Lx, "plaq", p, theta, G2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'plaq', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.twelve.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.twelve.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/twelve.py:6: NotImplementedError
+________ test_M3_N2_twelve_plaquette_is_the_vendored_general_circuit[3] ________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M3_N2_twelve_plaquette_is_the_vendored_general_circuit(Lx):
+        """12-qubit encoding: the plaquette term is su2plaq.circuits.twelve.build_UB(beta) on the 12 link qubits of the
+        plaquette, beta = theta / (2 g^2): 294 CX, 6 rotations, 312 fixed T, 22 ancillas on every plaquette
+        (vendored results/twelve/UB.json; reproduced by scratch/planner/proto_twelve_plaq.py); the diagonal term has no CX."""
+        from su2plaq.circuits import twelve as c12
+        from su2plaq.metrics.logical import logical_metrics
+        theta = _dt(Lx); M = skqd_model(Lx)
+        want = logical_metrics(c12.build_UB(theta / (2 * G2)))
+        assert (want["cx"], want["n_rot"], want["t_fixed"]) == (294, 6, 312)
+        for p in range(len(M.lat.plaquettes)):
+>           tc = fenc("terms").build_term("twelve", Lx, "plaq", p, theta, G2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.twelve.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.twelve.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/twelve.py:6: NotImplementedError
+__________ test_M3_N3_cz_all_to_all_matches_gate_S2_settings[twelve] ___________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_N3_cz_all_to_all_matches_gate_S2_settings(name):
+        """CZ count as gate S2: transpile(basis rz, sx, x, cz; optimization_level 3; seed_transpiler in 7, 8, 9; no coupling map)."""
+        from qiskit import transpile
+        theta = _dt(2)
+>       tc = fenc("terms").build_term(name, 2, "hop", 1, theta, G2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 1, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.twelve.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.twelve.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/twelve.py:6: NotImplementedError
+__________ test_M3_N3_cz_all_to_all_matches_gate_S2_settings[spinnet] __________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_N3_cz_all_to_all_matches_gate_S2_settings(name):
+        """CZ count as gate S2: transpile(basis rz, sx, x, cz; optimization_level 3; seed_transpiler in 7, 8, 9; no coupling map)."""
+        from qiskit import transpile
+        theta = _dt(2)
+>       tc = fenc("terms").build_term(name, 2, "hop", 1, theta, G2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 1, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.spinnet.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.spinnet.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/spinnet.py:6: NotImplementedError
+____________ test_M3_N3_cz_all_to_all_matches_gate_S2_settings[lsh] ____________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M3_N3_cz_all_to_all_matches_gate_S2_settings(name):
+        """CZ count as gate S2: transpile(basis rz, sx, x, cz; optimization_level 3; seed_transpiler in 7, 8, 9; no coupling map)."""
+        from qiskit import transpile
+        theta = _dt(2)
+>       tc = fenc("terms").build_term(name, 2, "hop", 1, theta, G2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 1, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'general'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("fenc.terms.lsh.build_term: plan 002 M3/M4")
+E       NotImplementedError: fenc.terms.lsh.build_term: plan 002 M3/M4
+
+../../src/fenc/terms/lsh.py:6: NotImplementedError
+______________________ test_M2_L1_lsh_quantum_numbers[3] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_L1_lsh_quantum_numbers(Lx):
+        """Raychowdhury-Stryker numbers of every state (arXiv:1912.06133 Eqs. 45-48 and Sec. V):
+        corner  |n_l, n_i, n_o>:            N_L = n_l + n_o (1 - n_i) = flux of end 1,  N_R = n_l + n_i (1 - n_o) = flux of end 2
+        interior |l12, l2v, lv1> (x) |n_l, n_i, n_o>:  N_1 = lv1 + l12, N_2 = l12 + l2v, N_v = l2v + lv1 = N_L,  N_R = flux of end 3
+        quark number n = n_i + n_o; intertwiner label iota = [N_v = 2]."""
+>       c = _codec("lsh", Lx); M = skqd_model(Lx); lat = M.lat; ends = lat.ends(); lay = c.layout()
+            ^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f45003b7cb0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+______________________ test_M2_L1_lsh_quantum_numbers[4] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 4
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_L1_lsh_quantum_numbers(Lx):
+        """Raychowdhury-Stryker numbers of every state (arXiv:1912.06133 Eqs. 45-48 and Sec. V):
+        corner  |n_l, n_i, n_o>:            N_L = n_l + n_o (1 - n_i) = flux of end 1,  N_R = n_l + n_i (1 - n_o) = flux of end 2
+        interior |l12, l2v, lv1> (x) |n_l, n_i, n_o>:  N_1 = lv1 + l12, N_2 = l12 + l2v, N_v = l2v + lv1 = N_L,  N_R = flux of end 3
+        quark number n = n_i + n_o; intertwiner label iota = [N_v = 2]."""
+>       c = _codec("lsh", Lx); M = skqd_model(Lx); lat = M.lat; ends = lat.ends(); lay = c.layout()
+            ^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f44ff7d80e0>, Lx = 4
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+____________ test_M2_L2_lsh_valid_codes_are_exactly_the_labels_2x2 _____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+    def test_M2_L2_lsh_valid_codes_are_exactly_the_labels_2x2():
+        """Site rules + Abelian Gauss law on every physical and virtual link accept exactly the 82 codewords of 2^12."""
+>       _lsh_exhaustive(2)
+
+../../tests/acceptance/m2/test_codecs.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:133: in _lsh_exhaustive
+    c = _codec("lsh", Lx); M = skqd_model(Lx)
+        ^^^^^^^^^^^^^^^^^
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f44ff7d8500>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+________ test_M2_T1_twelve_vectors_carry_the_hamiltonian[2-1000000000] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, n = 1000000000
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 150), pytest.param(4, 40, marks=pytest.mark.slow)])
+    def test_M2_T1_twelve_vectors_carry_the_hamiltonian(Lx, n):
+        """Physics check of every convention at once (link codes, V_P signs, colour order, Jordan-Wigner order): for basis
+        states b, the qubit-level operators of qubit_ops (Paulo Eq. 28 + Jordan-Wigner) satisfy
+            O_qubit |enc(b)> = sum_b' O[b', b] |enc(b')>      for every hopping and plaquette term (zero leak),
+        the mass and electric operators are diagonal with the label values, G^z_x vanishes on every component, and the
+        vectors are normalised."""
+>       c = _codec("twelve", Lx); M = skqd_model(Lx); lat = M.lat
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f44ff7dafc0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+____________ test_M2_T1_twelve_vectors_carry_the_hamiltonian[3-150] ____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, n = 150
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 150), pytest.param(4, 40, marks=pytest.mark.slow)])
+    def test_M2_T1_twelve_vectors_carry_the_hamiltonian(Lx, n):
+        """Physics check of every convention at once (link codes, V_P signs, colour order, Jordan-Wigner order): for basis
+        states b, the qubit-level operators of qubit_ops (Paulo Eq. 28 + Jordan-Wigner) satisfy
+            O_qubit |enc(b)> = sum_b' O[b', b] |enc(b')>      for every hopping and plaquette term (zero leak),
+        the mass and electric operators are diagonal with the label values, G^z_x vanishes on every component, and the
+        vectors are normalised."""
+>       c = _codec("twelve", Lx); M = skqd_model(Lx); lat = M.lat
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f44ff7db8c0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_______________________ test_M2_T2_twelve_gram_matrix[2] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M2_T2_twelve_gram_matrix(Lx):
+>       c = _codec("twelve", Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f45003b7da0>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+_______________________ test_M2_T2_twelve_gram_matrix[3] _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M2_T2_twelve_gram_matrix(Lx):
+>       c = _codec("twelve", Lx)
+            ^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f44ff7da480>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_C1_qubit_counts[2-twelve] _______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f86d0b63860>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_C1_qubit_counts[2-spinnet] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f86c0e54530>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+________________________ test_M2_C1_qubit_counts[2-lsh] ________________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f86b724b170>, Lx = 2
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+______________________ test_M2_C1_qubit_counts[3-twelve] _______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f86b726ecc0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.twelve: plan 002 steps 2.3-2.4")
+E       NotImplementedError: fenc.codecs.twelve: plan 002 steps 2.3-2.4
+
+../../src/fenc/codecs/twelve.py:11: NotImplementedError
+______________________ test_M2_C1_qubit_counts[3-spinnet] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.spinnet.SpinnetCodec object at 0x7f86b726d010>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.spinnet: plan 002 step 2.1")
+E       NotImplementedError: fenc.codecs.spinnet: plan 002 step 2.1
+
+../../src/fenc/codecs/spinnet.py:11: NotImplementedError
+________________________ test_M2_C1_qubit_counts[3-lsh] ________________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_C1_qubit_counts(name, Lx):
+        """twelve 3 N_l + 2 N_s = 20/33/46; spin network N_l + N_s = 8/13/18; LSH 3 * 4 + 6 (N_s - 4) = 12/24/36."""
+>       c = _codec(name, Lx); M = skqd_model(Lx)
+            ^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m2/test_codecs.py:26: in _codec
+    return fenc("codecs").get_codec(name, Lx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/codecs/__init__.py:22: in get_codec
+    return cls(int(Lx))
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.lsh.LshCodec object at 0x7f86b5dd67b0>, Lx = 3
+
+    def __init__(self, Lx: int):
+>       raise NotImplementedError("fenc.codecs.lsh: plan 002 step 2.2")
+E       NotImplementedError: fenc.codecs.lsh: plan 002 step 2.2
+
+../../src/fenc/codecs/lsh.py:11: NotImplementedError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[4-twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[4-spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[4-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C2_layouts[2] - NotI...
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C2_layouts[3] - NotI...
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C2_layouts[4] - NotI...
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_S1_spinnet_is_the_package_dedup_codec[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_S1_spinnet_is_the_package_dedup_codec[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_S1_spinnet_is_the_package_dedup_codec[4]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_U1_unit_round_trip_and_injective[2-spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_U1_unit_round_trip_and_injective[2-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_U1_unit_round_trip_and_injective[3-spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_U1_unit_round_trip_and_injective[3-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_U1_unit_round_trip_and_injective[4-spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_U1_unit_round_trip_and_injective[4-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_L1_lsh_quantum_numbers[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T3_twelve_decode_is_the_overlap_rule[2-1000000000]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T3_twelve_decode_is_the_overlap_rule[3-120]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T4_twelve_support_count[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T4_twelve_support_count[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T4_twelve_support_count[4]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T5_twelve_single_flips_are_rejected[2-1000000000]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T5_twelve_single_flips_are_rejected[3-60]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D2_exhaustive_single_flip_detection[2-twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D2_exhaustive_single_flip_detection[2-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D3_sampled_statistics_at_2x4[twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D3_sampled_statistics_at_2x4[spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D3_sampled_statistics_at_2x4[lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-diag0-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-diag0-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-diag0-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop0-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop0-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop0-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop1-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop1-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop1-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop2-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop2-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop2-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop3-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop3-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-hop3-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-plaq0-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-plaq0-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x2-plaq0-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-diag0-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-diag0-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-diag0-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop0-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop0-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop0-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop1-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop1-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop1-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop2-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop2-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop2-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop3-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop3-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop3-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop4-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop4-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop4-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop5-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop5-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop5-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop6-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop6-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-hop6-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-plaq0-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-plaq0-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-plaq0-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-plaq1-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-plaq1-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x3-plaq1-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[2-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[2-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[2-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[3-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[3-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[3-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T3_negative_controls[twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T3_negative_controls[spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_T3_negative_controls[lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[2-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[2-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[2-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[3-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[3-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[3-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[4-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[4-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_P1_reference_preparation[4-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N1_logical_counts_are_the_vendored_lowering[twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N1_logical_counts_are_the_vendored_lowering[spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N1_logical_counts_are_the_vendored_lowering[lsh]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N2_twelve_plaquette_is_the_vendored_general_circuit[2]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N2_twelve_plaquette_is_the_vendored_general_circuit[3]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N3_cz_all_to_all_matches_gate_S2_settings[twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N3_cz_all_to_all_matches_gate_S2_settings[spinnet]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_N3_cz_all_to_all_matches_gate_S2_settings[lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_L1_lsh_quantum_numbers[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_L1_lsh_quantum_numbers[4]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_L2_lsh_valid_codes_are_exactly_the_labels_2x2
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T1_twelve_vectors_carry_the_hamiltonian[2-1000000000]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T1_twelve_vectors_carry_the_hamiltonian[3-150]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T2_twelve_gram_matrix[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T2_twelve_gram_matrix[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[2-twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[2-spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[2-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[3-twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[3-spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_C1_qubit_counts[3-lsh]
+123 failed, 18 passed in 17.29s

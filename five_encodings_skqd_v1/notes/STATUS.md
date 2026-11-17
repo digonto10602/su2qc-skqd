@@ -8,10 +8,12 @@ $B=0$, $B=1$) in the three Kogut–Susskind encodings of su2qc-encoding — 12-q
 general and compressed circuits; compare qubits, gate counts, decoder strength, SKQD energies.
 
 ## Plan in force
-`prompts/001-five-encodings-ladder-skqd-plan.md` (approved with scope cut, see Decisions) until the planner's 002 lands.
+`prompts/002-ks-encodings-ladder-detailed-plan.md` (locked: commit 22706f6c, tag `fenc-acceptance-v1`; replaces 001).
+Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use plan 002 §9 commands.
 
 ## Current milestone / step
-M0 step 0.1 DONE (folder, README, vendor copy at 0eb4b72 with SHA256SUMS, STATUS). Step 0.2/0.3: planner kickoff running.
+M0 DONE (0.1 folder/vendor; 0.2-0.3 planner kickoff: R001, plan 002, METHODS, tests m1-m3 = 191 collected, 50 slow).
+M1 steps 1.1-1.2 DONE (tester PASS, reports/tests/001). Step 1.3-1.4 (full-space check, m1_references.py): builder running.
 
 ## Open failures (attempt counters)
 | Check | Builder attempts | Tester rounds w/o progress | Fixer runs | Notes |
@@ -30,15 +32,23 @@ M0 step 0.1 DONE (folder, README, vendor copy at 0eb4b72 with SHA256SUMS, STATUS
 - Add-only rule: no existing file of su2qc-skqd and nothing in su2qc-encoding is edited; commits stage only
   `five_encodings_skqd_v1/` (never `git add -A`); no push.
 
+- 2026-11-16 (planner, plan 002, running with defaults pending owner answer): second point $(g^2,m)=(2,0.375)$ (Q1);
+  LSH register 12/24/36 qubits (Q2); M7 hopping compression not started (Q3); 12-qubit sampling = overlap rule (confirmed);
+  12-qubit compressed = archive `r05-F4-005` (outer-blind, 111 CX), not `r05-F2-005`.
+
 ## Known issues
 - Vendored `build_UB` circuits use macro gates (ccx, rccx, mcx); CX counts must come from the lowered circuit
   (su2plaq metrics), not raw `count_ops` (smoke test: twelve 50 / spinnet 12 macro-level cx).
 - 12-qubit compressed best r05-F2-005 reads 4 outer bits (16 blocks): validity on the ladder is open (plan M4.1).
-- LSH has no compressed circuit in su2qc-encoding (its M8 loop never ran).
+- LSH has no compressed circuit in su2qc-encoding (its M8 loop never ran); M4 gives a derived row (transcoder ∘ spinnet).
+- Hopping dominates the step gate count (R001 §h.4); compression differences are 1-3 % of a step.
+- `tools/pytest-safe` needs absolute test paths; run with `PYTHONDONTWRITEBYTECODE=1`; `FENC_SRC` must be unset.
 
 ## Next action
-Planner kickoff (prompts/002, METHODS, locked tests m1–m3) → acceptance-lock → builder step 1.1.
+Builder steps 1.3-1.4 → tester → commit → M1 gate (tester full → auditor → benchmark → tag fenc-milestone-1).
 
 ## Log
 - 2026-11-16: plan 001 written, reviewed, approved with scope cut. Vendor copy `vendor/su2qc-encoding-0eb4b72/` (287 files,
   4.4 MB, `results/spinnet/tester/` dropped); smoke import of su2plaq twelve/spinnet/lsh circuits + skqd codec_dedup/krylov/skqd OK.
+- 2026-11-16: planner kickoff done; acceptance locked (22706f6c, tag fenc-acceptance-v1); builder step 1.1 launched.
+- 2026-11-16: steps 1.1-1.2 built (src/fenc skeleton + fenc.ks); tester PASS 18/18 m1 non-slow, 29 unit, 123 pending all NotImplementedError (reports/tests/001).
