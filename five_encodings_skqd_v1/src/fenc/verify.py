@@ -3,9 +3,13 @@
 Exactness of a term (or step) circuit on the encoded basis states, with the local sparse simulator `fenc.sim.apply`:
   error = max over columns c of  || U_circ |enc(b_c)> - e^{i phi} sum_b' [exp(-i theta H_gamma)]_{b' b_c} |enc(b')> ||_2 + slack_c,
 one global phase phi per circuit (phi = arg sum_c <ref_c|out_c>), slack_c = norm removed by dirty ancillas and the certified pruning bound.
-The columns of a term are a LOCAL COVER: one basis state per distinct local label (flux, n, iota of the touched vertices and, for a hopping
-term, the occupation parity of the sites strictly between its ends) in each requested sector.  A term acts on its local label only, so
-exactness on the cover is exactness on the whole sector.  Written independently of the locked helpers (same definitions, no shared code).
+The columns of a term are a PATTERN-COMPLETE COVER (`pattern_cover`; docs/METHODS.md section 8): the label cover (`local_cover`: one basis
+state per distinct local label -- flux, n, iota of the touched vertices and, for a hopping term, the occupation parity of the sites strictly
+between its ends -- in each requested sector) plus, for unit codecs, one basis state for every bit pattern of `tc.qubits` that occurs in those
+sectors and that the label cover does not show, and for `twelve` hopping terms one basis state for every occupation of the sites between the
+ends.  The operator depends on the local label only, but the circuit reads all of `tc.qubits`: a label cover proves exactness on the patterns
+it shows, not on the sector (audit 003 N1).  Exactness on the pattern-complete cover is exactness on every data-qubit pattern of the term
+circuit that occurs in the sector.  Written independently of the locked helpers (same definitions, no shared code).
 """
 from __future__ import annotations
 
@@ -44,6 +48,67 @@ def local_cover(Lx: int, kind: str, index: int, twoBs=(0, 2), limit=None):
                 key = tuple((tuple(j2[l] for l, _ in ends[s]), n[s], io[s]) for s in sites) + (sum(n[z] for z in between) % 2,)
                 seen.setdefault((t,) + key, int(k))
         idx = sorted(seen.values())
+    return idx if limit is None else idx[: int(limit)]
+
+
+def data_patterns(codec, qubits, indices):
+    """Set of bit patterns shown on `qubits` by the encoded basis states `indices` (bit i of a pattern = qubit qubits[i]); for `twelve` the
+    patterns of every bit string of every state."""
+    parts = [np.asarray(codec.encode(int(k))[0], dtype=np.int64) for k in indices]
+    if not parts:
+        return set()
+    return set(int(v) for v in np.unique(_restrict(np.concatenate(parts), qubits)))
+
+
+def _restrict(keys, qubits):
+    """Bits `qubits` of the bit strings `keys`, packed so that bit i of the result = qubit qubits[i]."""
+    out = np.zeros(len(keys), dtype=np.int64)
+    for i, q in enumerate(qubits):
+        out |= ((keys >> int(q)) & 1) << i
+    return out
+
+
+def pattern_cover(codec, tc, Lx: int, kind: str, index: int, twoBs=(0, 2), limit=None):
+    """PATTERN-COMPLETE cover of the term `kind`/`index` (docs/METHODS.md section 8): ascending basis indices (python ints) of the sectors
+    `twoBs` such that every data pattern of `tc.qubits` that the sectors show is shown by a column.
+      diag:                    every basis state of the sectors;
+      unit codec, hop / plaq:  `local_cover` plus, for each pattern of `tc.qubits` shown by a code word of the sectors and by none of the states
+                               taken so far, the first basis state showing it (sectors in the order of `twoBs`, ascending index inside a sector);
+      twelve, hop x -> y:      the first basis state (same scan order) of every key (sector; local labels of x and y; occupation n_z of every
+                               site z strictly between them) -- this contains the label cover, whose key has the parity of sum_z n_z only;
+      twelve, plaq:            `local_cover`.
+    `tc` is used for unit codecs only (its `.qubits`).  `limit` keeps the first `limit` states (dry runs only).  ValueError for another kind."""
+    if kind not in ("diag", "hop", "plaq"):
+        raise ValueError(kind)
+    twoBs = tuple(twoBs)
+    M = ks.model(Lx)
+    if kind == "diag":
+        idx = sorted(int(k) for t in twoBs for k in M.basis.sector(t))
+    elif codec.unit:
+        base = local_cover(Lx, kind, index, twoBs)
+        qubits = [int(q) for q in tc.qubits]
+        seen = data_patterns(codec, qubits, base)
+        scan = [int(k) for t in twoBs for k in sorted(int(b) for b in M.basis.sector(t))]
+        first = np.array([int(codec.encode(k)[0][0]) for k in scan], dtype=np.int64)
+        extra = []
+        for k, p in zip(scan, _restrict(first, qubits).tolist()):
+            if p not in seen:
+                seen.add(p)
+                extra.append(k)
+        idx = sorted(set(base) | set(extra))
+    elif kind == "hop":
+        lat = M.lat
+        ends = lat.ends()
+        x, y, _ = lat.links[index]
+        first = {}
+        for t in twoBs:
+            for k in sorted(int(b) for b in M.basis.sector(t)):
+                j2, n, io = M.basis.labels[k]
+                key = (t,) + tuple((tuple(j2[l] for l, _ in ends[s]), n[s], io[s]) for s in (x, y)) + tuple(n[z] for z in range(x + 1, y))
+                first.setdefault(key, k)
+        idx = sorted(first.values())
+    else:
+        idx = local_cover(Lx, kind, index, twoBs)
     return idx if limit is None else idx[: int(limit)]
 
 
