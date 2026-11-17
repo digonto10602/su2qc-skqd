@@ -1,20 +1,20 @@
 # Three Kogut–Susskind encodings on the 2×L ladder: gate cost, decoder strength and noiseless SKQD
 
-Rendered by `scripts/m6_report.py` from 78 JSON files in `results/{models,decoder,counts,verify,skqd}` and from nothing else. Every number below is read from one of those files or computed from numbers read from them; the files, their sha256 and git commits are listed in the last section (provenance). `python scripts/m6_report.py --check` re-renders this folder and compares it byte for byte.
+Rendered by `scripts/m6_report.py` (sha256 `863353bc4fcec29befcc7e7adf85ea6a6307da255e3062b0c1315a5b5f1fa223`) with the command `python scripts/m6_report.py --out results/report`. Inputs, exactly: (1) the 78 JSON files in `results/{models,decoder,counts,verify,skqd}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class `skqd.lattice.Ladder` (`Ladder(Lx).links`), a geometry fact that is cross-checked against the hop wire counts of the counts files; (3) the two constants of the package function `skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source. Nothing else. Every number below is read from those inputs or computed from numbers read from them. `python scripts/m6_report.py --check` re-renders this folder and compares it byte for byte.
 
 ## 1. What was asked
 
 Compare three ways of writing the same SU(2) lattice gauge theory with staggered quarks on a $2\times L_x$ ladder as qubits, for the same Hamiltonian $H$ (the package's Hamiltonian; all three encodings describe the same basis states, so their exact energies are identical):
 
 - `twelve`: the 12-qubit encoding of Paulo's notes (three qubits per link, two quark-mode qubits per site; a plaquette acts on twelve link qubits; one basis state can be represented by several bit strings, so the decoder keeps every label that overlaps a measured string),
-- `spinnet`: the spin-network encoding (one qubit per link and one flag qubit per site, the package's compact code; one bit string per basis state),
-- `lsh`: the loop-string-hadron encoding (a 3- or 6-qubit register per site; one bit string per basis state), implemented here as a transcoder wrapped around the spin-network circuits. **LSH register:** every LSH number in this report belongs to the unsolved register of 12/24/36 qubits at 2x2, 2x3, 2x4, in which the virtual Abelian Gauss law is kept as a check bit (note N3 of audit 002); the decoder statistics of a solved register with one bit fewer per interior vertex would differ, the physics and the circuits would not.
+- `spinnet`: the spin-network encoding (one qubit per link and one vertex qubit per site, holding the matter occupation $n/2$, a flag or the intertwiner label; the package's compact code; one bit string per basis state),
+- `lsh`: the loop-string-hadron encoding (a 3- or 6-qubit register per site; one bit string per basis state), implemented here as a transcoder wrapped around the spin-network circuits. **LSH register:** every LSH number in this report belongs to the unsolved register of 12/24/36 qubits at 2x2, 2x3, 2x4, in which the virtual Abelian Gauss law is kept as a check bit (note N3 of audit 002); the decoder statistics, qubit counts (T1) and transcoder costs (T4) of a solved register with one bit fewer per interior vertex would differ; the physics (energies) would not.
 
 Three questions: (a) what does one *coarse step* (a product-formula or Trotter step: the exponential $e^{-i\theta H_\gamma}$ of every term group $\gamma$ applied once, with one angle $\theta$) cost in gates (variants `general` = the vendored general plaquette circuit, `compressed` = the vendored archive plaquette circuit); (b) how well does each code detect a single flipped bit (decoder strength, with and without knowledge of the sector); (c) with ideal, noise-free sampling, how does the sample-based Krylov quantum diagonalisation (SKQD) energy approach the exact ground-state energy as the number of shots grows. Lattices: 2x2, 2x3, 2x4; parameter points: $g^2=4$, $m=0.75$; $g^2=2$, $m=0.375$; sectors: $B=0$, $B=1$ (the matter-number sector $2B=\sum_x(n_x-n_x^{\rm vac})$ is stored as $2B$; $B=0,1$ here); no device noise and no hardware.
 
 **Gate counts, $T(10^{-6})$ and CZ exist for one parameter point only: $g^2=4$, $m=0.75$, with the angle $\theta=\Delta t$ of the $B=0$ sector of that point ($\theta=0.245, 0.156, 0.115$ at 2x2, 2x3, 2x4; `parameters.theta` of the counts files).** CX and CZ do not depend on $\theta$, $T(10^{-6})$ does (the rotation angles change). The point $g^2=2$, $m=0.375$ was not costed; the verification (T6) and SKQD (T7) cover all points.
 
-Terms used once: a **shot** is one measured bit string; a **circuit** here is one of the circuits whose output state is sampled: a *reference state* (a basis state used as the starting vector of the Krylov sequence) evolved for a *Krylov index* $k$ (the $k$-th multiple of the time step $\Delta t$), so the circuits of a cell are references times Krylov steps (their number is in T7a), and *shots per circuit* times *circuits* is the *total shots*; a **label** is the package's name of one physical basis state (link spins, matter occupations, intertwiners), a **class** is the set of labels with the same link spins and occupations (they differ only in the intertwiner, the choice of singlet at a vertex); the **sector** is fixed by $2B$ as above; **CX** = controlled-NOT, the entangling gate whose number is the main cost; **CZ all-to-all** = the number of controlled-Z gates after Qiskit's `transpile` to {rz, sx, x, cz} with no connectivity restriction (seeds 7, 8, 9 of the transpiler; mean and spread over those seeds are quoted); **T(1e-6)** = the number of T gates after approximating every non-Clifford rotation by Clifford+T gates to accuracy $\varepsilon=1\cdot10^{-6}$ *per rotation* (pygridsynth, Ross–Selinger arXiv:1403.2975) plus the T gates that are already there; **rotations** = rotations that are not multiples of $\pi/4$; the **sector dimension** is the number of basis states of the sector.
+Terms used once: a **shot** is one measured bit string; a **circuit** here is one of the circuits whose output state is sampled: a *reference state* (a basis state used as the starting vector of the Krylov sequence) evolved for a *Krylov index* $k$ (the $k$-th multiple of the time step $\Delta t$), so the circuits of a cell are references times Krylov steps (their number is in T7a), and *shots per circuit* times *circuits* is the *total shots*; a **label** is the package's name of one physical basis state (link spins, matter occupations, intertwiners), a **class** is the set of labels with the same link spins and occupations (they differ only in the intertwiner, the choice of singlet at a vertex); the **sector** is fixed by $2B$ as above; **CX** = controlled-NOT, the entangling gate whose number is the main cost; **CZ all-to-all** = the number of controlled-Z gates after Qiskit's `transpile` to {rz, sx, x, cz} with no connectivity restriction, at the highest optimisation level (METHODS §9) (seeds 7, 8, 9 of the transpiler; mean and spread over those seeds are quoted); **T(1e-6)** = the number of T gates after approximating every non-Clifford rotation by Clifford+T gates to accuracy $\varepsilon=1\cdot10^{-6}$ *per rotation* (pygridsynth, Ross–Selinger arXiv:1403.2975) plus the T gates that are already there; **rotations** = rotations that are not multiples of $\pi/4$; the **sector dimension** is the number of basis states of the sector.
 
 Notes cited as 'audit NNN, note Nk' are the auditor's notes in `reports/audits/002-m2-gate.md` (decoder statistics, LSH register), `reports/audits/003-m3-m4-gate.md` (circuits and counts: local cover N1, T count per rotation N5) and `reports/audits/004-m5-gate.md` (SKQD: recall ties N1, certificates N2, `twelve` reproducibility N3, shots per circuit N4, decoder without sector N5). The 12-qubit encoding follows Paulo's notes as implemented in the vendored su2qc-encoding archive (METHODS §4).
 
@@ -63,7 +63,7 @@ A *single flip* is the change of one bit of an accepted string; it is *detected*
 | lsh [36-qubit unsolved register] | 2x4 | $B=0$ | exhaustive | 12843 | 12843 | 462348 | 0 | 1.000000 | $1.87\cdot10^{-7}$ | 0 | 1.000000 | $5.41\cdot10^{-7}$ |
 | lsh [36-qubit unsolved register] | 2x4 | $B=1$ | exhaustive | 8934 | 8934 | 321624 | 0 | 1.000000 | $1.30\cdot10^{-7}$ | 0 | 1.000000 | $5.41\cdot10^{-7}$ |
 
-Which check catches the flips: each entry is the fraction of **all** single flips tested that is caught by that check (the entries of a row sum to the detected fraction of the first table, which is 1 only where every flip is caught); `agl_*` = Abelian Gauss-law checks of the LSH register, `flag` = the spin-network validity flags, `code`, `gauss`, `sector`, `site` as named in the decoder files:
+Which check rejects the flips first: the decoder applies its checks in a fixed order and assigns each rejected flip to the **first** check that rejects it (order: twelve: code → sector → gauss; spinnet: flag → sector; lsh: site → agl_virtual → agl_link → sector). Each entry is the fraction of **all** single flips tested that is rejected first by that check; the entries of a row sum to the detected fraction of the first table (1 only where every flip is detected). A check late in the order (for example `gauss` of `twelve`, or `sector`) may also reject flips that an earlier check already caught, which the sector-blind rows show. `agl_*` = Abelian Gauss-law checks of the LSH register, `flag` = the spin-network validity flags, `code`, `gauss`, `sector`, `site` as named in the decoder files:
 
 | encoding | lattice | sector | fraction of all single flips caught by each check, sector known (sums to the detected fraction) | fraction of all single flips caught by each check, sector blind |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ Which check catches the flips: each entry is the fraction of **all** single flip
 | lsh [36-qubit unsolved register] | 2x4 | $B=0$ | site 0.290; agl_virtual 0.378; agl_link 0.332 | site 0.290; agl_virtual 0.378; agl_link 0.332 |
 | lsh [36-qubit unsolved register] | 2x4 | $B=1$ | site 0.290; agl_virtual 0.379; agl_link 0.331 | site 0.290; agl_virtual 0.379; agl_link 0.331 |
 
-**Reason splits are not comparable between exhaustive and sampled rows.** In the exhaustive rows every accepted string of the sector counts once; in the sampled rows (`twelve` at 2x4, $B=0$: 2000 of 2704486 strings; $B=1$: 2000 of 1795632 strings) the strings are drawn (a uniform basis state of the sector, then a string with its Born probability) and the flips are drawn with replacement, so the reason fractions of those rows estimate a differently weighted average. The sampled rows' detected fraction is an estimate: `twelve` 2x4, per sector ($B=0$, $B=1$): 0 of 2000 sampled strings had an undetected flip (no undetected flip among 92000, 92000 flips in the respective sectors; stored standard error 0.0, 0.0 in the respective sectors); rule of three: the fraction of strings with an undetected flip is below $3/2000=0.0015$ at 95 % confidence, assuming independent strings. The stored standard error is 0 when no failure was seen and gives no bound, hence the rule-of-three line. The claim 'every flip is detected' for the sampled lattice therefore rests on that bound, the exhaustive rows at the smaller lattices and the structural argument (a flipped mode or matter bit also breaks a vertex singlet or an Abelian Gauss law).
+**Reason splits are not comparable between exhaustive and sampled rows.** In the exhaustive rows every accepted string of the sector counts once; in the sampled rows (`twelve` at 2x4, $B=0$: 2000 of 2704486 strings; $B=1$: 2000 of 1795632 strings) the strings are drawn **with replacement** (a uniform basis state of the sector, then a string with its Born probability) and **every** single flip of each drawn string is tested (`twelve` 2x4: 2000 strings $\times$ 46 bits = 92000 flips per sector), so the reason fractions of those rows estimate a differently weighted average. The sampled rows' detected fraction is an estimate: `twelve` 2x4, per sector ($B=0$, $B=1$): 0 of 2000 sampled strings had an undetected flip (no undetected flip among 92000 flips per sector; stored standard error 0.0 in each sector); rule of three: the fraction of strings with an undetected flip is below $3/2000=0.0015$ at 95 % confidence, assuming independent strings, under the sampling distribution (a uniform label of the sector, then a string with its Born probability), not uniformly over all accepted strings. The stored standard error is 0 when no failure was seen and gives no bound, hence the rule-of-three line. The claim 'every flip is detected' for the sampled lattice therefore rests on that bound, the exhaustive rows at the smaller lattices and the structural argument (a flipped mode or matter bit also breaks a vertex singlet or an Abelian Gauss law).
 
 ### T3. Gates per term type
 
@@ -177,6 +177,16 @@ The three transpiler seeds (7, 8, 9) gave identical CZ counts for every term and
 | lsh [36-qubit unsolved register] | 2x4 | compressed | hop, y-links | 4 | 82–466 | 24–240 | 1544–15628 | 76–428 | 258–2207 | 0 | 6–12 |
 | lsh [36-qubit unsolved register] | 2x4 | compressed | plaq | 3 | 229–351 | 17–25 | 1290–1910 | 213–337 | 253–414 | 7 | 25–31 |
 
+
+**Different constructions are being compared.** The hopping circuits of the encodings are not built the same way (from the `construction` and `hop_construction` fields of the counts files):
+
+- twelve: `structured-singlet-frame`: 544–552 CX, 22 rotations, $T(10^{-6})$ 1972 per hop term (2x4)
+- twelve: `block-synthesis` (not used in the step): 1158–1166 CX, 936 rotations, $T(10^{-6})$ 59392 per hop term (2x4)
+- spinnet: `package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)`: 48–1492 CX, 24–1088 rotations, $T(10^{-6})$ 1512–68608 per hop term (2x4)
+- lsh: `T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)`: 82–1620 CX, 24–1088 rotations, $T(10^{-6})$ 1544–68722 per hop term (2x4)
+
+`spinnet` and `lsh` (which reuses the spin-network circuits) use the package's generic block synthesis of each hop; the `twelve` step uses its structured construction. Hopping carries most of every step's CX and $T(10^{-6})$ (T4), so cross-encoding differences in the CX and $T$ of the step largely reflect which hop construction was used, not necessarily a property of the encoding; the hop-compression loop of the plan targets exactly this.
+
 ### T4. Per step: totals and shares
 
 Costed at the single point and angles stated at the top of T3. A step is the product of all term exponentials once (plan 003 §3). The synthesis error bound is the number of rotations times $\varepsilon$ ($\varepsilon=1\cdot10^{-6}$ per rotation), the worst-case total error of the Clifford+T approximation in operator norm; it differs between encodings because they have different numbers of rotations (audit 003 N5), and $T(10^{-6})$ is therefore *not* at equal total accuracy. Re-synthesising at equal total accuracy was not done.
@@ -229,13 +239,13 @@ Shares of the step by term type; CX with the $T(10^{-6})$ of the same row.
 
 ### T5. Spin-network package synthesis baseline
 
-The package's own circuit for the spin network (`CircuitFactory.coarse_step`, one step at the point of T3) is the baseline against which the general and compressed circuits are compared. It is a generic synthesis: built from continuous-angle rotations and dense one-qubit unitaries, not an optimised design, so it is a baseline for counting rather than a competitor, and no $T(10^{-6})$ is defined for it; the gate counts of the package circuit are listed. Package against general circuit: 2x2: 254 CX, 44 fewer than the general circuit (298), with 198 generic rotations / one-qubit unitaries; 2x3: 2382 CX, 626 more than the general circuit (1756), with 2180 generic rotations / one-qubit unitaries; 2x4: 70230 CX, 65860 more than the general circuit (4370), with 69496 generic rotations / one-qubit unitaries.
+The package's own circuit for the spin network (`CircuitFactory.coarse_step`, one step at the point of T3) is a generic synthesis: continuous-angle rotations and dense one-qubit unitaries. **T5 compares plaquettes only**: the hop and diagonal circuits are shared with the `general` spinnet step. The package step and the `general` spinnet step are built from the same hop and diagonal circuits (the `construction` of every hop and diagonal term of the general spinnet step is the package's `CircuitFactory`), so the whole difference of their CX is the plaquettes (this sharing rests on the identical `construction` strings in the counts files; it was not compared term by term with the package's own per-term counts, which lie outside `results/` and exist only for the smaller lattices). Implied package plaquette CX, summed over the plaquettes of the lattice, by subtraction: the package step CX **with its `cp` gates lowered to 2 CX each** (as every other circuit of this report is counted; `cp` gates of the package step: 2x2: 0, 2x3: 2, 2x4: 4) minus the hop and diagonal CX of the `general` spinnet step (also lowered): 2x2: 14 CX (cheaper than the general plaquettes, 58 CX with $T(10^{-6})=306$; compressed 35 CX with $T(10^{-6})=830$); 2x3: 886 CX (costlier than the general plaquettes, 256 CX with $T(10^{-6})=1504$; compressed 210 CX with $T(10^{-6})=2592$); 2x4: 66322 CX (costlier than the general plaquettes, 454 CX with $T(10^{-6})=2714$; compressed 385 CX with $T(10^{-6})=4370$). At 2x2 the package plaquettes are cheaper in CX than both archive variants, so there the package step is the cheapest spin-network step in CX; no $T(10^{-6})$ is computed for the package circuit.
 
-| lattice | package CX (whole step) | package continuous-angle gates (ry + unitary1q + p + cp) | package T(1e-6) | general CX | general T(1e-6) | compressed CX | compressed T(1e-6) | package CX minus general CX | package gate list |
-|---|---|---|---|---|---|---|---|---|---|
-| 2x2 | 254 | 216 | not defined (continuous angles, no Clifford+T synthesis) | 298 | 7074 | 275 | 7598 | -44 | cx: 254, p: 18, ry: 156, unitary1q: 42, x: 2 |
-| 2x3 | 2382 | 2211 | not defined (continuous angles, no Clifford+T synthesis) | 1756 | 55408 | 1710 | 56496 | 626 | cp: 2, cx: 2382, p: 29, ry: 2036, unitary1q: 144, x: 3 |
-| 2x4 | 70230 | 69540 | not defined (continuous angles, no Clifford+T synthesis) | 4370 | 158182 | 4301 | 159838 | 65860 | cp: 4, cx: 70230, p: 40, ry: 69108, unitary1q: 388, x: 4 |
+| lattice | package CX (raw IR count, cp not lowered) | package cp gates | package CX, cp lowered to CX (counting of the other columns) | package continuous-angle gates (ry + unitary1q + p + cp) | package T(1e-6) | general CX | general T(1e-6) | compressed CX | compressed T(1e-6) | package CX (cp lowered) minus general CX | package gate list |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2x2 | 254 | 0 | 254 | 216 | not computed (continuous-angle gates; they could be synthesised like rz, which was not done) | 298 | 7074 | 275 | 7598 | -44 | cx: 254, p: 18, ry: 156, unitary1q: 42, x: 2 |
+| 2x3 | 2382 | 2 | 2386 | 2211 | not computed (continuous-angle gates; they could be synthesised like rz, which was not done) | 1756 | 55408 | 1710 | 56496 | 630 | cp: 2, cx: 2382, p: 29, ry: 2036, unitary1q: 144, x: 3 |
+| 2x4 | 70230 | 4 | 70238 | 69540 | not computed (continuous-angle gates; they could be synthesised like rz, which was not done) | 4370 | 158182 | 4301 | 159838 | 65868 | cp: 4, cx: 70230, p: 40, ry: 69108, unitary1q: 388, x: 4 |
 
 ### T6. Which archive circuits carried over, and why
 
@@ -271,38 +281,48 @@ Used as it is, the program has a gate on its outer wires and the builder refuses
 
 ### T7. SKQD error, subspace size and recall against shots
 
-For each cell (lattice, parameter point, sector) and encoding the grid is shots per circuit $\in\{10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000\}$, 5 seeds (20261116–20261120). $E_R$ is the lowest eigenvalue of $H$ in the sampled subspace (the *Ritz value*); the error is $E_R-E_0\ge0$ against the exact ground energy $E_0$. Errors below $1\cdot10^{-12}$ are printed as an upper limit (the CSV has the raw value; negative raw values of order $10^{-15}$ are rounding). **Shots are per circuit; the total is circuits times shots** and is given next to every shots number. The *support* of the ground state is defined below with the package's `support_metrics` (METHODS §11). **The primary support metric is the captured weight $\sum_{b\in B}|\Omega_b|^2$ of the subspace $B$**; *recall* (the fraction of the support found) depends on how states of equal weight at the cut are ordered (audit 004 N1), so it is shown as a secondary, tie-dependent number with its minimum and maximum over seeds. Energies are those of the package Hamiltonian $H$ of METHODS §1, in lattice units (the units in which the hopping term has coefficient $\tfrac12$); the errors carry that unit. *False positives* are sampled labels whose weight in the exact ground state is below $1\cdot10^{-8}$ each; the *exact support* is the smallest set of labels carrying all but $1\cdot10^{-3}$ of $|\Omega|^2$ (both constants are those of `skqd.skqd.support_metrics`, read from the package source), and *exact support size* is the number of labels in it. **The SKQD energies here do not depend on whether the `general` or the `compressed` circuits are used**: the sampled states are the exact coarse-step states in the sector basis, and both variants reproduce them to the verification error (section 3, first bullet), so SKQD does not distinguish the variants; it compares the encodings through their codes and decoders.
+For each cell (lattice, parameter point, sector) and encoding the grid is shots per circuit $\in\{10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000\}$, 5 seeds (20261116–20261120). $E_R$ is the lowest eigenvalue of $H$ in the sampled subspace (the *Ritz value*); the error is $E_R-E_0\ge0$ against the exact ground energy $E_0$. Errors below $1\cdot10^{-12}$ are printed as an upper limit (the CSV has the raw value; negative raw values of order $10^{-15}$ are rounding). **Shots are per circuit; the total is circuits times shots** and is given next to every shots number. The *support* of the ground state is defined below with the package's `support_metrics` (METHODS §11). **The primary support metric is the captured weight $\sum_{b\in B}|\Omega_b|^2$ of the subspace $B$**; *recall* (the fraction of the support found) depends on how states of equal weight at the cut are ordered (audit 004 N1), so it is shown as a secondary, tie-dependent number with its minimum and maximum over seeds. Energies are those of the package Hamiltonian $H$ of METHODS §1, in lattice units ($a=1$: energies in units of $1/a$, $H$ as in METHODS §1); the errors carry that unit. *False positives* are sampled labels whose weight in the exact ground state is below $1\cdot10^{-8}$ each; the *exact support* is the smallest set of labels whose weight in $|\Omega|^2$ is at least $1-1\cdot10^{-3}$ (both constants are those of `skqd.skqd.support_metrics`, read from the package source), and *exact support size* is the number of labels in it. **The SKQD energies here do not depend on whether the `general` or the `compressed` circuits are used**: the sampled states are the exact coarse-step states in the sector basis, and both variants reproduce them to the verification error (section 3, first bullet), so SKQD does not distinguish the variants; it compares the encodings through their codes and decoders.
+
+**SKQD protocol** (METHODS §11; Yu et al., arXiv:2501.09702, adapted as in the package):
+
+- For each sector, the time step is $\Delta t=\pi/W$ with $W=E_{\max}-E_0$ the width of the spectrum of the sector ($\Delta t$ from 0.115 to 0.559 over the cells; `models/ks_references.json`, field `dt`).
+- The sampled states are $S(k\Delta t)|b_r\rangle$: one coarse step at the angle $k\Delta t$ applied to the reference basis state $b_r$, with the Krylov index $k=1..4$ (the largest $k$ in the verification files); the number of references is the number of circuits divided by 4: $B=0$: 5, 8, 11 (by lattice); $B=1$: 2, 3, 4 (by lattice). The states are computed classically and exactly (`fenc.ks.coarse_states`), not by simulating the circuits: this is why the variants `general` and `compressed` cannot differ in SKQD.
+- Circuit $c$ of a cell uses its own random generator seeded with (seed, shots, $c$), so the three encodings make the same first draw for the same circuit: their samples are paired, and so is the `twelve`-against-unit-codec comparison below.
+- The subspace is the set of decoded labels of all measured strings **plus the reference states, which are always in it** (so a cell with very few shots still contains its references); shots rejected by the decoder are counted and not used.
+- The Ritz value $E_R$ is the lowest eigenvalue of $H$ projected on the subspace. Routes used: dense diagonalisation in 1540 records (subspace sizes up to 3898), sparse (ARPACK) in 80 records (sizes from 4134); if the two lowest Ritz values coincide the lowest eigenvector is not unique and the package's convention (first eigenvector of `numpy.linalg.eigh`) is used (0 records took such a route).
 
 #### T7a. Shots needed
 
 The smallest grid value for which the **maximum over the 5 seeds** of the error is at or below the threshold. This is a 5-seed maximum, **not a confidence level**. The total number of shots is circuits × shots per circuit.
 
-| lattice | point | sector | circuits | threshold | twelve: shots per circuit (total shots) | spinnet: shots per circuit (total shots) | lsh [12/24/36-qubit unsolved register by lattice]: shots per circuit (total shots) |
-|---|---|---|---|---|---|---|---|
-| 2x2 | $g^2=4$, $m=0.75$ | $B=0$ | 20 | $1\cdot10^{-2}$ | 30 (600) | 30 (600) | 30 (600) |
-| 2x2 | $g^2=4$, $m=0.75$ | $B=0$ | 20 | $1\cdot10^{-3}$ | 100 (2000) | 100 (2000) | 100 (2000) |
-| 2x2 | $g^2=4$, $m=0.75$ | $B=1$ | 8 | $1\cdot10^{-2}$ | 30 (240) | 30 (240) | 30 (240) |
-| 2x2 | $g^2=4$, $m=0.75$ | $B=1$ | 8 | $1\cdot10^{-3}$ | 100 (800) | 100 (800) | 100 (800) |
-| 2x2 | $g^2=2$, $m=0.375$ | $B=0$ | 20 | $1\cdot10^{-2}$ | 30 (600) | 30 (600) | 30 (600) |
-| 2x2 | $g^2=2$, $m=0.375$ | $B=0$ | 20 | $1\cdot10^{-3}$ | 30 (600) | 30 (600) | 30 (600) |
-| 2x2 | $g^2=2$, $m=0.375$ | $B=1$ | 8 | $1\cdot10^{-2}$ | 30 (240) | 30 (240) | 30 (240) |
-| 2x2 | $g^2=2$, $m=0.375$ | $B=1$ | 8 | $1\cdot10^{-3}$ | 30 (240) | 30 (240) | 30 (240) |
-| 2x3 | $g^2=4$, $m=0.75$ | $B=0$ | 32 | $1\cdot10^{-2}$ | 100 (3200) | 100 (3200) | 100 (3200) |
-| 2x3 | $g^2=4$, $m=0.75$ | $B=0$ | 32 | $1\cdot10^{-3}$ | 1000 (32000) | 1000 (32000) | 1000 (32000) |
-| 2x3 | $g^2=4$, $m=0.75$ | $B=1$ | 12 | $1\cdot10^{-2}$ | 300 (3600) | 300 (3600) | 300 (3600) |
-| 2x3 | $g^2=4$, $m=0.75$ | $B=1$ | 12 | $1\cdot10^{-3}$ | 3000 (36000) | 3000 (36000) | 3000 (36000) |
-| 2x3 | $g^2=2$, $m=0.375$ | $B=0$ | 32 | $1\cdot10^{-2}$ | 300 (9600) | 300 (9600) | 300 (9600) |
-| 2x3 | $g^2=2$, $m=0.375$ | $B=0$ | 32 | $1\cdot10^{-3}$ | 3000 (96000) | 3000 (96000) | 3000 (96000) |
-| 2x3 | $g^2=2$, $m=0.375$ | $B=1$ | 12 | $1\cdot10^{-2}$ | 1000 (12000) | 1000 (12000) | 1000 (12000) |
-| 2x3 | $g^2=2$, $m=0.375$ | $B=1$ | 12 | $1\cdot10^{-3}$ | 3000 (36000) | 3000 (36000) | 3000 (36000) |
-| 2x4 | $g^2=4$, $m=0.75$ | $B=0$ | 44 | $1\cdot10^{-2}$ | 1000 (44000) | 1000 (44000) | 1000 (44000) |
-| 2x4 | $g^2=4$, $m=0.75$ | $B=0$ | 44 | $1\cdot10^{-3}$ | 10000 (440000) | 10000 (440000) | 10000 (440000) |
-| 2x4 | $g^2=4$, $m=0.75$ | $B=1$ | 16 | $1\cdot10^{-2}$ | 10000 (160000) | 10000 (160000) | 10000 (160000) |
-| 2x4 | $g^2=4$, $m=0.75$ | $B=1$ | 16 | $1\cdot10^{-3}$ | 100000 (1600000) | 100000 (1600000) | 100000 (1600000) |
-| 2x4 | $g^2=2$, $m=0.375$ | $B=0$ | 44 | $1\cdot10^{-2}$ | 10000 (440000) | 10000 (440000) | 10000 (440000) |
-| 2x4 | $g^2=2$, $m=0.375$ | $B=0$ | 44 | $1\cdot10^{-3}$ | 100000 (4400000) | 100000 (4400000) | 100000 (4400000) |
-| 2x4 | $g^2=2$, $m=0.375$ | $B=1$ | 16 | $1\cdot10^{-2}$ | 30000 (480000) | 30000 (480000) | 30000 (480000) |
-| 2x4 | $g^2=2$, $m=0.375$ | $B=1$ | 16 | $1\cdot10^{-3}$ | not reached on the grid | not reached on the grid | not reached on the grid |
+| lattice | point | sector | gap $E_1-E_0$ | circuits | threshold | twelve: shots per circuit (total shots) | spinnet: shots per circuit (total shots) | lsh [12/24/36-qubit unsolved register by lattice]: shots per circuit (total shots) |
+|---|---|---|---|---|---|---|---|---|
+| 2x2 | $g^2=4$, $m=0.75$ | $B=0$ | $2.68$ | 20 | $1\cdot10^{-2}$ | 30 (600) | 30 (600) | 30 (600) |
+| 2x2 | $g^2=4$, $m=0.75$ | $B=0$ | $2.68$ | 20 | $1\cdot10^{-3}$ | 100 (2000) | 100 (2000) | 100 (2000) |
+| 2x2 | $g^2=4$, $m=0.75$ | $B=1$ | $4.18\cdot10^{-2}$ | 8 | $1\cdot10^{-2}$ | 30 (240) | 30 (240) | 30 (240) |
+| 2x2 | $g^2=4$, $m=0.75$ | $B=1$ | $4.18\cdot10^{-2}$ | 8 | $1\cdot10^{-3}$ | 100 (800) | 100 (800) | 100 (800) |
+| 2x2 | $g^2=2$, $m=0.375$ | $B=0$ | $1.50$ | 20 | $1\cdot10^{-2}$ | 30 (600) | 30 (600) | 30 (600) |
+| 2x2 | $g^2=2$, $m=0.375$ | $B=0$ | $1.50$ | 20 | $1\cdot10^{-3}$ | 30 (600) | 30 (600) | 30 (600) |
+| 2x2 | $g^2=2$, $m=0.375$ | $B=1$ | $1.44\cdot10^{-1}$ | 8 | $1\cdot10^{-2}$ | 30 (240) | 30 (240) | 30 (240) |
+| 2x2 | $g^2=2$, $m=0.375$ | $B=1$ | $1.44\cdot10^{-1}$ | 8 | $1\cdot10^{-3}$ | 30 (240) | 30 (240) | 30 (240) |
+| 2x3 | $g^2=4$, $m=0.75$ | $B=0$ | $2.71$ | 32 | $1\cdot10^{-2}$ | 100 (3200) | 100 (3200) | 100 (3200) |
+| 2x3 | $g^2=4$, $m=0.75$ | $B=0$ | $2.71$ | 32 | $1\cdot10^{-3}$ | 1000 (32000) | 1000 (32000) | 1000 (32000) |
+| 2x3 | $g^2=4$, $m=0.75$ | $B=1$ | $2.44\cdot10^{-2}$ | 12 | $1\cdot10^{-2}$ | 300 (3600) | 300 (3600) | 300 (3600) |
+| 2x3 | $g^2=4$, $m=0.75$ | $B=1$ | $2.44\cdot10^{-2}$ | 12 | $1\cdot10^{-3}$ | 3000 (36000) | 3000 (36000) | 3000 (36000) |
+| 2x3 | $g^2=2$, $m=0.375$ | $B=0$ | $1.50$ | 32 | $1\cdot10^{-2}$ | 300 (9600) | 300 (9600) | 300 (9600) |
+| 2x3 | $g^2=2$, $m=0.375$ | $B=0$ | $1.50$ | 32 | $1\cdot10^{-3}$ | 3000 (96000) | 3000 (96000) | 3000 (96000) |
+| 2x3 | $g^2=2$, $m=0.375$ | $B=1$ | $1.14\cdot10^{-1}$ | 12 | $1\cdot10^{-2}$ | 1000 (12000) | 1000 (12000) | 1000 (12000) |
+| 2x3 | $g^2=2$, $m=0.375$ | $B=1$ | $1.14\cdot10^{-1}$ | 12 | $1\cdot10^{-3}$ | 3000 (36000) | 3000 (36000) | 3000 (36000) |
+| 2x4 | $g^2=4$, $m=0.75$ | $B=0$ | $2.72$ | 44 | $1\cdot10^{-2}$ | 1000 (44000) | 1000 (44000) | 1000 (44000) |
+| 2x4 | $g^2=4$, $m=0.75$ | $B=0$ | $2.72$ | 44 | $1\cdot10^{-3}$ | 10000 (440000) | 10000 (440000) | 10000 (440000) |
+| 2x4 | $g^2=4$, $m=0.75$ | $B=1$ | $6.03\cdot10^{-3}$ | 16 | $1\cdot10^{-2}$ | 10000 (160000) | 10000 (160000) | 10000 (160000) |
+| 2x4 | $g^2=4$, $m=0.75$ | $B=1$ | $6.03\cdot10^{-3}$ | 16 | $1\cdot10^{-3}$ | 100000 (1600000) | 100000 (1600000) | 100000 (1600000) |
+| 2x4 | $g^2=2$, $m=0.375$ | $B=0$ | $1.50$ | 44 | $1\cdot10^{-2}$ | 10000 (440000) | 10000 (440000) | 10000 (440000) |
+| 2x4 | $g^2=2$, $m=0.375$ | $B=0$ | $1.50$ | 44 | $1\cdot10^{-3}$ | 100000 (4400000) | 100000 (4400000) | 100000 (4400000) |
+| 2x4 | $g^2=2$, $m=0.375$ | $B=1$ | $5.41\cdot10^{-2}$ | 16 | $1\cdot10^{-2}$ | 30000 (480000) | 30000 (480000) | 30000 (480000) |
+| 2x4 | $g^2=2$, $m=0.375$ | $B=1$ | $5.41\cdot10^{-2}$ | 16 | $1\cdot10^{-3}$ | not reached on the grid | not reached on the grid | not reached on the grid |
+
+The gap column is $E_1-E_0$ of the sector (see 'Spectral gaps' under T7d for what it means for the thresholds); the thresholds are absolute energies.
 
 Computed: on this grid no (encoding, cell, threshold) crosses back above its threshold at a larger shot value: true.
 
@@ -410,44 +430,44 @@ Computed: on this grid no (encoding, cell, threshold) crosses back above its thr
 
 The Ritz value is always an upper bound of $E_0$ (`variational_ok`, Rayleigh–Ritz). The residual $r_H=\|(H-E_R)\psi_R\|$ is computed with the exact $H$; some exact eigenvalue lies within $r_H$ of $E_R$ (Weinstein). Only when $r_H<E_1-E_R$ (`gap_assumption_holds`, which uses the exact first excited energy $E_1$) is that eigenvalue $E_0$, so the interval $[E_R-r_H,E_R]$ (`weinstein`) is a certified bracket of $E_0$; **`weinstein` is quoted only where `gap_assumption_holds` is true.** `kato_temple_exact_E1` is the Kato–Temple bound with the exact $E_1$: **simulator only, it uses the exact $E_1$** (on a quantum device $E_1$ is not known). The second-Ritz-value variant is not a rigorous bound and is not reported (audit 004 N2).
 
-| lattice | g2 | sector | encoding | records | variational_ok | gap_assumption_holds | weinstein contains E0 (among gap holds) | kato_temple_exact_E1 available (simulator only) | kato_temple_exact_E1 contains E0 (simulator only) | largest shots: records with a certified bound | largest shots: largest certified width r_H over those |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2x2 | 4.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $1.76\cdot10^{-15}$ |
-| 2x2 | 4.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $1.76\cdot10^{-15}$ |
-| 2x2 | 4.0 | $B=0$ | lsh [12-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $1.76\cdot10^{-15}$ |
-| 2x2 | 4.0 | $B=1$ | twelve | 45 | 45 | 39 | 39 | 45 | 45 | 5 of 5 | $1.34\cdot10^{-15}$ |
-| 2x2 | 4.0 | $B=1$ | spinnet | 45 | 45 | 39 | 39 | 45 | 45 | 5 of 5 | $1.34\cdot10^{-15}$ |
-| 2x2 | 4.0 | $B=1$ | lsh [12-qubit unsolved register] | 45 | 45 | 39 | 39 | 45 | 45 | 5 of 5 | $1.34\cdot10^{-15}$ |
-| 2x2 | 2.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $9.07\cdot10^{-16}$ |
-| 2x2 | 2.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $9.07\cdot10^{-16}$ |
-| 2x2 | 2.0 | $B=0$ | lsh [12-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $9.07\cdot10^{-16}$ |
-| 2x2 | 2.0 | $B=1$ | twelve | 45 | 45 | 42 | 42 | 45 | 45 | 5 of 5 | $6.42\cdot10^{-16}$ |
-| 2x2 | 2.0 | $B=1$ | spinnet | 45 | 45 | 42 | 42 | 45 | 45 | 5 of 5 | $6.42\cdot10^{-16}$ |
-| 2x2 | 2.0 | $B=1$ | lsh [12-qubit unsolved register] | 45 | 45 | 42 | 42 | 45 | 45 | 5 of 5 | $6.42\cdot10^{-16}$ |
-| 2x3 | 4.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $6.84\cdot10^{-3}$ |
-| 2x3 | 4.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $6.98\cdot10^{-3}$ |
-| 2x3 | 4.0 | $B=0$ | lsh [24-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $6.98\cdot10^{-3}$ |
-| 2x3 | 4.0 | $B=1$ | twelve | 45 | 45 | 7 | 7 | 31 | 31 | 5 of 5 | $2.41\cdot10^{-2}$ |
-| 2x3 | 4.0 | $B=1$ | spinnet | 45 | 45 | 7 | 7 | 31 | 31 | 5 of 5 | $2.41\cdot10^{-2}$ |
-| 2x3 | 4.0 | $B=1$ | lsh [24-qubit unsolved register] | 45 | 45 | 7 | 7 | 31 | 31 | 5 of 5 | $2.41\cdot10^{-2}$ |
-| 2x3 | 2.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $4.45\cdot10^{-3}$ |
-| 2x3 | 2.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $5.07\cdot10^{-3}$ |
-| 2x3 | 2.0 | $B=0$ | lsh [24-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $5.07\cdot10^{-3}$ |
-| 2x3 | 2.0 | $B=1$ | twelve | 45 | 45 | 22 | 22 | 35 | 35 | 5 of 5 | $3.01\cdot10^{-15}$ |
-| 2x3 | 2.0 | $B=1$ | spinnet | 45 | 45 | 21 | 21 | 35 | 35 | 5 of 5 | $1.01\cdot10^{-3}$ |
-| 2x3 | 2.0 | $B=1$ | lsh [24-qubit unsolved register] | 45 | 45 | 21 | 21 | 35 | 35 | 5 of 5 | $1.01\cdot10^{-3}$ |
-| 2x4 | 4.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $3.43\cdot10^{-2}$ |
-| 2x4 | 4.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $3.56\cdot10^{-2}$ |
-| 2x4 | 4.0 | $B=0$ | lsh [36-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $3.56\cdot10^{-2}$ |
-| 2x4 | 4.0 | $B=1$ | twelve | 45 | 45 | 0 | 0 | 15 | 15 | 0 of 5 | none |
-| 2x4 | 4.0 | $B=1$ | spinnet | 45 | 45 | 0 | 0 | 15 | 15 | 0 of 5 | none |
-| 2x4 | 4.0 | $B=1$ | lsh [36-qubit unsolved register] | 45 | 45 | 0 | 0 | 15 | 15 | 0 of 5 | none |
-| 2x4 | 2.0 | $B=0$ | twelve | 45 | 45 | 40 | 40 | 45 | 45 | 5 of 5 | $5.77\cdot10^{-2}$ |
-| 2x4 | 2.0 | $B=0$ | spinnet | 45 | 45 | 40 | 40 | 45 | 45 | 5 of 5 | $6.30\cdot10^{-2}$ |
-| 2x4 | 2.0 | $B=0$ | lsh [36-qubit unsolved register] | 45 | 45 | 40 | 40 | 45 | 45 | 5 of 5 | $6.30\cdot10^{-2}$ |
-| 2x4 | 2.0 | $B=1$ | twelve | 45 | 45 | 0 | 0 | 20 | 20 | 0 of 5 | none |
-| 2x4 | 2.0 | $B=1$ | spinnet | 45 | 45 | 0 | 0 | 20 | 20 | 0 of 5 | none |
-| 2x4 | 2.0 | $B=1$ | lsh [36-qubit unsolved register] | 45 | 45 | 0 | 0 | 20 | 20 | 0 of 5 | none |
+| lattice | g2 | sector | encoding | records | variational_ok | gap_assumption_holds | weinstein contains E0 (among gap holds) | kato_temple_exact_E1 available (simulator only) | kato_temple_exact_E1 contains E0 (simulator only) | largest shots: records with a certified bound | largest shots: largest certified width r_H over those | gap E1-E0 of the sector |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2x2 | 4.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $1.76\cdot10^{-15}$ | $2.68$ |
+| 2x2 | 4.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $1.76\cdot10^{-15}$ | $2.68$ |
+| 2x2 | 4.0 | $B=0$ | lsh [12-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $1.76\cdot10^{-15}$ | $2.68$ |
+| 2x2 | 4.0 | $B=1$ | twelve | 45 | 45 | 39 | 39 | 45 | 45 | 5 of 5 | $1.34\cdot10^{-15}$ | $4.18\cdot10^{-2}$ |
+| 2x2 | 4.0 | $B=1$ | spinnet | 45 | 45 | 39 | 39 | 45 | 45 | 5 of 5 | $1.34\cdot10^{-15}$ | $4.18\cdot10^{-2}$ |
+| 2x2 | 4.0 | $B=1$ | lsh [12-qubit unsolved register] | 45 | 45 | 39 | 39 | 45 | 45 | 5 of 5 | $1.34\cdot10^{-15}$ | $4.18\cdot10^{-2}$ |
+| 2x2 | 2.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $9.07\cdot10^{-16}$ | $1.50$ |
+| 2x2 | 2.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $9.07\cdot10^{-16}$ | $1.50$ |
+| 2x2 | 2.0 | $B=0$ | lsh [12-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $9.07\cdot10^{-16}$ | $1.50$ |
+| 2x2 | 2.0 | $B=1$ | twelve | 45 | 45 | 42 | 42 | 45 | 45 | 5 of 5 | $6.42\cdot10^{-16}$ | $1.44\cdot10^{-1}$ |
+| 2x2 | 2.0 | $B=1$ | spinnet | 45 | 45 | 42 | 42 | 45 | 45 | 5 of 5 | $6.42\cdot10^{-16}$ | $1.44\cdot10^{-1}$ |
+| 2x2 | 2.0 | $B=1$ | lsh [12-qubit unsolved register] | 45 | 45 | 42 | 42 | 45 | 45 | 5 of 5 | $6.42\cdot10^{-16}$ | $1.44\cdot10^{-1}$ |
+| 2x3 | 4.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $6.84\cdot10^{-3}$ | $2.71$ |
+| 2x3 | 4.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $6.98\cdot10^{-3}$ | $2.71$ |
+| 2x3 | 4.0 | $B=0$ | lsh [24-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $6.98\cdot10^{-3}$ | $2.71$ |
+| 2x3 | 4.0 | $B=1$ | twelve | 45 | 45 | 7 | 7 | 31 | 31 | 5 of 5 | $2.41\cdot10^{-2}$ | $2.44\cdot10^{-2}$ |
+| 2x3 | 4.0 | $B=1$ | spinnet | 45 | 45 | 7 | 7 | 31 | 31 | 5 of 5 | $2.41\cdot10^{-2}$ | $2.44\cdot10^{-2}$ |
+| 2x3 | 4.0 | $B=1$ | lsh [24-qubit unsolved register] | 45 | 45 | 7 | 7 | 31 | 31 | 5 of 5 | $2.41\cdot10^{-2}$ | $2.44\cdot10^{-2}$ |
+| 2x3 | 2.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $4.45\cdot10^{-3}$ | $1.50$ |
+| 2x3 | 2.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $5.07\cdot10^{-3}$ | $1.50$ |
+| 2x3 | 2.0 | $B=0$ | lsh [24-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $5.07\cdot10^{-3}$ | $1.50$ |
+| 2x3 | 2.0 | $B=1$ | twelve | 45 | 45 | 22 | 22 | 35 | 35 | 5 of 5 | $3.01\cdot10^{-15}$ | $1.14\cdot10^{-1}$ |
+| 2x3 | 2.0 | $B=1$ | spinnet | 45 | 45 | 21 | 21 | 35 | 35 | 5 of 5 | $1.01\cdot10^{-3}$ | $1.14\cdot10^{-1}$ |
+| 2x3 | 2.0 | $B=1$ | lsh [24-qubit unsolved register] | 45 | 45 | 21 | 21 | 35 | 35 | 5 of 5 | $1.01\cdot10^{-3}$ | $1.14\cdot10^{-1}$ |
+| 2x4 | 4.0 | $B=0$ | twelve | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $3.43\cdot10^{-2}$ | $2.72$ |
+| 2x4 | 4.0 | $B=0$ | spinnet | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $3.56\cdot10^{-2}$ | $2.72$ |
+| 2x4 | 4.0 | $B=0$ | lsh [36-qubit unsolved register] | 45 | 45 | 45 | 45 | 45 | 45 | 5 of 5 | $3.56\cdot10^{-2}$ | $2.72$ |
+| 2x4 | 4.0 | $B=1$ | twelve | 45 | 45 | 0 | 0 | 15 | 15 | 0 of 5 | none | $6.03\cdot10^{-3}$ |
+| 2x4 | 4.0 | $B=1$ | spinnet | 45 | 45 | 0 | 0 | 15 | 15 | 0 of 5 | none | $6.03\cdot10^{-3}$ |
+| 2x4 | 4.0 | $B=1$ | lsh [36-qubit unsolved register] | 45 | 45 | 0 | 0 | 15 | 15 | 0 of 5 | none | $6.03\cdot10^{-3}$ |
+| 2x4 | 2.0 | $B=0$ | twelve | 45 | 45 | 40 | 40 | 45 | 45 | 5 of 5 | $5.77\cdot10^{-2}$ | $1.50$ |
+| 2x4 | 2.0 | $B=0$ | spinnet | 45 | 45 | 40 | 40 | 45 | 45 | 5 of 5 | $6.30\cdot10^{-2}$ | $1.50$ |
+| 2x4 | 2.0 | $B=0$ | lsh [36-qubit unsolved register] | 45 | 45 | 40 | 40 | 45 | 45 | 5 of 5 | $6.30\cdot10^{-2}$ | $1.50$ |
+| 2x4 | 2.0 | $B=1$ | twelve | 45 | 45 | 0 | 0 | 20 | 20 | 0 of 5 | none | $5.41\cdot10^{-2}$ |
+| 2x4 | 2.0 | $B=1$ | spinnet | 45 | 45 | 0 | 0 | 20 | 20 | 0 of 5 | none | $5.41\cdot10^{-2}$ |
+| 2x4 | 2.0 | $B=1$ | lsh [36-qubit unsolved register] | 45 | 45 | 0 | 0 | 20 | 20 | 0 of 5 | none | $5.41\cdot10^{-2}$ |
 
 **Cells with no certified lower bound on $E_0$ at any shot value in this grid** (`gap_assumption_holds` false in every record of the cell, all encodings, shots and seeds; `weinstein` may not be quoted there): 2x4, $B=1$, $g^2=4$ (all 135 records); 2x4, $B=1$, $g^2=2$ (all 135 records).
 
@@ -455,18 +475,44 @@ The Ritz value is always an upper bound of $E_0$ (`variational_ok`, Rayleigh–R
 
 In 237 of 1620 records `kato_temple_exact_E1` is empty: the Ritz value $E_R$ is not below the exact first excited energy $E_1$, so the subspace is not yet good enough for any certificate there.
 
+**Spectral gaps** ($E_1-E_0$ of each sector at each point, from `models/ks_references.json`; lattice units):
+
+| lattice | g2 | m | sector | E0 | E1 | gap E1-E0 |
+|---|---|---|---|---|---|---|
+| 2x2 | 4.0 | 0.75 | $B=0$ | -3.6408 | -0.9622 | $2.68$ |
+| 2x2 | 4.0 | 0.75 | $B=1$ | -1.8616 | -1.8197 | $4.18\cdot10^{-2}$ |
+| 2x2 | 2.0 | 0.375 | $B=0$ | -2.6712 | -1.1667 | $1.50$ |
+| 2x2 | 2.0 | 0.375 | $B=1$ | -1.4980 | -1.3537 | $1.44\cdot10^{-1}$ |
+| 2x3 | 4.0 | 0.75 | $B=0$ | -5.6026 | -2.8886 | $2.71$ |
+| 2x3 | 4.0 | 0.75 | $B=1$ | -3.8261 | -3.8017 | $2.44\cdot10^{-2}$ |
+| 2x3 | 2.0 | 0.375 | $B=0$ | -4.2216 | -2.7236 | $1.50$ |
+| 2x3 | 2.0 | 0.375 | $B=1$ | -3.0866 | -2.9730 | $1.14\cdot10^{-1}$ |
+| 2x4 | 4.0 | 0.75 | $B=0$ | -7.5652 | -4.8436 | $2.72$ |
+| 2x4 | 4.0 | 0.75 | $B=1$ | -5.7802 | -5.7741 | $6.03\cdot10^{-3}$ |
+| 2x4 | 2.0 | 0.375 | $B=0$ | -5.7802 | -4.2774 | $1.50$ |
+| 2x4 | 2.0 | 0.375 | $B=1$ | -4.6243 | -4.5701 | $5.41\cdot10^{-2}$ |
+
+Absolute thresholds against the gap: threshold $1\cdot10^{-2}$ exceeds the gap in 2x4 $g^2=4$ $B=1$ ($6.03\cdot10^{-3}$). In those cells an error below the threshold does not show that the ground state is resolved from the first excited state.
+
+Why no certificate there: the Weinstein bracket certifies $E_0$ only if $r_H<E_1-E_R$, so it needs a residual below the gap. In 2x4 $g^2=4$ $B=1$ the gap is $6.03\cdot10^{-3}$ and the smallest $r_H$ of any record is $7.93\cdot10^{-2}$; in 2x4 $g^2=2$ $B=1$ the gap is $5.41\cdot10^{-2}$ and the smallest $r_H$ of any record is $1.32\cdot10^{-1}$. 
+
+The 237 records with an empty `kato_temple_exact_E1` ($E_R\ge E_1$) lie in 4 cells only: 2x3 $g^2=2$ $B=1$ (30 records, gap $1.14\cdot10^{-1}$); 2x3 $g^2=4$ $B=1$ (42 records, gap $2.44\cdot10^{-2}$); 2x4 $g^2=2$ $B=1$ (75 records, gap $5.41\cdot10^{-2}$); 2x4 $g^2=4$ $B=1$ (90 records, gap $6.03\cdot10^{-3}$). All of them are $B=1$ cells; every $B=1$ gap (at most $1.44\cdot10^{-1}$) is smaller than every $B=0$ gap (at least $1.50$). The Kato–Temple bracket needs $E_R<E_1$, and a subspace that is still short of the ground state can have $E_R-E_0$ larger than the gap; so the condition is the gap relative to the subspace error (tracked by $r_H$), not the gap alone: a cell with a smaller gap can have no empty record if its subspace converges quickly enough.
+
+
 ## 3. What it means
 
 - **Exactness.** 18 of the 18 verification files report status PASS; the largest verification error of any term or step is $1.67\cdot10^{-12}$ (general twelve 2x3), against the tolerance $1\cdot10^{-10}$. The compressed circuits are therefore exact on the tested inputs (up to the local-cover caveat of section 4), not approximations; they differ from the general ones in cost only.
-- **Cheapest step at 2x2.** general: spinnet has both the fewest CX and the fewest $T(10^{-6})$ (298 CX, $T(10^{-6})=7074$); compressed: spinnet has both the fewest CX and the fewest $T(10^{-6})$ (275 CX, $T(10^{-6})=7598$).
-- **Cheapest step at 2x3.** general: fewest CX spinnet (1756 CX, $T(10^{-6})=55408$), fewest $T(10^{-6})$ twelve (4428 CX, $T(10^{-6})=16096$); compressed: fewest CX spinnet (1710 CX, $T(10^{-6})=56496$), fewest $T(10^{-6})$ twelve (4062 CX, $T(10^{-6})=16056$).
-- **Cheapest step at 2x4.** general: fewest CX spinnet (4370 CX, $T(10^{-6})=158182$), fewest $T(10^{-6})$ twelve (6370 CX, $T(10^{-6})=23464$); compressed: fewest CX spinnet (4301 CX, $T(10^{-6})=159838$), fewest $T(10^{-6})$ twelve (5821 CX, $T(10^{-6})=23410$).
+- **Cheapest step at 2x2** (the hop circuits are of different constructions, see T3, so this ranks constructions as much as encodings): general: spinnet has both the fewest CX and the fewest $T(10^{-6})$ (298 CX, $T(10^{-6})=7074$); compressed: spinnet has both the fewest CX and the fewest $T(10^{-6})$ (275 CX, $T(10^{-6})=7598$).
+- **Cheapest step at 2x3** (the hop circuits are of different constructions, see T3, so this ranks constructions as much as encodings): general: fewest CX spinnet (1756 CX, $T(10^{-6})=55408$), fewest $T(10^{-6})$ twelve (4428 CX, $T(10^{-6})=16096$); compressed: fewest CX spinnet (1710 CX, $T(10^{-6})=56496$), fewest $T(10^{-6})$ twelve (4062 CX, $T(10^{-6})=16056$).
+- **Cheapest step at 2x4** (the hop circuits are of different constructions, see T3, so this ranks constructions as much as encodings): general: fewest CX spinnet (4370 CX, $T(10^{-6})=158182$), fewest $T(10^{-6})$ twelve (6370 CX, $T(10^{-6})=23464$); compressed: fewest CX spinnet (4301 CX, $T(10^{-6})=159838$), fewest $T(10^{-6})$ twelve (5821 CX, $T(10^{-6})=23410$).
 - **What the compressed plaquette buys.** The compressed variant has fewer CX per step than the general one in 9 of 9 (encoding, lattice) rows (largest change: twelve 2x4, 6370 to 5821 CX, -8.6 %, with $T(10^{-6})$ 23464 to 23410; smallest change: lsh [36-qubit unsolved register] 2x4, 4622 to 4553 CX, -1.5 %, with $T(10^{-6})$ 158398 to 160054); its $T(10^{-6})$ is lower in 3 rows and higher in 6 rows (in 6 of those 6 rows the number of rotations to synthesise is also higher). CX and $T$ therefore do not rank the circuits the same way, which is why every CX number of T3, T4 and T6 is shown with the $T(10^{-6})$ of the same row.
 - **Where the CX are.** The hopping terms carry 62.7 % (lsh [12-qubit unsolved register], 2x2, general: 232 of 370 CX, hop $T(10^{-6})$ 6000 of 7138) to 95.2 % (twelve, 2x2, compressed: 2192 of 2303 CX, hop $T(10^{-6})$ 7888 of 9332) of a step's CX (T4), so the plaquette circuit, which is what the archive circuits replace, is the smaller part of the step.
-- **Against the package's own spin-network synthesis** (T5): 2x2: package 254 CX, general 298 CX ($T(10^{-6})=7074$), compressed 275 CX ($T(10^{-6})=7598$); 2x3: package 2382 CX, general 1756 CX ($T(10^{-6})=55408$), compressed 1710 CX ($T(10^{-6})=56496$); 2x4: package 70230 CX, general 4370 CX ($T(10^{-6})=158182$), compressed 4301 CX ($T(10^{-6})=159838$). Package minus general CX: 2x2: -44; 2x3: +626; 2x4: +65860. The package circuit is a generic synthesis (continuous rotations, dense one-qubit unitaries), a baseline for counting rather than an optimised design; it has no Clifford+T count, so no $T(10^{-6})$ can accompany the package numbers.
+- **Against the package's own spin-network synthesis** (T5): 2x2: package 254 CX (cp lowered), general 298 CX ($T(10^{-6})=7074$), compressed 275 CX ($T(10^{-6})=7598$); 2x3: package 2386 CX (cp lowered), general 1756 CX ($T(10^{-6})=55408$), compressed 1710 CX ($T(10^{-6})=56496$); 2x4: package 70238 CX (cp lowered), general 4370 CX ($T(10^{-6})=158182$), compressed 4301 CX ($T(10^{-6})=159838$). Package minus general CX: 2x2: -44; 2x3: +630; 2x4: +65868. The package step and the `general` spinnet step are built from the same hop and diagonal circuits (the `construction` of every hop and diagonal term of the general spinnet step is the package's `CircuitFactory`), so the whole difference of their CX is the plaquettes (this sharing rests on the identical `construction` strings in the counts files; it was not compared term by term with the package's own per-term counts, which lie outside `results/` and exist only for the smaller lattices). Implied package plaquette CX, summed over the plaquettes of the lattice, by subtraction: the package step CX **with its `cp` gates lowered to 2 CX each** (as every other circuit of this report is counted; `cp` gates of the package step: 2x2: 0, 2x3: 2, 2x4: 4) minus the hop and diagonal CX of the `general` spinnet step (also lowered): 2x2: 14 CX (cheaper than the general plaquettes, 58 CX with $T(10^{-6})=306$; compressed 35 CX with $T(10^{-6})=830$); 2x3: 886 CX (costlier than the general plaquettes, 256 CX with $T(10^{-6})=1504$; compressed 210 CX with $T(10^{-6})=2592$); 2x4: 66322 CX (costlier than the general plaquettes, 454 CX with $T(10^{-6})=2714$; compressed 385 CX with $T(10^{-6})=4370$). At 2x2 the package plaquettes are cheaper in CX than both archive variants, so there the package step is the cheapest spin-network step in CX; no $T(10^{-6})$ is computed for the package circuit.
 - **Decoder strength** (fraction of single bit flips whose flipped string is rejected; range over lattices and sectors): twelve (20/33/46 data qubits at 2x2, 2x3, 2x4): sector known 1.000–1.000, sector blind 1.000–1.000; spinnet (8/13/18 data qubits at 2x2, 2x3, 2x4): sector known 0.804–1.000, sector blind 0.386–0.600; lsh (12/24/36 data qubits at 2x2, 2x3, 2x4, unsolved register): sector known 1.000–1.000, sector blind 1.000–1.000. A flip is undetected exactly when the flipped string is itself an accepted string of the decoder. In these data the encoding with the fewest qubits (spinnet) also has the weakest sector-known detection (0.804–1.000, against 1.000 for the others). This is an association over three encodings, not a cause: what a decoder can detect depends on the redundant checks the encoding carries (the spin-network flags; the LSH Abelian Gauss-law bits; the 12-qubit code and Gauss checks), and the random acceptance $a$ in T2 shows how small the valid set is compared with all $2^{N_q}$ strings; the qubit count alone is not shown to cause it. Note: `twelve` 2x4 is a sample of strings (the bound is given once, under T2).
 - **Shots needed** (per circuit; smallest grid value at which the largest error over 5 seeds is at or below the threshold; range over the 3 encodings and 12 (lattice, point, sector) cells): threshold $1\cdot10^{-2}$: 30–30000 shots per circuit; threshold $1\cdot10^{-3}$: 30–100000 shots per circuit; 3 (encoding, cell, threshold) combinations do not reach their threshold at 100000 shots per circuit (twelve 2x4 $g^2=2$ $B=1$ threshold $1\cdot10^{-3}$, spinnet 2x4 $g^2=2$ $B=1$ threshold $1\cdot10^{-3}$, lsh [36-qubit unsolved register] 2x4 $g^2=2$ $B=1$ threshold $1\cdot10^{-3}$).
-- **twelve against the unit codecs.** At 2x3 and 2x4, among the 71 (cell, shots) pairs where both mean errors are above $1\cdot10^{-12}$, the twelve mean error is lower than that of spinnet in 70 and higher in 1; its mean subspace is larger in 72 of 72 pairs. The 12-qubit sampler draws the same class counts as the unit codecs and then picks a string inside each class (one label can appear as several strings, and the decoder takes every string that overlaps the target sector), so its subspaces are different sets of labels, not copies.
+- **twelve against the unit codecs.** At the lattices where they differ (2x3, 2x4), record by record (same cell, shots and seed; paired streams): the twelve Ritz value is lower in 335, higher in 2 and equal to rounding (tolerance $10^{-12}\max(1,|E_0|)$) in 23 of 360 records. The ratio of mean errors twelve/spinnet over the 71 (cell, shots) pairs with both errors above $1\cdot10^{-12}$ is 0.80–1.00, and its mean subspace is larger by 0.1–18.8 % (range over cells and shots). The 12-qubit decoder (overlap rule) returns, for every measured string, every label of the target sector whose encoded vector overlaps that string, which adds intertwiner partners within a sampled class; so the larger subspace, and with it the lower error, is consistent with this classical post-processing choice (the subspaces are not shown to be nested, 2 records go the other way, and no control was run). A unit codec could in principle add the class-mates of each sampled label in the same way (not tested here), so the lower error is **not shown to be an advantage of the 12-qubit encoding itself**; a control 'unit codec with class completion' would settle it.
+- **Decoder strength plays no part in these SKQD results.** The sampling is noiseless, so the decoder rejected 0 of the 571982400 shots of the 1620 records; the decoder statistics of T2 matter once noise or hardware errors flip bits, which this study does not include.
+- **The compressed circuits: a cost answer and, by design, no SKQD answer.** The sampled states are exact coarse-step states (see the protocol under T7), and both variants reproduce them to the verification error (first bullet), so noiseless SKQD cannot tell `general` from `compressed`; the comparison of the variants is the cost comparison of T3–T6. A comparison of the variants in SKQD would need a noise model or hardware, which this study excludes.
 - **How fast SKQD converges** (shots per circuit needed, range over encodings, points and sectors): 2x2, threshold $1\cdot10^{-2}$: 30 shots per circuit; 2x2, threshold $1\cdot10^{-3}$: 30–100 shots per circuit; 2x3, threshold $1\cdot10^{-2}$: 100–1000 shots per circuit; 2x3, threshold $1\cdot10^{-3}$: 1000–3000 shots per circuit; 2x4, threshold $1\cdot10^{-2}$: 1000–30000 shots per circuit; 2x4, threshold $1\cdot10^{-3}$: 10000–100000 shots per circuit (3 of 12 not reached). At 2x4 the point $g^2=2$, $m=0.375$ needs more shots than the other point. At 2x4 the mean error falls by a factor 4.1–8.6 between 10000 and 100000 shots per circuit (one decade). The totals (circuits times shots) are in T7a.
 - **How good the certificates are** (records with `gap_assumption_holds` at 100000 shots per circuit): the Weinstein width $r_H$ is $6.42\cdot10^{-16}$ to $6.30\cdot10^{-2}$; the ratio $r_H/(E_R-E_0)$ of that width to the actual error is, by lattice, 2x3: 271.7–41847.1; 2x4: 109.6–322.1 (a ratio above 1 means the certified bracket $[E_R-r_H,E_R]$ is wider than the real error: the bracket contains $E_0$, T7d, but certifies the energy only to $r_H$). Records at the rounding floor (error below $1\cdot10^{-12}$) are left out of the ratio because it is then undefined: 2x2: 60 of 60; 2x3: 5 of 60; 2x4: 0 of 30 records with the gap condition. Where the gap condition fails (T7d) no bracket is certified at all.
 
@@ -480,6 +526,7 @@ In 237 of 1620 records `kato_temple_exact_E1` is empty: the Ritz value $E_R$ is 
 - **What the verification proves.** The verification uses a 'local cover': one input per distinct local label of a term. The operator acts only on that label, but a circuit also reads qubits the label does not fix (for hops that jump over a site), so the local cover is not a proof of exactness on every input pattern of the sector (audit 003 N1). The auditor's separate pattern-complete check passed (source: `reports/audits/003-m3-m4-gate.md`; it is not a result file, so no number from it is used here); the errors quoted in this report are the local-cover errors.
 - **`spinnet` and `lsh` coincide in SKQD, by construction.** The LSH step is the spin-network step conjugated by a transcoder and the sampler uses the same code words, so the sampled subspaces are identical record by record (T7c); the LSH SKQD results carry no independent information, and LSH differs from the spin network in gate cost and decoder only. All three encodings coincide at 2x2 (every class has one label there); `twelve` differs at the larger lattices because of its two-stage sampling.
 - **`twelve` reproducibility.** The `twelve` SKQD records are bit-for-bit reproducible only on the recorded machine and BLAS build with one BLAS thread: string weights that are exactly zero can come out as tiny rounding noise elsewhere and shift the random stream; the sampled distribution is unchanged (audit 004 N3). Rendering this report from the committed JSON is unaffected.
+- **Not run.** A control 'unit codec with class completion' that would show whether the `twelve` advantage in SKQD is the encoding or its overlap-rule decoder (see section 3).
 - **Not in this report.** Hopping-compression loop (M7) results; device noise, hardware runs, static charges; link spin beyond $j_{\max}=\frac12$. The smallest raw error of any record is $-4.00\cdot10^{-15}$ (negative values are rounding), so errors below $1\cdot10^{-12}$ are printed as upper limits.
 - **Cross-checks computed by the renderer.** The 'shots needed' values agree with `skqd/summary.json` in 72 of 72 (cell, threshold) entries; the per-step shares in T4 add up to the step totals and agree with `counts/table_variants.json`; the `with_sector` block of every sector-blind decoder file equals the sector-known file (the renderer stops otherwise).
 
