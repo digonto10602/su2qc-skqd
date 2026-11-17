@@ -8,6 +8,9 @@ controls on which the angle table does not depend are dropped.  Hopping and plaq
 """
 from __future__ import annotations
 
+import functools
+import types
+
 import numpy as np
 
 from .. import ks
@@ -44,10 +47,79 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
             qc.p(ph, w)
         return TermCircuit(circuit=qc, qubits=qubits, n_anc=0, meta=_meta(kind, index, theta, g2, m, variant, "single-qubit phases"))
     if kind == "hop":
-        raise NotImplementedError("twelve hopping: plan 002 step 3.6a")
+        return _hopping(codec, index, theta, g2, m, variant)
     if kind == "plaq":
-        raise NotImplementedError("twelve plaquette: plan 002 step 3.3")
+        return _plaquette(codec, index, theta, g2, m, variant)
     raise ValueError(kind)
+
+
+def _plaquette(codec, index, theta, g2, m, variant):
+    """exp(-i theta H_plaq_P) = su2plaq.circuits.twelve.build_UB(beta), beta = theta / (2 g^2), inserted gate for gate.
+    Vendored data wire 3k + i = qubit 3 l_k + i of link l_k, k = 0..3 for the links (b, r, t, l) of plaquette P (research 001
+    section a); the 22 vendored ancillas follow.  The circuit is exact on all 625 four-link codes (outer-blind)."""
+    from su2plaq.circuits import twelve as c12
+
+    pl = codec.lat.plaquettes[int(index)]
+    qubits = [3 * pl[k] + i for k in "brtl" for i in range(3)]
+    qc = c12.build_UB(float(theta) / (2.0 * float(g2)))
+    n_anc = qc.num_qubits - len(qubits)
+    if n_anc < 0:
+        raise AssertionError("vendored build_UB has fewer than 12 wires")
+    return TermCircuit(circuit=qc, qubits=qubits, n_anc=n_anc,
+                       meta=_meta("plaq", index, theta, g2, m, variant, "vendored su2plaq.circuits.twelve.build_UB(theta/(2 g^2))"))
+
+
+# ------------------------------------------------------------------------------------------------ hopping
+@functools.lru_cache(maxsize=None)
+def _hop_local_gates(eta: complex, theta: float):
+    """IR gates (wires 0..6) of exp(-i theta K) for the local hopping generator K of one link, exact on the 80 valid local
+    codes (4 Fock states of x x 4 of y x 5 link codes) by the package's block synthesis `skqd.circuits_ir.structured_term_gates`
+    (no `unitary` instruction).  Wires: 0, 1 = modes (x, 0), (x, 1); 2, 3 = modes (y, 0), (y, 1); 4, 5, 6 = link qubits
+    (q_m', q_m, q_j).  K = -eta/2 sum_ab psi^dag_{x,a} P_x U~_ab psi_{y,b} + h.c., spectrum {0, +-1/2, +-1}."""
+    import scipy.sparse as sp
+    from skqd.circuits_ir import structured_term_gates
+    from skqd.fermions import PARITY, PSI
+    from su2plaq.encodings.twelve import TwelveQubit
+    from su2plaq.su2.algebra import PAULO_ORDER, paulo_U
+
+    code3 = [int(TwelveQubit.LINK_CODE[nm]) for nm in PAULO_ORDER]
+    U = paulo_U()
+    fock_bits = lambda c: (c >> 1) | ((c & 1) << 1)        # Fock index c = 2 n_0 + n_1 -> bit 0 = n_0, bit 1 = n_1
+    states = [fock_bits(cx) | (fock_bits(cy) << 2) | (code3[p] << 4) for cx in range(4) for cy in range(4) for p in range(5)]
+    T = np.zeros((80, 80), dtype=complex)
+    for a in range(2):
+        for b in range(2):
+            T += np.kron(np.kron(PSI[a].conj().T @ PARITY, PSI[b]), U[a][b])     # index (c_x, c_y, link code), code fastest
+    K = -0.5 * complex(eta) * T
+    K = K + K.conj().T
+    cw = np.array([[(st >> q) & 1 for q in range(7)] for st in states], dtype=np.int8)
+    fake_model = types.SimpleNamespace(basis=types.SimpleNamespace(dim=80))
+    fake_codec = types.SimpleNamespace(n_qubits=7, all_codewords=lambda: cw)
+    return structured_term_gates(fake_model, sp.csr_matrix(K), list(range(7)), float(theta), codec=fake_codec)
+
+
+def _hopping(codec, index, theta, g2, m, variant):
+    """exp(-i theta P_between K_l) = C exp(-i theta K_l) C with C = prod_q CZ(q, x_0) CZ(q, x_1) over the mode qubits q of
+    the sites strictly between x and y in Jordan-Wigner order ((-1)^{n_x} K (-1)^{n_x} = -K, METHODS section 4)."""
+    from qiskit import QuantumCircuit
+
+    x, y, _ = codec.lat.links[int(index)]
+    eta = complex(codec.lat.eta(int(index)))
+    local = [codec.mode0 + 2 * x, codec.mode0 + 2 * x + 1, codec.mode0 + 2 * y, codec.mode0 + 2 * y + 1,
+             3 * int(index), 3 * int(index) + 1, 3 * int(index) + 2]
+    between = [codec.mode0 + 2 * z + i for z in range(x + 1, y) for i in range(2)]
+    qubits = local + between
+    qc = QuantumCircuit(len(qubits))
+    for bq in range(7, len(qubits)):
+        qc.cz(bq, 0)
+        qc.cz(bq, 1)
+    qc.compose(to_qiskit(_hop_local_gates(eta, float(theta)), 7), qubits=list(range(7)), inplace=True)
+    for bq in range(7, len(qubits)):
+        qc.cz(bq, 0)
+        qc.cz(bq, 1)
+    return TermCircuit(circuit=qc, qubits=qubits, n_anc=0,
+                       meta=_meta("hop", index, theta, g2, m, variant,
+                                  "block synthesis of exp(-i theta K) on the 80 local codes + JW parity by CZ"))
 
 
 # ------------------------------------------------------------------------------------------------ preparation

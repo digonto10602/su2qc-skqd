@@ -1,0 +1,121 @@
+bringing up nodes...
+bringing up nodes...
+
+..................................FFF......                              [100%]
+=================================== FAILURES ===================================
+__ test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-twelve] ___
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:111: in _step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:43: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, theta = 0.24501194722475933, g2 = 4.0, m = None, variant = 'general'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("twelve step: plan 002 step 3.8")
+E       NotImplementedError: twelve step: plan 002 step 3.8
+
+../../src/fenc/terms/twelve.py:220: NotImplementedError
+__ test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-twelve] ___
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:111: in _step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:43: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, theta = 0.15644331744992485, g2 = 4.0, m = None, variant = 'general'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("twelve step: plan 002 step 3.8")
+E       NotImplementedError: twelve step: plan 002 step 3.8
+
+../../src/fenc/terms/twelve.py:220: NotImplementedError
+____ test_M3_S1_coarse_step_equals_the_package_coarse_state[4-ks2-1-twelve] ____
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 4, ks = (1,), nref = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M3_S1_coarse_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        """The assembled step (term order of krylov.term_groups, angle k dt) applied to the encoded references equals the
+        encoding of skqd.krylov.apply_groups(...): all references at 2x2 (k = 1 and 4) and 2x3 (k = 1); the first reference
+        of each sector at 2x4."""
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = _step_error(name, Lx, twoB, refs, ks)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m3/test_circuits.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m3/test_circuits.py:111: in _step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:43: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, theta = 0.11469820342078273, g2 = 4.0, m = None, variant = 'general'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+>       raise NotImplementedError("twelve step: plan 002 step 3.8")
+E       NotImplementedError: twelve step: plan 002 step 3.8
+
+../../src/fenc/terms/twelve.py:220: NotImplementedError
+============================= slowest 5 durations ==============================
+8.89s call     tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x4-diag0-twelve]
+4.68s call     tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x4-hop0-twelve]
+3.67s call     tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x4-plaq1-twelve]
+3.39s call     tests/acceptance/m3/test_circuits.py::test_M3_T1_term_exact_on_the_local_cover[2x4-plaq2-twelve]
+3.04s call     tests/acceptance/m3/test_circuits.py::test_M3_T2_terms_at_a_second_angle_and_coupling[3-twelve]
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[2-ks0-None-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[3-ks1-None-twelve]
+FAILED ../../tests/acceptance/m3/test_circuits.py::test_M3_S1_coarse_step_equals_the_package_coarse_state[4-ks2-1-twelve]
+3 failed, 40 passed in 28.88s
