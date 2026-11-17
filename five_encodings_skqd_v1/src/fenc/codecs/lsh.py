@@ -55,6 +55,8 @@ class LshCodec(Codec):
         self.Lx = int(Lx)
         self.basis = ks.model(self.Lx).basis
         lat = self.basis.lat
+        if any(lat.is_static(s) for s in range(lat.n_sites)):
+            raise ValueError("LshCodec: static-charge vertices are not supported")
         self.lat = lat
         self.ends = lat.ends()
         self.n_sites = lat.n_sites

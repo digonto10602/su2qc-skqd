@@ -61,3 +61,101 @@ def test_sampling_is_seeded_and_counts():
     b = single_flip("twelve", 2, 0, sample=50, seed=11)
     assert a == b and a["sample"] == 50 and a["seed"] == 11 and a["flips"] == 50 * 20
     assert a["n_strings"] == get_codec("twelve", 2).support_count(0)
+
+
+# ---------------------------------------------------------------- step 2.7 (audit 002 N2, N4)
+def test_exhaustive_has_mode_weighting_and_no_stderr():
+    s = single_flip("lsh", 2, 0)
+    assert s["mode"] == "exhaustive" and s["detected_fraction_stderr"] is None and s["detected_fraction_stderr_binomial"] is None
+    assert all(v is None for v in s["detected_by_stderr"].values())
+    assert s["detected_by_weighting"].startswith("per support string")
+    assert abs(sum(s["detected_by_fraction"].values()) - s["detected_fraction"]) < 1e-15
+
+
+def test_sampled_stderr_is_the_string_level_standard_error():
+    from fenc.decoder_stats import _reason_codes, _strings_sampled
+    c = get_codec("spinnet", 3)
+    s = single_flip("spinnet", 3, 0, sample=400, seed=7)
+    assert s["mode"] == "sampled" and s["detected_by_weighting"].startswith("per sampled string")
+    strings = _strings_sampled(c, 0, 400, 7)
+    bits = np.int64(1) << np.arange(c.n_qubits, dtype=np.int64)
+    codes = _reason_codes(c, (strings[:, None] ^ bits[None, :]).reshape(-1), 0).reshape(400, c.n_qubits)
+    per = (codes > 0).mean(axis=1)
+    assert abs(s["detected_fraction"] - per.mean()) < 1e-15
+    assert abs(s["detected_fraction_stderr"] - per.std(ddof=1) / np.sqrt(400)) < 1e-15
+    p = s["detected_fraction"]
+    assert abs(s["detected_fraction_stderr_binomial"] - np.sqrt(p * (1 - p) / s["flips"])) < 1e-15
+    assert s["detected_fraction_stderr"] > 0 and s["detected_fraction_stderr_binomial"] > 0   # different estimators, both reported
+    for i, r in enumerate(c.reasons, start=1):
+        assert abs(s["detected_by_stderr"][r] - (codes == i).mean(axis=1).std(ddof=1) / np.sqrt(400)) < 1e-15
+        assert abs(s["detected_by_fraction"][r] - (codes == i).mean()) < 1e-15
+
+
+def test_sampled_value_is_consistent_with_the_exhaustive_one_within_five_stderr():
+    for name, Lx in (("spinnet", 3), ("spinnet", 4)):
+        ex = single_flip(name, Lx, 0)
+        sm = single_flip(name, Lx, 0, sample=2000, seed=20261116)
+        assert abs(sm["detected_fraction"] - ex["detected_fraction"]) <= 5 * sm["detected_fraction_stderr"]
+
+
+def test_complete_detection_has_zero_stderr_and_one_string_gives_none():
+    s = single_flip("twelve", 2, 0, sample=30, seed=3)
+    assert s["detected_fraction"] == 1.0 and s["detected_fraction_stderr"] == 0.0
+    assert single_flip("lsh", 2, 0, sample=1, seed=3)["detected_fraction_stderr"] is None
+
+
+@pytest.mark.parametrize("name", ("spinnet", "lsh"))
+def test_unit_codecs_are_exhaustive_at_2x4(name):
+    c = get_codec(name, 4)
+    for twoB in (0, 2):
+        s = single_flip(name, 4, twoB)
+        n = len(ks.model(4).basis.sector(twoB))
+        assert s["mode"] == "exhaustive" and s["strings_tested"] == s["n_strings"] == n and s["flips"] == n * c.n_qubits
+        assert 0.0 <= s["detected_fraction"] <= 1.0 and s["detected"] == sum(s["detected_by"].values())
+        if name == "lsh":
+            assert s["detected_fraction"] == 1.0
+
+
+def test_locked_d3_call_pattern_still_works():
+    s = single_flip("spinnet", 4, 0, sample=500, seed=20261116)
+    assert s["sample"] == 500 and s["seed"] == 20261116 and s["flips"] == 500 * 18
+
+
+def test_script_modes(tmp_path, monkeypatch):
+    import importlib.util
+    import json
+    import pathlib
+    real = pathlib.Path(__file__).resolve().parents[2] / "scripts" / "m2_decoder.py"
+    spec = importlib.util.spec_from_file_location("m2_decoder_modes", real)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    calls = []
+
+    def dummy(name, Lx, twoB, sample=None, seed=0):
+        calls.append((name, Lx, sample))
+        return {"n_qubits": 1, "strings_tested": 1, "flips": 1, "detected": 1, "detected_fraction": 1.0,
+                "random_acceptance": 0.5, "detected_by": {"x": 1}}
+
+    monkeypatch.setattr(mod, "single_flip", dummy)
+    monkeypatch.setattr(mod, "OUT", tmp_path)
+    mod.main()
+    sampled = {(n, L) for n, L, smp in calls if smp is not None}
+    assert sampled == {("twelve", 4)} and all(smp == 2000 for n, L, smp in calls if smp is not None)
+    for f in tmp_path.glob("*.json"):
+        d = json.load(open(f))
+        assert d["mode"] == ("sampled" if f.name == "twelve_2x4.json" else "exhaustive")
+        assert d["provenance"]["parameters"]["mode"] == d["mode"]
+
+
+def test_static_charge_lattices_are_rejected(monkeypatch):
+    from skqd.exact import Model
+    from fenc.codecs.twelve import TwelveCodec
+    from fenc.codecs.lsh import LshCodec
+    M = Model(2, static_sites=(0,))
+    monkeypatch.setattr(ks, "model", lambda Lx: M)
+    with pytest.raises(ValueError):
+        TwelveCodec(2)
+    with pytest.raises(ValueError):
+        LshCodec(2)
+    monkeypatch.undo()
+    assert get_codec("twelve", 2).n_qubits == 20

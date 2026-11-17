@@ -10,6 +10,16 @@ decoder rejects it (the reason is counted); a flip that decodes to any state (th
 convention of gate ENC_compare (scripts/gate_ENC_compare.py::detection).
 random_acceptance = codec.support_count(twoB) / 2^n_qubits: the exact fraction of uniform bit strings that the decoder
 accepts in the sector (not an estimate).
+
+Modes and uncertainties.  mode = "exhaustive": every accepted string once (no sampling error; stderr fields are None).
+mode = "sampled": N strings drawn with replacement; every number is then an estimate.  The flips of one string are NOT
+independent, so the standard errors are taken at the string level: with d_i the detected fraction of the n_qubits flips of
+string i, `detected_fraction` = mean(d_i) and `detected_fraction_stderr` = std(d_i, ddof=1) / sqrt(N); the same for each reason
+(`detected_by_stderr`, on the per-string fraction of flips rejected for that reason, of the total number of flips).  The naive
+binomial value sqrt(p (1 - p) / flips) treats all flips as independent and is given as `detected_fraction_stderr_binomial`
+for comparison only.  `detected_by_weighting` states what each count is weighted by: an exhaustive twelve row weights every
+support string equally, a sampled row weights by uniform state x Born probability, so the reason splits of the two modes
+(and of different lattices) are not comparable.
 """
 from __future__ import annotations
 
@@ -41,27 +51,42 @@ def _strings_sampled(c, twoB: int, sample: int, seed: int) -> np.ndarray:
     return np.array(out, dtype=np.int64)
 
 
-def _reason_counts(c, flips: np.ndarray, twoB: int) -> dict:
-    """{reason: number of flips rejected for that reason} (all reasons present, zeros included)."""
-    by = {r: 0 for r in c.reasons}
+def _reason_codes(c, flips: np.ndarray, twoB: int) -> np.ndarray:
+    """int16 array, one entry per flip: 0 = accepted (not detected), i = rejected for reason c.reasons[i - 1]."""
     if hasattr(c, "classify"):                                  # vectorised decoders (twelve, lsh)
-        codes = c.classify(flips, twoB)
-        for i, r in enumerate(c.reasons, start=1):
-            by[r] = int(np.count_nonzero(codes == i))
-        if int(np.count_nonzero(codes > len(c.reasons))):
+        codes = np.asarray(c.classify(flips, twoB), dtype=np.int16)
+        if int(codes.max(initial=0)) > len(c.reasons) or int(codes.min(initial=0)) < 0:
             raise AssertionError("classify returned a code outside codec.reasons")
-        return by
-    for key in flips.tolist():                                  # scalar decoder (spinnet)
+        return codes
+    index = {r: i for i, r in enumerate(c.reasons, start=1)}
+    codes = np.zeros(len(flips), dtype=np.int16)
+    for n, key in enumerate(flips.tolist()):                    # scalar decoder (spinnet)
         try:
             c.decode(key, twoB)
         except Reject as e:
-            by[str(e)] += 1
-    return by
+            codes[n] = index[str(e)]
+    return codes
+
+
+def _reason_counts(c, flips: np.ndarray, twoB: int) -> dict:
+    """{reason: number of flips rejected for that reason} (all reasons present, zeros included)."""
+    codes = _reason_codes(c, flips, twoB)
+    return {r: int(np.count_nonzero(codes == i)) for i, r in enumerate(c.reasons, start=1)}
+
+
+def _string_stderr(per_string: np.ndarray):
+    """Standard error of the mean of per-string values (N >= 2), else None."""
+    n = len(per_string)
+    if n < 2:
+        return None
+    return float(np.std(per_string, ddof=1) / np.sqrt(n))
 
 
 def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
-    """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
-    detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed (see the module docstring)."""
+    """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
+    n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
+    detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
+    detected_fraction_stderr_binomial, detected_by_stderr."""
     c = get_codec(name, Lx)
     n_strings = int(c.support_count(twoB))
     if sample is None:
@@ -70,16 +95,20 @@ def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) ->
             raise AssertionError(f"{name} 2x{Lx} 2B={twoB}: enumerated {len(strings)} strings but support_count = {n_strings}")
     else:
         strings = _strings_sampled(c, twoB, int(sample), int(seed))
-    bits = np.int64(1) << np.arange(c.n_qubits, dtype=np.int64)
+    nq = c.n_qubits
+    bits = np.int64(1) << np.arange(nq, dtype=np.int64)
     flips = (strings[:, None] ^ bits[None, :]).reshape(-1)
-    by = _reason_counts(c, flips, twoB)
+    codes = _reason_codes(c, flips, twoB)
+    by = {r: int(np.count_nonzero(codes == i)) for i, r in enumerate(c.reasons, start=1)}
     detected = int(sum(by.values()))
     n_flips = int(len(flips))
-    if n_flips != len(strings) * c.n_qubits:
+    if n_flips != len(strings) * nq or detected != int(np.count_nonzero(codes)):
         raise AssertionError("flip count")
-    return {
+    mode = "exhaustive" if sample is None else "sampled"
+    out = {
         "name": name, "Lx": int(Lx), "twoB": int(twoB),
-        "n_qubits": int(c.n_qubits),
+        "mode": mode,
+        "n_qubits": int(nq),
         "dim": int(len(c.basis.sector(twoB))),
         "n_strings": n_strings,
         "strings_tested": int(len(strings)),
@@ -87,8 +116,24 @@ def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) ->
         "detected": detected,
         "detected_by": by,
         "detected_fraction": detected / n_flips,
-        "random_acceptance": n_strings / 2 ** c.n_qubits,
+        "detected_by_fraction": {r: by[r] / n_flips for r in c.reasons},
+        "detected_by_weighting": ("per support string: every accepted string of the sector once" if mode == "exhaustive" else
+                                  "per sampled string: uniform state of the sector, then a string with Born probability, "
+                                  "N drawn with replacement"),
+        "random_acceptance": n_strings / 2 ** nq,
         "random_acceptance_definition": "support_count(twoB) / 2^n_qubits (exact count of accepted strings)",
         "sample": None if sample is None else int(sample),
         "seed": int(seed),
     }
+    if mode == "sampled":
+        per = (codes.reshape(len(strings), nq) > 0).mean(axis=1)
+        p = detected / n_flips
+        out["detected_fraction_stderr"] = _string_stderr(per)
+        out["detected_fraction_stderr_binomial"] = float(np.sqrt(p * (1.0 - p) / n_flips))
+        out["detected_by_stderr"] = {r: _string_stderr((codes.reshape(len(strings), nq) == i).mean(axis=1))
+                                     for i, r in enumerate(c.reasons, start=1)}
+    else:
+        out["detected_fraction_stderr"] = None
+        out["detected_fraction_stderr_binomial"] = None
+        out["detected_by_stderr"] = {r: None for r in c.reasons}
+    return out

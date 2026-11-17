@@ -40,6 +40,9 @@ class TwelveCodec(Codec):
         self.basis = M.basis
         self._builder = M.builder
         lat = M.lat
+        if any(lat.is_static(s) for s in range(lat.n_sites)):
+            raise ValueError("TwelveCodec: static-charge vertices are not supported (the vertex tensors would carry an extra "
+                             "static index that this codec would read as the Fock index)")
         self.lat = lat
         self.ends = lat.ends()
         self.n_links, self.n_sites = lat.n_links, lat.n_sites
