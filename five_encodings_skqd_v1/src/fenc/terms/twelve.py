@@ -76,6 +76,14 @@ def _plaquette(codec, index, theta, g2, m, variant):
                        meta=_meta("plaq", index, theta, g2, m, variant, "vendored-build_UB-general"))
 
 
+def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer="none"):
+    """exp(-i theta H_plaq) from the su2qc-encoding archive program `entry_id` (plan 003 section 4.1).
+    outer "none": outer wires removed (ValueError if the program has a gate on one); "zero": program unchanged, outer wires
+    kept as ancilla wires; "gauss": outer reads rewired to the Gauss-law parity (the read qubits appended to tc.qubits).
+    Step 4.0: stub."""
+    raise NotImplementedError("fenc.terms.twelve.plaquette_archive: plan 003 steps 4.1-4.2")
+
+
 # ------------------------------------------------------------------------------------------------ hopping
 @functools.lru_cache(maxsize=None)
 def _hop_local_gates(eta: complex, theta: float):

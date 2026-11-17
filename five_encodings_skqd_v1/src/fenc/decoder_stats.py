@@ -82,11 +82,14 @@ def _string_stderr(per_string: np.ndarray):
     return float(np.std(per_string, ddof=1) / np.sqrt(n))
 
 
-def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED, sector_known: bool = True) -> dict:
     """Single-bit-flip detection of the accepted strings of a sector (see the module docstring).  Keys: n_qubits, dim,
     n_strings, flips, detected, detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed; plus mode,
     detected_by_weighting, detected_by_fraction, and for mode "sampled" detected_fraction_stderr (string level),
-    detected_fraction_stderr_binomial, detected_by_stderr."""
+    detected_fraction_stderr_binomial, detected_by_stderr.  sector_known=False (plan 003 step 5.1): flips decoded with
+    target_twoB=None -- stub, raises NotImplementedError in step 4.0; the default True is the unchanged behaviour."""
+    if not sector_known:
+        raise NotImplementedError("fenc.decoder_stats.single_flip(sector_known=False): plan 003 step 5.1")
     c = get_codec(name, Lx)
     n_strings = int(c.support_count(twoB))
     if sample is None:
