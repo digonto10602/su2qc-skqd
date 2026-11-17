@@ -1,0 +1,847 @@
+{
+ "provenance": {
+  "git_commit": "2ef0b50f",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_bench003/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m3_counts.py": "db06f1b9e805d88ccf98ef2ec41c7b9cf6933ff9e7dd82ddf3dfc362d06f05f5"
+  },
+  "eigensolver": "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists",
+  "command": "python scripts/m3_counts.py --enc spinnet --lattice 3 --what both --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/bench003/out/m3_spinnet_3",
+  "parameters": {
+   "encoding": "spinnet",
+   "Lx": 3,
+   "variant": "general",
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "theta_rule": "dt of the B = 0 sector at g2 = 4 (counts do not depend on the angle; T(eps) does)",
+   "eps_T": 1e-06,
+   "cz_seeds": [
+    7,
+    8,
+    9
+   ],
+   "step_cz_timeout_s": 600.0,
+   "dry_run": false
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-17T12:19:46Z",
+  "provenance_errors": []
+ },
+ "encoding": "spinnet",
+ "Lx": 3,
+ "variant": "general",
+ "n_qubits": 13,
+ "terms": [
+  {
+   "term": "diag",
+   "kind": "diag",
+   "index": 0,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.diag_gates (dedup)",
+   "logical": {
+    "cx": 20,
+    "n_rot": 25,
+    "t_fixed": 0,
+    "depth": 24,
+    "qubits": 13
+   },
+   "data_qubits": 13,
+   "ancillas": 0,
+   "wires": 13,
+   "T_1e-6": 1600,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 20,
+      "depth": 47,
+      "depth_2q": 15,
+      "n_1q": 42,
+      "rz": 41
+     },
+     "8": {
+      "cz": 20,
+      "depth": 47,
+      "depth_2q": 15,
+      "n_1q": 42,
+      "rz": 41
+     },
+     "9": {
+      "cz": 20,
+      "depth": 47,
+      "depth_2q": 15,
+      "n_1q": 42,
+      "rz": 41
+     }
+    },
+    "min": 20,
+    "median": 20,
+    "max": 20
+   },
+   "wall_s": 0.56
+  },
+  {
+   "term": "hop0",
+   "kind": "hop",
+   "index": 0,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 268,
+    "n_rot": 144,
+    "t_fixed": 0,
+    "depth": 1573,
+    "qubits": 7
+   },
+   "data_qubits": 7,
+   "ancillas": 0,
+   "wires": 7,
+   "T_1e-6": 9232,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 188,
+      "depth": 668,
+      "depth_2q": 178,
+      "n_1q": 376,
+      "rz": 218
+     },
+     "8": {
+      "cz": 188,
+      "depth": 668,
+      "depth_2q": 178,
+      "n_1q": 376,
+      "rz": 218
+     },
+     "9": {
+      "cz": 188,
+      "depth": 668,
+      "depth_2q": 178,
+      "n_1q": 376,
+      "rz": 218
+     }
+    },
+    "min": 188,
+    "median": 188,
+    "max": 188
+   },
+   "wall_s": 0.44
+  },
+  {
+   "term": "hop1",
+   "kind": "hop",
+   "index": 1,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 48,
+    "n_rot": 24,
+    "t_fixed": 0,
+    "depth": 243,
+    "qubits": 5
+   },
+   "data_qubits": 5,
+   "ancillas": 0,
+   "wires": 5,
+   "T_1e-6": 1488,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 44,
+      "depth": 138,
+      "depth_2q": 37,
+      "n_1q": 95,
+      "rz": 63
+     },
+     "8": {
+      "cz": 44,
+      "depth": 138,
+      "depth_2q": 37,
+      "n_1q": 95,
+      "rz": 63
+     },
+     "9": {
+      "cz": 44,
+      "depth": 138,
+      "depth_2q": 37,
+      "n_1q": 95,
+      "rz": 63
+     }
+    },
+    "min": 44,
+    "median": 44,
+    "max": 44
+   },
+   "wall_s": 0.16
+  },
+  {
+   "term": "hop2",
+   "kind": "hop",
+   "index": 2,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 248,
+    "n_rot": 128,
+    "t_fixed": 0,
+    "depth": 1381,
+    "qubits": 8
+   },
+   "data_qubits": 8,
+   "ancillas": 0,
+   "wires": 8,
+   "T_1e-6": 8128,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 166,
+      "depth": 592,
+      "depth_2q": 151,
+      "n_1q": 348,
+      "rz": 215
+     },
+     "8": {
+      "cz": 166,
+      "depth": 592,
+      "depth_2q": 151,
+      "n_1q": 348,
+      "rz": 215
+     },
+     "9": {
+      "cz": 166,
+      "depth": 592,
+      "depth_2q": 151,
+      "n_1q": 348,
+      "rz": 215
+     }
+    },
+    "min": 166,
+    "median": 166,
+    "max": 166
+   },
+   "wall_s": 0.19
+  },
+  {
+   "term": "hop3",
+   "kind": "hop",
+   "index": 3,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 250,
+    "n_rot": 128,
+    "t_fixed": 0,
+    "depth": 1380,
+    "qubits": 8
+   },
+   "data_qubits": 8,
+   "ancillas": 0,
+   "wires": 8,
+   "T_1e-6": 8128,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 178,
+      "depth": 608,
+      "depth_2q": 162,
+      "n_1q": 353,
+      "rz": 207
+     },
+     "8": {
+      "cz": 178,
+      "depth": 608,
+      "depth_2q": 162,
+      "n_1q": 353,
+      "rz": 207
+     },
+     "9": {
+      "cz": 178,
+      "depth": 608,
+      "depth_2q": 162,
+      "n_1q": 353,
+      "rz": 207
+     }
+    },
+    "min": 178,
+    "median": 178,
+    "max": 178
+   },
+   "wall_s": 0.18
+  },
+  {
+   "term": "hop4",
+   "kind": "hop",
+   "index": 4,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 380,
+    "n_rot": 240,
+    "t_fixed": 0,
+    "depth": 2150,
+    "qubits": 7
+   },
+   "data_qubits": 7,
+   "ancillas": 0,
+   "wires": 7,
+   "T_1e-6": 15552,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 342,
+      "depth": 1199,
+      "depth_2q": 319,
+      "n_1q": 642,
+      "rz": 380
+     },
+     "8": {
+      "cz": 342,
+      "depth": 1199,
+      "depth_2q": 319,
+      "n_1q": 642,
+      "rz": 380
+     },
+     "9": {
+      "cz": 342,
+      "depth": 1199,
+      "depth_2q": 319,
+      "n_1q": 642,
+      "rz": 380
+     }
+    },
+    "min": 342,
+    "median": 342,
+    "max": 342
+   },
+   "wall_s": 0.28
+  },
+  {
+   "term": "hop5",
+   "kind": "hop",
+   "index": 5,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 238,
+    "n_rot": 128,
+    "t_fixed": 0,
+    "depth": 1417,
+    "qubits": 7
+   },
+   "data_qubits": 7,
+   "ancillas": 0,
+   "wires": 7,
+   "T_1e-6": 8288,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 152,
+      "depth": 568,
+      "depth_2q": 148,
+      "n_1q": 309,
+      "rz": 173
+     },
+     "8": {
+      "cz": 152,
+      "depth": 568,
+      "depth_2q": 148,
+      "n_1q": 309,
+      "rz": 173
+     },
+     "9": {
+      "cz": 152,
+      "depth": 568,
+      "depth_2q": 148,
+      "n_1q": 309,
+      "rz": 173
+     }
+    },
+    "min": 152,
+    "median": 152,
+    "max": 152
+   },
+   "wall_s": 0.11
+  },
+  {
+   "term": "hop6",
+   "kind": "hop",
+   "index": 6,
+   "hop_construction": null,
+   "default": true,
+   "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+   "logical": {
+    "cx": 48,
+    "n_rot": 24,
+    "t_fixed": 0,
+    "depth": 219,
+    "qubits": 5
+   },
+   "data_qubits": 5,
+   "ancillas": 0,
+   "wires": 5,
+   "T_1e-6": 1488,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 42,
+      "depth": 132,
+      "depth_2q": 36,
+      "n_1q": 93,
+      "rz": 66
+     },
+     "8": {
+      "cz": 42,
+      "depth": 132,
+      "depth_2q": 36,
+      "n_1q": 93,
+      "rz": 66
+     },
+     "9": {
+      "cz": 42,
+      "depth": 132,
+      "depth_2q": 36,
+      "n_1q": 93,
+      "rz": 66
+     }
+    },
+    "min": 42,
+    "median": 42,
+    "max": 42
+   },
+   "wall_s": 0.04
+  },
+  {
+   "term": "plaq0",
+   "kind": "plaq",
+   "index": 0,
+   "hop_construction": null,
+   "default": true,
+   "construction": "wrapped vendored spinnet build_UB (general)",
+   "logical": {
+    "cx": 128,
+    "n_rot": 8,
+    "t_fixed": 136,
+    "depth": 214,
+    "qubits": 21
+   },
+   "data_qubits": 8,
+   "ancillas": 13,
+   "wires": 21,
+   "T_1e-6": 628,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 118,
+      "depth": 340,
+      "depth_2q": 78,
+      "n_1q": 289,
+      "rz": 251
+     },
+     "8": {
+      "cz": 118,
+      "depth": 340,
+      "depth_2q": 78,
+      "n_1q": 289,
+      "rz": 251
+     },
+     "9": {
+      "cz": 118,
+      "depth": 340,
+      "depth_2q": 78,
+      "n_1q": 289,
+      "rz": 251
+     }
+    },
+    "min": 118,
+    "median": 118,
+    "max": 118
+   },
+   "wall_s": 0.35
+  },
+  {
+   "term": "plaq1",
+   "kind": "plaq",
+   "index": 1,
+   "hop_construction": null,
+   "default": true,
+   "construction": "wrapped vendored spinnet build_UB (general)",
+   "logical": {
+    "cx": 128,
+    "n_rot": 12,
+    "t_fixed": 136,
+    "depth": 205,
+    "qubits": 21
+   },
+   "data_qubits": 8,
+   "ancillas": 13,
+   "wires": 21,
+   "T_1e-6": 876,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 128,
+      "depth": 371,
+      "depth_2q": 84,
+      "n_1q": 320,
+      "rz": 273
+     },
+     "8": {
+      "cz": 128,
+      "depth": 371,
+      "depth_2q": 84,
+      "n_1q": 320,
+      "rz": 273
+     },
+     "9": {
+      "cz": 128,
+      "depth": 371,
+      "depth_2q": 84,
+      "n_1q": 320,
+      "rz": 273
+     }
+    },
+    "min": 128,
+    "median": 128,
+    "max": 128
+   },
+   "wall_s": 0.13
+  }
+ ],
+ "steps": [
+  {
+   "label": "step",
+   "hop_construction": null,
+   "n_circuits": 10,
+   "circuits": [
+    {
+     "kind": "diag",
+     "index": 0,
+     "construction": "package CircuitFactory.diag_gates (dedup)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 20,
+      "n_rot": 25,
+      "t_fixed": 0,
+      "depth": 24,
+      "qubits": 13
+     },
+     "T_1e-6": 1600,
+     "ancillas": 0,
+     "wires": 13,
+     "data_qubits": 13
+    },
+    {
+     "kind": "hop",
+     "index": 0,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 268,
+      "n_rot": 144,
+      "t_fixed": 0,
+      "depth": 1573,
+      "qubits": 7
+     },
+     "T_1e-6": 9232,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 1,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 48,
+      "n_rot": 24,
+      "t_fixed": 0,
+      "depth": 243,
+      "qubits": 5
+     },
+     "T_1e-6": 1488,
+     "ancillas": 0,
+     "wires": 5,
+     "data_qubits": 5
+    },
+    {
+     "kind": "hop",
+     "index": 2,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 248,
+      "n_rot": 128,
+      "t_fixed": 0,
+      "depth": 1381,
+      "qubits": 8
+     },
+     "T_1e-6": 8128,
+     "ancillas": 0,
+     "wires": 8,
+     "data_qubits": 8
+    },
+    {
+     "kind": "hop",
+     "index": 3,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 250,
+      "n_rot": 128,
+      "t_fixed": 0,
+      "depth": 1380,
+      "qubits": 8
+     },
+     "T_1e-6": 8128,
+     "ancillas": 0,
+     "wires": 8,
+     "data_qubits": 8
+    },
+    {
+     "kind": "hop",
+     "index": 4,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 380,
+      "n_rot": 240,
+      "t_fixed": 0,
+      "depth": 2150,
+      "qubits": 7
+     },
+     "T_1e-6": 15552,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 5,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 238,
+      "n_rot": 128,
+      "t_fixed": 0,
+      "depth": 1417,
+      "qubits": 7
+     },
+     "T_1e-6": 8288,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 6,
+     "construction": "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 48,
+      "n_rot": 24,
+      "t_fixed": 0,
+      "depth": 219,
+      "qubits": 5
+     },
+     "T_1e-6": 1488,
+     "ancillas": 0,
+     "wires": 5,
+     "data_qubits": 5
+    },
+    {
+     "kind": "plaq",
+     "index": 0,
+     "construction": "wrapped vendored spinnet build_UB (general)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 128,
+      "n_rot": 8,
+      "t_fixed": 136,
+      "depth": 214,
+      "qubits": 21
+     },
+     "T_1e-6": 628,
+     "ancillas": 13,
+     "wires": 21,
+     "data_qubits": 8
+    },
+    {
+     "kind": "plaq",
+     "index": 1,
+     "construction": "wrapped vendored spinnet build_UB (general)",
+     "step_construction": "terms in group order, no frame change",
+     "logical": {
+      "cx": 128,
+      "n_rot": 12,
+      "t_fixed": 136,
+      "depth": 205,
+      "qubits": 21
+     },
+     "T_1e-6": 876,
+     "ancillas": 13,
+     "wires": 21,
+     "data_qubits": 8
+    }
+   ],
+   "logical_whole_step": {
+    "cx": 1756,
+    "n_rot": 861,
+    "t_fixed": 272,
+    "depth": 8656,
+    "qubits": 26
+   },
+   "logical_sum_of_circuits": {
+    "cx": 1756,
+    "n_rot": 861,
+    "t_fixed": 272
+   },
+   "logical_additive": true,
+   "T_1e-6": 55408,
+   "T_mode": "sum_of_circuits (T_fixed + sum of pygridsynth T per rotation, exact additivity)",
+   "ancillas": 13,
+   "wires": 26,
+   "cz_sum_of_terms": {
+    "per_seed": {
+     "7": 1378,
+     "8": 1378,
+     "9": 1378
+    },
+    "min": 1378,
+    "median": 1378,
+    "max": 1378
+   },
+   "cz_mode": "whole_step",
+   "cz_whole_step": {
+    "per_seed": {
+     "7": {
+      "cz": 1376,
+      "depth": 4564,
+      "depth_2q": 1191,
+      "n_1q": 2810,
+      "rz": 1825
+     },
+     "8": {
+      "cz": 1376,
+      "depth": 4564,
+      "depth_2q": 1191,
+      "n_1q": 2810,
+      "rz": 1825
+     },
+     "9": {
+      "cz": 1376,
+      "depth": 4564,
+      "depth_2q": 1191,
+      "n_1q": 2810,
+      "rz": 1825
+     }
+    },
+    "min": 1376,
+    "median": 1376,
+    "max": 1376
+   },
+   "cz_attempt": {
+    "timeout_s": 600.0,
+    "seeds": {
+     "7": {
+      "status": "ok",
+      "seconds": 0.8
+     },
+     "8": {
+      "status": "ok",
+      "seconds": 0.8
+     },
+     "9": {
+      "status": "ok",
+      "seconds": 0.8
+     }
+    }
+   },
+   "cz": {
+    "per_seed": {
+     "7": {
+      "cz": 1376,
+      "depth": 4564,
+      "depth_2q": 1191,
+      "n_1q": 2810,
+      "rz": 1825
+     },
+     "8": {
+      "cz": 1376,
+      "depth": 4564,
+      "depth_2q": 1191,
+      "n_1q": 2810,
+      "rz": 1825
+     },
+     "9": {
+      "cz": 1376,
+      "depth": 4564,
+      "depth_2q": 1191,
+      "n_1q": 2810,
+      "rz": 1825
+     }
+    },
+    "min": 1376,
+    "median": 1376,
+    "max": 1376
+   },
+   "wall_s": 2.8
+  }
+ ],
+ "baseline_package_synthesis": {
+  "construction": "package CircuitFactory.coarse_step (diag_gates, hop_gates, plaq_gates structured=True) on DedupCodec; IR gate names",
+  "cx": 2382,
+  "ir_gates": {
+   "x": 3,
+   "cx": 2382,
+   "p": 29,
+   "cp": 2,
+   "unitary1q": 144,
+   "ry": 2036
+  },
+  "g2": 4.0,
+  "k": 1,
+  "reference_index": 25,
+  "enc_compare_file": "data/enc_compare/dedup_ir_counts.json",
+  "enc_compare_key_prefix": "2x3|dedup|circuit|",
+  "enc_compare_cx_values": [
+   2382
+  ],
+  "has_reference": true,
+  "match": true
+ },
+ "summary": {
+  "checks": {
+   "provenance": true,
+   "step_logical_additive": true,
+   "n_rows": true,
+   "baseline_matches_enc_compare": true
+  },
+  "status": "PASS",
+  "wall_s": 6.4
+ }
+}
