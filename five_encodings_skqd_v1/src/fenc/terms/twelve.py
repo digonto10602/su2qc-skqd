@@ -32,8 +32,12 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_constr
     """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
     core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
     synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+    if variant == "compressed" and kind == "plaq":
+        from ..params import ARCHIVE
+
+        return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
     if variant != "general":
-        raise NotImplementedError("twelve compressed variant: plan 002 step 4.1")
+        raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
     m = ks._mass(g2, m)
     codec = get_codec("twelve", Lx)
     if kind == "diag":
@@ -77,11 +81,38 @@ def _plaquette(codec, index, theta, g2, m, variant):
 
 
 def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer="none"):
-    """exp(-i theta H_plaq) from the su2qc-encoding archive program `entry_id` (plan 003 section 4.1).
-    outer "none": outer wires removed (ValueError if the program has a gate on one); "zero": program unchanged, outer wires
-    kept as ancilla wires; "gauss": outer reads rewired to the Gauss-law parity (the read qubits appended to tc.qubits).
-    Step 4.0: stub."""
-    raise NotImplementedError("fenc.terms.twelve.plaquette_archive: plan 003 steps 4.1-4.2")
+    """exp(-i theta H_plaq_P) from the su2qc-encoding archive program `entry_id`, built at (alpha, beta) = (0, theta / 2 g^2)
+    (plan 003 section 3.1, METHODS section 4).  Wires: the 12 link qubits 3 l + i of the links (b, r, t, l) of plaquette P (the
+    program's data wires 0-11), then the program's ancillas in order.
+    outer "none": the 16 outer wires are removed; ValueError if the program has any instruction on one;
+    outer "zero": program unchanged, outer wires kept as ancilla wires; outer "gauss": outer reads rewired to the Gauss-law
+    parity (read qubits appended to tc.qubits) -- both plan 003 step 4.2, NotImplementedError until then."""
+    from qiskit import QuantumCircuit
+
+    from . import archive
+
+    if outer not in ("none", "zero", "gauss"):
+        raise ValueError(f"unknown outer mode {outer!r}; use 'none', 'zero' or 'gauss'")
+    if outer != "none":
+        raise NotImplementedError(f"fenc.terms.twelve.plaquette_archive(outer={outer!r}): plan 003 step 4.2")
+    m = ks._mass(g2, m)
+    codec = get_codec("twelve", Lx)
+    pl = codec.lat.plaquettes[int(index)]
+    qubits = [3 * pl[k] + i for k in "brtl" for i in range(3)]
+    e = archive.entry("twelve", entry_id)
+    qc, nd, no = archive.program_circuit("twelve", entry_id, 0.0, float(theta) / (2.0 * float(g2)))
+    if nd != len(qubits):
+        raise AssertionError(f"archive program {entry_id} has {nd} data wires, the plaquette has {len(qubits)} link qubits")
+    out = QuantumCircuit(qc.num_qubits - no)
+    for inst in qc.data:
+        idx = [qc.find_bit(q).index for q in inst.qubits]
+        if any(nd <= i < nd + no for i in idx):
+            raise ValueError(f"archive program {entry_id} has a {inst.operation.name!r} instruction on an outer wire; "
+                             "use outer='zero' or 'gauss'")
+        out.append(inst.operation, [i if i < nd else i - no for i in idx], [])
+    meta = _meta("plaq", index, theta, g2, m, "compressed", "archive-" + entry_id)
+    meta.update({"archive_id": entry_id, "program_sha256": e["program_sha256"], "outer": outer})
+    return TermCircuit(circuit=out, qubits=qubits, n_anc=out.num_qubits - nd, meta=meta)
 
 
 # ------------------------------------------------------------------------------------------------ hopping
