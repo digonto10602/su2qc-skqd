@@ -1,8 +1,12 @@
-"""Term circuits of the spin-network encoding (plan 002 section 4.3) -- step 3.2: diagonal term and preparation.
+"""Term circuits of the spin-network encoding (plan 002 section 4.3) -- steps 3.2 (diagonal, preparation), 3.4 (hopping), 3.5
+(plaquette).
 
-The register is skqd.codec_dedup.DedupCodec.  Diagonal term and preparation are the package's circuits
-(`skqd.circuits_ir.CircuitFactory(model, g2, m, codec=DedupCodec(basis))`: `diag_gates`, `prepare`) translated by
-`fenc.terms.ir_qiskit.to_qiskit`; the codec is unit, so the circuits are unsigned.  Hopping and plaquette: steps 3.4, 3.5.
+The register is skqd.codec_dedup.DedupCodec.  Diagonal, preparation and hopping are the package's circuits
+(`skqd.circuits_ir.CircuitFactory(model, g2, m, codec=DedupCodec(basis))`: `diag_gates`, `prepare`, `hop_gates` = the exact block
+synthesis `structured_term_gates`, gates cx / ry / rz / one-qubit unitary / gphase) translated by `fenc.terms.ir_qiskit.to_qiskit`
+(one-qubit unitaries become Rz Ry Rz; no `unitary` instruction is emitted); the codec is unit, so the circuits are unsigned.
+Hopping circuits act on the term's support only (the data wires are `DedupCodec.support("hop", l)`).  The plaquette is the
+vendored general circuit inside the wrapper of `fenc.terms.spinnet_wrap` (V_P^dag U_B(-beta) V_P).
 """
 from __future__ import annotations
 
@@ -22,24 +26,42 @@ def _factory(Lx: int, g2: float, m: float):
     return CircuitFactory(ks.model(Lx), g2, m, codec=codec.dedup)
 
 
+def _local(gates, support):
+    """Remap the global qubits of IR gates to wires 0..len(support)-1 (support sorted); every gate qubit must be in it."""
+    wire = {int(q): i for i, q in enumerate(support)}
+    out = []
+    for name, qs, par in gates:
+        try:
+            out.append((name, [wire[int(q)] for q in qs], par))
+        except KeyError as e:
+            raise AssertionError(f"IR gate {name} acts on qubit {e.args[0]} outside the term support {list(support)}") from None
+    return out
+
+
 def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
     if variant != "general":
         raise NotImplementedError("spinnet compressed variant: plan 002 step 4.3")
     m = ks._mass(g2, m)
-    n = get_codec("spinnet", Lx).n_qubits
+    codec = get_codec("spinnet", Lx)
+    n = codec.n_qubits
+    meta = {"encoding": "spinnet", "kind": kind, "index": int(index), "theta": float(theta), "g2": float(g2),
+            "m": float(m), "variant": variant}
     if kind == "diag":
         gates = _factory(int(Lx), float(g2), float(m)).diag_gates(float(theta))
-        construction = "package CircuitFactory.diag_gates (dedup)"
-    elif kind == "hop":
-        raise NotImplementedError("spinnet hopping: plan 002 step 3.4")
-    elif kind == "plaq":
-        raise NotImplementedError("spinnet plaquette: plan 002 step 3.5")
-    else:
-        raise ValueError(kind)
-    qc = to_qiskit(gates, n)
-    return TermCircuit(circuit=qc, qubits=list(range(n)), n_anc=0,
-                       meta={"encoding": "spinnet", "kind": kind, "index": int(index), "theta": float(theta), "g2": float(g2),
-                             "m": float(m), "variant": variant, "construction": construction})
+        meta["construction"] = "package CircuitFactory.diag_gates (dedup)"
+        return TermCircuit(circuit=to_qiskit(gates, n), qubits=list(range(n)), n_anc=0, meta=meta)
+    if kind == "hop":
+        sup = sorted(int(q) for q in codec.dedup.support("hop", int(index)))
+        gates = _factory(int(Lx), float(g2), float(m)).hop_gates(int(index), float(theta))
+        meta["construction"] = "package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)"
+        return TermCircuit(circuit=to_qiskit(_local(gates, sup), len(sup)), qubits=sup, n_anc=0, meta=meta)
+    if kind == "plaq":
+        from .spinnet_wrap import build_wrapped
+
+        tc = build_wrapped(int(Lx), int(index), float(theta), float(g2))
+        tc.meta["m"] = float(m)
+        return tc
+    raise ValueError(kind)
 
 
 def build_prepare(Lx, basis_index):

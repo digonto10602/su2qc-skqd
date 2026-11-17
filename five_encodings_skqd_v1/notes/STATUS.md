@@ -87,3 +87,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-17: results/decoder + ks_references.json regenerated on clean a1bd38a4 (all git_dirty_study false). Step 3.2 diag + prepare: tester PASS, diag exact to 1.8e-15, prep overlap +1 to 3.3e-16, twelve prep ≤8 CX (reports/tests/011).
 - 2026-11-17: M2 audit PASS WITH NOTES: twelve conventions verified, locked T1 pins per-vertex signs (controls 2.0-3.46), overlap rule = gauge projection, LSH per RS20 (reports/audits/002).
 - 2026-11-17: step 2.7 (audit 002 N2, N4): 2x4 spinnet/LSH detection exhaustive (spinnet 0.804096/0.861752, LSH 1), twelve 2x4 sampled with string-level stderr, static-charge guard; tester PASS (reports/tests/014).
+- 2026-11-17: steps 3.4-3.5 spinnet hop (package block synthesis) + wrapped plaquette; tester PASS: full 2x4 (37165 labels) max error 1.8e-14, inner circuit gate-for-gate vendored build_UB(-β), CX plaq 58/128/198, hop sums 232/1480/3884 (reports/tests/013).
