@@ -2,7 +2,8 @@
 
   python -m fenc.compress.run_candidate <program.py> --task <id> [--trial | --full] [--json out.json]
 
-Evaluates the program with `fenc.compress.evaluate.evaluate_program` (default mode: trial) and prints the verdict, the cost key and one line per
+Evaluates the program with `fenc.compress.evaluate.evaluate_program` (default mode: trial; the program is built in a worker subprocess with
+a wall limit `evaluate.BUILD_TIMEOUT_S`, verdict `timeout` beyond it; a SystemExit / exception of the program is a `build_error`) and prints the verdict, the cost key and one line per
 case.  Exit code 0 iff the program is valid; 1 if it is not; 2 (message on stderr) for an unknown task id, a missing program file or conflicting
 options.  Run it from the study folder with PYTHONPATH=src, one BLAS thread."""
 from __future__ import annotations
@@ -44,7 +45,8 @@ def main(argv=None) -> int:
     if r["key"] is not None:
         print("key (cx, t_eps, depth, qubits) = " + str(tuple(r["key"])))
     for c in r["cases"]:
-        print(f"  {c['key']:14s} error {c['error']:.2e}  cx {c['cx']:5d}  t_eps {c['t_eps']:7d}  depth {c['depth']:5d}  qubits {c['qubits']}")
+        f = lambda k, w: f"{'-' if c[k] is None else c[k]:>{w}}"          # the cost fields are None for a case with a non-finite circuit
+        print(f"  {c['key']:14s} error {c['error']:.2e}  cx {f('cx', 5)}  t_eps {f('t_eps', 7)}  depth {f('depth', 5)}  qubits {c['qubits']}")
     for row in r["lattice"]:
         print(f"  lattice {row['case']:12s} {row['encoding']} 2x{row['Lx']} {row['term']:5s} cols {row['n_columns']:5d} "
               f"(label {row['n_label_cover']:5d}) error {row['error']:.2e}")

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/src/fenc/compress/run_candidate.py", line 58, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/src/fenc/compress/run_candidate.py", line 39, in main
+    r = evaluate.evaluate_program(args.program, args.task, mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/src/fenc/compress/evaluate.py", line 353, in evaluate_program
+    err, _slack = local_error(qc, case.n_data, states, h, theta)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/src/fenc/compress/evaluate.py", line 82, in local_error
+    K, C, A, slack = sim.apply(tc, states, np.arange(n, dtype=np.int64), np.ones(n, dtype=complex), n)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/src/fenc/sim.py", line 68, in apply
+    batch = run_batch(qc, uniq)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/vendor/su2qc-encoding-0eb4b72/src/su2plaq/evaluate/sparse_sim.py", line 301, in run_batch
+    ops, gphase = _translate(qc)
+                  ^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/vendor/su2qc-encoding-0eb4b72/src/su2plaq/evaluate/sparse_sim.py", line 252, in _translate
+    else tuple(float(x) for x in op.params))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/vendor/su2qc-encoding-0eb4b72/src/su2plaq/evaluate/sparse_sim.py", line 252, in <genexpr>
+    else tuple(float(x) for x in op.params))
+               ^^^^^^^^
+TypeError: Parameter expression with unbound parameters {Standalone { name: "t", uuid: 7386dbbb-2579-4800-a9c5-59803713acd9 }} is not numeric.
