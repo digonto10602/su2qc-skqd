@@ -1,18 +1,30 @@
 {
  "provenance": {
-  "git_commit": "519ba460",
+  "git_commit": "5eadada3",
   "git_dirty_study": false,
   "git_dirty_package_src": false,
   "git_dirty_data": false,
   "package_commit": "1c95aafe",
-  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_m3/src",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_70c/src",
   "vendor": "su2qc-encoding-0eb4b72",
   "sha256": {
    "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
-   "five_encodings_skqd_v1/scripts/m3_counts.py": "db06f1b9e805d88ccf98ef2ec41c7b9cf6933ff9e7dd82ddf3dfc362d06f05f5"
+   "five_encodings_skqd_v1/scripts/m3_counts.py": "48bf81fcb47b5baef063cd43593ed9f4ac00fedfc423f68b1ec0b231b8080fc7"
   },
-  "eigensolver": "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists",
-  "command": "python scripts/m3_counts.py --lattice 2 3",
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m3_counts.py --enc spinnet --lattice 3 --what verify --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out_70c",
   "parameters": {
    "encoding": "spinnet",
    "Lx": 3,
@@ -21,7 +33,7 @@
     "4.0": 0.75,
     "2.0": 0.375
    },
-   "cover": "FULL local cover, sectors 2B = 0 and 2",
+   "cover": "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2",
    "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..4",
    "tol": 1e-10,
    "dry_run": false
@@ -38,7 +50,7 @@
   "python": "3.12.16",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "timestamp_utc": "2026-11-17T07:36:44Z",
+  "timestamp_utc": "2026-11-17T18:16:25Z",
   "provenance_errors": []
  },
  "encoding": "spinnet",
@@ -52,8 +64,9 @@
    "term": "diag",
    "hop_construction": null,
    "n_columns": 1103,
-   "error": 7.327682229021408e-16,
-   "wall_s": 0.01
+   "n_label_cover": 1103,
+   "error": 5.978733960281817e-16,
+   "wall_s": 0.35
   },
   {
    "g2": 4.0,
@@ -62,8 +75,9 @@
    "term": "hop0",
    "hop_construction": null,
    "n_columns": 152,
+   "n_label_cover": 152,
    "error": 5.462782085207568e-15,
-   "wall_s": 0.13
+   "wall_s": 1.06
   },
   {
    "g2": 4.0,
@@ -72,8 +86,9 @@
    "term": "hop1",
    "hop_construction": null,
    "n_columns": 36,
+   "n_label_cover": 36,
    "error": 1.5519237151114376e-15,
-   "wall_s": 0.03
+   "wall_s": 0.08
   },
   {
    "g2": 4.0,
@@ -81,9 +96,10 @@
    "theta": 0.15644331744992485,
    "term": "hop2",
    "hop_construction": null,
-   "n_columns": 152,
-   "error": 5.135893722410642e-15,
-   "wall_s": 0.11
+   "n_columns": 223,
+   "n_label_cover": 152,
+   "error": 5.135891836977855e-15,
+   "wall_s": 0.32
   },
   {
    "g2": 4.0,
@@ -91,9 +107,10 @@
    "theta": 0.15644331744992485,
    "term": "hop3",
    "hop_construction": null,
-   "n_columns": 152,
-   "error": 4.8746528774144775e-15,
-   "wall_s": 0.1
+   "n_columns": 223,
+   "n_label_cover": 152,
+   "error": 4.8746397106146346e-15,
+   "wall_s": 0.31
   },
   {
    "g2": 4.0,
@@ -102,8 +119,9 @@
    "term": "hop4",
    "hop_construction": null,
    "n_columns": 166,
+   "n_label_cover": 166,
    "error": 7.939290448415649e-15,
-   "wall_s": 0.11
+   "wall_s": 0.26
   },
   {
    "g2": 4.0,
@@ -112,8 +130,9 @@
    "term": "hop5",
    "hop_construction": null,
    "n_columns": 152,
+   "n_label_cover": 152,
    "error": 5.0363631970901216e-15,
-   "wall_s": 0.1
+   "wall_s": 0.19
   },
   {
    "g2": 4.0,
@@ -122,8 +141,9 @@
    "term": "hop6",
    "hop_construction": null,
    "n_columns": 36,
+   "n_label_cover": 36,
    "error": 1.3054591471870584e-15,
-   "wall_s": 0.01
+   "wall_s": 0.08
   },
   {
    "g2": 4.0,
@@ -132,8 +152,9 @@
    "term": "plaq0",
    "hop_construction": null,
    "n_columns": 577,
+   "n_label_cover": 577,
    "error": 1.0938530036688133e-14,
-   "wall_s": 0.29
+   "wall_s": 0.96
   },
   {
    "g2": 4.0,
@@ -142,8 +163,9 @@
    "term": "plaq1",
    "hop_construction": null,
    "n_columns": 577,
+   "n_label_cover": 577,
    "error": 1.1295195343311493e-14,
-   "wall_s": 0.29
+   "wall_s": 0.51
   },
   {
    "g2": 2.0,
@@ -152,8 +174,9 @@
    "term": "diag",
    "hop_construction": null,
    "n_columns": 1103,
-   "error": 9.586729210015212e-16,
-   "wall_s": 0.01
+   "n_label_cover": 1103,
+   "error": 9.694605782913356e-16,
+   "wall_s": 0.02
   },
   {
    "g2": 2.0,
@@ -162,8 +185,9 @@
    "term": "hop0",
    "hop_construction": null,
    "n_columns": 152,
+   "n_label_cover": 152,
    "error": 3.250319578295245e-15,
-   "wall_s": 0.16
+   "wall_s": 0.28
   },
   {
    "g2": 2.0,
@@ -172,8 +196,9 @@
    "term": "hop1",
    "hop_construction": null,
    "n_columns": 36,
+   "n_label_cover": 36,
    "error": 7.574766773005335e-16,
-   "wall_s": 0.05
+   "wall_s": 0.1
   },
   {
    "g2": 2.0,
@@ -181,9 +206,10 @@
    "theta": 0.25679933973334196,
    "term": "hop2",
    "hop_construction": null,
-   "n_columns": 152,
-   "error": 4.502586358872751e-15,
-   "wall_s": 0.13
+   "n_columns": 223,
+   "n_label_cover": 152,
+   "error": 4.502448798320183e-15,
+   "wall_s": 0.28
   },
   {
    "g2": 2.0,
@@ -191,9 +217,10 @@
    "theta": 0.25679933973334196,
    "term": "hop3",
    "hop_construction": null,
-   "n_columns": 152,
-   "error": 4.2944673100657455e-15,
-   "wall_s": 0.14
+   "n_columns": 223,
+   "n_label_cover": 152,
+   "error": 4.2944683781132514e-15,
+   "wall_s": 0.27
   },
   {
    "g2": 2.0,
@@ -202,8 +229,9 @@
    "term": "hop4",
    "hop_construction": null,
    "n_columns": 166,
+   "n_label_cover": 166,
    "error": 9.66561692767379e-15,
-   "wall_s": 0.15
+   "wall_s": 0.26
   },
   {
    "g2": 2.0,
@@ -212,8 +240,9 @@
    "term": "hop5",
    "hop_construction": null,
    "n_columns": 152,
+   "n_label_cover": 152,
    "error": 3.662936596585629e-15,
-   "wall_s": 0.11
+   "wall_s": 0.2
   },
   {
    "g2": 2.0,
@@ -222,8 +251,9 @@
    "term": "hop6",
    "hop_construction": null,
    "n_columns": 36,
+   "n_label_cover": 36,
    "error": 8.459582956240793e-16,
-   "wall_s": 0.05
+   "wall_s": 0.09
   },
   {
    "g2": 2.0,
@@ -232,8 +262,9 @@
    "term": "plaq0",
    "hop_construction": null,
    "n_columns": 577,
+   "n_label_cover": 577,
    "error": 1.1139204745843378e-14,
-   "wall_s": 0.3
+   "wall_s": 0.49
   },
   {
    "g2": 2.0,
@@ -242,8 +273,9 @@
    "term": "plaq1",
    "hop_construction": null,
    "n_columns": 577,
+   "n_label_cover": 577,
    "error": 1.1792677806969126e-14,
-   "wall_s": 0.33
+   "wall_s": 0.36
   }
  ],
  "steps": [
@@ -274,7 +306,7 @@
     1.5634603370801677e-14,
     2.0072695711001022e-14
    ],
-   "wall_s": 0.4
+   "wall_s": 0.9
   },
   {
    "g2": 4.0,
@@ -303,7 +335,7 @@
     4.145328790657609e-14,
     4.2827424243749136e-14
    ],
-   "wall_s": 0.7
+   "wall_s": 1.5
   },
   {
    "g2": 4.0,
@@ -332,7 +364,7 @@
     4.207753095167075e-14,
     4.3665937320814254e-14
    ],
-   "wall_s": 0.8
+   "wall_s": 1.5
   },
   {
    "g2": 4.0,
@@ -361,7 +393,7 @@
     7.072423616712807e-14,
     6.856447323040858e-14
    ],
-   "wall_s": 0.7
+   "wall_s": 1.4
   },
   {
    "g2": 4.0,
@@ -380,7 +412,7 @@
     1.7137288051925746e-14,
     1.5948287629575266e-14
    ],
-   "wall_s": 0.5
+   "wall_s": 0.9
   },
   {
    "g2": 4.0,
@@ -399,7 +431,7 @@
     3.281113845563975e-14,
     3.8743152063919564e-14
    ],
-   "wall_s": 0.6
+   "wall_s": 1.0
   },
   {
    "g2": 4.0,
@@ -418,7 +450,7 @@
     3.760958852357885e-14,
     4.257590018813932e-14
    ],
-   "wall_s": 0.5
+   "wall_s": 1.0
   },
   {
    "g2": 4.0,
@@ -437,7 +469,7 @@
     4.513693937151412e-14,
     5.4154323912147135e-14
    ],
-   "wall_s": 0.5
+   "wall_s": 1.0
   },
   {
    "g2": 2.0,
@@ -466,7 +498,7 @@
     4.6754367264444684e-14,
     4.7225406930959706e-14
    ],
-   "wall_s": 0.4
+   "wall_s": 0.8
   },
   {
    "g2": 2.0,
@@ -495,7 +527,7 @@
     4.3040060286884674e-14,
     4.152132028273886e-14
    ],
-   "wall_s": 0.8
+   "wall_s": 1.4
   },
   {
    "g2": 2.0,
@@ -524,7 +556,7 @@
     8.029093777847276e-14,
     8.299492621167386e-14
    ],
-   "wall_s": 0.7
+   "wall_s": 2.0
   },
   {
    "g2": 2.0,
@@ -553,7 +585,7 @@
     9.220107432166406e-14,
     9.1005981104914e-14
    ],
-   "wall_s": 0.7
+   "wall_s": 1.6
   },
   {
    "g2": 2.0,
@@ -572,7 +604,7 @@
     2.5004540777230168e-14,
     2.5316939126764708e-14
    ],
-   "wall_s": 0.6
+   "wall_s": 1.0
   },
   {
    "g2": 2.0,
@@ -591,7 +623,7 @@
     3.863665610686234e-14,
     4.223684088694592e-14
    ],
-   "wall_s": 0.5
+   "wall_s": 0.8
   },
   {
    "g2": 2.0,
@@ -610,7 +642,7 @@
     6.84967673758296e-14,
     7.295310406691121e-14
    ],
-   "wall_s": 0.5
+   "wall_s": 0.9
   },
   {
    "g2": 2.0,
@@ -629,7 +661,7 @@
     9.661520104632934e-14,
     1.0143370269092504e-13
    ],
-   "wall_s": 0.5
+   "wall_s": 0.9
   }
  ],
  "summary": {
@@ -640,6 +672,6 @@
    "provenance": true
   },
   "status": "PASS",
-  "wall_s": 12.0
+  "wall_s": 27.1
  }
 }

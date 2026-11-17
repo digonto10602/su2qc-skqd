@@ -1,18 +1,30 @@
 {
  "provenance": {
-  "git_commit": "84e1850d",
+  "git_commit": "5eadada3",
   "git_dirty_study": false,
   "git_dirty_package_src": false,
   "git_dirty_data": false,
   "package_commit": "1c95aafe",
-  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_m4fix/src",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_70c/src",
   "vendor": "su2qc-encoding-0eb4b72",
   "sha256": {
    "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
-   "five_encodings_skqd_v1/scripts/m4_counts.py": "1703bd97c0cbe947a976053aa446a436a3acd3b9861e1dd5aa2dfc1380216ad2"
+   "five_encodings_skqd_v1/scripts/m4_counts.py": "0a0037cdc3df88c770a87f0dda0dd71c3fd3d4ad94a6439ae0dd7f04185d011e"
   },
-  "eigensolver": "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists",
-  "command": "python scripts/m4_counts.py --only twelve,3 --what all --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/m4fix_out/twelve_3",
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m4_counts.py --only twelve,3 --what f2005 --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out_70c",
   "parameters": {
    "encoding": "twelve",
    "Lx": 3,
@@ -21,7 +33,7 @@
     "4.0": 0.75,
     "2.0": 0.375
    },
-   "cover": "FULL local cover of every plaquette, sectors 2B = 0 and 2",
+   "cover": "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2",
    "tol_exact": 1e-10,
    "zero_min": 0.001,
    "dry_run": false,
@@ -39,7 +51,7 @@
   "python": "3.12.16",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "timestamp_utc": "2026-11-17T12:11:46Z",
+  "timestamp_utc": "2026-11-17T18:19:08Z",
   "provenance_errors": []
  },
  "encoding": "twelve",
@@ -53,6 +65,7 @@
    "term": "plaq0",
    "entry": "r05-F2-005",
    "n_columns": 577,
+   "n_label_cover": 577,
    "none": {
     "refused": true,
     "message": "archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or 'gauss'"
@@ -63,7 +76,7 @@
     "data_qubits": 12,
     "ancillas": 19,
     "wires": 31,
-    "wall_s": 0.24
+    "wall_s": 1.06
    },
    "gauss": {
     "error": 7.905146711833992e-14,
@@ -71,7 +84,7 @@
     "data_qubits": 17,
     "ancillas": 3,
     "wires": 20,
-    "wall_s": 1.19,
+    "wall_s": 1.28,
     "read_qubits_appended": 5,
     "cx_minus_zero_cx": 2
    }
@@ -83,6 +96,7 @@
    "term": "plaq1",
    "entry": "r05-F2-005",
    "n_columns": 577,
+   "n_label_cover": 577,
    "none": {
     "refused": true,
     "message": "archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or 'gauss'"
@@ -93,7 +107,7 @@
     "data_qubits": 12,
     "ancillas": 19,
     "wires": 31,
-    "wall_s": 0.48
+    "wall_s": 0.59
    },
    "gauss": {
     "error": 8.085409217567177e-14,
@@ -101,7 +115,7 @@
     "data_qubits": 17,
     "ancillas": 3,
     "wires": 20,
-    "wall_s": 1.1,
+    "wall_s": 1.49,
     "read_qubits_appended": 5,
     "cx_minus_zero_cx": 2
    }
@@ -113,6 +127,7 @@
    "term": "plaq0",
    "entry": "r05-F2-005",
    "n_columns": 577,
+   "n_label_cover": 577,
    "none": {
     "refused": true,
     "message": "archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or 'gauss'"
@@ -123,7 +138,7 @@
     "data_qubits": 12,
     "ancillas": 19,
     "wires": 31,
-    "wall_s": 0.27
+    "wall_s": 0.51
    },
    "gauss": {
     "error": 7.828683640943726e-14,
@@ -131,7 +146,7 @@
     "data_qubits": 17,
     "ancillas": 3,
     "wires": 20,
-    "wall_s": 0.82,
+    "wall_s": 1.37,
     "read_qubits_appended": 5,
     "cx_minus_zero_cx": 2
    }
@@ -143,6 +158,7 @@
    "term": "plaq1",
    "entry": "r05-F2-005",
    "n_columns": 577,
+   "n_label_cover": 577,
    "none": {
     "refused": true,
     "message": "archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; use outer='zero' or 'gauss'"
@@ -153,7 +169,7 @@
     "data_qubits": 12,
     "ancillas": 19,
     "wires": 31,
-    "wall_s": 0.34
+    "wall_s": 0.59
    },
    "gauss": {
     "error": 8.098588691850814e-14,
@@ -161,7 +177,7 @@
     "data_qubits": 17,
     "ancillas": 3,
     "wires": 20,
-    "wall_s": 1.01,
+    "wall_s": 1.57,
     "read_qubits_appended": 5,
     "cx_minus_zero_cx": 2
    }
@@ -179,6 +195,6 @@
    "provenance": true
   },
   "status": "PASS",
-  "wall_s": 5.5
+  "wall_s": 10.1
  }
 }

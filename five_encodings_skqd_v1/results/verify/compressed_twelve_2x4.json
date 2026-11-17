@@ -1,18 +1,30 @@
 {
  "provenance": {
-  "git_commit": "94942b5d",
+  "git_commit": "5eadada3",
   "git_dirty_study": false,
   "git_dirty_package_src": false,
   "git_dirty_data": false,
   "package_commit": "1c95aafe",
-  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_2x4/src",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_70c/src",
   "vendor": "su2qc-encoding-0eb4b72",
   "sha256": {
    "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
-   "five_encodings_skqd_v1/scripts/m4_counts.py": "c3903ae18a495322456ff8d6eb384933f820b70e3d0969209413fa9901ae2df4"
+   "five_encodings_skqd_v1/scripts/m4_counts.py": "0a0037cdc3df88c770a87f0dda0dd71c3fd3d4ad94a6439ae0dd7f04185d011e"
   },
-  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes (audit 003 N3). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
-  "command": "python scripts/m4_counts.py --only twelve,4 --what all --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out2x4/m4_twelve --general-dir /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out2x4/m3_twelve/counts",
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m4_counts.py --only twelve,4 --what verify --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out_70c",
   "parameters": {
    "encoding": "twelve",
    "Lx": 4,
@@ -21,7 +33,7 @@
     "4.0": 0.75,
     "2.0": 0.375
    },
-   "cover": "FULL local cover of every plaquette, sectors 2B = 0 and 2",
+   "cover": "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2",
    "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..1",
    "tol": 1e-10,
    "dry_run": false
@@ -38,7 +50,7 @@
   "python": "3.12.16",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "timestamp_utc": "2026-11-17T13:11:31Z",
+  "timestamp_utc": "2026-11-17T18:12:38Z",
   "provenance_errors": []
  },
  "encoding": "twelve",
@@ -55,9 +67,10 @@
    "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
    "derived": false,
    "n_columns": 744,
+   "n_label_cover": 744,
    "error": 8.417421745547526e-14,
    "cx": 111,
-   "wall_s": 4.51
+   "wall_s": 6.66
   },
   {
    "g2": 4.0,
@@ -69,9 +82,10 @@
    "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
    "derived": false,
    "n_columns": 3442,
+   "n_label_cover": 3442,
    "error": 3.821670637252428e-13,
    "cx": 111,
-   "wall_s": 25.05
+   "wall_s": 52.96
   },
   {
    "g2": 4.0,
@@ -83,9 +97,10 @@
    "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
    "derived": false,
    "n_columns": 744,
+   "n_label_cover": 744,
    "error": 8.633007100246795e-14,
    "cx": 111,
-   "wall_s": 5.06
+   "wall_s": 12.9
   },
   {
    "g2": 2.0,
@@ -97,9 +112,10 @@
    "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
    "derived": false,
    "n_columns": 744,
+   "n_label_cover": 744,
    "error": 8.43607686649355e-14,
    "cx": 111,
-   "wall_s": 5.63
+   "wall_s": 13.11
   },
   {
    "g2": 2.0,
@@ -111,9 +127,10 @@
    "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
    "derived": false,
    "n_columns": 3442,
+   "n_label_cover": 3442,
    "error": 3.826315663805078e-13,
    "cx": 111,
-   "wall_s": 28.07
+   "wall_s": 57.6
   },
   {
    "g2": 2.0,
@@ -125,9 +142,10 @@
    "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
    "derived": false,
    "n_columns": 744,
+   "n_label_cover": 744,
    "error": 8.644172106765878e-14,
    "cx": 111,
-   "wall_s": 6.27
+   "wall_s": 14.18
   }
  ],
  "identity_to_general": [
@@ -276,7 +294,7 @@
     5.759491110161125e-13,
     5.943537750619084e-13
    ],
-   "wall_s": 41.4
+   "wall_s": 74.7
   },
   {
    "g2": 4.0,
@@ -297,7 +315,7 @@
     3.976125949357281e-13,
     4.268986587331624e-13
    ],
-   "wall_s": 7.4
+   "wall_s": 12.0
   },
   {
    "g2": 2.0,
@@ -332,7 +350,7 @@
     7.386463054779997e-13,
     7.62612469661478e-13
    ],
-   "wall_s": 36.2
+   "wall_s": 48.2
   },
   {
    "g2": 2.0,
@@ -353,7 +371,7 @@
     4.612518032400682e-13,
     5.101559358396624e-13
    ],
-   "wall_s": 6.5
+   "wall_s": 9.4
   }
  ],
  "summary": {
@@ -365,6 +383,6 @@
    "provenance": true
   },
   "status": "PASS",
-  "wall_s": 167.0
+  "wall_s": 310.6
  }
 }

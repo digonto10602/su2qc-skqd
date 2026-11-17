@@ -240,6 +240,7 @@ def load(results_dir: pathlib.Path) -> Data:
         raise ReportError(f"counts files disagree on eps_T or it is not 1e-6 (the column names say T(1e-6)): {sorted(eps)}")
     D.eps_T = eps.pop()
     check_link_directions(D)
+    check_pattern_cover(D)
     D.cells = {}
     for r in sorted(D.records, key=lambda r: (r["name"], r["Lx"], -r["g2"], r["twoB"], r["shots"], r["seed"])):
         D.cells.setdefault((r["name"], r["Lx"], r["g2"], r["twoB"], r["shots"]), []).append(r)
@@ -824,6 +825,50 @@ def max_cz_spread(D):
     return sp
 
 
+def _verify_files(D):
+    """(name, data) of every verification file: general / compressed ones and the r05-F2-005 ones."""
+    out = [(f"verify/{v}_{e}_2x{Lx}.json", d) for (v, e, Lx), d in sorted(D.verify.items())]
+    out += [(f"verify/twelve_r05_F2_005_2x{Lx}.json", d) for Lx, d in sorted(D.r05.items())]
+    return out
+
+
+def verify_term_rows(d):
+    return d.get("terms") or d.get("rows") or []
+
+
+def check_pattern_cover(D):
+    """A mixed or old set of verification files must not render: every file declares a pattern-complete cover, every term row has
+    `n_label_cover`, and the plaquette rows have no added columns (the cover of a plaquette is its label cover)."""
+    bad = []
+    for name, d in _verify_files(D):
+        cover = d["provenance"].get("parameters", {}).get("cover")
+        if not (isinstance(cover, str) and cover.startswith("pattern-complete")):
+            bad.append(f"{name}: provenance.parameters.cover = {cover!r} does not start with 'pattern-complete'")
+        rows = verify_term_rows(d)
+        miss = [t.get("term") for t in rows if "n_label_cover" not in t]
+        if miss:
+            bad.append(f"{name}: {len(miss)} term row(s) without n_label_cover (first: {miss[0]})")
+        for t in rows:
+            if str(t.get("term", "")).startswith("plaq") and "n_label_cover" in t and t["n_columns"] != t["n_label_cover"]:
+                bad.append(f"{name}: plaquette row {t['term']} has n_columns {t['n_columns']} != n_label_cover {t['n_label_cover']}")
+    if bad:
+        raise ReportError("verification files are not a pattern-complete set (the report is refused):\n  " + "\n  ".join(bad))
+
+
+def cover_text(D):
+    """Rows with added columns and the total of added columns per encoding, from the verification files."""
+    per = {}
+    for (v, e, Lx), d in sorted(D.verify.items()):
+        for t in verify_term_rows(d):
+            add = t["n_columns"] - t["n_label_cover"]
+            r = per.setdefault(e, [0, 0, 0])
+            r[0] += 1
+            if add > 0:
+                r[1] += 1
+                r[2] += add
+    return "; ".join(f"{e}: {per[e][1]} of {per[e][0]} term rows, {per[e][2]} added columns" for e in D.encs if e in per)
+
+
 def check_link_directions(D):
     """Cross-check of the geometry input against the counts files: one hop term per link, and the `twelve` structured hop circuits
     (whose wire count depends on the link direction) have one wire count per direction, different for x and y."""
@@ -1089,7 +1134,8 @@ def meaning(D, tot, shares_t, ck):
     npass = sum(1 for d in D.verify.values() if d["summary"]["status"] == "PASS")
     L.append(f"- **Exactness.** {npass} of the {len(D.verify)} verification files report status PASS; the largest verification error of any term or step is "
              f"{sci_raw(mx[0])} ({mx[1][0]} {mx[1][1]} {lat(mx[1][2])}), against the tolerance {sci_raw(tol, 0)}. "
-             "The compressed circuits are therefore exact on the tested inputs (up to the local-cover caveat of section 4), not approximations; they differ from the general ones in cost only.")
+             "The circuits are therefore exact (terms: on every data-qubit pattern of the term circuit that occurs in the sectors $2B=0,2$; steps: on the reference states; see the covers described in section 4), not approximations; "
+             "the compressed ones differ from the general ones in cost only.")
     rows = {(r[0], r[1], r[2]): r for r in tot.rows}
     for Lx in D.lattices:
         lines = []
@@ -1410,7 +1456,7 @@ def build(D):
     A("### T6. Which archive circuits carried over, and why")
     A("")
     A("Plaquette circuits, general against compressed (every plaquette of the lattice; ranges over the plaquettes; CX and $T(10^{-6})$ at the single costed point of T3). "
-      "The verification error is the largest over both parameter points of the full local cover of every plaquette, both sectors.")
+      "The verification error is the largest over both parameter points of the pattern-complete cover of every plaquette (for a plaquette it equals the label cover; the renderer checks this), sectors $2B=0$ and $2$.")
     A("")
     A(t6p.md())
     A("")
@@ -1656,10 +1702,15 @@ def problems(D, ck, eps):
     L.append(f"- **T count at equal accuracy.** $T(10^{{-6}})$ is the T count at accuracy {sci_raw(eps, 0)} *per rotation*, so the total synthesis error bound is the number of rotations "
              f"times {sci_raw(eps, 0)} (T4, column 'synthesis error bound'). Encodings with fewer rotations (`twelve`) are therefore held to a tighter total accuracy than the others; "
              "at equal total accuracy the T count of the encodings with many rotations would be higher than quoted (audit 003 N5). No re-synthesis at equal total accuracy was done.")
-    L.append("- **What the verification proves.** The verification uses a 'local cover': one input per distinct local label of a term. The operator acts only on that label, but a circuit "
-             "also reads qubits the label does not fix (for hops that jump over a site), so the local cover is not a proof of exactness on every input pattern of the sector "
-             "(audit 003 N1). The auditor's separate pattern-complete check passed (source: `reports/audits/003-m3-m4-gate.md`; it is not a result file, so no number from it is used here); "
-             "the errors quoted in this report are the local-cover errors.")
+    L.append("- **What the verification proves.** The verification columns of every term are a *pattern-complete cover* (`fenc.verify.pattern_cover`; METHODS §8; checked by the locked tests "
+             "`tests/acceptance/m7/test_verify_patterns.py`): the label cover (one basis state for each distinct local label of the term, in the sectors $2B=0$ and $2$) plus one basis state for every "
+             "bit pattern of the term circuit's data qubits that occurs in those sectors and that the label cover does not show (for `twelve` hopping terms, every occupation of the sites between the ends). "
+             "The operator depends on the local label only, but the circuit reads all its data qubits, so a label cover alone proves exactness only on the patterns it shows (audit 003 N1). "
+             "What is proved: a **term** circuit is exact on every data-qubit pattern of the term circuit that occurs in the sectors $2B=0,2$ (up to the error quoted); a **step** circuit is exact on the "
+             "reference states (the starting vectors used here). "
+             f"Added to the label covers, from the verification files (term rows with `n_columns` > `n_label_cover` and the added columns): {cover_text(D)}. "
+             "Plaquette rows have no added columns (the renderer checks this and stops otherwise); it also stops if a verification file is not declared pattern-complete or a term row lacks `n_label_cover`. "
+             "The errors quoted in this report are the errors on these covers.")
     L.append("- **`spinnet` and `lsh` coincide in SKQD, by construction.** The LSH step is the spin-network step conjugated by a transcoder and the sampler uses the same code words, so the "
              "sampled subspaces are identical record by record (T7c); the LSH SKQD results carry no independent information, and LSH differs from the spin network in gate cost and decoder only. "
              "All three encodings coincide at 2x2 (every class has one label there); `twelve` differs at the larger lattices because of its two-stage sampling.")

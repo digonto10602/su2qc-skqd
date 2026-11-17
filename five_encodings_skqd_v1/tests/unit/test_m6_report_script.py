@@ -15,6 +15,7 @@ LX = 2
 SHOTS = (10, 100)
 SEEDS = (1, 2)
 POINTS = ((4.0, 0.75), (2.0, 0.375))
+COVER = "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2"
 NCIRC = {0: 20, 2: 8}
 
 
@@ -132,14 +133,17 @@ def make_results(root, gap_b1=True):
             put(root, f"counts/{v}_{enc}_2x{LX}.json", c)
             s = c["steps"][0]
             row[v] = {"cx": s["logical_sum_of_circuits"]["cx"], "T_1e-6": s["T_1e-6"], "shares": shares(s["circuits"])}
-            vd = {"provenance": prov(), "encoding": enc, "Lx": LX, "variant": v, "terms": [{"term": "plaq0", "error": 1e-14}, {"term": "diag", "error": 2e-14}],
+            terms = [{"term": "plaq0", "error": 1e-14, "n_columns": 7, "n_label_cover": 7}, {"term": "diag", "error": 2e-14, "n_columns": 5, "n_label_cover": 5}]
+            if v == "general":
+                terms.append({"term": "hop0", "error": 3e-14, "n_columns": 10, "n_label_cover": 8})                 # a hop term with two added columns
+            vd = {"provenance": prov(parameters={"cover": COVER}), "encoding": enc, "Lx": LX, "variant": v, "terms": terms,
                   "summary": {"max_error": 2e-14, "tol": 1e-10, "status": "PASS"}}
             put(root, f"verify/{v}_{enc}_2x{LX}.json", vd)
         row["package_synthesis"] = ({"cx": 99, "ir_gates": {"cx": 99, "ry": 7, "p": 1, "cp": 3}} if enc == "spinnet" else None)
         rows.append(row)
     put(root, "counts/table_variants.json", {"provenance": prov(), "rows": rows, "summary": {"status": "PASS"}})
-    put(root, f"verify/twelve_r05_F2_005_2x{LX}.json", {"provenance": prov(), "encoding": "twelve", "Lx": LX, "entry": "r05-F2-005", "summary": {"status": "PASS"},
-        "rows": [{"none": {"refused": True, "message": "outer wires"}, "zero": {"error": 0.04, "cx": 111},
+    put(root, f"verify/twelve_r05_F2_005_2x{LX}.json", {"provenance": prov(parameters={"cover": COVER}), "encoding": "twelve", "Lx": LX, "entry": "r05-F2-005", "summary": {"status": "PASS"},
+        "rows": [{"term": "plaq0", "n_columns": 7, "n_label_cover": 7, "none": {"refused": True, "message": "outer wires"}, "zero": {"error": 0.04, "cx": 111},
                   "gauss": {"error": 1e-14, "cx": 113, "read_qubits_appended": 5, "wires": 20}}]})
     for enc in ENCS:
         for g2, m in POINTS:
@@ -435,3 +439,52 @@ def test_package_plaquette_uses_one_cx_counting_for_both_terms(script, results, 
     t5 = list(__import__("csv").DictReader((out / "tables" / "T5_package_baseline.csv").open()))[0]
     assert int(t5["package CX, cp lowered to CX (counting of the other columns)"]) == 99 + 6
     assert int(t5["package CX (cp lowered) minus general CX"]) == 99 + 6 - row["general"]["cx"]
+
+
+def test_pattern_complete_wording_and_computed_cover_numbers(script, results, tmp_path):
+    out = tmp_path / "out"
+    assert script.main(["--results", str(results), "--out", str(out)]) == 0
+    md = (out / "five_encodings_report.md").read_text()
+    assert "pattern-complete cover" in md and "METHODS §8" in md and "tests/acceptance/m7/test_verify_patterns.py" in md
+    assert "exact on every data-qubit pattern of the term circuit that occurs in the sectors $2B=0,2$" in md
+    assert "a **step** circuit is exact on the reference states" in md
+    # synthetic: per encoding 1 hop row with 2 added columns out of 3 + 2 term rows
+    for e in ENCS:
+        assert f"{e}: 1 of 5 term rows, 2 added columns" in md
+    assert "local-cover caveat" not in md and "full local cover" not in md and "the local-cover errors" not in md
+    assert "pattern-complete cover of every plaquette" in md
+
+
+def _edit_verify(results, name, fn):
+    f = results / "verify" / name
+    d = json.loads(f.read_text())
+    fn(d)
+    f.write_text(json.dumps(d))
+
+
+def test_old_or_mixed_verify_files_are_refused(script, results, tmp_path, capsys):
+    out = tmp_path / "o"
+    # (1) one file declares the old cover
+    _edit_verify(results, "general_spinnet_2x2.json", lambda d: d["provenance"]["parameters"].__setitem__("cover", "FULL local cover, sectors 2B = 0 and 2"))
+    assert script.main(["--results", str(results), "--out", str(out)]) == 2
+    assert "general_spinnet_2x2.json" in capsys.readouterr().err
+    _edit_verify(results, "general_spinnet_2x2.json", lambda d: d["provenance"]["parameters"].__setitem__("cover", COVER))
+    assert script.main(["--results", str(results), "--out", str(out)]) == 0
+    # (2) a term row without n_label_cover (also in an r05 file)
+    _edit_verify(results, "general_lsh_2x2.json", lambda d: d["terms"][2].pop("n_label_cover"))
+    assert script.main(["--results", str(results), "--out", str(out)]) == 2
+    assert "without n_label_cover" in capsys.readouterr().err
+    _edit_verify(results, "general_lsh_2x2.json", lambda d: d["terms"][2].__setitem__("n_label_cover", 8))
+    _edit_verify(results, "twelve_r05_F2_005_2x2.json", lambda d: d["rows"][0].pop("n_label_cover"))
+    assert script.main(["--results", str(results), "--out", str(out)]) == 2
+    _edit_verify(results, "twelve_r05_F2_005_2x2.json", lambda d: d["rows"][0].__setitem__("n_label_cover", 7))
+    # (3) a missing cover key altogether
+    _edit_verify(results, "compressed_twelve_2x2.json", lambda d: d["provenance"]["parameters"].pop("cover"))
+    assert script.main(["--results", str(results), "--out", str(out)]) == 2
+
+
+def test_plaquette_rows_must_have_no_added_columns(script, results, tmp_path, capsys):
+    _edit_verify(results, "compressed_lsh_2x2.json", lambda d: d["terms"][0].__setitem__("n_columns", 9))
+    assert script.main(["--results", str(results), "--out", str(tmp_path / "o")]) == 2
+    err = capsys.readouterr().err
+    assert "plaquette row plaq0" in err and "n_columns 9 != n_label_cover 7" in err

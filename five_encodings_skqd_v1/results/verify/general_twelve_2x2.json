@@ -1,18 +1,30 @@
 {
  "provenance": {
-  "git_commit": "519ba460",
+  "git_commit": "5eadada3",
   "git_dirty_study": false,
   "git_dirty_package_src": false,
   "git_dirty_data": false,
   "package_commit": "1c95aafe",
-  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_m3/src",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_70c/src",
   "vendor": "su2qc-encoding-0eb4b72",
   "sha256": {
    "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
-   "five_encodings_skqd_v1/scripts/m3_counts.py": "db06f1b9e805d88ccf98ef2ec41c7b9cf6933ff9e7dd82ddf3dfc362d06f05f5"
+   "five_encodings_skqd_v1/scripts/m3_counts.py": "48bf81fcb47b5baef063cd43593ed9f4ac00fedfc423f68b1ec0b231b8080fc7"
   },
-  "eigensolver": "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists",
-  "command": "python scripts/m3_counts.py --lattice 2 3",
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m3_counts.py --enc twelve --lattice 2 --what verify --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out_70c",
   "parameters": {
    "encoding": "twelve",
    "Lx": 2,
@@ -21,7 +33,7 @@
     "4.0": 0.75,
     "2.0": 0.375
    },
-   "cover": "FULL local cover, sectors 2B = 0 and 2",
+   "cover": "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2",
    "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..4",
    "tol": 1e-10,
    "dry_run": false
@@ -38,7 +50,7 @@
   "python": "3.12.16",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "timestamp_utc": "2026-11-17T07:36:44Z",
+  "timestamp_utc": "2026-11-17T18:17:31Z",
   "provenance_errors": []
  },
  "encoding": "twelve",
@@ -52,8 +64,9 @@
    "term": "diag",
    "hop_construction": null,
    "n_columns": 58,
-   "error": 3.510833468576701e-16,
-   "wall_s": 0.0
+   "n_label_cover": 58,
+   "error": 3.925231146709438e-16,
+   "wall_s": 0.14
   },
   {
    "g2": 4.0,
@@ -61,9 +74,10 @@
    "theta": 0.24501194722475933,
    "term": "hop0",
    "hop_construction": "structured",
-   "n_columns": 50,
-   "error": 5.741344281279217e-14,
-   "wall_s": 0.05
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 5.7413438232752e-14,
+   "wall_s": 0.44
   },
   {
    "g2": 4.0,
@@ -71,9 +85,10 @@
    "theta": 0.24501194722475933,
    "term": "hop0",
    "hop_construction": "block",
-   "n_columns": 50,
-   "error": 2.0496541614171626e-14,
-   "wall_s": 0.13
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 2.0496541830007652e-14,
+   "wall_s": 0.18
   },
   {
    "g2": 4.0,
@@ -82,6 +97,7 @@
    "term": "hop1",
    "hop_construction": "structured",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 5.369450670477143e-14,
    "wall_s": 0.03
   },
@@ -92,8 +108,9 @@
    "term": "hop1",
    "hop_construction": "block",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 2.025929024737315e-14,
-   "wall_s": 0.06
+   "wall_s": 0.16
   },
   {
    "g2": 4.0,
@@ -101,8 +118,9 @@
    "theta": 0.24501194722475933,
    "term": "hop2",
    "hop_construction": "structured",
-   "n_columns": 50,
-   "error": 5.741344281279215e-14,
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 5.741343823275199e-14,
    "wall_s": 0.04
   },
   {
@@ -111,8 +129,9 @@
    "theta": 0.24501194722475933,
    "term": "hop2",
    "hop_construction": "block",
-   "n_columns": 50,
-   "error": 2.0496541614171626e-14,
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 2.0496541830007652e-14,
    "wall_s": 0.09
   },
   {
@@ -122,6 +141,7 @@
    "term": "hop3",
    "hop_construction": "structured",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 5.368912507860101e-14,
    "wall_s": 0.03
   },
@@ -132,8 +152,9 @@
    "term": "hop3",
    "hop_construction": "block",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 1.9015700716334013e-14,
-   "wall_s": 0.06
+   "wall_s": 0.12
   },
   {
    "g2": 4.0,
@@ -142,8 +163,9 @@
    "term": "plaq0",
    "hop_construction": null,
    "n_columns": 58,
+   "n_label_cover": 58,
    "error": 3.1433552316049804e-14,
-   "wall_s": 0.02
+   "wall_s": 0.03
   },
   {
    "g2": 2.0,
@@ -152,6 +174,7 @@
    "term": "diag",
    "hop_construction": null,
    "n_columns": 58,
+   "n_label_cover": 58,
    "error": 2.482534153247273e-16,
    "wall_s": 0.0
   },
@@ -161,9 +184,10 @@
    "theta": 0.41258560551021106,
    "term": "hop0",
    "hop_construction": "structured",
-   "n_columns": 50,
-   "error": 5.750264239333645e-14,
-   "wall_s": 0.04
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 5.750262169123151e-14,
+   "wall_s": 0.05
   },
   {
    "g2": 2.0,
@@ -171,9 +195,10 @@
    "theta": 0.41258560551021106,
    "term": "hop0",
    "hop_construction": "block",
-   "n_columns": 50,
-   "error": 2.4373691112386438e-14,
-   "wall_s": 0.15
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 2.437368742742281e-14,
+   "wall_s": 0.16
   },
   {
    "g2": 2.0,
@@ -182,6 +207,7 @@
    "term": "hop1",
    "hop_construction": "structured",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 5.468909286641259e-14,
    "wall_s": 0.03
   },
@@ -192,6 +218,7 @@
    "term": "hop1",
    "hop_construction": "block",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 2.4293056311857064e-14,
    "wall_s": 0.12
   },
@@ -201,8 +228,9 @@
    "theta": 0.41258560551021106,
    "term": "hop2",
    "hop_construction": "structured",
-   "n_columns": 50,
-   "error": 5.750264239333643e-14,
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 5.750262169123151e-14,
    "wall_s": 0.04
   },
   {
@@ -211,8 +239,9 @@
    "theta": 0.41258560551021106,
    "term": "hop2",
    "hop_construction": "block",
-   "n_columns": 50,
-   "error": 2.4373691112386438e-14,
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 2.437368742742281e-14,
    "wall_s": 0.09
   },
   {
@@ -222,6 +251,7 @@
    "term": "hop3",
    "hop_construction": "structured",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 5.471628243004917e-14,
    "wall_s": 0.03
   },
@@ -232,6 +262,7 @@
    "term": "hop3",
    "hop_construction": "block",
    "n_columns": 30,
+   "n_label_cover": 30,
    "error": 2.3048935559919968e-14,
    "wall_s": 0.12
   },
@@ -242,6 +273,7 @@
    "term": "plaq0",
    "hop_construction": null,
    "n_columns": 58,
+   "n_label_cover": 58,
    "error": 3.084278953654794e-14,
    "wall_s": 0.02
   }
@@ -576,6 +608,6 @@
    "provenance": true
   },
   "status": "PASS",
-  "wall_s": 4.4
+  "wall_s": 5.4
  }
 }

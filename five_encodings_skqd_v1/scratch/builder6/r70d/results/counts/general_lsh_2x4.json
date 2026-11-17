@@ -1,0 +1,1118 @@
+{
+ "provenance": {
+  "git_commit": "94942b5d",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_2x4/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m3_counts.py": "db06f1b9e805d88ccf98ef2ec41c7b9cf6933ff9e7dd82ddf3dfc362d06f05f5"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes (audit 003 N3). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "command": "python scripts/m3_counts.py --enc lsh --lattice 4 --what both --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out2x4/m3_lsh",
+  "parameters": {
+   "encoding": "lsh",
+   "Lx": 4,
+   "variant": "general",
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.11469820342078275,
+   "theta_rule": "dt of the B = 0 sector at g2 = 4 (counts do not depend on the angle; T(eps) does)",
+   "eps_T": 1e-06,
+   "cz_seeds": [
+    7,
+    8,
+    9
+   ],
+   "step_cz_timeout_s": 600.0,
+   "dry_run": false
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-17T13:07:53Z",
+  "provenance_errors": []
+ },
+ "encoding": "lsh",
+ "Lx": 4,
+ "variant": "general",
+ "n_qubits": 36,
+ "terms": [
+  {
+   "term": "diag",
+   "kind": "diag",
+   "index": 0,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 264,
+    "n_rot": 38,
+    "t_fixed": 216,
+    "depth": 84,
+    "qubits": 36
+   },
+   "data_qubits": 36,
+   "ancillas": 0,
+   "wires": 36,
+   "T_1e-6": 2612,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 256,
+      "depth": 167,
+      "depth_2q": 47,
+      "n_1q": 571,
+      "rz": 521
+     },
+     "8": {
+      "cz": 256,
+      "depth": 167,
+      "depth_2q": 47,
+      "n_1q": 571,
+      "rz": 521
+     },
+     "9": {
+      "cz": 256,
+      "depth": 167,
+      "depth_2q": 47,
+      "n_1q": 571,
+      "rz": 521
+     }
+    },
+    "min": 256,
+    "median": 256,
+    "max": 256
+   },
+   "wall_s": 1.21
+  },
+  {
+   "term": "hop0",
+   "kind": "hop",
+   "index": 0,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 344,
+    "n_rot": 144,
+    "t_fixed": 70,
+    "depth": 1630,
+    "qubits": 12
+   },
+   "data_qubits": 12,
+   "ancillas": 0,
+   "wires": 12,
+   "T_1e-6": 9318,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 264,
+      "depth": 800,
+      "depth_2q": 215,
+      "n_1q": 544,
+      "rz": 364
+     },
+     "8": {
+      "cz": 264,
+      "depth": 800,
+      "depth_2q": 215,
+      "n_1q": 544,
+      "rz": 364
+     },
+     "9": {
+      "cz": 264,
+      "depth": 800,
+      "depth_2q": 215,
+      "n_1q": 544,
+      "rz": 364
+     }
+    },
+    "min": 264,
+    "median": 264,
+    "max": 264
+   },
+   "wall_s": 1.73
+  },
+  {
+   "term": "hop1",
+   "kind": "hop",
+   "index": 1,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 82,
+    "n_rot": 24,
+    "t_fixed": 32,
+    "depth": 282,
+    "qubits": 6
+   },
+   "data_qubits": 6,
+   "ancillas": 0,
+   "wires": 6,
+   "T_1e-6": 1544,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 78,
+      "depth": 210,
+      "depth_2q": 54,
+      "n_1q": 178,
+      "rz": 132
+     },
+     "8": {
+      "cz": 78,
+      "depth": 210,
+      "depth_2q": 54,
+      "n_1q": 178,
+      "rz": 132
+     },
+     "9": {
+      "cz": 78,
+      "depth": 210,
+      "depth_2q": 54,
+      "n_1q": 178,
+      "rz": 132
+     }
+    },
+    "min": 78,
+    "median": 78,
+    "max": 78
+   },
+   "wall_s": 1.28
+  },
+  {
+   "term": "hop2",
+   "kind": "hop",
+   "index": 2,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 350,
+    "n_rot": 128,
+    "t_fixed": 92,
+    "depth": 1438,
+    "qubits": 15
+   },
+   "data_qubits": 15,
+   "ancillas": 0,
+   "wires": 15,
+   "T_1e-6": 8252,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 264,
+      "depth": 723,
+      "depth_2q": 185,
+      "n_1q": 564,
+      "rz": 410
+     },
+     "8": {
+      "cz": 264,
+      "depth": 723,
+      "depth_2q": 185,
+      "n_1q": 564,
+      "rz": 410
+     },
+     "9": {
+      "cz": 264,
+      "depth": 723,
+      "depth_2q": 185,
+      "n_1q": 564,
+      "rz": 410
+     }
+    },
+    "min": 264,
+    "median": 264,
+    "max": 264
+   },
+   "wall_s": 0.94
+  },
+  {
+   "term": "hop3",
+   "kind": "hop",
+   "index": 3,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 1620,
+    "n_rot": 1088,
+    "t_fixed": 114,
+    "depth": 8469,
+    "qubits": 18
+   },
+   "data_qubits": 18,
+   "ancillas": 0,
+   "wires": 18,
+   "T_1e-6": 68722,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 1358,
+      "depth": 4739,
+      "depth_2q": 1213,
+      "n_1q": 2746,
+      "rz": 1608
+     },
+     "8": {
+      "cz": 1358,
+      "depth": 4739,
+      "depth_2q": 1213,
+      "n_1q": 2746,
+      "rz": 1608
+     },
+     "9": {
+      "cz": 1358,
+      "depth": 4739,
+      "depth_2q": 1213,
+      "n_1q": 2746,
+      "rz": 1608
+     }
+    },
+    "min": 1358,
+    "median": 1358,
+    "max": 1358
+   },
+   "wall_s": 4.36
+  },
+  {
+   "term": "hop4",
+   "kind": "hop",
+   "index": 4,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 466,
+    "n_rot": 240,
+    "t_fixed": 76,
+    "depth": 2207,
+    "qubits": 12
+   },
+   "data_qubits": 12,
+   "ancillas": 0,
+   "wires": 12,
+   "T_1e-6": 15628,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 428,
+      "depth": 1341,
+      "depth_2q": 357,
+      "n_1q": 833,
+      "rz": 560
+     },
+     "8": {
+      "cz": 428,
+      "depth": 1341,
+      "depth_2q": 357,
+      "n_1q": 833,
+      "rz": 560
+     },
+     "9": {
+      "cz": 428,
+      "depth": 1341,
+      "depth_2q": 357,
+      "n_1q": 833,
+      "rz": 560
+     }
+    },
+    "min": 428,
+    "median": 428,
+    "max": 428
+   },
+   "wall_s": 1.12
+  },
+  {
+   "term": "hop5",
+   "kind": "hop",
+   "index": 5,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 660,
+    "n_rot": 256,
+    "t_fixed": 114,
+    "depth": 3070,
+    "qubits": 18
+   },
+   "data_qubits": 18,
+   "ancillas": 0,
+   "wires": 18,
+   "T_1e-6": 16594,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 456,
+      "depth": 1318,
+      "depth_2q": 348,
+      "n_1q": 916,
+      "rz": 624
+     },
+     "8": {
+      "cz": 456,
+      "depth": 1318,
+      "depth_2q": 348,
+      "n_1q": 916,
+      "rz": 624
+     },
+     "9": {
+      "cz": 456,
+      "depth": 1318,
+      "depth_2q": 348,
+      "n_1q": 916,
+      "rz": 624
+     }
+    },
+    "min": 456,
+    "median": 456,
+    "max": 456
+   },
+   "wall_s": 1.3
+  },
+  {
+   "term": "hop6",
+   "kind": "hop",
+   "index": 6,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 352,
+    "n_rot": 128,
+    "t_fixed": 92,
+    "depth": 1437,
+    "qubits": 15
+   },
+   "data_qubits": 15,
+   "ancillas": 0,
+   "wires": 15,
+   "T_1e-6": 8252,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 276,
+      "depth": 743,
+      "depth_2q": 199,
+      "n_1q": 570,
+      "rz": 397
+     },
+     "8": {
+      "cz": 276,
+      "depth": 743,
+      "depth_2q": 199,
+      "n_1q": 570,
+      "rz": 397
+     },
+     "9": {
+      "cz": 276,
+      "depth": 743,
+      "depth_2q": 199,
+      "n_1q": 570,
+      "rz": 397
+     }
+    },
+    "min": 276,
+    "median": 276,
+    "max": 276
+   },
+   "wall_s": 0.9
+  },
+  {
+   "term": "hop7",
+   "kind": "hop",
+   "index": 7,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 466,
+    "n_rot": 240,
+    "t_fixed": 76,
+    "depth": 2207,
+    "qubits": 12
+   },
+   "data_qubits": 12,
+   "ancillas": 0,
+   "wires": 12,
+   "T_1e-6": 15628,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 428,
+      "depth": 1339,
+      "depth_2q": 357,
+      "n_1q": 831,
+      "rz": 555
+     },
+     "8": {
+      "cz": 428,
+      "depth": 1339,
+      "depth_2q": 357,
+      "n_1q": 831,
+      "rz": 555
+     },
+     "9": {
+      "cz": 428,
+      "depth": 1339,
+      "depth_2q": 357,
+      "n_1q": 831,
+      "rz": 555
+     }
+    },
+    "min": 428,
+    "median": 428,
+    "max": 428
+   },
+   "wall_s": 0.93
+  },
+  {
+   "term": "hop8",
+   "kind": "hop",
+   "index": 8,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 314,
+    "n_rot": 128,
+    "t_fixed": 70,
+    "depth": 1463,
+    "qubits": 12
+   },
+   "data_qubits": 12,
+   "ancillas": 0,
+   "wires": 12,
+   "T_1e-6": 8358,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 228,
+      "depth": 701,
+      "depth_2q": 184,
+      "n_1q": 483,
+      "rz": 321
+     },
+     "8": {
+      "cz": 228,
+      "depth": 701,
+      "depth_2q": 184,
+      "n_1q": 483,
+      "rz": 321
+     },
+     "9": {
+      "cz": 228,
+      "depth": 701,
+      "depth_2q": 184,
+      "n_1q": 483,
+      "rz": 321
+     }
+    },
+    "min": 228,
+    "median": 228,
+    "max": 228
+   },
+   "wall_s": 0.84
+  },
+  {
+   "term": "hop9",
+   "kind": "hop",
+   "index": 9,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 82,
+    "n_rot": 24,
+    "t_fixed": 32,
+    "depth": 258,
+    "qubits": 6
+   },
+   "data_qubits": 6,
+   "ancillas": 0,
+   "wires": 6,
+   "T_1e-6": 1544,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 76,
+      "depth": 206,
+      "depth_2q": 52,
+      "n_1q": 172,
+      "rz": 130
+     },
+     "8": {
+      "cz": 76,
+      "depth": 206,
+      "depth_2q": 52,
+      "n_1q": 172,
+      "rz": 130
+     },
+     "9": {
+      "cz": 76,
+      "depth": 206,
+      "depth_2q": 52,
+      "n_1q": 172,
+      "rz": 130
+     }
+    },
+    "min": 76,
+    "median": 76,
+    "max": 76
+   },
+   "wall_s": 1.06
+  },
+  {
+   "term": "plaq0",
+   "kind": "plaq",
+   "index": 0,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 252,
+    "n_rot": 8,
+    "t_fixed": 244,
+    "depth": 277,
+    "qubits": 31
+   },
+   "data_qubits": 18,
+   "ancillas": 13,
+   "wires": 31,
+   "T_1e-6": 738,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 238,
+      "depth": 470,
+      "depth_2q": 114,
+      "n_1q": 549,
+      "rz": 482
+     },
+     "8": {
+      "cz": 238,
+      "depth": 470,
+      "depth_2q": 114,
+      "n_1q": 549,
+      "rz": 482
+     },
+     "9": {
+      "cz": 238,
+      "depth": 470,
+      "depth_2q": 114,
+      "n_1q": 549,
+      "rz": 482
+     }
+    },
+    "min": 238,
+    "median": 238,
+    "max": 238
+   },
+   "wall_s": 2.19
+  },
+  {
+   "term": "plaq1",
+   "kind": "plaq",
+   "index": 1,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 374,
+    "n_rot": 16,
+    "t_fixed": 368,
+    "depth": 429,
+    "qubits": 37
+   },
+   "data_qubits": 24,
+   "ancillas": 13,
+   "wires": 37,
+   "T_1e-6": 1358,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 362,
+      "depth": 726,
+      "depth_2q": 172,
+      "n_1q": 829,
+      "rz": 727
+     },
+     "8": {
+      "cz": 362,
+      "depth": 726,
+      "depth_2q": 172,
+      "n_1q": 829,
+      "rz": 727
+     },
+     "9": {
+      "cz": 362,
+      "depth": 726,
+      "depth_2q": 172,
+      "n_1q": 829,
+      "rz": 727
+     }
+    },
+    "min": 362,
+    "median": 362,
+    "max": 362
+   },
+   "wall_s": 4.02
+  },
+  {
+   "term": "plaq2",
+   "kind": "plaq",
+   "index": 2,
+   "hop_construction": null,
+   "default": true,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)",
+   "logical": {
+    "cx": 252,
+    "n_rot": 12,
+    "t_fixed": 244,
+    "depth": 268,
+    "qubits": 31
+   },
+   "data_qubits": 18,
+   "ancillas": 13,
+   "wires": 31,
+   "T_1e-6": 986,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 252,
+      "depth": 506,
+      "depth_2q": 122,
+      "n_1q": 583,
+      "rz": 504
+     },
+     "8": {
+      "cz": 252,
+      "depth": 506,
+      "depth_2q": 122,
+      "n_1q": 583,
+      "rz": 504
+     },
+     "9": {
+      "cz": 252,
+      "depth": 506,
+      "depth_2q": 122,
+      "n_1q": 583,
+      "rz": 504
+     }
+    },
+    "min": 252,
+    "median": 252,
+    "max": 252
+   },
+   "wall_s": 0.86
+  }
+ ],
+ "steps": [
+  {
+   "label": "step",
+   "hop_construction": null,
+   "n_circuits": 16,
+   "circuits": [
+    {
+     "kind": "transcoder",
+     "index": null,
+     "construction": "per-site flux-form map (x, cx, rccx, ccx) + link-copy CX",
+     "step_construction": "transcoder once at the start",
+     "logical": {
+      "cx": 126,
+      "n_rot": 0,
+      "t_fixed": 108,
+      "depth": 34,
+      "qubits": 36
+     },
+     "T_1e-6": 108,
+     "ancillas": 0,
+     "wires": 36,
+     "data_qubits": 36
+    },
+    {
+     "kind": "diag",
+     "index": 0,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.diag_gates (dedup)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 32,
+      "n_rot": 38,
+      "t_fixed": 0,
+      "depth": 33,
+      "qubits": 18
+     },
+     "T_1e-6": 2396,
+     "ancillas": 0,
+     "wires": 18,
+     "data_qubits": 18
+    },
+    {
+     "kind": "hop",
+     "index": 0,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 268,
+      "n_rot": 144,
+      "t_fixed": 0,
+      "depth": 1573,
+      "qubits": 7
+     },
+     "T_1e-6": 9248,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 1,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 48,
+      "n_rot": 24,
+      "t_fixed": 0,
+      "depth": 243,
+      "qubits": 5
+     },
+     "T_1e-6": 1512,
+     "ancillas": 0,
+     "wires": 5,
+     "data_qubits": 5
+    },
+    {
+     "kind": "hop",
+     "index": 2,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 248,
+      "n_rot": 128,
+      "t_fixed": 0,
+      "depth": 1381,
+      "qubits": 8
+     },
+     "T_1e-6": 8160,
+     "ancillas": 0,
+     "wires": 8,
+     "data_qubits": 8
+    },
+    {
+     "kind": "hop",
+     "index": 3,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 1492,
+      "n_rot": 1088,
+      "t_fixed": 0,
+      "depth": 8412,
+      "qubits": 9
+     },
+     "T_1e-6": 68608,
+     "ancillas": 0,
+     "wires": 9,
+     "data_qubits": 9
+    },
+    {
+     "kind": "hop",
+     "index": 4,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 380,
+      "n_rot": 240,
+      "t_fixed": 0,
+      "depth": 2150,
+      "qubits": 7
+     },
+     "T_1e-6": 15552,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 5,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 532,
+      "n_rot": 256,
+      "t_fixed": 0,
+      "depth": 3013,
+      "qubits": 9
+     },
+     "T_1e-6": 16480,
+     "ancillas": 0,
+     "wires": 9,
+     "data_qubits": 9
+    },
+    {
+     "kind": "hop",
+     "index": 6,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 250,
+      "n_rot": 128,
+      "t_fixed": 0,
+      "depth": 1380,
+      "qubits": 8
+     },
+     "T_1e-6": 8160,
+     "ancillas": 0,
+     "wires": 8,
+     "data_qubits": 8
+    },
+    {
+     "kind": "hop",
+     "index": 7,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 380,
+      "n_rot": 240,
+      "t_fixed": 0,
+      "depth": 2150,
+      "qubits": 7
+     },
+     "T_1e-6": 15552,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 8,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 238,
+      "n_rot": 128,
+      "t_fixed": 0,
+      "depth": 1417,
+      "qubits": 7
+     },
+     "T_1e-6": 8288,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7
+    },
+    {
+     "kind": "hop",
+     "index": 9,
+     "construction": "C_spinnet between T and T^dagger of the step: package CircuitFactory.hop_gates (exact block synthesis, structured_term_gates)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 48,
+      "n_rot": 24,
+      "t_fixed": 0,
+      "depth": 219,
+      "qubits": 5
+     },
+     "T_1e-6": 1512,
+     "ancillas": 0,
+     "wires": 5,
+     "data_qubits": 5
+    },
+    {
+     "kind": "plaq",
+     "index": 0,
+     "construction": "C_spinnet between T and T^dagger of the step: wrapped vendored spinnet build_UB (general)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 128,
+      "n_rot": 8,
+      "t_fixed": 136,
+      "depth": 214,
+      "qubits": 21
+     },
+     "T_1e-6": 630,
+     "ancillas": 13,
+     "wires": 21,
+     "data_qubits": 8
+    },
+    {
+     "kind": "plaq",
+     "index": 1,
+     "construction": "C_spinnet between T and T^dagger of the step: wrapped vendored spinnet build_UB (general)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 198,
+      "n_rot": 16,
+      "t_fixed": 216,
+      "depth": 366,
+      "qubits": 25
+     },
+     "T_1e-6": 1206,
+     "ancillas": 13,
+     "wires": 25,
+     "data_qubits": 12
+    },
+    {
+     "kind": "plaq",
+     "index": 2,
+     "construction": "C_spinnet between T and T^dagger of the step: wrapped vendored spinnet build_UB (general)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "logical": {
+      "cx": 128,
+      "n_rot": 12,
+      "t_fixed": 136,
+      "depth": 205,
+      "qubits": 21
+     },
+     "T_1e-6": 878,
+     "ancillas": 13,
+     "wires": 21,
+     "data_qubits": 8
+    },
+    {
+     "kind": "transcoder_dagger",
+     "index": null,
+     "construction": "per-site flux-form map (x, cx, rccx, ccx) + link-copy CX",
+     "step_construction": "transcoder^dagger once at the end",
+     "logical": {
+      "cx": 126,
+      "n_rot": 0,
+      "t_fixed": 108,
+      "depth": 35,
+      "qubits": 36
+     },
+     "T_1e-6": 108,
+     "ancillas": 0,
+     "wires": 36,
+     "data_qubits": 36
+    }
+   ],
+   "logical_whole_step": {
+    "cx": 4622,
+    "n_rot": 2474,
+    "t_fixed": 704,
+    "depth": 22344,
+    "qubits": 49
+   },
+   "logical_sum_of_circuits": {
+    "cx": 4622,
+    "n_rot": 2474,
+    "t_fixed": 704
+   },
+   "logical_additive": true,
+   "T_1e-6": 158398,
+   "T_mode": "sum_of_circuits (T_fixed + sum of pygridsynth T per rotation, exact additivity)",
+   "ancillas": 13,
+   "wires": 49,
+   "cz_sum_of_terms": {
+    "per_seed": {
+     "7": 3740,
+     "8": 3740,
+     "9": 3740
+    },
+    "min": 3740,
+    "median": 3740,
+    "max": 3740
+   },
+   "cz_mode": "whole_step",
+   "cz_whole_step": {
+    "per_seed": {
+     "7": {
+      "cz": 3738,
+      "depth": 12049,
+      "depth_2q": 3117,
+      "n_1q": 7578,
+      "rz": 4790
+     },
+     "8": {
+      "cz": 3738,
+      "depth": 12049,
+      "depth_2q": 3117,
+      "n_1q": 7578,
+      "rz": 4790
+     },
+     "9": {
+      "cz": 3738,
+      "depth": 12049,
+      "depth_2q": 3117,
+      "n_1q": 7578,
+      "rz": 4790
+     }
+    },
+    "min": 3738,
+    "median": 3738,
+    "max": 3738
+   },
+   "cz_attempt": {
+    "timeout_s": 600.0,
+    "seeds": {
+     "7": {
+      "status": "ok",
+      "seconds": 1.6
+     },
+     "8": {
+      "status": "ok",
+      "seconds": 1.7
+     },
+     "9": {
+      "status": "ok",
+      "seconds": 1.6
+     }
+    }
+   },
+   "cz": {
+    "per_seed": {
+     "7": {
+      "cz": 3738,
+      "depth": 12049,
+      "depth_2q": 3117,
+      "n_1q": 7578,
+      "rz": 4790
+     },
+     "8": {
+      "cz": 3738,
+      "depth": 12049,
+      "depth_2q": 3117,
+      "n_1q": 7578,
+      "rz": 4790
+     },
+     "9": {
+      "cz": 3738,
+      "depth": 12049,
+      "depth_2q": 3117,
+      "n_1q": 7578,
+      "rz": 4790
+     }
+    },
+    "min": 3738,
+    "median": 3738,
+    "max": 3738
+   },
+   "wall_s": 6.8
+  }
+ ],
+ "summary": {
+  "checks": {
+   "provenance": true,
+   "step_logical_additive": true,
+   "n_rows": true
+  },
+  "status": "PASS",
+  "wall_s": 35.6
+ }
+}
