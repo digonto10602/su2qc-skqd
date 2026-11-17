@@ -13,7 +13,7 @@ Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use 
 
 ## Current milestone / step
 M0 DONE (0.1 folder/vendor; 0.2-0.3 planner kickoff: R001, plan 002, METHODS, tests m1-m3 = 191 collected, 50 slow).
-M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor PASS WITH NOTES (reports/audits/001); notes N1-N3, N5 → builder step 1.5 after 2.2, then regenerate ks_references.json on a clean tree, benchmark, tag. M2 steps 2.1-2.2 DONE (tester PASS, reports/tests/003, 004). Step 1.5 (audit notes) DONE (tester PASS, reports/tests/005). Step 2.3 (twelve encode) DONE (tester PASS, reports/tests/006). **M1 CLOSED** (tag fenc-milestone-1: tester full 002, audit 001 PASS WITH NOTES, fixes 005, benchmark 001 PASS). M2 steps 2.1-2.5 DONE (tests 003, 004, 006, 007, 008). M2 gate next (tester full → auditor → benchmark → tag). Step 3.1 DONE (tester PASS, reports/tests/009). Step 3.2 (diag + prepare) built, tester next. Builder: step 2.6 provenance fix. M2 gate: tester full PASS (010, clean worktree of 26c8aef0); auditor running (audits/002).
+M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor PASS WITH NOTES (reports/audits/001); notes N1-N3, N5 → builder step 1.5 after 2.2, then regenerate ks_references.json on a clean tree, benchmark, tag. M2 steps 2.1-2.2 DONE (tester PASS, reports/tests/003, 004). Step 1.5 (audit notes) DONE (tester PASS, reports/tests/005). Step 2.3 (twelve encode) DONE (tester PASS, reports/tests/006). **M1 CLOSED** (tag fenc-milestone-1: tester full 002, audit 001 PASS WITH NOTES, fixes 005, benchmark 001 PASS). M2 steps 2.1-2.5 DONE (tests 003, 004, 006, 007, 008). M2 gate next (tester full → auditor → benchmark → tag). Step 3.1 DONE (tester PASS, reports/tests/009). Step 3.2 DONE (tester PASS, reports/tests/011). Builder: step 2.6 provenance fix. M2 gate: tester full PASS (010, clean worktree of 26c8aef0); auditor running (audits/002).
 
 ## Open failures (attempt counters)
 | Check | Builder attempts | Tester rounds w/o progress | Fixer runs | Notes |
@@ -49,9 +49,7 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
   compressed twelve). → planner at M3 gate: consider merge-before-square in the helper (with N4 of audit 001).
 
 ## Known issues
-- Provenance dirty flag is computed per output file, so a script writing several files (m2_decoder.py) marks files
-  after the first as dirty from its own outputs (seen 2026-11-17 in a clean worktree of 26c8aef0). Fix queued for
-  builder (capture provenance once at script start / ignore the script's own outputs), then regenerate results/decoder.
+- (fixed 2026-11-17, step 2.6) provenance dirty flag per output file; results regenerated on clean a1bd38a4.
 - Vendored `build_UB` circuits use macro gates (ccx, rccx, mcx); CX counts must come from the lowered circuit
   (su2plaq metrics), not raw `count_ops` (smoke test: twelve 50 / spinnet 12 macro-level cx).
 - 12-qubit compressed best r05-F2-005 reads 4 outer bits (16 blocks): validity on the ladder is open (plan M4.1).
@@ -77,3 +75,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-17: step 3.1 sim.apply + counts; tester PASS, UB counts equal vendored (twelve 294 CX, spinnet 54), CZ settings = gate S2 (reports/tests/009).
 - 2026-11-17: M2 gate tester full PASS on clean worktree 26c8aef0: unit 83, m1 19, m2 47 incl. slow; scripts reproduce results (reports/tests/010).
 - 2026-11-17: step 2.6 provenance captured once per run; tester PASS incl. throwaway-worktree end-to-end and negative control (reports/tests/012).
+- 2026-11-17: results/decoder + ks_references.json regenerated on clean a1bd38a4 (all git_dirty_study false). Step 3.2 diag + prepare: tester PASS, diag exact to 1.8e-15, prep overlap +1 to 3.3e-16, twelve prep ≤8 CX (reports/tests/011).

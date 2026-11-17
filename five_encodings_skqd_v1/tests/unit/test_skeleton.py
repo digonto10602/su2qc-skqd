@@ -39,22 +39,27 @@ def test_codec_stubs_and_errors():
 
 def test_other_stubs():
     import fenc.counts, fenc.decoder_stats, fenc.sim, fenc.skqd_run, fenc.terms
-    from fenc.terms import spinnet_wrap
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.sample("lsh", 2, None, 10, None)
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.subspace("lsh", 2, {}, 0, [])
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
-    with pytest.raises(NotImplementedError):
-        spinnet_wrap.solve(2, 0)
+    # diag + prepare exist for twelve and spinnet since step 3.2; everything else is still a stub
     for name in ("twelve", "spinnet", "lsh"):
         with pytest.raises(NotImplementedError):
-            fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0)
-        with pytest.raises(NotImplementedError):
-            fenc.terms.build_prepare(name, 2, 0)
-        with pytest.raises(NotImplementedError):
             fenc.terms.build_step(name, 2, 0.1, 4.0)
+        with pytest.raises(NotImplementedError):
+            fenc.terms.build_term(name, 2, "hop", 0, 0.1, 4.0)
+        with pytest.raises(NotImplementedError):
+            fenc.terms.build_term(name, 2, "plaq", 0, 0.1, 4.0)
+    for name in ("twelve", "spinnet"):
+        with pytest.raises(NotImplementedError):
+            fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0, variant="compressed")
+    with pytest.raises(NotImplementedError):
+        fenc.terms.build_term("lsh", 2, "diag", 0, 0.1, 4.0)
+    with pytest.raises(NotImplementedError):
+        fenc.terms.build_prepare("lsh", 2, 0)
     with pytest.raises(ValueError):
         fenc.terms.build_term("lsh", 2, "bad", 0, 0.1, 4.0)
     tc = fenc.terms.TermCircuit(circuit=None, qubits=[0], n_anc=0)
