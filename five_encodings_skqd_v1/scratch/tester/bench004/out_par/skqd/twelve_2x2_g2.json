@@ -1,0 +1,4337 @@
+{
+ "provenance": {
+  "git_commit": "5f73aa79",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_bench004/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m5_skqd.py": "9fc8229c20a7f72204ce8b199b43c0a07df37c6b25468350a076aa98c3835c36"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m5_skqd.py --enc twelve --lattice 2 --g2 2 --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/bench004/out_par",
+  "parameters": {
+   "encoding": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "sectors_twoB": [
+    0,
+    2
+   ],
+   "shots": [
+    10,
+    30,
+    100,
+    300,
+    1000,
+    3000,
+    10000,
+    30000,
+    100000
+   ],
+   "seeds": [
+    20261116,
+    20261117,
+    20261118,
+    20261119,
+    20261120
+   ],
+   "time_limit_s": null,
+   "part": false
+  },
+  "seeds": [
+   20261116,
+   20261117,
+   20261118,
+   20261119,
+   20261120
+  ],
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-17T15:52:35Z",
+  "provenance_errors": []
+ },
+ "job": {
+  "encoding": "twelve",
+  "lattice": "2x2",
+  "Lx": 2,
+  "g2": 2.0,
+  "sectors_twoB": [
+   0,
+   2
+  ],
+  "shots": [
+   10,
+   30,
+   100,
+   300,
+   1000,
+   3000,
+   10000,
+   30000,
+   100000
+  ],
+  "seeds": [
+   20261116,
+   20261117,
+   20261118,
+   20261119,
+   20261120
+  ]
+ },
+ "records": [
+  {
+   "ER": -2.663309604028396,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": 0.007899872411767817,
+   "size": 37,
+   "dim": 38,
+   "recall": 0.9696969696969697,
+   "captured_weight": 0.997997829678512,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 0.17636095885838132,
+   "weinstein": [
+    -2.8396705628867775,
+    -2.663309604028396
+   ],
+   "kato_temple": [
+    -2.6840913734800966,
+    -2.663309604028396
+   ],
+   "kato_temple_exact_E1": [
+    -2.6840916909791606,
+    -2.663309604028396
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "fad6e26b2d2924fc38b85cf1d4d5a3df3f8498d99c48adbc7fc751dfa227070e",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 200,
+   "accepted": 200,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 107,
+   "wall_s": 0.097
+  },
+  {
+   "ER": -2.6549005594389534,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": 0.01630891700121051,
+   "size": 35,
+   "dim": 38,
+   "recall": 0.9393939393939394,
+   "captured_weight": 0.9958401477391653,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 0.2530835759754807,
+   "weinstein": [
+    -2.9079841354144342,
+    -2.6549005594389534
+   ],
+   "kato_temple": [
+    -2.6978132908082793,
+    -2.6549005594389534
+   ],
+   "kato_temple_exact_E1": [
+    -2.697939265192507,
+    -2.6549005594389534
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "e539375afc2b83336885f20f7b89ca717c906f65ce3f5b87685be4fca0d58203",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 200,
+   "accepted": 200,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 101,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -2.6616029446242444,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": 0.009606531815919528,
+   "size": 37,
+   "dim": 38,
+   "recall": 0.9696969696969697,
+   "captured_weight": 0.9972912010777872,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 0.18426557086217746,
+   "weinstein": [
+    -2.845868515486422,
+    -2.6616029446242444
+   ],
+   "kato_temple": [
+    -2.6841733072124305,
+    -2.6616029446242444
+   ],
+   "kato_temple_exact_E1": [
+    -2.6843156135791757,
+    -2.6616029446242444
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "20d7afcb1456702dbc42a746a97faec4602f4ed080801b38094f1ece35476cfb",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 200,
+   "accepted": 200,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 107,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -2.6555933997121732,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": 0.015616076727990702,
+   "size": 36,
+   "dim": 38,
+   "recall": 0.9393939393939394,
+   "captured_weight": 0.995995659357024,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 0.24623880370044263,
+   "weinstein": [
+    -2.901832203412616,
+    -2.6555933997121732
+   ],
+   "kato_temple": [
+    -2.6963155959075427,
+    -2.6555933997121732
+   ],
+   "kato_temple_exact_E1": [
+    -2.6963166211336387,
+    -2.6555933997121732
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "8595033f76881f5ef60c1a0535abc2fe79d04a83c968bb25ca32f81a296b03be",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 200,
+   "accepted": 200,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 104,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -2.6654212866136207,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": 0.005788189826543277,
+   "size": 36,
+   "dim": 38,
+   "recall": 0.9393939393939394,
+   "captured_weight": 0.9984558737474786,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 0.14716882752582172,
+   "weinstein": [
+    -2.8125901141394425,
+    -2.6654212866136207
+   ],
+   "kato_temple": [
+    -2.679872475478557,
+    -2.6654212866136207
+   ],
+   "kato_temple_exact_E1": [
+    -2.6798724754785566,
+    -2.6654212866136207
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "3741714cb50b6c709dc172c55fe6c18ac90df33863e3c00350c894b0c72a447d",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 200,
+   "accepted": 200,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 107,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 600,
+   "accepted": 600,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 177,
+   "wall_s": 0.004
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 600,
+   "accepted": 600,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 186,
+   "wall_s": 0.004
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 600,
+   "accepted": 600,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 189,
+   "wall_s": 0.004
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 600,
+   "accepted": 600,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 193,
+   "wall_s": 0.004
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 600,
+   "accepted": 600,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 198,
+   "wall_s": 0.004
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 2000,
+   "accepted": 2000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 301,
+   "wall_s": 0.006
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 2000,
+   "accepted": 2000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 298,
+   "wall_s": 0.006
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 2000,
+   "accepted": 2000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 296,
+   "wall_s": 0.006
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 2000,
+   "accepted": 2000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 303,
+   "wall_s": 0.006
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 2000,
+   "accepted": 2000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 301,
+   "wall_s": 0.006
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 300,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 6000,
+   "accepted": 6000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 349,
+   "wall_s": 0.007
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 300,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 6000,
+   "accepted": 6000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 351,
+   "wall_s": 0.008
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 300,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 6000,
+   "accepted": 6000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 349,
+   "wall_s": 0.008
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 300,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 6000,
+   "accepted": 6000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 351,
+   "wall_s": 0.008
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 300,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 6000,
+   "accepted": 6000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 352,
+   "wall_s": 0.008
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 1000,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 20000,
+   "accepted": 20000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 1000,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 20000,
+   "accepted": 20000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 1000,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 20000,
+   "accepted": 20000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 1000,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 20000,
+   "accepted": 20000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.008
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 1000,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 20000,
+   "accepted": 20000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.008
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 3000,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 60000,
+   "accepted": 60000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 3000,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 60000,
+   "accepted": 60000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 3000,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 60000,
+   "accepted": 60000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 3000,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 60000,
+   "accepted": 60000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 3000,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 60000,
+   "accepted": 60000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10000,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 200000,
+   "accepted": 200000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10000,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 200000,
+   "accepted": 200000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10000,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 200000,
+   "accepted": 200000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10000,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 200000,
+   "accepted": 200000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 10000,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 200000,
+   "accepted": 200000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.009
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30000,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 600000,
+   "accepted": 600000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.011
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30000,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 600000,
+   "accepted": 600000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30000,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 600000,
+   "accepted": 600000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30000,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 600000,
+   "accepted": 600000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 30000,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 600000,
+   "accepted": 600000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100000,
+   "seed": 20261116,
+   "n_circuits": 20,
+   "shots_total": 2000000,
+   "accepted": 2000000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100000,
+   "seed": 20261117,
+   "n_circuits": 20,
+   "shots_total": 2000000,
+   "accepted": 2000000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100000,
+   "seed": 20261118,
+   "n_circuits": 20,
+   "shots_total": 2000000,
+   "accepted": 2000000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100000,
+   "seed": 20261119,
+   "n_circuits": 20,
+   "shots_total": 2000000,
+   "accepted": 2000000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -2.6712094764401653,
+   "E0": -2.671209476440164,
+   "E1": -1.1666751282351284,
+   "error": -1.3322676295501878e-15,
+   "size": 38,
+   "dim": 38,
+   "recall": 1.0,
+   "captured_weight": 1.0,
+   "false_positives": 0,
+   "exact_support_size": 33,
+   "rH": 9.068103988780274e-16,
+   "weinstein": [
+    -2.671209476440166,
+    -2.6712094764401653
+   ],
+   "kato_temple": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "kato_temple_exact_E1": [
+    -2.6712094764401653,
+    -2.6712094764401653
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "00799fcc0882e48515d935b9b3f4e0b2ffed97dcbc88ac5e808c918fd4b70fae",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "shots": 100000,
+   "seed": 20261120,
+   "n_circuits": 20,
+   "shots_total": 2000000,
+   "accepted": 2000000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 358,
+   "wall_s": 0.01
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 80,
+   "accepted": 80,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 47,
+   "wall_s": 0.019
+  },
+  {
+   "ER": -1.4757231770433816,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 0.022298322280571936,
+   "size": 16,
+   "dim": 20,
+   "recall": 0.9285714285714286,
+   "captured_weight": 0.9885964075426907,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.21893365763041076,
+   "weinstein": [
+    -1.6946568346737925,
+    -1.4757231770433816
+   ],
+   "kato_temple": [
+    -1.8414450173116763,
+    -1.4757231770433816
+   ],
+   "kato_temple_exact_E1": [
+    -1.8683731849147338,
+    -1.4757231770433816
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": false,
+   "indices_sha256": "48bbebf61a6aa3517e70f7713802cb53b78facf0b17fe466f12a7a9092226aaa",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 80,
+   "accepted": 80,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 41,
+   "wall_s": 0.001
+  },
+  {
+   "ER": -1.4764395431602604,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 0.021581956163693183,
+   "size": 18,
+   "dim": 20,
+   "recall": 0.9285714285714286,
+   "captured_weight": 0.9888922943906013,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.2122040357909753,
+   "weinstein": [
+    -1.6886435789512357,
+    -1.4764395431602604
+   ],
+   "kato_temple": [
+    -1.8301662106841687,
+    -1.4764395431602604
+   ],
+   "kato_temple_exact_E1": [
+    -1.8431697496220179,
+    -1.4764395431602604
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": false,
+   "indices_sha256": "70580a01faefcd7c6a832d5306bae33554ee9aae6aab41a54141409353223734",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 80,
+   "accepted": 80,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 48,
+   "wall_s": 0.001
+  },
+  {
+   "ER": -1.497931724414276,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 8.977490967754242e-05,
+   "size": 18,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999743420819314,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.017723038802014427,
+   "weinstein": [
+    -1.5156547632162904,
+    -1.497931724414276
+   ],
+   "kato_temple": [
+    -1.4999902218441847,
+    -1.497931724414276
+   ],
+   "kato_temple_exact_E1": [
+    -1.5001087609773112,
+    -1.497931724414276
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "7cde203ea8e50d1b6fc02f1ddbdc2128e5decc1f478db7b8462c7c80202dc938",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 80,
+   "accepted": 80,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 39,
+   "wall_s": 0.001
+  },
+  {
+   "ER": -1.4764313792088837,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 0.02159012011506989,
+   "size": 17,
+   "dim": 20,
+   "recall": 0.9285714285714286,
+   "captured_weight": 0.9888794654315674,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.21260318348935597,
+   "weinstein": [
+    -1.6890345626982397,
+    -1.4764313792088837
+   ],
+   "kato_temple": [
+    -1.8205442604037358,
+    -1.4764313792088837
+   ],
+   "kato_temple_exact_E1": [
+    -1.8445669706373253,
+    -1.4764313792088837
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": false,
+   "indices_sha256": "996087d68bcbf0b1eb776150a5334fcc24dee4bcf3b25aa4e84ba946a2b8c7ea",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 80,
+   "accepted": 80,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 50,
+   "wall_s": 0.001
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 240,
+   "accepted": 240,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 88,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4979785304733855,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 4.296885056809252e-05,
+   "size": 19,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999871710409654,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.011996457462725561,
+   "weinstein": [
+    -1.509974987936111,
+    -1.4979785304733855
+   ],
+   "kato_temple": [
+    -1.4989472252299325,
+    -1.4979785304733855
+   ],
+   "kato_temple_exact_E1": [
+    -1.4989756667523162,
+    -1.4979785304733855
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "38b83149069b4f716799b0ad2c4f4d3752ed22285c634adf63a60a1c5b3392ea",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 240,
+   "accepted": 240,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 81,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4979785304733855,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 4.296885056809252e-05,
+   "size": 19,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999871710409654,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.011996457462725561,
+   "weinstein": [
+    -1.509974987936111,
+    -1.4979785304733855
+   ],
+   "kato_temple": [
+    -1.4989472252299325,
+    -1.4979785304733855
+   ],
+   "kato_temple_exact_E1": [
+    -1.4989756667523162,
+    -1.4979785304733855
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "38b83149069b4f716799b0ad2c4f4d3752ed22285c634adf63a60a1c5b3392ea",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 240,
+   "accepted": 240,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 90,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 240,
+   "accepted": 240,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 91,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4979785304733855,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": 4.296885056809252e-05,
+   "size": 19,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999871710409654,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 0.011996457462725561,
+   "weinstein": [
+    -1.509974987936111,
+    -1.4979785304733855
+   ],
+   "kato_temple": [
+    -1.4989472252299325,
+    -1.4979785304733855
+   ],
+   "kato_temple_exact_E1": [
+    -1.4989756667523162,
+    -1.4979785304733855
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "38b83149069b4f716799b0ad2c4f4d3752ed22285c634adf63a60a1c5b3392ea",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 240,
+   "accepted": 240,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 86,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 800,
+   "accepted": 800,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 139,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 800,
+   "accepted": 800,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 132,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 800,
+   "accepted": 800,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 133,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 800,
+   "accepted": 800,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 134,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 800,
+   "accepted": 800,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 130,
+   "wall_s": 0.002
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 300,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 2400,
+   "accepted": 2400,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 159,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 300,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 2400,
+   "accepted": 2400,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 161,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 300,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 2400,
+   "accepted": 2400,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 161,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 300,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 2400,
+   "accepted": 2400,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 165,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 300,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 2400,
+   "accepted": 2400,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 160,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 1000,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 8000,
+   "accepted": 8000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 172,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 1000,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 8000,
+   "accepted": 8000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 178,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 1000,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 8000,
+   "accepted": 8000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 174,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 1000,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 8000,
+   "accepted": 8000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 175,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 1000,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 8000,
+   "accepted": 8000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 177,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 3000,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 24000,
+   "accepted": 24000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 3000,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 24000,
+   "accepted": 24000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 3000,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 24000,
+   "accepted": 24000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 179,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 3000,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 24000,
+   "accepted": 24000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 3000,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 24000,
+   "accepted": 24000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10000,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 80000,
+   "accepted": 80000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10000,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 80000,
+   "accepted": 80000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10000,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 80000,
+   "accepted": 80000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10000,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 80000,
+   "accepted": 80000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 10000,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 80000,
+   "accepted": 80000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30000,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 240000,
+   "accepted": 240000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30000,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 240000,
+   "accepted": 240000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.004
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30000,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 240000,
+   "accepted": 240000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30000,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 240000,
+   "accepted": 240000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 30000,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 240000,
+   "accepted": 240000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100000,
+   "seed": 20261116,
+   "n_circuits": 8,
+   "shots_total": 800000,
+   "accepted": 800000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100000,
+   "seed": 20261117,
+   "n_circuits": 8,
+   "shots_total": 800000,
+   "accepted": 800000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100000,
+   "seed": 20261118,
+   "n_circuits": 8,
+   "shots_total": 800000,
+   "accepted": 800000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100000,
+   "seed": 20261119,
+   "n_circuits": 8,
+   "shots_total": 800000,
+   "accepted": 800000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  },
+  {
+   "ER": -1.4980214993239542,
+   "E0": -1.4980214993239536,
+   "E1": -1.3536502228028349,
+   "error": -6.661338147750939e-16,
+   "size": 20,
+   "dim": 20,
+   "recall": 1.0,
+   "captured_weight": 0.9999999999999993,
+   "false_positives": 0,
+   "exact_support_size": 14,
+   "rH": 6.41582184611834e-16,
+   "weinstein": [
+    -1.498021499323955,
+    -1.4980214993239542
+   ],
+   "kato_temple": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "kato_temple_exact_E1": [
+    -1.4980214993239542,
+    -1.4980214993239542
+   ],
+   "variational_ok": true,
+   "weinstein_contains_E0": true,
+   "gap_assumption_holds": true,
+   "indices_sha256": "c1f685e70f9505b8c2c7698daab98c9dd08fa7d5b46d77cac833ccb7ca351d1c",
+   "route": "dense",
+   "name": "twelve",
+   "Lx": 2,
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "shots": 100000,
+   "seed": 20261120,
+   "n_circuits": 8,
+   "shots_total": 800000,
+   "accepted": 800000,
+   "rejected": {
+    "code": 0,
+    "sector": 0,
+    "gauss": 0
+   },
+   "strings": 180,
+   "wall_s": 0.003
+  }
+ ],
+ "failures": [],
+ "not_run": [],
+ "status": "DONE",
+ "n_expected": 90,
+ "wall_s_total": 0.72
+}

@@ -1,0 +1,154 @@
+{
+ "provenance": {
+  "git_commit": "5f73aa79",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_bench004/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m2_decoder.py": "d51db0ac05d187d671725c9162d2db01d40d7ad8f08db7160a45a2be02bbe8e4"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m2_decoder.py --statistic nosector --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/bench004/out_m2/head_1",
+  "parameters": {
+   "encoding": "twelve",
+   "Lx": 4,
+   "sectors_twoB": [
+    0,
+    2
+   ],
+   "mode": "sampled",
+   "sample_per_sector": 2000,
+   "sector_known": false
+  },
+  "seeds": [
+   20261116
+  ],
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-17T15:40:43Z",
+  "provenance_errors": []
+ },
+ "encoding": "twelve",
+ "lattice": "2x4",
+ "mode": "sampled",
+ "sector_known": false,
+ "sectors": {
+  "B=0": {
+   "name": "twelve",
+   "Lx": 4,
+   "twoB": 0,
+   "sector_known": false,
+   "mode": "sampled",
+   "n_qubits": 46,
+   "dim": 12843,
+   "n_strings": 2704486,
+   "strings_tested": 2000,
+   "flips": 92000,
+   "detected": 92000,
+   "detected_by": {
+    "code": 25990,
+    "sector": 0,
+    "gauss": 66010
+   },
+   "detected_fraction": 1.0,
+   "detected_by_fraction": {
+    "code": 0.2825,
+    "sector": 0.0,
+    "gauss": 0.7175
+   },
+   "detected_by_weighting": "per sampled string: uniform state of the sector, then a string with Born probability, N drawn with replacement",
+   "random_acceptance": 1.0510120773687959e-07,
+   "random_acceptance_definition": "sum over all sectors of support_count(2B') / 2^n_qubits (exact count of strings accepted with target_twoB=None; sectors 2B' = [-8, -6, -4, -2, 0, 2, 4, 6, 8])",
+   "sample": 2000,
+   "seed": 20261116,
+   "detected_fraction_stderr": 0.0,
+   "detected_fraction_stderr_binomial": 0.0,
+   "detected_by_stderr": {
+    "code": 0.00124296167078586,
+    "sector": 0.0,
+    "gauss": 0.00124296167078586
+   },
+   "wall_s": 0.488,
+   "with_sector": {
+    "detected": 92000,
+    "detected_fraction": 1.0,
+    "detected_by": {
+     "code": 25990,
+     "sector": 32000,
+     "gauss": 34010
+    },
+    "random_acceptance": 3.8433057625297806e-08,
+    "n_strings": 2704486
+   }
+  },
+  "B=1": {
+   "name": "twelve",
+   "Lx": 4,
+   "twoB": 2,
+   "sector_known": false,
+   "mode": "sampled",
+   "n_qubits": 46,
+   "dim": 8934,
+   "n_strings": 1795632,
+   "strings_tested": 2000,
+   "flips": 92000,
+   "detected": 92000,
+   "detected_by": {
+    "code": 26290,
+    "sector": 0,
+    "gauss": 65710
+   },
+   "detected_fraction": 1.0,
+   "detected_by_fraction": {
+    "code": 0.2857608695652174,
+    "sector": 0.0,
+    "gauss": 0.7142391304347826
+   },
+   "detected_by_weighting": "per sampled string: uniform state of the sector, then a string with Born probability, N drawn with replacement",
+   "random_acceptance": 1.0510120773687959e-07,
+   "random_acceptance_definition": "sum over all sectors of support_count(2B') / 2^n_qubits (exact count of strings accepted with target_twoB=None; sectors 2B' = [-8, -6, -4, -2, 0, 2, 4, 6, 8])",
+   "sample": 2000,
+   "seed": 20261116,
+   "detected_fraction_stderr": 0.0,
+   "detected_fraction_stderr_binomial": 0.0,
+   "detected_by_stderr": {
+    "code": 0.0012624004175278828,
+    "sector": 0.0,
+    "gauss": 0.0012624004175278828
+   },
+   "wall_s": 0.097,
+   "with_sector": {
+    "detected": 92000,
+    "detected_fraction": 1.0,
+    "detected_by": {
+     "code": 26290,
+     "sector": 32000,
+     "gauss": 33710
+    },
+    "random_acceptance": 2.5517465473967604e-08,
+    "n_strings": 1795632
+   }
+  }
+ },
+ "status": "DONE",
+ "wall_s_total": 3.86
+}
