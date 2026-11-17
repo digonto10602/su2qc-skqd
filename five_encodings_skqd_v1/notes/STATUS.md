@@ -145,3 +145,13 @@ fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6);
 - 2026-11-17: step 7.1b attempt 2 — tester reports/tests/045 PASS (N1 closed: guard denies all writes, parent validates report; N2 closed: non-finite → inexact; timeout 30+5×jobs; residual fd-forging only changes provenance, never validity — detectable by in-process rebuild; exit-code contract 110 runs). METHODS §14 'Evaluator isolation' note added by coordinator. Committed.
 - 2026-11-17: step 7.2 (LSH tasks, spec/brief/archive, seeds) — tester reports/tests/046 PASS (seed keys 544/5596/29/504 = counts JSON; all seeds valid full mode, lattice ≤2.6e-14; adversarial LSH programs caught; lsh-diag target = independent H diagonal exactly; site_maps=None byte-identical; briefs carry 'This study's contract'). Notes N2-N4 fixed by builder (unit 561). Code committed = evaluator/tasks FROZEN for the loop; seed entries regenerated on clean worktree next.
 - 2026-11-17: seed entries archived on clean worktree of 8e9e9dd3 (scratch/coordinator/seeds; PYTHONPATH=src needed): twelve-hop (544,1932,975,12) 2.1e-13; spinnet-hop (5596,209760,8412,9) 2.7e-13; lsh-transcoder (29,27,33,6) 2.6e-14; lsh-diag (504,5220,84,36) 1.6e-14; all valid, git_dirty_study false; archive --check consistent. Committed.
+- 2026-11-17: step 7.3 ideation briefs rendered (twelve-hop, spinnet-hop); 2 proposer runs launched (budget: P1 1+20, P2 1+20 used 1 each). Pre-run git status snapshot scratch/coordinator/loop/pre_ideation_p12.txt.
+
+## M7 proposer-run ledger (cap 52)
+| task | ideation | rounds | runs used | best key | stop |
+|---|---|---|---|---|---|
+| twelve-hop (P1) | done: F1 endframe-givens, F2 spin1-diag, F3 fold-route, F4 shared-indicators (all kept) | 0 | 1 | (544,1932,975,12) seed | — |
+| spinnet-hop (P2) | done: F1 vertex-frame, F2 class-mux, F3 canon-gadget, F4 walsh-mux (all kept) | 0 | 1 | (5596,209760,8412,9) seed | — |
+| lsh-transcoder (P3) | after P1,P2 stop | 0 | 0 | (29,27,33,6) seed | — |
+| lsh-diag (P4) | after P1,P2 stop | 0 | 0 | (504,5220,84,36) seed | — |
+- 2026-11-17: step 7.3 ideation done; confinement check clean (only compress/ideation/ and scratch/proposer/ new; lock + vendor OK). Two empty stray files mk045.py/run45.sh in the repo root (created 14:35 during tester 045) removed. Families kept: 4 + 4 (recorded in ledger). Round-1 briefs rendered; round 1 starts (3 proposers in parallel, cores 15/16/17).
