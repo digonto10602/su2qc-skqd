@@ -24,7 +24,14 @@ def _meta(kind, index, theta, g2, m, variant, construction):
             "variant": variant, "construction": construction}
 
 
-def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+HOP_CONSTRUCTION = "structured"          # module default of the hopping core: "structured" (3.6b) or "block" (3.6a)
+HOP_CONSTRUCTIONS = {"structured": "structured-singlet-frame", "block": "block-synthesis"}
+
+
+def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+    """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+    core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+    synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
     if variant != "general":
         raise NotImplementedError("twelve compressed variant: plan 002 step 4.1")
     m = ks._mass(g2, m)
@@ -45,9 +52,9 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
         qc = QuantumCircuit(len(qubits))
         for w, ph in enumerate(phases):
             qc.p(ph, w)
-        return TermCircuit(circuit=qc, qubits=qubits, n_anc=0, meta=_meta(kind, index, theta, g2, m, variant, "single-qubit phases"))
+        return TermCircuit(circuit=qc, qubits=qubits, n_anc=0, meta=_meta(kind, index, theta, g2, m, variant, "phase"))
     if kind == "hop":
-        return _hopping(codec, index, theta, g2, m, variant)
+        return _hopping(codec, index, theta, g2, m, variant, hop_construction or HOP_CONSTRUCTION)
     if kind == "plaq":
         return _plaquette(codec, index, theta, g2, m, variant)
     raise ValueError(kind)
@@ -66,7 +73,7 @@ def _plaquette(codec, index, theta, g2, m, variant):
     if n_anc < 0:
         raise AssertionError("vendored build_UB has fewer than 12 wires")
     return TermCircuit(circuit=qc, qubits=qubits, n_anc=n_anc,
-                       meta=_meta("plaq", index, theta, g2, m, variant, "vendored su2plaq.circuits.twelve.build_UB(theta/(2 g^2))"))
+                       meta=_meta("plaq", index, theta, g2, m, variant, "vendored-build_UB-general"))
 
 
 # ------------------------------------------------------------------------------------------------ hopping
@@ -98,28 +105,38 @@ def _hop_local_gates(eta: complex, theta: float):
     return structured_term_gates(fake_model, sp.csr_matrix(K), list(range(7)), float(theta), codec=fake_codec)
 
 
-def _hopping(codec, index, theta, g2, m, variant):
+def _hopping(codec, index, theta, g2, m, variant, construction="structured"):
     """exp(-i theta P_between K_l) = C exp(-i theta K_l) C with C = prod_q CZ(q, x_0) CZ(q, x_1) over the mode qubits q of
-    the sites strictly between x and y in Jordan-Wigner order ((-1)^{n_x} K (-1)^{n_x} = -K, METHODS section 4)."""
+    the sites strictly between x and y in Jordan-Wigner order ((-1)^{n_x} K (-1)^{n_x} = -K, METHODS section 4).  Wires: the 7
+    local qubits, the between-site qubits, then the ancillas of the core (clean in and out)."""
     from qiskit import QuantumCircuit
 
+    if construction not in HOP_CONSTRUCTIONS:
+        raise ValueError(f"unknown hopping construction {construction!r}; use one of {sorted(HOP_CONSTRUCTIONS)}")
     x, y, _ = codec.lat.links[int(index)]
     eta = complex(codec.lat.eta(int(index)))
     local = [codec.mode0 + 2 * x, codec.mode0 + 2 * x + 1, codec.mode0 + 2 * y, codec.mode0 + 2 * y + 1,
              3 * int(index), 3 * int(index) + 1, 3 * int(index) + 2]
     between = [codec.mode0 + 2 * z + i for z in range(x + 1, y) for i in range(2)]
     qubits = local + between
-    qc = QuantumCircuit(len(qubits))
-    for bq in range(7, len(qubits)):
+    nb = len(between)
+    if construction == "structured":
+        from .twelve_hop_structured import hop_core
+
+        core = hop_core(eta, float(theta))
+    else:
+        core = to_qiskit(_hop_local_gates(eta, float(theta)), 7)
+    n_anc = core.num_qubits - 7
+    qc = QuantumCircuit(7 + nb + n_anc)
+    for bq in range(7, 7 + nb):
         qc.cz(bq, 0)
         qc.cz(bq, 1)
-    qc.compose(to_qiskit(_hop_local_gates(eta, float(theta)), 7), qubits=list(range(7)), inplace=True)
-    for bq in range(7, len(qubits)):
+    qc.compose(core, qubits=list(range(7)) + list(range(7 + nb, 7 + nb + n_anc)), inplace=True)
+    for bq in range(7, 7 + nb):
         qc.cz(bq, 0)
         qc.cz(bq, 1)
-    return TermCircuit(circuit=qc, qubits=qubits, n_anc=0,
-                       meta=_meta("hop", index, theta, g2, m, variant,
-                                  "block synthesis of exp(-i theta K) on the 80 local codes + JW parity by CZ"))
+    meta = _meta("hop", index, theta, g2, m, variant, HOP_CONSTRUCTIONS[construction])
+    return TermCircuit(circuit=qc, qubits=qubits, n_anc=n_anc, meta=meta)
 
 
 # ------------------------------------------------------------------------------------------------ preparation
