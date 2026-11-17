@@ -41,16 +41,6 @@ def test_other_stubs():
     import fenc.counts, fenc.decoder_stats, fenc.sim, fenc.skqd_run, fenc.terms
     from fenc.terms import spinnet_wrap
     with pytest.raises(NotImplementedError):
-        fenc.counts.logical(None)
-    with pytest.raises(NotImplementedError):
-        fenc.counts.t_count(None)
-    with pytest.raises(NotImplementedError):
-        fenc.counts.cz_all_to_all(None, 7)
-    with pytest.raises(NotImplementedError):
-        fenc.decoder_stats.single_flip("lsh", 2, 0)
-    with pytest.raises(NotImplementedError):
-        fenc.sim.apply(None, None, None, None, 1)
-    with pytest.raises(NotImplementedError):
         fenc.skqd_run.sample("lsh", 2, None, 10, None)
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.subspace("lsh", 2, {}, 0, [])
