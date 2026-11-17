@@ -13,7 +13,7 @@ Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use 
 
 ## Current milestone / step
 M0 DONE (0.1 folder/vendor; 0.2-0.3 planner kickoff: R001, plan 002, METHODS, tests m1-m3 = 191 collected, 50 slow).
-M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor running.
+M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor running. M2 step 2.1 DONE (tester PASS, reports/tests/003); step 2.2 (lsh codec) next.
 
 ## Open failures (attempt counters)
 | Check | Builder attempts | Tester rounds w/o progress | Fixer runs | Notes |
@@ -53,3 +53,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-16: planner kickoff done; acceptance locked (22706f6c, tag fenc-acceptance-v1); builder step 1.1 launched.
 - 2026-11-16: steps 1.1-1.2 built (src/fenc skeleton + fenc.ks); tester PASS 18/18 m1 non-slow, 29 unit, 123 pending all NotImplementedError (reports/tests/001).
 - 2026-11-16: steps 1.3-1.4 built (full_space_check, scripts/m1_references.py → results/models/ks_references.json, max |ΔE| 2.8e-14 over 8 stored cells); tester full M1 PASS 19/19 + 31 unit, F1 246 s, controls 0.04-1.41 (reports/tests/002).
+- 2026-11-16: step 2.1 spinnet codec (wraps DedupCodec); tester PASS, exhaustive accept/reject identical to package incl. all 2^18 strings (reports/tests/003).
