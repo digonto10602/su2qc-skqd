@@ -32,9 +32,9 @@ def test_codec_stubs_and_errors():
     assert issubclass(Reject, Exception)
     with pytest.raises(ValueError):
         get_codec("rishon", 2)
-    for name in ("twelve",):      # "spinnet" (2.1) and "lsh" (2.2) are implemented
-        with pytest.raises(NotImplementedError):
-            get_codec(name, 2)
+    # all three codecs are constructed since step 2.3 (twelve's decoder is still a stub: tests/unit/test_codec_twelve.py)
+    for name in ("twelve", "spinnet", "lsh"):
+        assert get_codec(name, 2).name == name
 
 
 def test_other_stubs():

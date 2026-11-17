@@ -1,0 +1,468 @@
+bringing up nodes...
+bringing up nodes...
+
+........................FFFF..FFFFFFFFFF..F.F..                          [100%]
+=================================== FAILURES ===================================
+__________ test_M2_T3_twelve_decode_is_the_overlap_rule[2-1000000000] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, n = 1000000000
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 120)])
+    def test_M2_T3_twelve_decode_is_the_overlap_rule(Lx, n):
+        """decode(string) returns EVERY basis state with non-zero overlap with the measured string, with the overlaps
+        <string|enc(b)>, and nothing else (plan section 3.1, rule D-overlap)."""
+        c = _codec("twelve", Lx); M = skqd_model(Lx)
+        cls = _class_members(M)
+        for k in _sample(Lx, n):
+            j2, nn, _ = M.basis.labels[k]
+            members = cls[(j2, nn)]
+            vecs = {b: dict(zip(_vec(c, b)[0].tolist(), _vec(c, b)[1].tolist())) for b in members}
+            for key in vecs[k]:
+                want = {b: vecs[b][key] for b in members if abs(vecs[b].get(key, 0.0)) > 1e-14}
+>               d = c.decode(int(key), int(M.basis.twoB[k]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7fc0d003dd30>, key = 983040
+target_twoB = 0
+
+    def decode(self, key: int, target_twoB: Optional[int] = None) -> Decoded:
+        """Decode one bit string; raises Reject(reason)."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:39: NotImplementedError
+_____________ test_M2_T3_twelve_decode_is_the_overlap_rule[3-120] ______________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, n = 120
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 120)])
+    def test_M2_T3_twelve_decode_is_the_overlap_rule(Lx, n):
+        """decode(string) returns EVERY basis state with non-zero overlap with the measured string, with the overlaps
+        <string|enc(b)>, and nothing else (plan section 3.1, rule D-overlap)."""
+        c = _codec("twelve", Lx); M = skqd_model(Lx)
+        cls = _class_members(M)
+        for k in _sample(Lx, n):
+            j2, nn, _ = M.basis.labels[k]
+            members = cls[(j2, nn)]
+            vecs = {b: dict(zip(_vec(c, b)[0].tolist(), _vec(c, b)[1].tolist())) for b in members}
+            for key in vecs[k]:
+                want = {b: vecs[b][key] for b in members if abs(vecs[b].get(key, 0.0)) > 1e-14}
+>               d = c.decode(int(key), int(M.basis.twoB[k]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7fc0e02b1280>
+key = 6945767424, target_twoB = 0
+
+    def decode(self, key: int, target_twoB: Optional[int] = None) -> Decoded:
+        """Decode one bit string; raises Reject(reason)."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:39: NotImplementedError
+______________________ test_M2_T4_twelve_support_count[2] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_T4_twelve_support_count(Lx):
+        c = _codec("twelve", Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           assert c.support_count(twoB) == _twelve_support_count(Lx, twoB)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7fc0d003dd30>, twoB = 0
+
+    def support_count(self, twoB: int) -> int:
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:46: NotImplementedError
+______________________ test_M2_T4_twelve_support_count[3] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_T4_twelve_support_count(Lx):
+        c = _codec("twelve", Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           assert c.support_count(twoB) == _twelve_support_count(Lx, twoB)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7fc0e02b1280>, twoB = 0
+
+    def support_count(self, twoB: int) -> int:
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:46: NotImplementedError
+______________________ test_M2_T4_twelve_support_count[4] ______________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 4
+
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M2_T4_twelve_support_count(Lx):
+        c = _codec("twelve", Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           assert c.support_count(twoB) == _twelve_support_count(Lx, twoB)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7fc0d01ea750>, twoB = 0
+
+    def support_count(self, twoB: int) -> int:
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:46: NotImplementedError
+__________ test_M2_T5_twelve_single_flips_are_rejected[2-1000000000] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2, n = 1000000000
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 60)])
+    def test_M2_T5_twelve_single_flips_are_rejected(Lx, n):
+        """Every single bit flip of every support string is rejected (invalid link code, wrong sector, or G^z != 0 /
+        no singlet: zero overlap with the physical space) -- the measured fact of research 001 section a.4.  All flips are
+        checked through the vectorised `accepts`; a seeded subsample of 400 flips also through `decode` (reason strings)."""
+        c = _codec("twelve", Lx); M = skqd_model(Lx); Reject = fenc("codecs").Reject
+        assert set(c.reasons) == {"code", "sector", "gauss"}
+        rng = np.random.default_rng(SEED)
+        seen = {r: 0 for r in c.reasons}
+        for twoB in (0, 2):
+            cols = [k for k in _sample(Lx, n) if int(M.basis.twoB[k]) == twoB]
+            keys = np.unique(np.concatenate([_vec(c, k)[0] for k in cols]))
+>           assert bool(np.all(c.accepts(keys, twoB)))
+                               ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7fc0d003dd30>
+keys = array([ 61440,  63846,  63860,  63982,  63996,  64294,  64308,  64430,
+        64444,  64871,  64885,  65007,  65021, ...985582, 985596, 985894, 985908, 986030, 986044, 986471, 986485,
+       986607, 986621, 986919, 986933, 987055, 987069])
+target_twoB = 0
+
+    def accepts(self, keys: np.ndarray, target_twoB: Optional[int] = None) -> np.ndarray:
+        """Vectorised boolean acceptance; must handle 2^24 keys in chunks of 2^20."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:43: NotImplementedError
+___________ test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[2] ____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 2
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M2_D1_spinnet_statistics_equal_gate_ENC_compare(Lx):
+        """Golden values with provenance: data/enc_compare/detect.json (gate ENC_compare, commit 3e7251e), dedup rows."""
+        import json
+        from conftest import REPO
+        with open(REPO / "data" / "enc_compare" / "detect.json") as fh:
+            gold = json.load(fh)["lattices"][f"2x{Lx}"]["dedup"]
+        ds = fenc("decoder_stats")
+        for twoB in (0, 2):
+            g = gold[f"B={twoB // 2}"]
+>           s = ds.single_flip("spinnet", Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 2, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+___________ test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[3] ____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3
+
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M2_D1_spinnet_statistics_equal_gate_ENC_compare(Lx):
+        """Golden values with provenance: data/enc_compare/detect.json (gate ENC_compare, commit 3e7251e), dedup rows."""
+        import json
+        from conftest import REPO
+        with open(REPO / "data" / "enc_compare" / "detect.json") as fh:
+            gold = json.load(fh)["lattices"][f"2x{Lx}"]["dedup"]
+        ds = fenc("decoder_stats")
+        for twoB in (0, 2):
+            g = gold[f"B={twoB // 2}"]
+>           s = ds.single_flip("spinnet", Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 3, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+____________ test_M2_D2_exhaustive_single_flip_detection[2-twelve] _____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ("twelve", "lsh"))
+    @pytest.mark.parametrize("Lx", [2, pytest.param(3, marks=pytest.mark.slow)])
+    def test_M2_D2_exhaustive_single_flip_detection(name, Lx):
+        """Exhaustive over (accepted string of the sector, qubit): detection is complete for the 12-qubit and LSH codes;
+        random acceptance = accepted strings / 2^n."""
+        ds = fenc("decoder_stats"); c = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 2, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+______________ test_M2_D2_exhaustive_single_flip_detection[2-lsh] ______________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ("twelve", "lsh"))
+    @pytest.mark.parametrize("Lx", [2, pytest.param(3, marks=pytest.mark.slow)])
+    def test_M2_D2_exhaustive_single_flip_detection(name, Lx):
+        """Exhaustive over (accepted string of the sector, qubit): detection is complete for the 12-qubit and LSH codes;
+        random acceptance = accepted strings / 2^n."""
+        ds = fenc("decoder_stats"); c = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 2, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+____________ test_M2_D2_exhaustive_single_flip_detection[3-twelve] _____________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ("twelve", "lsh"))
+    @pytest.mark.parametrize("Lx", [2, pytest.param(3, marks=pytest.mark.slow)])
+    def test_M2_D2_exhaustive_single_flip_detection(name, Lx):
+        """Exhaustive over (accepted string of the sector, qubit): detection is complete for the 12-qubit and LSH codes;
+        random acceptance = accepted strings / 2^n."""
+        ds = fenc("decoder_stats"); c = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 3, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+______________ test_M2_D2_exhaustive_single_flip_detection[3-lsh] ______________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ("twelve", "lsh"))
+    @pytest.mark.parametrize("Lx", [2, pytest.param(3, marks=pytest.mark.slow)])
+    def test_M2_D2_exhaustive_single_flip_detection(name, Lx):
+        """Exhaustive over (accepted string of the sector, qubit): detection is complete for the 12-qubit and LSH codes;
+        random acceptance = accepted strings / 2^n."""
+        ds = fenc("decoder_stats"); c = _codec(name, Lx); M = skqd_model(Lx)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, Lx, twoB)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 3, twoB = 0, sample = None, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+_________________ test_M2_D3_sampled_statistics_at_2x4[twelve] _________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M2_D3_sampled_statistics_at_2x4(name):
+        """2x4: seeded sample of 500 accepted strings per sector; fields present, sample recorded, fractions in [0, 1];
+        the unit codecs' random acceptance is dim / 2^n exactly."""
+        ds = fenc("decoder_stats"); c = _codec(name, 4); M = skqd_model(4)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, 4, twoB, sample=500, seed=SEED)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'twelve', Lx = 4, twoB = 0, sample = 500, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+________________ test_M2_D3_sampled_statistics_at_2x4[spinnet] _________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M2_D3_sampled_statistics_at_2x4(name):
+        """2x4: seeded sample of 500 accepted strings per sector; fields present, sample recorded, fractions in [0, 1];
+        the unit codecs' random acceptance is dim / 2^n exactly."""
+        ds = fenc("decoder_stats"); c = _codec(name, 4); M = skqd_model(4)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, 4, twoB, sample=500, seed=SEED)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'spinnet', Lx = 4, twoB = 0, sample = 500, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+__________________ test_M2_D3_sampled_statistics_at_2x4[lsh] ___________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh'
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    def test_M2_D3_sampled_statistics_at_2x4(name):
+        """2x4: seeded sample of 500 accepted strings per sector; fields present, sample recorded, fractions in [0, 1];
+        the unit codecs' random acceptance is dim / 2^n exactly."""
+        ds = fenc("decoder_stats"); c = _codec(name, 4); M = skqd_model(4)
+        for twoB in (0, 2):
+>           s = ds.single_flip(name, 4, twoB, sample=500, seed=SEED)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'lsh', Lx = 4, twoB = 0, sample = 500, seed = 20261116
+
+    def single_flip(name: str, Lx: int, twoB: int, sample=None, seed: int = SEED) -> dict:
+        """Single-bit-flip detection of the accepted strings of a sector.  Keys: n_qubits, dim, n_strings, flips, detected,
+        detected_by {reason: n}, detected_fraction, random_acceptance, sample, seed."""
+>       raise NotImplementedError("fenc.decoder_stats.single_flip: plan 002 step 2.5")
+E       NotImplementedError: fenc.decoder_stats.single_flip: plan 002 step 2.5
+
+../../src/fenc/decoder_stats.py:10: NotImplementedError
+______________ test_M2_T5_twelve_single_flips_are_rejected[3-60] _______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, n = 60
+
+    @pytest.mark.parametrize("Lx,n", [(2, 10 ** 9), (3, 60)])
+    def test_M2_T5_twelve_single_flips_are_rejected(Lx, n):
+        """Every single bit flip of every support string is rejected (invalid link code, wrong sector, or G^z != 0 /
+        no singlet: zero overlap with the physical space) -- the measured fact of research 001 section a.4.  All flips are
+        checked through the vectorised `accepts`; a seeded subsample of 400 flips also through `decode` (reason strings)."""
+        c = _codec("twelve", Lx); M = skqd_model(Lx); Reject = fenc("codecs").Reject
+        assert set(c.reasons) == {"code", "sector", "gauss"}
+        rng = np.random.default_rng(SEED)
+        seen = {r: 0 for r in c.reasons}
+        for twoB in (0, 2):
+            cols = [k for k in _sample(Lx, n) if int(M.basis.twoB[k]) == twoB]
+            keys = np.unique(np.concatenate([_vec(c, k)[0] for k in cols]))
+>           assert bool(np.all(c.accepts(keys, twoB)))
+                               ^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m2/test_codecs.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fenc.codecs.twelve.TwelveCodec object at 0x7f57e77b5070>
+keys = array([ 450887727,  450887741,  452102400, ..., 8204059072, 8329888000,
+       8338276736], shape=(1989,))
+target_twoB = 0
+
+    def accepts(self, keys: np.ndarray, target_twoB: Optional[int] = None) -> np.ndarray:
+        """Vectorised boolean acceptance; must handle 2^24 keys in chunks of 2^20."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+../../src/fenc/codecs/base.py:43: NotImplementedError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T3_twelve_decode_is_the_overlap_rule[2-1000000000]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T3_twelve_decode_is_the_overlap_rule[3-120]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T4_twelve_support_count[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T4_twelve_support_count[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T4_twelve_support_count[4]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T5_twelve_single_flips_are_rejected[2-1000000000]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[2]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D1_spinnet_statistics_equal_gate_ENC_compare[3]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D2_exhaustive_single_flip_detection[2-twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D2_exhaustive_single_flip_detection[2-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D2_exhaustive_single_flip_detection[3-twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D2_exhaustive_single_flip_detection[3-lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D3_sampled_statistics_at_2x4[twelve]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D3_sampled_statistics_at_2x4[spinnet]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_D3_sampled_statistics_at_2x4[lsh]
+FAILED ../../tests/acceptance/m2/test_codecs.py::test_M2_T5_twelve_single_flips_are_rejected[3-60]
+16 failed, 31 passed in 13.80s
