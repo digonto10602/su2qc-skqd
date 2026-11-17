@@ -1,18 +1,18 @@
 {
  "provenance": {
-  "git_commit": "84e1850d",
+  "git_commit": "94942b5d",
   "git_dirty_study": false,
   "git_dirty_package_src": false,
   "git_dirty_data": false,
   "package_commit": "1c95aafe",
-  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_m4res/src",
+  "package_path": "/tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/wt_2x4/src",
   "vendor": "su2qc-encoding-0eb4b72",
   "sha256": {
    "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
-   "five_encodings_skqd_v1/scripts/m4_counts.py": "1703bd97c0cbe947a976053aa446a436a3acd3b9861e1dd5aa2dfc1380216ad2"
+   "five_encodings_skqd_v1/scripts/m4_counts.py": "c3903ae18a495322456ff8d6eb384933f820b70e3d0969209413fa9901ae2df4"
   },
-  "eigensolver": "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists",
-  "command": "python scripts/m4_counts.py --only spinnet,4 --what all",
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes (audit 003 N3). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "command": "python scripts/m4_counts.py --only spinnet,4 --what all --out /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out2x4/m4_spinnet --general-dir /tmp/claude-1000/-home-digimonk-Projects-su2qc-skqd/f5de4158-7da4-43c1-8b7d-8f5d24558d78/scratchpad/out2x4/m3_spinnet/counts",
   "parameters": {
    "encoding": "spinnet",
    "Lx": 4,
@@ -38,7 +38,7 @@
   "python": "3.12.16",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "timestamp_utc": "2026-11-17T11:45:50Z",
+  "timestamp_utc": "2026-11-17T13:11:34Z",
   "provenance_errors": []
  },
  "encoding": "spinnet",
@@ -48,86 +48,86 @@
   {
    "g2": 4.0,
    "m": 0.75,
-   "theta": 0.11469820342078273,
+   "theta": 0.11469820342078275,
    "term": "plaq0",
    "variant": "compressed",
    "archive_id": "r02-F1-002",
    "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
    "derived": false,
    "n_columns": 744,
-   "error": 8.782135082599983e-15,
+   "error": 8.782206675700263e-15,
    "cx": 105,
-   "wall_s": 6.31
+   "wall_s": 7.33
   },
   {
    "g2": 4.0,
    "m": 0.75,
-   "theta": 0.11469820342078273,
+   "theta": 0.11469820342078275,
    "term": "plaq1",
    "variant": "compressed",
    "archive_id": "r02-F1-002",
    "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
    "derived": false,
    "n_columns": 3442,
-   "error": 1.7101891133568273e-14,
+   "error": 1.7102428486832178e-14,
    "cx": 175,
-   "wall_s": 31.93
+   "wall_s": 31.71
   },
   {
    "g2": 4.0,
    "m": 0.75,
-   "theta": 0.11469820342078273,
+   "theta": 0.11469820342078275,
    "term": "plaq2",
    "variant": "compressed",
    "archive_id": "r02-F1-002",
    "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
    "derived": false,
    "n_columns": 744,
-   "error": 9.839814141730896e-15,
+   "error": 9.839996243732673e-15,
    "cx": 105,
-   "wall_s": 6.87
+   "wall_s": 7.64
   },
   {
    "g2": 2.0,
    "m": 0.375,
-   "theta": 0.18403583686063876,
+   "theta": 0.18403583686063824,
    "term": "plaq0",
    "variant": "compressed",
    "archive_id": "r02-F1-002",
    "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
    "derived": false,
    "n_columns": 744,
-   "error": 8.48946854635238e-15,
+   "error": 8.428232043362653e-15,
    "cx": 105,
-   "wall_s": 7.31
+   "wall_s": 8.34
   },
   {
    "g2": 2.0,
    "m": 0.375,
-   "theta": 0.18403583686063876,
+   "theta": 0.18403583686063824,
    "term": "plaq1",
    "variant": "compressed",
    "archive_id": "r02-F1-002",
    "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
    "derived": false,
    "n_columns": 3442,
-   "error": 1.6789536086648846e-14,
+   "error": 1.6789736214661107e-14,
    "cx": 175,
-   "wall_s": 35.77
+   "wall_s": 33.99
   },
   {
    "g2": 2.0,
    "m": 0.375,
-   "theta": 0.18403583686063876,
+   "theta": 0.18403583686063824,
    "term": "plaq2",
    "variant": "compressed",
    "archive_id": "r02-F1-002",
    "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
    "derived": false,
    "n_columns": 744,
-   "error": 9.09717060920193e-15,
+   "error": 9.064546897645446e-15,
    "cx": 105,
-   "wall_s": 8.18
+   "wall_s": 6.24
   }
  ],
  "identity_to_general": [
@@ -248,7 +248,7 @@
    "m": 0.75,
    "twoB": 0,
    "k": 1,
-   "theta": 0.11469820342078273,
+   "theta": 0.11469820342078275,
    "references": [
     102,
     16833,
@@ -262,49 +262,49 @@
     345,
     281
    ],
-   "error": 7.526482079295886e-14,
+   "error": 7.502569144444698e-14,
    "error_per_reference": [
-    7.121545701283564e-14,
-    6.293215296752402e-14,
-    6.93692659946125e-14,
-    7.222892466505671e-14,
-    7.526482079295886e-14,
-    6.182727120429757e-14,
-    7.083208142257272e-14,
-    7.259377736244904e-14,
-    7.424689607773184e-14,
-    7.20290793692259e-14,
-    7.138567130167277e-14
+    7.14118873443633e-14,
+    6.285000429609636e-14,
+    6.950013870224593e-14,
+    7.219940091615207e-14,
+    7.502569144444698e-14,
+    6.171049299653397e-14,
+    7.077450439338064e-14,
+    7.24695228513005e-14,
+    7.403261865388103e-14,
+    7.229389525136101e-14,
+    7.173844847261965e-14
    ],
-   "wall_s": 6.0
+   "wall_s": 4.2
   },
   {
    "g2": 4.0,
    "m": 0.75,
    "twoB": 2,
    "k": 1,
-   "theta": 0.13031276539954254,
+   "theta": 0.13031276539954245,
    "references": [
     230,
     118,
     110,
     103
    ],
-   "error": 3.81901288231501e-14,
+   "error": 3.830954381996895e-14,
    "error_per_reference": [
-    3.661724251092234e-14,
-    3.16684963565171e-14,
-    2.925606184032968e-14,
-    3.81901288231501e-14
+    3.693044969461674e-14,
+    3.1827936901669814e-14,
+    2.9544447340946485e-14,
+    3.830954381996895e-14
    ],
-   "wall_s": 10.8
+   "wall_s": 9.6
   },
   {
    "g2": 2.0,
    "m": 0.375,
    "twoB": 0,
    "k": 1,
-   "theta": 0.18403583686063876,
+   "theta": 0.18403583686063824,
    "references": [
     102,
     16833,
@@ -318,46 +318,46 @@
     345,
     281
    ],
-   "error": 5.788731074348665e-14,
+   "error": 5.899706019386359e-14,
    "error_per_reference": [
-    4.2752295673798276e-14,
-    4.180613176963765e-14,
-    4.445052774344516e-14,
-    4.9422272171273025e-14,
-    5.788731074348665e-14,
-    5.1686240739859555e-14,
-    4.896433755614711e-14,
-    5.249488186446705e-14,
-    5.19758523505854e-14,
-    4.3692889361421986e-14,
-    4.235235953303949e-14
+    4.333440274659846e-14,
+    4.288674066931202e-14,
+    4.484062946505301e-14,
+    4.9892823077303224e-14,
+    5.899706019386359e-14,
+    5.1977039507097075e-14,
+    4.932769856895181e-14,
+    5.3493716430740194e-14,
+    5.380283479356588e-14,
+    4.519200582934687e-14,
+    4.315049834839822e-14
    ],
-   "wall_s": 5.8
+   "wall_s": 2.4
   },
   {
    "g2": 2.0,
    "m": 0.375,
    "twoB": 2,
    "k": 1,
-   "theta": 0.20814108884063456,
+   "theta": 0.2081410888406343,
    "references": [
     230,
     118,
     110,
     103
    ],
-   "error": 8.768341559450091e-14,
+   "error": 8.761495315535166e-14,
    "error_per_reference": [
-    8.257438682763637e-14,
-    8.436190646418698e-14,
-    8.383805215076866e-14,
-    8.768341559450091e-14
+    8.242896568853381e-14,
+    8.478590725937784e-14,
+    8.388796150582379e-14,
+    8.761495315535166e-14
    ],
-   "wall_s": 10.8
+   "wall_s": 5.2
   }
  ],
  "summary": {
-  "max_error": 8.768341559450091e-14,
+  "max_error": 8.761495315535166e-14,
   "tol": 1e-10,
   "checks": {
    "all_errors_within_tol": true,
@@ -365,6 +365,6 @@
    "provenance": true
   },
   "status": "PASS",
-  "wall_s": 139.8
+  "wall_s": 127.6
  }
 }
