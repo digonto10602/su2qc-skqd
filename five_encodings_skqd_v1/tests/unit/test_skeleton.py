@@ -46,10 +46,10 @@ def test_other_stubs():
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
     # terms and steps are implemented (steps 3.2-3.8; tests/unit/test_terms_*.py, test_steps.py)
-    # lsh terms and preparation are implemented since step 3.7 (tests/unit/test_terms_lsh.py); its compressed variant does not exist
+    # variant "compressed" exists since plan 003 steps 4.1-4.5; variant "m7" is a stub until plan 003 step 7.6
     for name in ("twelve", "spinnet", "lsh"):
         with pytest.raises(NotImplementedError):
-            fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0, variant="compressed")
+            fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0, variant="m7")
     with pytest.raises(ValueError):
         fenc.terms.build_term("lsh", 2, "bad", 0, 0.1, 4.0)
     tc = fenc.terms.TermCircuit(circuit=None, qubits=[0], n_anc=0)

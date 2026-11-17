@@ -36,8 +36,13 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_constr
         from ..params import ARCHIVE
 
         return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+    if variant == "compressed" and kind in ("diag", "hop"):
+        # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+        tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+        tc.meta["variant"] = "compressed"
+        return tc
     if variant != "general":
-        raise NotImplementedError("twelve variants other than 'general' (diag/hop 'compressed': plan 003 step 4.5; 'm7': M7)")
+        raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
     m = ks._mass(g2, m)
     codec = get_codec("twelve", Lx)
     if kind == "diag":

@@ -122,8 +122,9 @@ def test_build_prepare_is_x_on_the_codeword_bits():
             assert counts.logical(tc.circuit)["cx"] == 0
 
 
-def test_only_the_general_variant_exists():
+def test_only_the_general_and_compressed_variants_exist():
+    # "compressed" is implemented since plan 003 steps 4.4-4.5; "m7" is a stub until step 7.6
     with pytest.raises(NotImplementedError):
-        build_term("lsh", 2, "hop", 0, 0.1, 4.0, variant="compressed")
+        build_term("lsh", 2, "hop", 0, 0.1, 4.0, variant="m7")
     with pytest.raises(NotImplementedError):
-        lsh.build_step(2, 0.1, 4.0, variant="compressed")
+        lsh.build_step(2, 0.1, 4.0, variant="m7")

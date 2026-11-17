@@ -252,10 +252,13 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
     """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
     DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
     spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
-    spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop
-    and "m7": not yet (plan 003 steps 4.5 / M7)."""
+    spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+    the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
     if variant == "compressed" and kind != "plaq":
-        raise NotImplementedError("lsh compressed diag/hop: plan 003 step 4.5")
+        # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+        tc = build_term(Lx, kind, index, theta, g2, m, "general")
+        tc.meta["variant"] = "compressed"
+        return tc
     if variant not in ("general", "compressed"):
         raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
     from . import build_term as _build
@@ -290,17 +293,23 @@ def build_step(Lx, theta, g2, m=None, variant="general"):
     spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
     from . import _plain_step
 
-    if variant != "general":
-        raise NotImplementedError("no compressed LSH circuit exists in su2qc-encoding; variant 'general' only")
+    if variant not in ("general", "compressed"):
+        raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
     Lx = int(Lx)
     T = transcoder(Lx, None, True, False)
     Td = transcoder(Lx, None, True, True)
     sw = T.meta["spin_wire"]
+    T.meta["variant"] = variant
+    Td.meta["variant"] = variant
     T.meta["step_construction"] = "transcoder once at the start"
     Td.meta["step_construction"] = "transcoder^dagger once at the end"
     mid = []
-    for tc in _plain_step("spinnet", Lx, theta, g2, m, "general"):
+    for tc in _plain_step("spinnet", Lx, theta, g2, m, variant):
+        # for the compressed plaquette the meta keys inner_span / inner_wires keep indexing THIS circuit (the spin-network one, which
+        # is used unchanged between T and T^dagger); they are not shifted
         meta = dict(tc.meta, encoding="lsh", step_construction="spin-network term on the transcoded wires",
                     construction="C_spinnet between T and T^dagger of the step: " + str(tc.meta.get("construction")))
+        if variant == "compressed" and tc.meta.get("kind") == "plaq":
+            meta.update(derived=True, archive_id=None, derived_from="spinnet compressed plaquette " + str(tc.meta.get("archive_id")))
         mid.append(TermCircuit(circuit=tc.circuit, qubits=[sw[q] for q in tc.qubits], n_anc=tc.n_anc, meta=meta))
     return [T] + mid + [Td]

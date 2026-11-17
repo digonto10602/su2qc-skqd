@@ -8,7 +8,7 @@ import pytest
 
 import fenc  # noqa: F401
 from fenc import counts
-from fenc.terms import archive, build_term
+from fenc.terms import archive, build_step, build_term
 from fenc.terms import twelve
 
 REAL = pathlib.Path(__file__).resolve().parents[2] / "vendor" / "su2qc-encoding-0eb4b72"
@@ -86,9 +86,9 @@ def test_plaquette_archive_outer_none_refuses_a_program_with_a_gate_on_an_outer_
         twelve.plaquette_archive(2, 0, 0.4, 4.0, entry_id="r05-F2-005", outer="none")
 
 
-def test_compressed_diag_and_hop_are_not_in_step_4_1():
+def test_m7_is_not_in_this_step_twelve():
     with pytest.raises(NotImplementedError):
-        build_term("twelve", 2, "diag", 0, 0.4, 4.0, variant="compressed")
+        build_term("twelve", 2, "diag", 0, 0.4, 4.0, variant="m7")
 
 
 # ------------------------------------------------------------------------------------------------ step 4.2: outer modes
@@ -270,9 +270,7 @@ def test_spinnet_general_meta_has_no_inner_span():
     assert "inner_span" not in tc.meta and tc.meta["variant"] == "general"
 
 
-def test_spinnet_compressed_other_kinds_and_m7_are_not_in_this_step():
-    with pytest.raises(NotImplementedError):
-        build_term("spinnet", 2, "hop", 0, 0.4, 4.0, variant="compressed")
+def test_spinnet_m7_is_not_in_this_step():
     with pytest.raises(NotImplementedError):
         build_term("spinnet", 2, "plaq", 0, 0.4, 4.0, variant="m7")
 
@@ -311,9 +309,52 @@ def test_lsh_compressed_is_the_general_transcoder_around_the_compressed_spinnet_
     assert g.meta["variant"] == "general" and "derived" not in g.meta
 
 
-def test_lsh_compressed_other_kinds_and_m7_are_not_in_this_step():
-    for kind in ("diag", "hop"):
-        with pytest.raises(NotImplementedError):
-            build_term("lsh", 2, kind, 0, 0.4, 4.0, variant="compressed")
+def test_lsh_m7_is_not_in_this_step():
     with pytest.raises(NotImplementedError):
         build_term("lsh", 2, "plaq", 0, 0.4, 4.0, variant="m7")
+
+
+# ------------------------------------------------------------------------------------------------ step 4.5: other terms, steps
+def _gates(qc):
+    return [(i.operation.name, tuple(qc.find_bit(q).index for q in i.qubits), tuple(float(x) for x in i.operation.params))
+            for i in qc.data]
+
+
+@pytest.mark.parametrize("name", ("twelve", "spinnet", "lsh"))
+@pytest.mark.parametrize("kind,index", [("diag", 0), ("hop", 0), ("hop", 2)])
+def test_compressed_diag_and_hop_are_the_general_circuits(name, kind, index):
+    c = build_term(name, 3, kind, index, 0.37, 4.0, variant="compressed")
+    g = build_term(name, 3, kind, index, 0.37, 4.0, variant="general")
+    assert c.meta["variant"] == "compressed" and g.meta["variant"] == "general"
+    assert list(c.qubits) == list(g.qubits) and c.n_anc == g.n_anc
+    assert _gates(c.circuit) == _gates(g.circuit) and c.circuit.global_phase == g.circuit.global_phase
+
+
+@pytest.mark.parametrize("name,saving", [("twelve", 183), ("spinnet", 23), ("lsh", 23)])
+@pytest.mark.parametrize("Lx", (2, 3))
+def test_compressed_step_structure_and_cx_saving(name, saving, Lx):
+    sg = build_step(name, Lx, 0.4, 4.0, variant="general")
+    sc = build_step(name, Lx, 0.4, 4.0, variant="compressed")
+    assert len(sg) == len(sc)
+    cx = lambda st: sum(counts.logical(t.circuit)["cx"] for t in st)
+    assert cx(sg) - cx(sc) == (Lx - 1) * saving
+    # only the plaquette circuits differ (gate for gate for every other term, same qubits)
+    for a, b in zip(sg, sc):
+        if b.meta.get("kind") == "plaq":
+            assert b.meta["variant"] == "compressed"
+            continue
+        assert list(a.qubits) == list(b.qubits) and _gates(a.circuit) == _gates(b.circuit)
+
+
+def test_lsh_compressed_step_is_T_then_the_spinnet_terms_then_T_dagger():
+    sc = build_step("lsh", 2, 0.4, 4.0, variant="compressed")
+    ss = build_step("spinnet", 2, 0.4, 4.0, variant="compressed")
+    assert len(sc) == len(ss) + 2
+    assert sc[0].meta["variant"] == "compressed" and sc[-1].meta["variant"] == "compressed"
+    for tl, ts in zip(sc[1:-1], ss):
+        assert _gates(tl.circuit) == _gates(ts.circuit)               # the spin-network circuit, unchanged
+        assert tl.meta["kind"] == ts.meta["kind"]
+        if ts.meta["kind"] == "plaq":
+            # inner_span / inner_wires keep indexing the (unshifted) spin-network circuit
+            assert tl.meta["inner_span"] == ts.meta["inner_span"] and tl.meta["inner_wires"] == ts.meta["inner_wires"]
+            assert tl.meta["derived"] is True and tl.meta["archive_id"] is None

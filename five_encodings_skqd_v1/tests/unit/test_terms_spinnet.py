@@ -46,7 +46,7 @@ def test_plaq_term_is_the_wrapped_vendored_circuit_and_kinds_are_validated():
     with pytest.raises(ValueError):
         build_term("spinnet", 2, "nope", 0, theta, G2)
     with pytest.raises(NotImplementedError):
-        build_term("spinnet", 2, "hop", 0, theta, G2, variant="compressed")
+        build_term("spinnet", 2, "hop", 0, theta, G2, variant="m7")
 
 
 def test_cx_per_term_ceilings():
