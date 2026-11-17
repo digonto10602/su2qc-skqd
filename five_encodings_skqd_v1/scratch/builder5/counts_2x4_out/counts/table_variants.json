@@ -1,0 +1,175 @@
+{
+ "provenance": {
+  "git_commit": "27a1a619",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m4_counts.py": "c3903ae18a495322456ff8d6eb384933f820b70e3d0969209413fa9901ae2df4"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes (audit 003 N3). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "command": "python scripts/m4_counts.py --only spinnet,4 --what all --out scratch/builder5/counts_2x4_out --general-dir scratch/builder5/counts_2x4_out/counts",
+  "parameters": {
+   "selected": [
+    [
+     "spinnet",
+     4
+    ]
+   ],
+   "general_dir": "scratch/builder5/counts_2x4_out/counts",
+   "dry_run": false
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-17T12:35:54Z",
+  "provenance_errors": []
+ },
+ "rows": [
+  {
+   "encoding": "spinnet",
+   "Lx": 4,
+   "general": {
+    "cx": 4370,
+    "n_rot": 2474,
+    "t_fixed": 488,
+    "T_1e-6": 158182,
+    "cz_median": 3486,
+    "cz_mode": "whole_step",
+    "wires": 31,
+    "ancillas": 13,
+    "n_circuits": 14,
+    "plaquette_cx_per_term": [
+     128,
+     198,
+     128
+    ],
+    "shares": {
+     "diag": {
+      "cx": 32,
+      "T_1e-6": 2396,
+      "cx_fraction": 0.007322654462242563
+     },
+     "hop": {
+      "cx": 3884,
+      "T_1e-6": 153072,
+      "cx_fraction": 0.888787185354691
+     },
+     "plaq": {
+      "cx": 454,
+      "T_1e-6": 2714,
+      "cx_fraction": 0.10389016018306636
+     },
+     "transcoder": {
+      "cx": 0,
+      "T_1e-6": 0,
+      "cx_fraction": 0.0
+     }
+    },
+    "source": "scratch/builder5/counts_2x4_out/counts/general_spinnet_2x4.json"
+   },
+   "compressed": {
+    "cx": 4301,
+    "n_rot": 2501,
+    "t_fixed": 368,
+    "T_1e-6": 159838,
+    "cz_median": 3411,
+    "cz_mode": "whole_step",
+    "wires": 25,
+    "ancillas": 7,
+    "n_circuits": 14,
+    "plaquette_cx_per_term": [
+     105,
+     175,
+     105
+    ],
+    "shares": {
+     "diag": {
+      "cx": 32,
+      "T_1e-6": 2396,
+      "cx_fraction": 0.00744013020227854
+     },
+     "hop": {
+      "cx": 3884,
+      "T_1e-6": 153072,
+      "cx_fraction": 0.9030458033015578
+     },
+     "plaq": {
+      "cx": 385,
+      "T_1e-6": 4370,
+      "cx_fraction": 0.08951406649616368
+     },
+     "transcoder": {
+      "cx": 0,
+      "T_1e-6": 0,
+      "cx_fraction": 0.0
+     }
+    },
+    "source": "scratch/builder5/counts_2x4_out/counts/compressed_spinnet_2x4.json"
+   },
+   "package_synthesis": {
+    "construction": "package CircuitFactory.coarse_step (diag_gates, hop_gates, plaq_gates structured=True) on DedupCodec; IR gate names",
+    "cx": 70230,
+    "ir_gates": {
+     "x": 4,
+     "cx": 70230,
+     "p": 40,
+     "cp": 4,
+     "unitary1q": 388,
+     "ry": 69108
+    },
+    "g2": 4.0,
+    "k": 1,
+    "reference_index": 102,
+    "enc_compare_file": "data/enc_compare/dedup_ir_counts.json",
+    "enc_compare_key_prefix": "2x4|dedup|circuit|",
+    "enc_compare_cx_values": [],
+    "has_reference": false,
+    "match": null
+   },
+   "difference_general_minus_compressed": {
+    "cx": 69,
+    "n_rot": -27,
+    "t_fixed": 120,
+    "T_1e-6": -1656
+   }
+  }
+ ],
+ "sources": [
+  {
+   "path": "scratch/builder5/counts_2x4_out/counts/general_spinnet_2x4.json",
+   "sha256": "c5b275833121bb4ba744be56b69df1c965c115d76b193bca34e8e220be97f68f",
+   "git_commit": "27a1a619",
+   "git_dirty_study": true
+  },
+  {
+   "path": "scratch/builder5/counts_2x4_out/counts/compressed_spinnet_2x4.json",
+   "sha256": "c8c8750e7bb2ff35118119d30a363eabd47fdf53617104239ee4200f6aac1365",
+   "git_commit": "27a1a619",
+   "git_dirty_study": true
+  }
+ ],
+ "missing_sources": [],
+ "summary": {
+  "checks": {
+   "no_missing_sources": true,
+   "provenance": true,
+   "package_baseline_matches_enc_compare": true
+  },
+  "status": "PASS",
+  "wall_s": 13.7
+ }
+}

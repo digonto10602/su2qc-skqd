@@ -146,7 +146,7 @@ def plaquette_archive(Lx, index, theta, g2, m=None, entry_id="r05-F4-005", outer
     else:
         extra, wire_map = gauss_rewiring(codec, index) if outer == "gauss" else ([], {})
         ne = len(extra)
-        out = QuantumCircuit(nd + ne + n_prog_anc)
+        out = QuantumCircuit(nd + ne + n_prog_anc, global_phase=qc.global_phase)   # the program's phase is kept (audit 003 N4)
         new_anc = lambda i: i if i < nd else nd + ne + (i - nd - no)
         partner = {w: v for pair in GAUSS_READS.values() for w, v in (pair, pair[::-1])}
         data = list(qc.data)

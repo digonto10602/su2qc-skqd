@@ -18,9 +18,11 @@ import sys
 from . import paths
 
 EIGENSOLVER_NOTE = (
-    "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by "
-    "skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed "
-    "argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists"
+    "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); "
+    "larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector "
+    "v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), "
+    "bit-identical across processes (audit 003 N3). The package route (skqd.exact.sector_reference, rng=None, an unseeded "
+    "start vector) differs from it by <= 3e-15 relative in dt; the package is not edited"
 )
 
 

@@ -358,3 +358,22 @@ def test_lsh_compressed_step_is_T_then_the_spinnet_terms_then_T_dagger():
             # inner_span / inner_wires keep indexing the (unshifted) spin-network circuit
             assert tl.meta["inner_span"] == ts.meta["inner_span"] and tl.meta["inner_wires"] == ts.meta["inner_wires"]
             assert tl.meta["derived"] is True and tl.meta["archive_id"] is None
+
+
+# ------------------------------------------------------------------------------------------------ audit 003 N4
+@pytest.mark.parametrize("outer,gates", [
+    ("none", [("cx", (0, 1)), ("cx", (2, 28))]),
+    ("zero", [("cx", (0, 1)), ("cx", (2, 28))]),
+    ("gauss", [("cx", (13, 5)), ("cx", (15, 5)), ("cx", (0, 1))]),
+])
+def test_plaquette_archive_keeps_the_global_phase_of_the_program(monkeypatch, outer, gates):
+    """A program with a nonzero global phase keeps it through every outer mode (the unitary is exact including the phase)."""
+    import numpy as np
+    from qiskit import QuantumCircuit
+
+    qc = QuantumCircuit(12 + 16 + 3, global_phase=0.7)
+    for name, w in gates:
+        getattr(qc, name)(*w)
+    monkeypatch.setattr(archive, "program_circuit", lambda *a, **k: (qc, 12, 16))
+    tc = twelve.plaquette_archive(2, 0, 0.4, 4.0, entry_id=F2, outer=outer)
+    assert np.isclose(float(tc.circuit.global_phase), 0.7, atol=1e-15)

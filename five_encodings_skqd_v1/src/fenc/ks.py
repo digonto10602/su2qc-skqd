@@ -8,15 +8,16 @@ import functools
 
 import numpy as np
 import scipy.sparse as sp
+import scipy.sparse.linalg as spl
 
 from . import paths
 
 paths.ensure()
 
-from skqd.exact import Model  # noqa: E402
+from skqd.exact import DENSE_MAX, Model  # noqa: E402
 from skqd.krylov import apply_groups, basis_vector, references, term_groups  # noqa: E402
 
-from .params import KMAX, POINTS  # noqa: E402
+from .params import KMAX, POINTS, SEED  # noqa: E402
 
 
 @functools.lru_cache(maxsize=None)
@@ -34,9 +35,45 @@ def _mass(g2: float, m):
         raise KeyError(f"no default mass for g2={g2}; the study's points are {sorted(POINTS)} (pass m explicitly)") from None
 
 
+# Reference spectrum (N3 of audit 003): the package's skqd.exact.sector_reference calls scipy eigsh with rng=None (a start
+# vector from OS entropy), so E_0 / E_max of a sector above skqd.exact.DENSE_MAX (the 2 x 4 sectors, dim 12843 and 8934) differ
+# by ~5e-15 relative between processes, and so does dt = pi / W; dt sets the sampled Krylov states of M5.  Inside the study the
+# large sectors are therefore solved here with the SAME eigsh calls as the package but a FIXED start vector
+#     v0 = numpy.random.default_rng(SEED).standard_normal(dim)      (SEED = fenc.params.SEED, one vector per sector)
+# and a tighter tolerance (1e-12 for both E_0 / the 6 lowest levels and E_max; the package uses 1e-10 and 1e-8).  Sectors with
+# dim <= DENSE_MAX keep the package's dense numpy eigh (deterministic, unchanged).  The package itself is not edited.
+ARPACK_TOL = 1e-12
+
+
+class _Ref:
+    """The attributes of skqd.exact.SectorReference that `reference` reads."""
+
+    def __init__(self, dim, energies, emax):
+        self.dim = int(dim)
+        self.energies = np.asarray(energies, dtype=float)
+        self.emax = float(emax)
+        self.E0 = float(self.energies[0])
+        self.W = float(self.emax - self.energies[0])
+        self.dt = float(np.pi / self.W)
+
+
+def reference_route(Lx: int, twoB: int) -> str:
+    """"dense" (package, numpy eigh) or "arpack-seeded" (fenc, fixed v0) for the sector (Lx, twoB)."""
+    return "dense" if len(model(int(Lx)).basis.sector(int(twoB))) <= DENSE_MAX else "arpack-seeded"
+
+
 @functools.lru_cache(maxsize=None)
 def _reference(Lx: int, g2: float, twoB: int, m: float):
-    return model(Lx).reference(g2, twoB, m=m)
+    M = model(Lx)
+    idx = M.basis.sector(twoB)
+    if len(idx) <= DENSE_MAX:
+        return M.reference(g2, twoB, m=m)                                  # the package's dense route, unchanged
+    h = M.H(g2, m)[idx][:, idx]
+    dim = len(idx)
+    v0 = np.random.default_rng(SEED).standard_normal(dim)
+    w = spl.eigsh(h, k=min(6, dim - 2), which="SA", tol=ARPACK_TOL, v0=v0, return_eigenvectors=False)
+    emax = float(spl.eigsh(h, k=1, which="LA", tol=ARPACK_TOL, v0=v0, return_eigenvectors=False)[0])
+    return _Ref(dim, np.sort(w), emax)
 
 
 def reference(Lx: int, g2: float, twoB: int, m=None) -> dict:

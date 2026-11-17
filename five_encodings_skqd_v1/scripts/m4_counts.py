@@ -214,6 +214,14 @@ def run_verify(enc, Lx, opts, prov):
                         "wall_s": round(time.time() - t0, 1)}}
 
 
+OUTER_REFUSAL = "instruction on outer wires"     # the text of fenc.terms.twelve.plaquette_archive's outer="none" refusal
+
+
+def is_outer_wire_refusal(e: Exception) -> bool:
+    """True iff `e` is the ValueError of an outer-wire instruction (any other ValueError, e.g. a missing archive entry, is a bug)."""
+    return isinstance(e, ValueError) and OUTER_REFUSAL in str(e)
+
+
 def run_f2005(Lx, opts, prov):
     """The three verdicts for r05-F2-005 on every plaquette (plan 003 step 4.2): none refused, zero wrong, gauss exact."""
     from fenc.terms import twelve
@@ -233,6 +241,8 @@ def run_f2005(Lx, opts, prov):
                 twelve.plaquette_archive(Lx, P, theta, g2, m, entry_id=F2_ID, outer="none")
                 row["none"] = {"refused": False}
             except ValueError as e:
+                if not is_outer_wire_refusal(e):            # audit 003 N6: only the outer-wire refusal counts as "refused"
+                    raise
                 row["none"] = {"refused": True, "message": str(e)}
             for mode in ("zero", "gauss"):
                 t1 = time.time()

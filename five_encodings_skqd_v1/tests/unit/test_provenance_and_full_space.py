@@ -36,7 +36,7 @@ def test_full_space_check_signature():
 def test_provenance_records_eigensolver_hashes_and_package_commit():
     import hashlib
     p = provenance(command="x")
-    assert "rng=None" in p["eigensolver"] and "unseeded" in p["eigensolver"] and "6e-14" in p["eigensolver"]
+    assert "FIXED start vector" in p["eigensolver"] and "v0" in p["eigensolver"] and "unseeded" in p["eigensolver"]
     want = hashlib.sha256((paths.DATA / "references.json").read_bytes()).hexdigest()
     assert p["sha256"]["data/references.json"] == want
     assert p["package_commit"] and p["git_dirty_data"] in (True, False) and p["provenance_errors"] == []

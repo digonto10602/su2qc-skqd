@@ -114,3 +114,34 @@ def test_missing_general_source_is_reported_not_hidden(script, tmp_path):
     rc = script.main(["--dry-run", "--what", "table", "--only", "twelve,2", "--out", str(tmp_path), "--general-dir", str(tmp_path / "nowhere")])
     t = json.load(open(tmp_path / "counts" / "table_variants.json"))
     assert rc == 1 and t["summary"]["status"] == "FAIL" and len(t["missing_sources"]) == 2
+
+
+# ------------------------------------------------------------------------------------------------ audit 003 N6
+class _Opts:
+    dry_run = True
+
+
+def test_refusal_helper_accepts_only_the_outer_wire_message(script):
+    assert script.is_outer_wire_refusal(ValueError("archive program r05-F2-005 has a 'cx' instruction on outer wires [13]; "
+                                                   "use outer='zero' or 'gauss'"))
+    assert not script.is_outer_wire_refusal(ValueError("unknown archive entry 'x'"))
+    assert not script.is_outer_wire_refusal(RuntimeError("instruction on outer wires"))
+
+
+PROV = {"git_dirty_study": False, "provenance_errors": []}
+
+
+def test_f2005_records_the_real_outer_wire_refusal(script):
+    doc = script.run_f2005(2, _Opts, PROV)
+    assert all(r["none"]["refused"] and script.OUTER_REFUSAL in r["none"]["message"] for r in doc["rows"])
+
+
+def test_f2005_reraises_any_other_value_error(script, monkeypatch):
+    from fenc.terms import twelve
+
+    def other(*a, **k):
+        raise ValueError("archive entry 'r05-F2-005' is missing")
+
+    monkeypatch.setattr(twelve, "plaquette_archive", other)
+    with pytest.raises(ValueError, match="missing"):
+        script.run_f2005(2, _Opts, PROV)
