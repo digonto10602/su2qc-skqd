@@ -1,10 +1,15 @@
 """M5 -- noiseless SKQD comparison (plan 003 section 4.2, METHODS section 11); signatures fixed with the m5 tests.
-Step 5.2: circuit_rng and sample are implemented; subspace / solve / run_cell are stubs until steps 5.3-5.4."""
+Steps 5.2-5.3: circuit_rng, sample, subspace and solve (dense route) are implemented; run_cell is a stub until step 5.4."""
 from __future__ import annotations
 
-import numpy as np
+import functools
+import hashlib
 
-from .codecs import get_codec
+import numpy as np
+import scipy.linalg as sla
+
+from . import ks
+from .codecs import Reject, get_codec
 
 
 TOL_NORM = 1e-9
@@ -99,13 +104,102 @@ def sample(name: str, Lx: int, psi, shots: int, rng) -> dict:
 
 def subspace(name: str, Lx: int, counts: dict, twoB: int, refs):
     """(np.ndarray[int64] ascending, info): decoded labels union references; info = {"shots", "accepted",
-    "rejected": {reason: shots}, "strings"}."""
-    raise NotImplementedError("fenc.skqd_run.subspace: plan 003 step 5.3")
+    "rejected": {reason: shots}, "strings"}.  Every measured string is decoded with codec.decode(key, twoB) (twelve: the
+    overlap rule, every label with non-zero overlap); a rejected string adds its shots to rejected[reason] and nothing to B."""
+    codec = get_codec(name, Lx)
+    idx = set(int(r) for r in refs)
+    rejected = {r: 0 for r in codec.reasons}
+    accepted = 0
+    for key, n in counts.items():
+        try:
+            d = codec.decode(int(key), int(twoB))
+        except Reject as e:
+            rejected[str(e)] += int(n)
+            continue
+        accepted += int(n)
+        idx.update(int(i) for i in d.indices)
+    info = {"shots": int(sum(int(n) for n in counts.values())), "accepted": int(accepted), "rejected": rejected,
+            "strings": int(len(counts))}
+    return np.array(sorted(idx), dtype=np.int64), info
+
+
+def indices_sha256(indices) -> str:
+    """sha256 of the ascending, de-duplicated indices as little-endian int64 bytes."""
+    return hashlib.sha256(np.asarray(sorted(set(int(i) for i in indices)), dtype="<i8").tobytes()).hexdigest()
+
+
+@functools.lru_cache(maxsize=4)
+def _H(Lx: int, g2: float, m: float):
+    return ks.model(Lx).H(g2, m)
+
+
+DEGENERATE_TOL = 1e-8             # relative gap below which the lowest Ritz value counts as degenerate
+
+
+def _lowest_two(hb: np.ndarray):
+    """(w[:2], v[:, 0]) of the Hermitian matrix hb: the two lowest eigenvalues and the lowest eigenvector.
+
+    Normal route: LAPACK ?evr with subset_by_index = [0, 1] -- the same eigenpairs as the full `eigh`, found without the O(n^3)
+    full solve (E_R, the second Ritz value alpha of the Kato-Temple interval and psi_R are all that is used).
+    If the two lowest values coincide (relative gap <= DEGENERATE_TOL: e.g. a subspace made of symmetry-related references),
+    psi_R is not unique and r_H depends on the vector chosen inside the eigenspace; the package's own choice
+    (skqd.skqd.ritz: numpy.linalg.eigh, column 0) is then used, so that r_H is the package's number.  Such blocks are tiny."""
+    n = hb.shape[0]
+    if n == 1:
+        return np.array([float(np.real(hb[0, 0]))]), np.ones(1, dtype=hb.dtype)
+    w, v = sla.eigh(hb, subset_by_index=[0, 1], driver="evr", check_finite=False)
+    if w[1] - w[0] <= DEGENERATE_TOL * max(1.0, abs(w[0])):
+        wf, vf = np.linalg.eigh(hb)
+        return wf[:2], vf[:, 0]
+    return w, v[:, 0]
 
 
 def solve(Lx: int, g2: float, twoB: int, indices, m=None) -> dict:
-    """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2)."""
-    raise NotImplementedError("fenc.skqd_run.solve: plan 003 step 5.3")
+    """Ritz energy and certificates of the sector Hamiltonian restricted to `indices` (plan 003 section 4.2), dense route.
+
+    E_R = lowest eigenvalue of P_B H P_B, psi_R its eigenvector, r_H = ||(H - E_R) psi_R|| with the exact H; E_0, E_1 and the
+    ground state come from fenc.ks (exact reference).  Keys: ER, E0, E1, error = ER - E0, size, dim, recall, captured_weight,
+    false_positives, exact_support_size (support metrics of skqd.skqd.support_metrics, eps = 1e-3), rH, weinstein = [ER - rH, ER],
+    kato_temple = [ER - rH^2 / (alpha - ER), ER] with alpha = second Ritz value (None if alpha - ER <= 1e-6, package rule),
+    kato_temple_exact_E1 (same with alpha = E1, None if E1 - ER <= 1e-6), variational_ok (ER >= E0 - 1e-10),
+    weinstein_contains_E0 (ER - rH <= E0 + 1e-10), gap_assumption_holds (rH < E1 - ER), indices_sha256.
+    ValueError for an index outside the sector (or outside the basis) and for an empty set."""
+    from skqd.skqd import support_metrics
+
+    Lx, twoB = int(Lx), int(twoB)
+    mm = ks._mass(g2, m)
+    M = ks.model(Lx)
+    idx = np.asarray(sorted(set(int(i) for i in indices)), dtype=np.int64)
+    if len(idx) == 0:
+        raise ValueError("solve needs at least one index")
+    if idx[0] < 0 or idx[-1] >= M.basis.dim:
+        raise ValueError(f"index outside the 2x{Lx} basis (0..{M.basis.dim - 1})")
+    if not np.all(M.basis.twoB[idx] == twoB):
+        raise ValueError(f"indices outside the sector 2B = {twoB}")
+    H = _H(Lx, float(g2), float(mm))
+    ref = ks._reference(Lx, float(g2), twoB, float(mm))
+    hb = H[idx][:, idx].toarray()
+    if np.iscomplexobj(hb) and not np.any(hb.imag):
+        hb = np.ascontiguousarray(hb.real)                              # a real symmetric block: half the memory, same spectrum
+    hb = (hb + hb.conj().T) / 2
+    w, v0 = _lowest_two(hb)
+    ER = float(w[0])
+    psi = np.zeros(M.basis.dim, dtype=complex)
+    psi[idx] = v0
+    rH = float(np.linalg.norm(H @ psi - ER * psi))
+    E0, E1 = float(ref.energies[0]), float(ref.energies[1])
+    prob = np.zeros(M.basis.dim)
+    prob[ref.indices] = np.abs(ref.ground) ** 2
+    met = support_metrics(idx, prob, 1e-3)
+    alpha = float(w[1]) if len(w) > 1 else float("inf")
+    kt = [ER - rH ** 2 / (alpha - ER), ER] if alpha - ER > 1e-6 else None
+    kt1 = [ER - rH ** 2 / (E1 - ER), ER] if E1 - ER > 1e-6 else None
+    return {"ER": ER, "E0": E0, "E1": E1, "error": ER - E0, "size": int(len(idx)), "dim": int(ref.dim),
+            "recall": float(met["recall"]), "captured_weight": float(met["captured_weight"]),
+            "false_positives": int(met["false_positives"]), "exact_support_size": int(met["exact_support_size"]),
+            "rH": rH, "weinstein": [ER - rH, ER], "kato_temple": kt, "kato_temple_exact_E1": kt1,
+            "variational_ok": bool(ER >= E0 - 1e-10), "weinstein_contains_E0": bool(ER - rH <= E0 + 1e-10),
+            "gap_assumption_holds": bool(rH < E1 - ER), "indices_sha256": indices_sha256(idx)}
 
 
 def run_cell(name: str, Lx: int, g2: float, twoB: int, shots: int, seed: int, m=None, keep: bool = False) -> dict:

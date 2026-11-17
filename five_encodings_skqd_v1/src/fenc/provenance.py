@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import os
 import pathlib
 import platform
 import socket
@@ -21,7 +22,8 @@ EIGENSOLVER_NOTE = (
     "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); "
     "larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector "
     "v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), "
-    "bit-identical across processes (audit 003 N3). The package route (skqd.exact.sector_reference, rng=None, an unseeded "
+    "bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; "
+    "other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded "
     "start vector) differs from it by <= 3e-15 relative in dt; the package is not edited"
 )
 
@@ -65,6 +67,19 @@ def derive(prov: dict, parameters=None, seeds=None) -> dict:
     return out
 
 
+def _threads() -> dict:
+    """Thread settings that decide the last bits of dense/ARPACK results: the three environment variables and, if threadpoolctl
+    is installed, the pools it sees (library, user_api, num_threads)."""
+    out = {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}
+    try:
+        from threadpoolctl import threadpool_info
+        out["threadpoolctl"] = [{"library": d.get("internal_api"), "user_api": d.get("user_api"), "num_threads": d.get("num_threads")}
+                                for d in threadpool_info()]
+    except Exception as e:                                           # threadpoolctl missing or failing: say so, do not hide it
+        out["threadpoolctl"] = f"unavailable ({type(e).__name__})"
+    return out
+
+
 def provenance(command=None, parameters=None, seeds=None, files=None) -> dict:
     """git commit (+dirty flags), package commit, sha256 of data/references.json and of `files` (extra paths, e.g. the
     producing script), versions, machine, timestamp, eigensolver note.  Call once at the start of a run (see module docstring)."""
@@ -91,6 +106,7 @@ def provenance(command=None, parameters=None, seeds=None, files=None) -> dict:
         "vendor": paths.VENDOR.name,
         "sha256": sha,
         "eigensolver": EIGENSOLVER_NOTE,
+        "threads": _threads(),
         "command": command if command is not None else " ".join(sys.argv),
         "parameters": parameters or {},
         "seeds": seeds,

@@ -42,6 +42,15 @@ def test_provenance_records_eigensolver_hashes_and_package_commit():
     assert p["package_commit"] and p["git_dirty_data"] in (True, False) and p["provenance_errors"] == []
 
 
+def test_provenance_records_thread_settings(monkeypatch):
+    monkeypatch.setenv("OMP_NUM_THREADS", "1"); monkeypatch.setenv("OPENBLAS_NUM_THREADS", "1")
+    monkeypatch.delenv("MKL_NUM_THREADS", raising=False)
+    t = provenance(command="x")["threads"]
+    assert t["OMP_NUM_THREADS"] == "1" and t["OPENBLAS_NUM_THREADS"] == "1" and t["MKL_NUM_THREADS"] is None
+    assert isinstance(t["threadpoolctl"], (list, str))
+    assert "FIXED BLAS thread count" in provenance(command="x")["eigensolver"]
+
+
 def test_provenance_extra_file_hash(tmp_path):
     f = tmp_path / "a.txt"; f.write_text("abc")
     p = provenance(files=[f])

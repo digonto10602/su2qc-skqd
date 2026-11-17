@@ -46,15 +46,17 @@ ARPACK_TOL = 1e-12
 
 
 class _Ref:
-    """The attributes of skqd.exact.SectorReference that `reference` reads."""
+    """The attributes of skqd.exact.SectorReference that `reference` and `skqd_run.solve` read."""
 
-    def __init__(self, dim, energies, emax):
+    def __init__(self, dim, energies, emax, ground, indices):
         self.dim = int(dim)
         self.energies = np.asarray(energies, dtype=float)
         self.emax = float(emax)
         self.E0 = float(self.energies[0])
         self.W = float(self.emax - self.energies[0])
         self.dt = float(np.pi / self.W)
+        self.ground = ground                    # ground state in the sector basis, phase fixed as in the package
+        self.indices = indices                  # sector indices into the full basis
 
 
 def reference_route(Lx: int, twoB: int) -> str:
@@ -71,9 +73,13 @@ def _reference(Lx: int, g2: float, twoB: int, m: float):
     h = M.H(g2, m)[idx][:, idx]
     dim = len(idx)
     v0 = np.random.default_rng(SEED).standard_normal(dim)
-    w = spl.eigsh(h, k=min(6, dim - 2), which="SA", tol=ARPACK_TOL, v0=v0, return_eigenvectors=False)
+    w, v = spl.eigsh(h, k=min(6, dim - 2), which="SA", tol=ARPACK_TOL, v0=v0)
+    o = np.argsort(w)
+    w, ground = w[o], v[:, o[0]]
     emax = float(spl.eigsh(h, k=1, which="LA", tol=ARPACK_TOL, v0=v0, return_eigenvectors=False)[0])
-    return _Ref(dim, np.sort(w), emax)
+    p = np.argmax(np.abs(ground))                                          # phase of the ground state as in the package
+    ground = ground * np.exp(-1j * np.angle(ground[p]))
+    return _Ref(dim, w, emax, ground, np.asarray(idx))
 
 
 def reference(Lx: int, g2: float, twoB: int, m=None) -> dict:

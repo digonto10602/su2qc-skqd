@@ -40,8 +40,7 @@ def test_codec_stubs_and_errors():
 def test_other_stubs():
     import fenc.counts, fenc.decoder_stats, fenc.sim, fenc.skqd_run, fenc.terms
     # skqd_run.circuit_rng / sample are implemented since plan 003 step 5.2 (tests/unit/test_skqd_sample.py)
-    with pytest.raises(NotImplementedError):
-        fenc.skqd_run.subspace("lsh", 2, {}, 0, [])
+    # subspace / solve are implemented since plan 003 step 5.3 (tests/unit/test_skqd_solve.py)
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
     # terms and steps are implemented (steps 3.2-3.8; tests/unit/test_terms_*.py, test_steps.py)

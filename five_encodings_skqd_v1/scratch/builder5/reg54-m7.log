@@ -1,0 +1,3104 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 91%]
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_______________________________ test_M7_E0_tasks _______________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+    def test_M7_E0_tasks():
+        tasks = fenc("compress.tasks")
+        assert tuple(tasks.TASKS) == ("twelve-hop", "spinnet-hop", "lsh-transcoder", "lsh-diag")
+        with pytest.raises(ValueError):
+>           tasks.get("no-such-task")
+
+../../tests/acceptance/m7/test_evaluator.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+task_id = 'no-such-task'
+
+    def get(task_id: str):
+        """The task object (.id, .encoding, .tol, .eps, .max_wires, .thetas, .aggregate, .cases(mode)); ValueError for an unknown id."""
+>       raise NotImplementedError("fenc.compress.tasks.get: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.tasks.get: plan 003 step 7.1
+
+../../src/fenc/compress/tasks.py:9: NotImplementedError
+_ test_M7_E1_seed_program_is_valid_and_costs_what_production_costs[twelve-hop] _
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E1_seed_program_is_val0')
+task = 'twelve-hop'
+
+    @pytest.mark.parametrize("task", ("twelve-hop", "spinnet-hop"))
+    def test_M7_E1_seed_program_is_valid_and_costs_what_production_costs(tmp_path, task):
+        """The seed (the production circuit through ctx.baseline()) is valid; its key is the production count: twelve-hop =
+        CX of fenc.terms.twelve_hop_structured.hop_core; spinnet-hop (trial) = sum over the 2x2 and 2x3 hopping terms."""
+>       r = _eval(_program(tmp_path, "000-seed.py", SEED_BODY), task)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E1_seed_program_is_val0/000-seed.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+_ test_M7_E1_seed_program_is_valid_and_costs_what_production_costs[spinnet-hop] _
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E1_seed_program_is_val1')
+task = 'spinnet-hop'
+
+    @pytest.mark.parametrize("task", ("twelve-hop", "spinnet-hop"))
+    def test_M7_E1_seed_program_is_valid_and_costs_what_production_costs(tmp_path, task):
+        """The seed (the production circuit through ctx.baseline()) is valid; its key is the production count: twelve-hop =
+        CX of fenc.terms.twelve_hop_structured.hop_core; spinnet-hop (trial) = sum over the 2x2 and 2x3 hopping terms."""
+>       r = _eval(_program(tmp_path, "000-seed.py", SEED_BODY), task)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E1_seed_program_is_val1/000-seed.py')
+task_id = 'spinnet-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+______________________ test_M7_E2_wrong_angle_is_inexact _______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E2_wrong_angle_is_inex0')
+
+    def test_M7_E2_wrong_angle_is_inexact(tmp_path):
+        body = SEED_BODY.replace("ctx.baseline()", "ctx.baseline(1.3 * ctx.theta)")
+>       r = _eval(_program(tmp_path, "001-wrong-angle.py", body), "twelve-hop")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E2_wrong_angle_is_inex0/001-wrong-angle.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+_____________________ test_M7_E3_dirty_ancilla_is_inexact ______________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E3_dirty_ancilla_is_in0')
+
+    def test_M7_E3_dirty_ancilla_is_inexact(tmp_path):
+        body = SEED_BODY.replace("    return b\n", "    a = b.alloc(1)\n    b.cx(0, a[0])\n    return b\n")
+>       r = _eval(_program(tmp_path, "002-dirty.py", body), "twelve-hop")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E3_dirty_ancilla_is_in0/002-dirty.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+__________________ test_M7_E4_gate_outside_the_set_is_refused __________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E4_gate_outside_the_se0')
+
+    def test_M7_E4_gate_outside_the_set_is_refused(tmp_path):
+        body = '''
+        from qiskit import QuantumCircuit
+        def build(ctx):
+            b = ctx.new_builder()
+            qc = QuantumCircuit(ctx.n_data)
+            qc.ry(ctx.theta, 0)
+            b.append_qiskit(qc, list(range(ctx.n_data)))
+            return b
+        '''
+>       r = _eval(_program(tmp_path, "003-ry.py", body), "twelve-hop")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E4_gate_outside_the_se0/003-ry.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+____________________ test_M7_E8_wrong_number_of_data_wires _____________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw1/test_M7_E8_wrong_number_of_dat0')
+
+    def test_M7_E8_wrong_number_of_data_wires(tmp_path):
+        body = '''
+        from su2plaq.compress.builder import Builder
+        def build(ctx):
+            return Builder(n_qubits=ctx.n_data + 1)
+        '''
+>       r = _eval(_program(tmp_path, "011-wires.py", body), "twelve-hop")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw1/test_M7_E8_wrong_number_of_dat0/011-wires.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+________________________ test_M7_E5_contract_violations ________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E5_contract_violations0')
+
+    def test_M7_E5_contract_violations(tmp_path):
+>       r = _eval(_program(tmp_path, "004-nosummary.py", SEED_BODY, head='"""no summary line"""\nFAMILY = "test"\nPARENT = None\n'), "twelve-hop")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E5_contract_violations0/004-nosummary.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+_________ test_M7_E6_entangling_skeleton_must_not_depend_on_the_angle __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E6_entangling_skeleton0')
+
+    def test_M7_E6_entangling_skeleton_must_not_depend_on_the_angle(tmp_path):
+        """The sequence of multi-qubit gates (names and qubits) must be the same at every angle of the task; one-qubit
+        gates may differ (a numerically decomposed rotation drops zero angles: the production circuits do)."""
+        body = SEED_BODY.replace("    return b\n", "    if ctx.theta < 0:\n        b.cx(0, 1)\n        b.cx(0, 1)\n    return b\n")
+>       r = _eval(_program(tmp_path, "008-skeleton.py", body), "twelve-hop")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E6_entangling_skeleton0/008-skeleton.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+__________ test_M7_E7_dont_care_on_invalid_codes_and_identity_padding __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E7_dont_care_on_invali0')
+
+    def test_M7_E7_dont_care_on_invalid_codes_and_identity_padding(tmp_path):
+        """A program may do anything on local strings that are not valid codes: an X on a mode qubit controlled on the
+        invalid link pattern (q_j = 0, q_m' = 1) keeps the program valid; so does a cancelling pair of gates, at equal CX."""
+>       seed = _eval(_program(tmp_path, "000-seed.py", SEED_BODY), "twelve-hop")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_evaluator.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/m7/test_evaluator.py:52: in _eval
+    return fenc("compress.evaluate").evaluate_program(path, task, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-digimonk/pytest-537/popen-gw0/test_M7_E7_dont_care_on_invali0/000-seed.py')
+task_id = 'twelve-hop', mode = 'trial'
+
+    def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
+        """Evaluate a program file on a task; keys: task, mode, program, program_sha256, valid, reason, message, error, cases,
+        metrics, key, summary, family, parent, discoveries, wall_s."""
+>       raise NotImplementedError("fenc.compress.evaluate.evaluate_program: plan 003 step 7.1")
+E       NotImplementedError: fenc.compress.evaluate.evaluate_program: plan 003 step 7.1
+
+../../src/fenc/compress/evaluate.py:8: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop1-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 1, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop2-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 2, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop2-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 2, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop2-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 2, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop3-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 3, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop3-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 3, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop3-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 3, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-plaq0-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'plaq', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-plaq0-spinnet] ________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'plaq', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-plaq0-lsh] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'plaq', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-diag0-twelve] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-diag0-spinnet] ________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-diag0-lsh] __________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop0-twelve] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 0, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop0-spinnet] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 0, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop0-lsh] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 0, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop1-twelve] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 1, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop1-spinnet] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'hop', index = 1, theta = 0.24501194722475933, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-diag0-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-diag0-spinnet] ________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-diag0-lsh] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'diag', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop0-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 0, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop0-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 0, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop0-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 0, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop1-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 1, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop3-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 3, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop4-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 4, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop4-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 4, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop4-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 4, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop5-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 5
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 5, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop5-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 5
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 5, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop5-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 5
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 5, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop6-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 6
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 6, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop6-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 6
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 6, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop6-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 6
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 6, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq0-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq0-spinnet] ________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq0-lsh] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'plaq', index = 0
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq1-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 1, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq1-spinnet] ________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 1, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq1-lsh] __________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'plaq', index = 1, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W2_m7_terms_at_a_second_angle_and_coupling[2-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M7_W2_m7_terms_at_a_second_angle_and_coupling(name, Lx):
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2); codec = fenc("codecs").get_codec(name, Lx)
+        for kind, index in term_list(Lx):
+>           tc = fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant="m7")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 1.0314640137755275, g2 = 2.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W2_m7_terms_at_a_second_angle_and_coupling[2-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M7_W2_m7_terms_at_a_second_angle_and_coupling(name, Lx):
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2); codec = fenc("codecs").get_codec(name, Lx)
+        for kind, index in term_list(Lx):
+>           tc = fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant="m7")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 1.0314640137755275, g2 = 2.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W2_m7_terms_at_a_second_angle_and_coupling[2-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M7_W2_m7_terms_at_a_second_angle_and_coupling(name, Lx):
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2); codec = fenc("codecs").get_codec(name, Lx)
+        for kind, index in term_list(Lx):
+>           tc = fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant="m7")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 1.0314640137755275, g2 = 2.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop1-spinnet] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 1, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop1-lsh] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 1
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 1, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop2-twelve] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 2, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop2-spinnet] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 2, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop2-lsh] ___________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, kind = 'hop', index = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 2, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop3-twelve] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 3, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop3-spinnet] _________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, kind = 'hop', index = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,kind,index", _term_params())
+    def test_M7_W1_m7_term_exact_on_the_local_cover(name, Lx, kind, index):
+        theta = _dt(Lx); codec = fenc("codecs").get_codec(name, Lx)
+>       tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'hop', index = 3, theta = 0.15644331744992485, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+____ test_M7_W3_m7_step_equals_the_package_coarse_state[2-ks0-None-twelve] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M7_W3_m7_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="m7")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:347: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+____ test_M7_W3_m7_step_equals_the_package_coarse_state[2-ks0-None-spinnet] ____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M7_W3_m7_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="m7")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:106: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+______ test_M7_W3_m7_step_equals_the_package_coarse_state[2-ks0-None-lsh] ______
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2, ks = (1, 4), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M7_W3_m7_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="m7")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, theta = 0.24501194722475933, g2 = 4.0, m = None, variant = 'm7'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
+E           NotImplementedError: lsh step variant 'm7': 'general' and 'compressed' only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:297: NotImplementedError
+____ test_M7_W3_m7_step_equals_the_package_coarse_state[3-ks1-None-twelve] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M7_W3_m7_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="m7")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:347: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+____ test_M7_W3_m7_step_equals_the_package_coarse_state[3-ks1-None-spinnet] ____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M7_W3_m7_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="m7")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:106: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+______ test_M7_W3_m7_step_equals_the_package_coarse_state[3-ks1-None-lsh] ______
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3, ks = (1,), nref = None
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx,ks,nref", [(2, (1, 4), None), (3, (1,), None), pytest.param(4, (1,), 1, marks=pytest.mark.slow)])
+    def test_M7_W3_m7_step_equals_the_package_coarse_state(name, Lx, ks, nref):
+        from skqd.krylov import references
+        M = skqd_model(Lx)
+        for twoB in (0, 2):
+            refs = [int(r) for r in references(M.basis, twoB)][:nref]
+>           err = step_error(name, Lx, twoB, refs, ks, G2, MASS, variant="m7")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../tests/acceptance/conftest.py:357: in step_error
+    step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, theta = 0.15644331744992485, g2 = 4.0, m = None, variant = 'm7'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
+E           NotImplementedError: lsh step variant 'm7': 'general' and 'compressed' only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:297: NotImplementedError
+_________ test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-twelve] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M7_W2_m7_terms_at_a_second_angle_and_coupling(name, Lx):
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2); codec = fenc("codecs").get_codec(name, Lx)
+        for kind, index in term_list(Lx):
+>           tc = fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant="m7")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.6419983493333549, g2 = 2.0, m = None
+variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+________ test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-spinnet] _________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M7_W2_m7_terms_at_a_second_angle_and_coupling(name, Lx):
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2); codec = fenc("codecs").get_codec(name, Lx)
+        for kind, index in term_list(Lx):
+>           tc = fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant="m7")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.6419983493333549, g2 = 2.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+__________ test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-lsh] ___________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3))
+    def test_M7_W2_m7_terms_at_a_second_angle_and_coupling(name, Lx):
+        g2, m = POINTS[1]
+        theta = 2.5 * _dt(Lx, g2); codec = fenc("codecs").get_codec(name, Lx)
+        for kind, index in term_list(Lx):
+>           tc = fenc("terms").build_term(name, Lx, kind, index, theta, g2, variant="m7")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.6419983493333549, g2 = 2.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+        DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
+        spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
+        spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
+        the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+        if variant == "compressed" and kind != "plaq":
+            # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+E           NotImplementedError: lsh variant 'm7': 'general' and 'compressed' (plaquette) only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:263: NotImplementedError
+_____ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[2-twelve] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:347: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+____ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[2-spinnet] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:106: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, kind = 'diag', index = 0, theta = 0.24501194722475933, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+____ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[3-spinnet] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:106: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+______ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[2-lsh] _______
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 2, theta = 0.24501194722475933, g2 = 4.0, m = None, variant = 'm7'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
+E           NotImplementedError: lsh step variant 'm7': 'general' and 'compressed' only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:297: NotImplementedError
+______ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[3-lsh] _______
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, theta = 0.15644331744992485, g2 = 4.0, m = None, variant = 'm7'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
+E           NotImplementedError: lsh step variant 'm7': 'general' and 'compressed' only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:297: NotImplementedError
+_____ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[3-twelve] _____
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:347: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 3, kind = 'diag', index = 0, theta = 0.15644331744992485, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+_____ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-twelve] _____
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/twelve.py:347: in build_step
+    tcs = _plain_step("twelve", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, kind = 'diag', index = 0, theta = 0.11469820342078257, g2 = 4.0
+m = None, variant = 'm7', hop_construction = None
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_construction=None):
+        """Plan 002 section 4.3 builder; `hop_construction` (twelve-only keyword, default `HOP_CONSTRUCTION`) selects the local hopping
+        core: "structured" (singlet frame + indicator-controlled pair rotations, `twelve_hop_structured`) or "block" (package block
+        synthesis of the 80-code local problem).  `meta["construction"]` names the construction of every term."""
+        if variant == "compressed" and kind == "plaq":
+            from ..params import ARCHIVE
+    
+            return plaquette_archive(Lx, index, theta, g2, m, entry_id=ARCHIVE["twelve"], outer="none")
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/twelve.py:45: NotImplementedError
+____ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-spinnet] _____
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/spinnet.py:106: in build_step
+    tcs = _plain_step("spinnet", Lx, theta, g2, m, variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:68: in _plain_step
+    return [build_term(name, Lx, kind, index, theta, g2, m, variant) for kind, index in term_sequence(Lx)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../src/fenc/terms/__init__.py:33: in build_term
+    return _builder(name).build_term(Lx, kind, index, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, kind = 'diag', index = 0, theta = 0.114698203420783, g2 = 4.0, m = None
+variant = 'm7'
+
+    def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
+        if variant == "compressed" and kind == "plaq":
+            return _plaquette_compressed(Lx, index, theta, g2, m)
+        if variant == "compressed" and kind in ("diag", "hop"):
+            # variant "compressed" changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
+            tc = build_term(Lx, kind, index, theta, g2, m, "general")
+            tc.meta["variant"] = "compressed"
+            return tc
+        if variant != "general":
+>           raise NotImplementedError("spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+E           NotImplementedError: spinnet variants other than 'general' and 'compressed' ('m7': plan 003 M7)
+
+../../src/fenc/terms/spinnet.py:50: NotImplementedError
+______ test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-lsh] _______
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 4
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", (2, 3, 4))
+    def test_M7_W4_m7_is_never_worse_and_names_its_archive_entries(name, Lx):
+        """CX of the m7 step <= CX of the compressed step (a loop result is adopted only if it is cheaper); every circuit
+        that comes from the loop names a VALID archive entry whose program file still has the recorded sha256."""
+        theta = _dt(Lx); counts = fenc("counts")
+        sc = fenc("terms").build_step(name, Lx, theta, G2, variant="compressed")
+>       sm = fenc("terms").build_step(name, Lx, theta, G2, variant="m7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../tests/acceptance/m7/test_m7_variant.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../src/fenc/terms/__init__.py:63: in build_step
+    return _builder(name).build_step(Lx, theta, g2, m, variant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Lx = 4, theta = 0.11469820342078257, g2 = 4.0, m = None, variant = 'm7'
+
+    def build_step(Lx, theta, g2, m=None, variant="general"):
+        """[T, spin-network terms on the transcoded wires (group order), T^dagger]: the transcoder once at each end.  T is the full-register
+        transcoder with every link copy cleared; a spin-network term keeps its own ancillas; its data qubits are the LSH wires that hold the
+        spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
+        from . import _plain_step
+    
+        if variant not in ("general", "compressed"):
+>           raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
+E           NotImplementedError: lsh step variant 'm7': 'general' and 'compressed' only until plan 003 M7
+
+../../src/fenc/terms/lsh.py:297: NotImplementedError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E0_tasks - NotImp...
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E1_seed_program_is_valid_and_costs_what_production_costs[twelve-hop]
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E1_seed_program_is_valid_and_costs_what_production_costs[spinnet-hop]
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E2_wrong_angle_is_inexact
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E3_dirty_ancilla_is_inexact
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E4_gate_outside_the_set_is_refused
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E8_wrong_number_of_data_wires
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E5_contract_violations
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E6_entangling_skeleton_must_not_depend_on_the_angle
+FAILED ../../tests/acceptance/m7/test_evaluator.py::test_M7_E7_dont_care_on_invalid_codes_and_identity_padding
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop1-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop2-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop2-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop2-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop3-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop3-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop3-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-plaq0-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-plaq0-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-plaq0-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-diag0-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-diag0-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-diag0-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop0-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop0-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop0-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop1-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x2-hop1-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-diag0-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-diag0-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-diag0-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop0-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop0-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop0-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop1-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop3-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop4-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop4-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop4-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop5-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop5-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop5-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop6-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop6-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop6-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq0-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq0-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq0-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq1-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq1-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-plaq1-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[2-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[2-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[2-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop1-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop1-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop2-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop2-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop2-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop3-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W1_m7_term_exact_on_the_local_cover[2x3-hop3-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W3_m7_step_equals_the_package_coarse_state[2-ks0-None-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W3_m7_step_equals_the_package_coarse_state[2-ks0-None-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W3_m7_step_equals_the_package_coarse_state[2-ks0-None-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W3_m7_step_equals_the_package_coarse_state[3-ks1-None-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W3_m7_step_equals_the_package_coarse_state[3-ks1-None-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W3_m7_step_equals_the_package_coarse_state[3-ks1-None-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[2-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[2-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[3-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[2-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[3-lsh]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[3-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-twelve]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-spinnet]
+FAILED ../../tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-lsh]
+79 failed in 26.81s
