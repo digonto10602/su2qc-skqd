@@ -58,6 +58,11 @@ def summarise(cells: dict, provenance_errors) -> dict:
 
 def main() -> int:
     t0 = time.time()
+    # provenance is captured once, at the start, before the output file is written
+    prov = provenance(command="python scripts/m1_references.py",
+                      parameters={"lattices": list(LATTICES), "points": {str(k): v for k, v in POINTS.items()},
+                                  "sectors": list(SECTORS)},
+                      files=[pathlib.Path(__file__)])
     with open(DATA / "references.json") as fh:
         stored = json.load(fh)["references"]
     cells = {}
@@ -90,10 +95,6 @@ def main() -> int:
                 print(f"{key}: dim {r['dim']}  E0 {r['E0']:.12f}  W {r['W']:.9f}  "
                       f"diff {'-' if cell['vs_stored'] is None else format(cell['vs_stored']['max_diff_energies'], '.2e')}  "
                       f"{cell['wall_s']} s", flush=True)
-    prov = provenance(command="python scripts/m1_references.py",
-                      parameters={"lattices": list(LATTICES), "points": {str(k): v for k, v in POINTS.items()},
-                                  "sectors": list(SECTORS)},
-                      files=[pathlib.Path(__file__)])
     summary = summarise(cells, prov["provenance_errors"])
     out = {
         "provenance": prov,

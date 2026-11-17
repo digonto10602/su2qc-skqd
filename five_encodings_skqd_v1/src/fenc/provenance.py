@@ -1,6 +1,8 @@
 """Provenance block for every results JSON (docs/METHODS.md section 12).
 
-Git failures are never silent: a failing git call stores None for the field and the error text in
+Capture ONCE per script run, at the start and before any output is written (the dirty flags describe the tree the run
+started from; a later call would see the run's own earlier outputs as modifications), and reuse the dict for every
+output of the run with `derive` (per-output parameters).  Git failures are never silent: a failing git call stores None for the field and the error text in
 `provenance_errors`; callers (scripts) must treat a non-empty list as a failure of their PASS.
 """
 from __future__ import annotations
@@ -48,9 +50,22 @@ def _dirty(rel: str, errors: list):
     return None if out is None else bool(out)
 
 
+def derive(prov: dict, parameters=None, seeds=None) -> dict:
+    """A deep copy of a start-of-run provenance dict with `parameters` (and `seeds`) replaced for one output; everything
+    else, in particular the git status and the timestamp of the start of the run, is kept."""
+    import copy
+
+    out = copy.deepcopy(prov)
+    if parameters is not None:
+        out["parameters"] = parameters
+    if seeds is not None:
+        out["seeds"] = seeds
+    return out
+
+
 def provenance(command=None, parameters=None, seeds=None, files=None) -> dict:
     """git commit (+dirty flags), package commit, sha256 of data/references.json and of `files` (extra paths, e.g. the
-    producing script), versions, machine, timestamp, eigensolver note."""
+    producing script), versions, machine, timestamp, eigensolver note.  Call once at the start of a run (see module docstring)."""
     import numpy
     import scipy
 

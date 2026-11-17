@@ -76,3 +76,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-17: steps 2.4 (twelve decoder, overlap rule; 2x4 52.7M single flips all rejected) and 2.5 (decoder stats, 9 JSON; spinnet equals data/enc_compare/detect.json) tester PASS (reports/tests/007, 008).
 - 2026-11-17: step 3.1 sim.apply + counts; tester PASS, UB counts equal vendored (twelve 294 CX, spinnet 54), CZ settings = gate S2 (reports/tests/009).
 - 2026-11-17: M2 gate tester full PASS on clean worktree 26c8aef0: unit 83, m1 19, m2 47 incl. slow; scripts reproduce results (reports/tests/010).
+- 2026-11-17: step 2.6 provenance captured once per run; tester PASS incl. throwaway-worktree end-to-end and negative control (reports/tests/012).

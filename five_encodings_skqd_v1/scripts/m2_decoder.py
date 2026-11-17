@@ -17,15 +17,20 @@ sys.path.insert(0, str(STUDY / "src"))
 import fenc  # noqa: E402,F401
 from fenc.decoder_stats import single_flip  # noqa: E402
 from fenc.params import ENCODINGS, LATTICES, SECTORS, SEED  # noqa: E402
-from fenc.provenance import provenance  # noqa: E402
+from fenc.provenance import derive, provenance  # noqa: E402
 
 OUT = STUDY / "results" / "decoder"
 SAMPLE_AT_2x4 = 2000
 
 
 def main() -> int:
+    # provenance is captured ONCE, before any output exists, and reused for all 9 files (git dirty flags = state at start)
+    prov0 = provenance(command="python scripts/m2_decoder.py",
+                       parameters={"encodings": list(ENCODINGS), "lattices": list(LATTICES), "sectors_twoB": list(SECTORS),
+                                   "sample_at_2x4": SAMPLE_AT_2x4},
+                       seeds=[SEED], files=[pathlib.Path(__file__)])
     OUT.mkdir(parents=True, exist_ok=True)
-    rc = 0
+    rc = 1 if prov0["provenance_errors"] else 0
     for name in ENCODINGS:
         for Lx in LATTICES:
             sample = SAMPLE_AT_2x4 if Lx == 4 else None
@@ -39,12 +44,8 @@ def main() -> int:
                 print(f"{name} 2x{Lx} 2B={twoB}: n_qubits {r['n_qubits']} strings {r['strings_tested']} flips {r['flips']} "
                       f"detected {r['detected']} ({r['detected_fraction']:.6f}) a={r['random_acceptance']:.3e} "
                       f"by {r['detected_by']}  [{r['wall_s']} s]", flush=True)
-            prov = provenance(command="python scripts/m2_decoder.py",
-                              parameters={"encoding": name, "Lx": Lx, "sectors_twoB": list(SECTORS),
-                                          "mode": "exhaustive" if sample is None else f"sample {sample} strings per sector"},
-                              seeds=[SEED], files=[pathlib.Path(__file__)])
-            if prov["provenance_errors"]:
-                rc = 1
+            prov = derive(prov0, parameters={"encoding": name, "Lx": Lx, "sectors_twoB": list(SECTORS),
+                                             "mode": "exhaustive" if sample is None else f"sample {sample} strings per sector"})
             doc = {"provenance": prov, "encoding": name, "lattice": f"2x{Lx}", "sectors": rows,
                    "status": "FAIL" if prov["provenance_errors"] else "DONE", "wall_s_total": round(time.time() - t0, 2)}
             with open(OUT / f"{name}_2x{Lx}.json", "w") as fh:
