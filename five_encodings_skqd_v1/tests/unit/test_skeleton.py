@@ -45,20 +45,14 @@ def test_other_stubs():
         fenc.skqd_run.subspace("lsh", 2, {}, 0, [])
     with pytest.raises(NotImplementedError):
         fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
-    # twelve and spinnet implement their terms step by step (their own unit tests cover them); lsh and every step() are stubs
+    # twelve and spinnet implement their terms step by step (their own unit tests cover them); every step() is a stub
     for name in ("twelve", "spinnet", "lsh"):
         with pytest.raises(NotImplementedError):
             fenc.terms.build_step(name, 2, 0.1, 4.0)
-    for kind in ("hop", "plaq"):
-        with pytest.raises(NotImplementedError):
-            fenc.terms.build_term("lsh", 2, kind, 0, 0.1, 4.0)
-    for name in ("twelve", "spinnet"):
+    # lsh terms and preparation are implemented since step 3.7 (tests/unit/test_terms_lsh.py); its compressed variant does not exist
+    for name in ("twelve", "spinnet", "lsh"):
         with pytest.raises(NotImplementedError):
             fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0, variant="compressed")
-    with pytest.raises(NotImplementedError):
-        fenc.terms.build_term("lsh", 2, "diag", 0, 0.1, 4.0)
-    with pytest.raises(NotImplementedError):
-        fenc.terms.build_prepare("lsh", 2, 0)
     with pytest.raises(ValueError):
         fenc.terms.build_term("lsh", 2, "bad", 0, 0.1, 4.0)
     tc = fenc.terms.TermCircuit(circuit=None, qubits=[0], n_anc=0)

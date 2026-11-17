@@ -1,0 +1,53 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 29%]
+........................................................................ [ 59%]
+...F........................................F........................... [ 89%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+_______________________________ test_other_stubs _______________________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+    def test_other_stubs():
+        import fenc.counts, fenc.decoder_stats, fenc.sim, fenc.skqd_run, fenc.terms
+        with pytest.raises(NotImplementedError):
+            fenc.skqd_run.sample("lsh", 2, None, 10, None)
+        with pytest.raises(NotImplementedError):
+            fenc.skqd_run.subspace("lsh", 2, {}, 0, [])
+        with pytest.raises(NotImplementedError):
+            fenc.skqd_run.run_cell("lsh", 2, 4.0, 0, 10, 1)
+        # twelve and spinnet implement their terms step by step (their own unit tests cover them); lsh and every step() are stubs
+        for name in ("twelve", "spinnet", "lsh"):
+            with pytest.raises(NotImplementedError):
+                fenc.terms.build_step(name, 2, 0.1, 4.0)
+        for kind in ("hop", "plaq"):
+>           with pytest.raises(NotImplementedError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE NotImplementedError
+
+../../tests/unit/test_skeleton.py:53: Failed
+_____ test_term_circuit_structure_cx_and_clean_ancillas_per_key[3-plaq-1] ______
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+Lx = 3, kind = 'plaq', index = 1
+
+    @pytest.mark.parametrize("Lx,kind,index", _term_cases())
+    def test_term_circuit_structure_cx_and_clean_ancillas_per_key(Lx, kind, index):
+        cl = get_codec("lsh", Lx)
+        theta = 0.37
+        tc = build_term("lsh", Lx, kind, index, theta, 4.0)
+        sp = build_term("spinnet", Lx, kind, index, theta, 4.0)
+        assert tc.n_anc == sp.n_anc and tc.circuit.num_qubits == len(tc.qubits) + tc.n_anc <= 62
+        assert max(tc.qubits) < cl.n_qubits and len(set(tc.qubits)) == len(tc.qubits)
+>       assert set(tc.circuit.count_ops()) <= ALLOWED
+E       AssertionError: assert {'ccx', 'cry'..., 'rccx', ...} <= {'ccx', 'cp',...'h', 'p', ...}
+E         
+E         Extra items in the left set:
+E         'cry'
+
+../../tests/unit/test_terms_lsh.py:101: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/unit/test_skeleton.py::test_other_stubs - Failed: DID NOT ...
+FAILED ../../tests/unit/test_terms_lsh.py::test_term_circuit_structure_cx_and_clean_ancillas_per_key[3-plaq-1]
+2 failed, 239 passed in 31.13s
