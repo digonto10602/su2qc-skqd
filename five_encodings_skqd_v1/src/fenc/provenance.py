@@ -1,7 +1,13 @@
-"""Provenance block for every results JSON (docs/METHODS.md section 12)."""
+"""Provenance block for every results JSON (docs/METHODS.md section 12).
+
+Git failures are never silent: a failing git call stores None for the field and the error text in
+`provenance_errors`; callers (scripts) must treat a non-empty list as a failure of their PASS.
+"""
 from __future__ import annotations
 
 import datetime
+import hashlib
+import pathlib
 import platform
 import socket
 import subprocess
@@ -9,28 +15,65 @@ import sys
 
 from . import paths
 
+EIGENSOLVER_NOTE = (
+    "sectors with dim <= 4000: dense numpy eigh (deterministic); larger sectors: scipy eigsh (ARPACK) called by "
+    "skqd.exact with rng=None, i.e. an unseeded start vector drawn from OS entropy (the package API has no v0/seed "
+    "argument and is read-only). Reproducible to ~6e-14 in the 6 levels and ~1e-13 in E_max (audit 001 N1); no seed exists"
+)
 
-def _git(*args, cwd=None) -> str:
+
+def _git(args, errors: list, cwd=None):
+    """Output of `git <args>` or None; failures are appended to `errors`."""
     try:
-        return subprocess.run(["git", *args], cwd=str(cwd or paths.REPO), capture_output=True, text=True, check=True).stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return "unknown"
+        r = subprocess.run(["git", *args], cwd=str(cwd or paths.REPO), capture_output=True, text=True)
+    except OSError as e:
+        errors.append(f"git {' '.join(args)}: {e}")
+        return None
+    if r.returncode != 0:
+        errors.append(f"git {' '.join(args)}: exit {r.returncode}: {r.stderr.strip()}")
+        return None
+    return r.stdout.strip()
 
 
-def provenance(command=None, parameters=None, seeds=None) -> dict:
-    """git commit (+dirty flag) of HEAD, last commit that touched the package source, versions, machine, timestamp."""
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(pathlib.Path(path), "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _dirty(rel: str, errors: list):
+    out = _git(["status", "--porcelain", "--", rel], errors)
+    return None if out is None else bool(out)
+
+
+def provenance(command=None, parameters=None, seeds=None, files=None) -> dict:
+    """git commit (+dirty flags), package commit, sha256 of data/references.json and of `files` (extra paths, e.g. the
+    producing script), versions, machine, timestamp, eigensolver note."""
     import numpy
     import scipy
 
+    errors: list = []
     study = paths.STUDY.name
-    dirty_lines = _git("status", "--porcelain", "--", study).splitlines()
+    sha = {"data/references.json": sha256_file(paths.DATA / "references.json")}
+    for f in files or []:
+        f = pathlib.Path(f).resolve()
+        try:
+            key = str(f.relative_to(paths.REPO))
+        except ValueError:
+            key = str(f)
+        sha[key] = sha256_file(f)
     return {
-        "git_commit": _git("rev-parse", "--short", "HEAD"),
-        "git_dirty_study": bool(dirty_lines),
-        "git_dirty_package_src": bool(_git("status", "--porcelain", "--", "src")),
-        "package_commit": _git("log", "-1", "--format=%h", "--", "src"),
+        "git_commit": _git(["rev-parse", "--short", "HEAD"], errors),
+        "git_dirty_study": _dirty(study, errors),
+        "git_dirty_package_src": _dirty("src", errors),
+        "git_dirty_data": _dirty("data", errors),
+        "package_commit": _git(["log", "-1", "--format=%h", "--", "src"], errors),
         "package_path": str(paths.PACKAGE_SRC),
         "vendor": paths.VENDOR.name,
+        "sha256": sha,
+        "eigensolver": EIGENSOLVER_NOTE,
         "command": command if command is not None else " ".join(sys.argv),
         "parameters": parameters or {},
         "seeds": seeds,
@@ -40,4 +83,5 @@ def provenance(command=None, parameters=None, seeds=None) -> dict:
         "numpy": numpy.__version__,
         "scipy": scipy.__version__,
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "provenance_errors": errors,
     }

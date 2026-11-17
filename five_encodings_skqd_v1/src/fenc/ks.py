@@ -7,6 +7,7 @@ from __future__ import annotations
 import functools
 
 import numpy as np
+import scipy.sparse as sp
 
 from . import paths
 
@@ -57,19 +58,29 @@ def group_names(Lx: int) -> list:
     return list(M.terms.groups(1.0, 0.0).keys())
 
 
+def _freeze(g):
+    """Private copy of a sparse matrix whose buffers are read-only (an in-place change raises instead of corrupting)."""
+    g = sp.csr_matrix(g, copy=True)
+    for a in (g.data, g.indices, g.indptr):
+        a.setflags(write=False)
+    return g
+
+
 @functools.lru_cache(maxsize=None)
 def _groups(Lx: int, g2: float, m: float) -> tuple:
-    return tuple(term_groups(model(Lx).terms, g2, m))
+    # private copies: term_groups may share buffers with the package's own matrices (model(Lx).terms)
+    return tuple(_freeze(g) for g in term_groups(model(Lx).terms, g2, m))
 
 
 def groups(Lx: int, g2: float, m=None) -> list:
-    """The term groups H_gamma (sparse), the package's skqd.krylov.term_groups, in group_names order."""
-    return list(_groups(int(Lx), float(g2), _mass(g2, m)))
+    """The term groups H_gamma (sparse), the package's skqd.krylov.term_groups, in group_names order.
+    Fresh copies on every call: changing them cannot alter the cache or the package."""
+    return [g.copy() for g in _groups(int(Lx), float(g2), _mass(g2, m))]
 
 
 def step(Lx: int, g2: float, psi, theta: float, m=None) -> np.ndarray:
     """prod_gamma exp(-i theta H_gamma) psi with the first group acting first (skqd.krylov.apply_groups)."""
-    return apply_groups(groups(Lx, g2, m), np.asarray(psi, dtype=complex), float(theta))
+    return apply_groups(list(_groups(int(Lx), float(g2), _mass(g2, m))), np.asarray(psi, dtype=complex), float(theta))
 
 
 def coarse_states(Lx: int, g2: float, twoB: int, m=None, kmax: int = KMAX):
@@ -84,30 +95,46 @@ def coarse_states(Lx: int, g2: float, twoB: int, m=None, kmax: int = KMAX):
 def full_space_check(Lx: int = 2) -> dict:
     """Second route through skqd.fullspace.FullSpace (the un-gauge-fixed 5^4 * 4^4 space at 2 x 2; gate E1 of the package).
 
-    Returns dim_kernel (dimension of ker sum_{x,a} G_a(x)^2), sector_dims {2B: n} of that kernel, max_gauss (largest
-    |G_a(x) |b>| entry over the embedded dressed-site states), max_term_deviation (largest entry of
-    |<b'|H_full|b> - H_dressed[b', b]|, with H at the first parameter point of POINTS) and the parameters used.
-    Takes about 7 minutes and a few GB at 2 x 2; other lattices are not feasible."""
-    import scipy.sparse as sp
+    Only Lx = 2 is allowed (ValueError otherwise): at Lx = 3 the space has 5^7 4^6 = 3.2e8 states, far beyond the
+    shared 24 GB slice.  Takes about 5 minutes and a few GB.  Returns
+      dim_kernel          dimension of ker sum_{x,a} G_a(x)^2
+      sector_dims         {2B: n} of that kernel
+      max_gauss           max |G_a(x) D| over x, a (D = embedded dressed-site states)
+      max_term_deviation  max |D^dag H_full D - H_dressed| over the points of POINTS (H is affine in m, g^2, 1/g^2,
+                          so two points exclude a compensating error in one coefficient only; they are not a term-by-term proof)
+      deviation_by_point  {"g2=..,m=..": deviation}
+      orthonormality      max |D^dag D - 1|
+      leakage             max |H_full D - D (D^dag H_full D)|, over the same points: the part of H D outside span(D)
+      dim_full_space, points
+    """
+    if int(Lx) != 2:
+        raise ValueError(f"full_space_check supports Lx = 2 only (got {Lx}): the un-gauge-fixed space is too large")
 
     from skqd.fullspace import FullSpace
 
-    M = model(Lx)
+    M = model(2)
     fs = FullSpace(M.lat)
     P, twoB = fs.physical_kernel()
     vals, cnt = np.unique(twoB, return_counts=True)
     D = fs.embed_dressed(M.basis, M.builder)
     Ds = sp.csr_matrix(D)
+    DH = D.conj().T
+    orth = float(np.abs(DH @ D - np.eye(D.shape[1])).max())
     max_gauss = max(float(abs(fs.gauss(x, a) @ Ds).max()) for x in range(M.lat.n_sites) for a in range(3))
-    g2, m = next(iter(POINTS.items()))
-    Hfull = fs.hamiltonian(g2, m)
-    dev = float(np.abs(D.conj().T @ (Hfull @ Ds).toarray() - M.H(g2, m).toarray()).max())
+    dev, leak = {}, 0.0
+    for g2, m in POINTS.items():
+        HD = (fs.hamiltonian(g2, m) @ Ds).toarray()
+        Hd = DH @ HD
+        dev[f"g2={g2},m={m}"] = float(np.abs(Hd - M.H(g2, m).toarray()).max())
+        leak = max(leak, float(np.abs(HD - D @ Hd).max()))
     return {
         "dim_kernel": int(P.shape[1]),
         "sector_dims": {int(v): int(c) for v, c in zip(vals, cnt)},
         "max_gauss": max_gauss,
-        "max_term_deviation": dev,
+        "max_term_deviation": max(dev.values()),
+        "deviation_by_point": dev,
+        "orthonormality": orth,
+        "leakage": leak,
         "dim_full_space": int(fs.dim),
-        "g2": float(g2),
-        "m": float(m),
+        "points": {str(k): v for k, v in POINTS.items()},
     }

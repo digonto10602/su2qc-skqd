@@ -13,3 +13,5 @@ SEEDS = tuple(range(20261116, 20261121))   # 5 seeds
 CZ_SEEDS = (7, 8, 9)                       # transpiler seeds of gate S2
 TOL_EXACT = 1e-10
 VARIANTS = ("general", "compressed")
+TOL_W = 1e-6                               # plan section 7, T2
+TOL_DT = 1e-8
