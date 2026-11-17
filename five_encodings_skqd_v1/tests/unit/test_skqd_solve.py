@@ -159,3 +159,17 @@ def test_run_cell_merges_circuit_streams():
     idx, info = skqd_run.subspace("lsh", 2, merged, 2, refs)
     out = skqd_run.run_cell("lsh", 2, 4.0, 2, 40, 5, keep=True)
     assert np.array_equal(out["indices"], idx) and out["strings"] == info["strings"] == len(merged) and out["n_circuits"] == 8
+
+
+def test_degenerate_ceiling_is_above_the_dense_switch():
+    assert skqd_run.DEGENERATE_DENSE_MAX >= skqd_run.DENSE_MAX == 4000
+
+
+def test_sparse_degenerate_fallback_is_refused_above_the_ceiling(monkeypatch):
+    import scipy.sparse as sp
+    h = sp.diags([-3.0, -3.0, -3.0] + [1.0] * 57).tocsr()                     # degenerate lowest value, n = 60
+    monkeypatch.setattr(skqd_run, "DEGENERATE_DENSE_MAX", 50)
+    with pytest.raises(ValueError, match="refused above 50"):
+        skqd_run._lowest_two_sparse(h)
+    monkeypatch.setattr(skqd_run, "DEGENERATE_DENSE_MAX", 60)                  # at the ceiling it is still allowed
+    assert skqd_run._lowest_two_sparse(h)[2] is True

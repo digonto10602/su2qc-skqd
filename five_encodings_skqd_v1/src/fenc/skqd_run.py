@@ -137,6 +137,7 @@ def _H(Lx: int, g2: float, m: float):
 
 DEGENERATE_TOL = 1e-8             # relative gap below which the lowest Ritz value counts as degenerate
 DENSE_MAX = ks.DENSE_MAX          # |B| above this: sparse route (the package's own switch for exact references, 4000)
+DEGENERATE_DENSE_MAX = 6000       # largest block the dense-degenerate fallback of the sparse route will diagonalise (8 n^2 bytes, O(n^3) s)
 SPARSE_TOL = 1e-12                # ARPACK tolerance of the sparse route (the stopping residual; plan 003 T19 asks 1e-10 / 1e-8)
 
 
@@ -166,13 +167,17 @@ def _lowest_two_sparse(hb):
     """Same triple for a sparse Hermitian block: ARPACK eigsh(k=2, which="SA", tol=SPARSE_TOL) with the fixed start vector
     v0 = default_rng(SEED).standard_normal(n) (as fenc.ks; deterministic at a fixed thread count).  If the two lowest values
     are degenerate the eigenvector is not unique and ARPACK's pick differs from the package convention (numpy.linalg.eigh,
-    column 0), so the block is diagonalised densely (route "dense-degenerate"; needs 16 n^2 bytes -- memory of a dense block)."""
+    column 0), so the block is diagonalised densely (route "dense-degenerate"; refused with a ValueError above DEGENERATE_DENSE_MAX = 6000 states)."""
     n = hb.shape[0]
     v0 = np.random.default_rng(SEED).standard_normal(n)
     w, v = spl.eigsh(hb, k=2, which="SA", tol=SPARSE_TOL, v0=v0, ncv=min(n, 40))
     o = np.argsort(w)
     w, v = w[o], v[:, o]
     if _is_degenerate(w):
+        if n > DEGENERATE_DENSE_MAX:
+            raise ValueError(f"the two lowest Ritz values of a block of {n} states coincide (gap {w[1] - w[0]:.2e}): the package "
+                             f"convention (numpy.linalg.eigh column 0) needs a dense diagonalisation, refused above "
+                             f"{DEGENERATE_DENSE_MAX} states (O(n^3) time, 8 n^2 bytes per copy); the Ritz vector is not unique")
         wf, vf = np.linalg.eigh(hb.toarray())
         return wf[:2], vf[:, 0], True
     return w, v[:, 0], False
