@@ -23,6 +23,9 @@ def test_dry_run_writes_both_files_with_the_documented_structure(script, tmp_pat
     v = json.load(open(tmp_path / "verify" / "general_spinnet_2x2.json"))
     assert c["summary"]["status"] == "PASS" and v["summary"]["status"] == "PASS"
     assert c["provenance"]["parameters"]["dry_run"] is True and "git_commit" in c["provenance"]
+    for r in v["terms"]:                         # plan 004 section 4: every term row names its label cover; a dry run keeps its 4-column cap
+        assert r["n_label_cover"] >= 1 and r["n_columns"] <= 4
+    assert v["provenance"]["parameters"]["cover"] == "dry run: first 4 columns"
     row = c["terms"][1]
     for k in ("term", "kind", "construction", "logical", "ancillas", "T_1e-6", "cz_all_to_all", "wires", "data_qubits"):
         assert k in row
@@ -93,3 +96,24 @@ def test_chunked_step_error_equals_the_joined_distance():
     b1, _ = verify.step_error(codec, bad, Lx, refs, 2 * dt, g2, m, chunk=1)
     b5, _ = verify.step_error(codec, bad, Lx, refs, 2 * dt, g2, m, chunk=5)
     assert b1 >= 1e-3 and abs(b1 - b5) <= 1e-9
+
+
+def test_verify_uses_the_pattern_complete_cover(script, tmp_path):
+    """Plan 004 step 7.0c (not a dry run): lsh 2x2 -- hop0 / hop2 show patterns the label cover misses (50 -> 52 / 56, prototype of plan 004)."""
+    from fenc import verify
+    from fenc.codecs import get_codec
+    from fenc.terms import term_sequence
+
+    rc = script.main(["--enc", "lsh", "--lattice", "2", "--what", "verify", "--out", str(tmp_path)])
+    v = json.load(open(tmp_path / "verify" / "general_lsh_2x2.json"))
+    assert rc == 0 and v["summary"]["status"] == "PASS"
+    assert v["provenance"]["parameters"]["cover"].startswith("pattern-complete")
+    seq = [(f"hop{i}" if k == "hop" else f"plaq{i}" if k == "plaq" else "diag", k, i) for k, i in term_sequence(2)]
+    codec = get_codec("lsh", 2)
+    got = {(r["term"], r["g2"]): (r["n_label_cover"], r["n_columns"]) for r in v["terms"]}
+    for name, kind, index in seq:
+        tc = script.build_one("lsh", 2, kind, index, 0.1, 4.0)
+        want = (len(verify.local_cover(2, kind, index)), len(verify.pattern_cover(codec, tc, 2, kind, index)))
+        assert got[(name, 4.0)] == want and got[(name, 2.0)] == want, name
+    assert got[("hop0", 4.0)] == (50, 52) and got[("hop2", 4.0)] == (50, 56)
+    assert all(r["n_columns"] >= r["n_label_cover"] and r["error"] <= 1e-10 for r in v["terms"])

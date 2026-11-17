@@ -69,8 +69,9 @@ def test_verify_row_format(run):
     assert len(v["steps"]) == 2 and all(r["k"] == 1 for r in v["steps"])
     assert v["terms"] and all(r["term"].startswith("plaq") for r in v["terms"])
     assert v["identity_to_general"] and all(r["identical_to_general"] for r in v["identity_to_general"])
-    for k in ("g2", "m", "theta", "n_columns", "error", "cx", "archive_id", "program_sha256"):
+    for k in ("g2", "m", "theta", "n_columns", "n_label_cover", "error", "cx", "archive_id", "program_sha256"):
         assert k in v["terms"][0]
+    assert v["provenance"]["parameters"]["cover"] == "dry run: first 4 columns"
 
 
 def test_f2005_row_format(run):
@@ -80,7 +81,7 @@ def test_f2005_row_format(run):
     r = f["rows"][0]
     assert r["none"]["refused"] is True and "message" in r["none"]
     assert set(r["zero"]) >= {"error", "cx", "ancillas", "wires"} and set(r["gauss"]) >= {"error", "cx", "read_qubits_appended"}
-    assert f["provenance"]["parameters"]["zero_check"] == "skipped (dry run)"
+    assert f["provenance"]["parameters"]["zero_check"] == "skipped (dry run)" and "n_label_cover" in r
 
 
 def test_table_row_format(run):
@@ -145,3 +146,17 @@ def test_f2005_reraises_any_other_value_error(script, monkeypatch):
     monkeypatch.setattr(twelve, "plaquette_archive", other)
     with pytest.raises(ValueError, match="missing"):
         script.run_f2005(2, _Opts, PROV)
+
+
+def test_verify_and_f2005_use_the_pattern_complete_cover(script, tmp_path):
+    """Plan 004 step 7.0c (not a dry run): plaquette covers are complete under the label cover, so n_columns == n_label_cover; the field and the
+    cover description are present in the compressed and the r05 files."""
+    from fenc import verify
+
+    assert script.main(["--only", "lsh,2", "--what", "verify", "--out", str(tmp_path)]) == 0
+    assert script.main(["--only", "twelve,2", "--what", "f2005", "--out", str(tmp_path)]) == 0
+    v = _load(tmp_path, "verify", "compressed_lsh_2x2.json")
+    f = _load(tmp_path, "verify", "twelve_r05_F2_005_2x2.json")
+    for doc, rows in ((v, v["terms"]), (f, f["rows"])):
+        assert doc["summary"]["status"] == "PASS" and doc["provenance"]["parameters"]["cover"].startswith("pattern-complete")
+        assert rows and all(r["n_columns"] == r["n_label_cover"] == len(verify.local_cover(2, "plaq", int(r["term"][4:]))) for r in rows)

@@ -5,8 +5,9 @@ For each (encoding, lattice) the script writes
                                            by pygridsynth, CZ all-to-all (Qiskit level 3, seeds 7/8/9: per seed, min / median / max),
                                            construction names; twelve: both hopping constructions as separate rows (structured = default);
                                            spinnet: the package baseline row (CircuitFactory.coarse_step) against data/enc_compare
-    <out>/verify/general_<enc>_2x<L>.json   FULL local cover of every term in both sectors at both parameter points, and the step error for
-                                           every reference of both sectors (k = 1..4 at 2x2 and 2x3, k = 1 at 2x4); status FAIL if any error
+    <out>/verify/general_<enc>_2x<L>.json   PATTERN-COMPLETE cover (verify.pattern_cover, METHODS section 8; plan 004) of every term in
+                                           both sectors at both parameter points -- each term row carries n_columns and n_label_cover (the size
+                                           of the old label cover verify.local_cover) -- and the step error for every reference of both sectors (k = 1..4 at 2x2 and 2x3, k = 1 at 2x4); status FAIL if any error
                                            exceeds TOL_EXACT.
 Whole-step CZ: one Qiskit transpile of the assembled step circuit per seed with a wall-clock limit (`--step-cz-timeout`); on a timeout the
 step CZ is the sum over its circuits and the row carries "cz_mode": "sum_of_terms" (the timed attempt is recorded either way).
@@ -225,6 +226,9 @@ def run_counts(enc, Lx, opts, prov):
 
 
 # --------------------------------------------------------------------------------------------- verify
+COVER = "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2"          # plan 004 section 4; the old label cover is `n_label_cover`
+
+
 def run_verify(enc, Lx, opts, prov):
     from skqd.krylov import references
 
@@ -239,15 +243,16 @@ def run_verify(enc, Lx, opts, prov):
     for g2, m in points[: 1 if opts.dry_run else None]:
         theta = ks.reference(Lx, g2, 0)["dt"]
         for kind, index in seq:
-            cols = verify.local_cover(Lx, kind, index, (0, 2), limit=4 if opts.dry_run else None)
+            n_label = len(verify.local_cover(Lx, kind, index, (0, 2)))          # size of the old (label) cover, always the full one
             for hc in hop_constructions(enc) if kind == "hop" else (None,):
                 t1 = time.time()
                 tc = build_one(enc, Lx, kind, index, theta, g2, hc)
+                cols = verify.pattern_cover(codec, tc, Lx, kind, index, (0, 2), limit=4 if opts.dry_run else None)
                 err = verify.term_error(codec, tc, Lx, kind, index, theta, g2, m, cols)
                 worst = max(worst, err)
                 rows.append({"g2": g2, "m": m, "theta": theta, "term": term_name(kind, index), "hop_construction": hc or (
-                    "structured" if enc == "twelve" and kind == "hop" else None), "n_columns": len(cols), "error": err,
-                    "wall_s": round(time.time() - t1, 2)})
+                    "structured" if enc == "twelve" and kind == "hop" else None), "n_columns": len(cols),
+                    "n_label_cover": n_label, "error": err, "wall_s": round(time.time() - t1, 2)})
                 print(f"[{enc} 2x{Lx}] verify g2={g2} {rows[-1]['term']:6s} {rows[-1]['hop_construction'] or '':10s} cols {len(cols):5d} "
                       f"err {err:.2e}  {rows[-1]['wall_s']} s", flush=True)
     step_rows = []
@@ -268,7 +273,7 @@ def run_verify(enc, Lx, opts, prov):
                 print(f"[{enc} 2x{Lx}] verify step g2={g2} 2B={twoB} k={k} refs {len(refs)} err {err:.2e}  {step_rows[-1]['wall_s']} s", flush=True)
     checks = {"all_errors_within_tol": worst <= TOL_EXACT, "provenance": not prov["provenance_errors"]}
     out = {"provenance": derive(prov, parameters={"encoding": enc, "Lx": Lx, "variant": "general", "points": {str(g): mm for g, mm in POINTS.items()},
-                                                  "cover": "FULL local cover, sectors 2B = 0 and 2" if not opts.dry_run else "dry run: first 4 columns",
+                                                  "cover": COVER if not opts.dry_run else "dry run: first 4 columns",
                                                   "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..%d" % kmax,
                                                   "tol": TOL_EXACT, "dry_run": opts.dry_run}),
            "encoding": enc, "Lx": Lx, "variant": "general", "terms": rows, "steps": step_rows,

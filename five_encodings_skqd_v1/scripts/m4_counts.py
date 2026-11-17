@@ -5,13 +5,14 @@ For each (encoding, lattice) the script writes (variant "compressed" = the su2qc
                                               T(1e-6) by pygridsynth, CZ all-to-all (Qiskit level 3, seeds 7/8/9: per seed, min / median /
                                               max), construction, archive id, program sha256, derived flag; per step the shares of the
                                               diagonal, hopping, plaquette and transcoder circuits
-    <out>/verify/compressed_<enc>_2x<L>.json   FULL local cover of every plaquette in both sectors at both parameter points; for the diagonal
+    <out>/verify/compressed_<enc>_2x<L>.json   PATTERN-COMPLETE cover (verify.pattern_cover; plan 004) of every plaquette in both sectors at both parameter
+                                              points, rows carry n_columns and n_label_cover; for the diagonal
                                               and hopping terms the gate-for-gate identity with variant "general" (they are not re-simulated:
                                               the general circuits are verified by step 3.9); the step error for every reference of both
                                               sectors (k = 1..4 at 2x2 and 2x3, k = 1 at 2x4); status FAIL if any error exceeds TOL_EXACT
     <out>/verify/twelve_r05_F2_005_2x<L>.json  (twelve only) the three verdicts for the archive best entry r05-F2-005 on every plaquette:
                                               outer="none" refused; "zero" wrong (error >= 1e-3); "gauss" exact (error <= TOL_EXACT);
-                                              errors on the FULL local cover at both points, CX of each circuit
+                                              errors on the pattern-complete cover at both points, CX of each circuit
     <out>/counts/table_variants.json           general / compressed / package synthesis per encoding and lattice with the diagonal, hopping,
                                               plaquette and transcoder shares of each step.  The general numbers are READ from
                                               <general-dir>/general_<enc>_2x<L>.json (step 3.9), the compressed ones from this run's counts
@@ -181,11 +182,12 @@ def run_verify(enc, Lx, opts, prov):
                 gen = terms.build_term(enc, Lx, kind, index, theta, g2, variant="general")
                 ident.append({"g2": g2, "term": m3.term_name(kind, index), "identical_to_general": identical(tc, gen)})
                 continue
-            cols = verify.local_cover(Lx, kind, index, (0, 2), limit=4 if opts.dry_run else None)
+            n_label = len(verify.local_cover(Lx, kind, index, (0, 2)))          # size of the old (label) cover, always the full one
+            cols = verify.pattern_cover(codec, tc, Lx, kind, index, (0, 2), limit=4 if opts.dry_run else None)
             err = verify.term_error(codec, tc, Lx, kind, index, theta, g2, m, cols)
             worst = max(worst, err)
             rows.append({"g2": g2, "m": m, "theta": theta, "term": m3.term_name(kind, index), **_prov_meta(tc.meta), "n_columns": len(cols),
-                         "error": err, "cx": counts.logical(tc.circuit)["cx"], "wall_s": round(time.time() - t1, 2)})
+                         "n_label_cover": n_label, "error": err, "cx": counts.logical(tc.circuit)["cx"], "wall_s": round(time.time() - t1, 2)})
             print(f"[{enc} 2x{Lx}] verify g2={g2} {rows[-1]['term']:6s} cols {len(cols):5d} err {err:.2e}  cx {rows[-1]['cx']}  {rows[-1]['wall_s']} s", flush=True)
     step_rows = []
     kmax = KMAX if Lx <= 3 else 1
@@ -206,7 +208,7 @@ def run_verify(enc, Lx, opts, prov):
     checks = {"all_errors_within_tol": worst <= TOL_EXACT, "diag_hop_identical_to_general": all(r["identical_to_general"] for r in ident),
               "provenance": not prov["provenance_errors"]}
     return {"provenance": derive(prov, parameters={"encoding": enc, "Lx": Lx, "variant": "compressed", "points": {str(g): mm for g, mm in POINTS.items()},
-                                                   "cover": "FULL local cover of every plaquette, sectors 2B = 0 and 2" if not opts.dry_run else "dry run: first 4 columns",
+                                                   "cover": m3.COVER if not opts.dry_run else "dry run: first 4 columns",
                                                    "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..%d" % kmax,
                                                    "tol": TOL_EXACT, "dry_run": opts.dry_run}),
             "encoding": enc, "Lx": Lx, "variant": "compressed", "terms": rows, "identity_to_general": ident, "steps": step_rows,
@@ -235,8 +237,9 @@ def run_f2005(Lx, opts, prov):
     for g2, m in points:
         theta = ks.reference(Lx, g2, 0)["dt"]
         for P in plaqs:
-            cols = verify.local_cover(Lx, "plaq", P, (0, 2), limit=4 if opts.dry_run else None)
-            row = {"g2": g2, "m": m, "theta": theta, "term": f"plaq{P}", "entry": F2_ID, "n_columns": len(cols)}
+            n_label = len(verify.local_cover(Lx, "plaq", P, (0, 2)))
+            cols = verify.pattern_cover(codec, None, Lx, "plaq", P, (0, 2), limit=4 if opts.dry_run else None)          # twelve: tc is not used
+            row = {"g2": g2, "m": m, "theta": theta, "term": f"plaq{P}", "entry": F2_ID, "n_columns": len(cols), "n_label_cover": n_label}
             try:
                 twelve.plaquette_archive(Lx, P, theta, g2, m, entry_id=F2_ID, outer="none")
                 row["none"] = {"refused": False}
@@ -262,7 +265,7 @@ def run_f2005(Lx, opts, prov):
               "gauss_extra_cx_is_twice_the_extra_read_qubits_beyond_4": all(r["gauss"]["cx_minus_zero_cx"] == 2 * (r["gauss"]["read_qubits_appended"] - 4) for r in rows),
               "provenance": not prov["provenance_errors"]}
     return {"provenance": derive(prov, parameters={"encoding": "twelve", "Lx": Lx, "entry": F2_ID, "points": {str(g): mm for g, mm in POINTS.items()},
-                                                   "cover": "FULL local cover of every plaquette, sectors 2B = 0 and 2" if not opts.dry_run else "dry run: first 4 columns",
+                                                   "cover": m3.COVER if not opts.dry_run else "dry run: first 4 columns",
                                                    "tol_exact": TOL_EXACT, "zero_min": ZERO_MIN, "dry_run": opts.dry_run,
                                                    "zero_check": "skipped (dry run)" if opts.dry_run else "enforced"}),
             "encoding": "twelve", "Lx": Lx, "entry": F2_ID, "rows": rows,
