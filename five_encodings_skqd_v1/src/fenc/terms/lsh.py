@@ -142,6 +142,7 @@ def _plan(Lx: int, sites, clear):
             fwire[(s, i)] = o + w
         vwire[s] = o + d["v_wire"]
     spin = {}
+    link_cx = []
     nl = codec.n_links
     for l, (x, y, _d) in enumerate(codec.lat.links):
         ends = {}
@@ -158,10 +159,12 @@ def _plan(Lx: int, sites, clear):
             for s, w in ends.items():
                 if s != owner:
                     gates.append(("cx", (ends[owner], w)))
+                    link_cx.append(("cx", (ends[owner], w)))
     for s, w in vwire.items():
         spin[nl + s] = w
     data = sorted(w for s in sites for w in range(codec.offset[s], codec.offset[s] + (3 if _site_kind(codec, s) == "corner" else 6)))
-    return dict(gates=gates, phase=phase, spin=spin, data=data, sites=sites)
+    return dict(gates=gates, phase=phase, spin=spin, data=data, sites=sites, link_cx=link_cx,
+                site_kind={s: (_site_kind(codec, s), codec.offset[s]) for s in sites})
 
 
 def _emit(qc, gates, wire_of, dagger: bool):
@@ -200,6 +203,81 @@ def transcoder(Lx: int, sites=None, clear=True, dagger: bool = False) -> TermCir
                              "construction": "per-site flux-form map (x, cx, rccx, ccx) + link-copy CX"})
 
 
+# --------------------------------------------------------------------------------------------- site maps as data (M7, plan 004)
+SITE_WIRES = {"corner": 3, "interior": 6}
+
+
+def _map_wires(site_maps):
+    return [(SITE_WIRES[kind], qc) for kind, qc in site_maps.items()]
+
+
+def site_map_targets(kind: str):
+    """[(valid local code, flux-form code)]: the permutation a site map must realise on the valid codes (METHODS section 6): integer = bit w is wire w."""
+    d = _CORNER if kind == "corner" else _INTERIOR
+    out = []
+    for code, (f, v) in _valid_codes(kind):
+        want = v << d["v_wire"]
+        for w, x in zip(d["flux_wires"], f):
+            want |= x << w
+        out.append((int(code), int(want)))
+    return out
+
+
+def site_map_circuit(kind: str) -> QuantumCircuit:
+    """The production site map of `kind` ("corner": 3 wires, "interior": 6) as a stand-alone circuit on its own wires (the gates, the S / Z phase
+    gates and the global phase of `_plan`, so that it maps every valid code to +|flux form>)."""
+    import math
+
+    d = _CORNER if kind == "corner" else _INTERIOR
+    qc = QuantumCircuit(d["n_wires"])
+    wire_of = {w: w for w in range(d["n_wires"])}
+    gates = list(d["gates"])
+    beta, base = _profile(kind)
+    for w, b in enumerate(beta):
+        if b % 4:
+            gates.append((("sdg", "z", "s")[b % 4 - 1], (w,)))
+    _emit(qc, gates, wire_of, False)
+    qc.global_phase = -base * math.pi / 2
+    return qc
+
+
+def _emit_site_maps(qc, p, site_maps, wire_of, k, dagger: bool):
+    """T (or T^dagger) of the plan `p` with the circuits `site_maps` as site maps (ancillas on the wires after the k data wires, clean before and
+    after each map).  T: every site map, then the link-copy CX; T^dagger: the CX in reverse, then the inverse site maps."""
+    def maps(inverse):
+        for s in (reversed(p["sites"]) if inverse else p["sites"]):
+            kind, o = p["site_kind"][s]
+            sm = site_maps[kind]
+            nw = SITE_WIRES[kind]
+            if sm.num_qubits < nw:
+                raise ValueError(f"site map {kind!r} has {sm.num_qubits} wires, needs at least {nw}")
+            qc.compose(sm.inverse() if inverse else sm, qubits=[wire_of[o + w] for w in range(nw)] + list(range(k, k + sm.num_qubits - nw)),
+                       inplace=True)
+
+    if not dagger:
+        maps(False)
+        for name, q in p["link_cx"]:
+            qc.cx(*[wire_of[w] for w in q])
+    else:
+        for name, q in reversed(p["link_cx"]):
+            qc.cx(*[wire_of[w] for w in q])
+        maps(True)
+
+
+def transcoder_from_site_maps(Lx: int, site_maps, sites=None, clear=True, dagger: bool = False) -> TermCircuit:
+    """Like `transcoder`, with the circuits `site_maps` ({"corner": ..., "interior": ...}, wires 0..n-1 of the site and clean ancillas after) as
+    site maps.  Data wires = the LSH wires of `sites` (sorted); n_anc = the most ancillas any site map needs."""
+    p = _plan(int(Lx), sites, clear)
+    wire_of = {w: i for i, w in enumerate(p["data"])}
+    k = len(p["data"])
+    n_anc = max([0] + [qc_.num_qubits - nw for nw, qc_ in _map_wires(site_maps)])
+    qc = QuantumCircuit(k + n_anc)
+    _emit_site_maps(qc, p, site_maps, wire_of, k, bool(dagger))
+    return TermCircuit(circuit=qc, qubits=list(p["data"]), n_anc=n_anc,
+                       meta={"encoding": "lsh", "kind": "transcoder_dagger" if dagger else "transcoder", "sites": list(p["sites"]),
+                             "spin_wire": dict(p["spin"]), "construction": "site maps supplied (M7 program) + link-copy CX"})
+
+
 def _term_sites(codec, kind: str, index: int):
     lat = codec.lat
     if kind == "diag":
@@ -223,8 +301,10 @@ def _changed_links(codec, kind: str, index: int):
     return [int(pl[k]) for k in "brtl"]
 
 
-def _wrap(Lx: int, sp: TermCircuit, sites, clear, meta: dict) -> TermCircuit:
-    """T^dagger C T for the spin-network TermCircuit `sp`, T on `sites` with the link-copy CX of the links in `clear`."""
+def _wrap(Lx: int, sp: TermCircuit, sites, clear, meta: dict, site_maps=None) -> TermCircuit:
+    """T^dagger C T for the spin-network TermCircuit `sp`, T on `sites` with the link-copy CX of the links in `clear`.  `site_maps` (M7,
+    plan 004): None = the production site maps; else {"corner": QuantumCircuit on 3 wires + ancillas, "interior": ... on 6 + ancillas} that
+    replace them (T^dagger is the inverse circuit of each; the link-copy CX are unchanged)."""
     codec = get_codec("lsh", Lx)
     p = _plan(int(Lx), sites, clear)
     nl = codec.n_links
@@ -237,26 +317,35 @@ def _wrap(Lx: int, sp: TermCircuit, sites, clear, meta: dict) -> TermCircuit:
             raise AssertionError(f"spin-network qubit {q} ({'link' if q < nl else 'vertex'}) of the term is not covered by the transcoded sites {p['sites']}")
     wire_of = {w: i for i, w in enumerate(p["data"])}
     k = len(p["data"])
-    qc = QuantumCircuit(k + sp.n_anc)
-    _emit(qc, p["gates"], wire_of, False)
-    qc.global_phase += p["phase"]
+    n_anc = sp.n_anc if site_maps is None else max([sp.n_anc] + [qc_.num_qubits - nw for nw, qc_ in _map_wires(site_maps)])
+    qc = QuantumCircuit(k + n_anc)
+    if site_maps is None:
+        _emit(qc, p["gates"], wire_of, False)
+        qc.global_phase += p["phase"]
+    else:
+        _emit_site_maps(qc, p, site_maps, wire_of, k, False)
     qc.compose(sp.circuit, qubits=[wire_of[p["spin"][q]] for q in sp.qubits] + list(range(k, k + sp.n_anc)), inplace=True)
-    _emit(qc, p["gates"], wire_of, True)
-    qc.global_phase -= p["phase"]
+    if site_maps is None:
+        _emit(qc, p["gates"], wire_of, True)
+        qc.global_phase -= p["phase"]
+    else:
+        _emit_site_maps(qc, p, site_maps, wire_of, k, True)
     meta = dict(meta, encoding="lsh", transcoded_sites=list(p["sites"]), inner=dict(sp.meta),
-                construction="T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)")
-    return TermCircuit(circuit=qc, qubits=list(p["data"]), n_anc=sp.n_anc, meta=meta)
+                construction="T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link)"
+                + ("" if site_maps is None else "; site maps supplied (M7 program)"))
+    return TermCircuit(circuit=qc, qubits=list(p["data"]), n_anc=n_anc, meta=meta)
 
 
-def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
-    """variant "general": T^dagger C_spinnet(general) T.  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
+def build_term(Lx, kind, index, theta, g2, m=None, variant="general", site_maps=None):
+    """variant "general": T^dagger C_spinnet(general) T.  `site_maps` (M7, plan 004): replace the production site maps of T by the given circuits
+    (see `_wrap`).  variant "compressed", kind "plaq": T^dagger C_spinnet(compressed) T, a
     DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
     spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
     spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
     the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
     if variant == "compressed" and kind != "plaq":
         # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
-        tc = build_term(Lx, kind, index, theta, g2, m, "general")
+        tc = build_term(Lx, kind, index, theta, g2, m, "general", site_maps)
         tc.meta["variant"] = "compressed"
         return tc
     if variant not in ("general", "compressed"):
@@ -269,7 +358,7 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general"):
     meta = {"kind": kind, "index": int(index), "theta": float(theta), "g2": float(g2), "m": sp.meta.get("m"), "variant": variant}
     if variant == "compressed":
         meta.update({"derived": True, "archive_id": None, "derived_from": "spinnet compressed plaquette " + str(sp.meta.get("archive_id"))})
-    return _wrap(Lx, sp, _term_sites(codec, kind, index), _changed_links(codec, kind, index), meta)
+    return _wrap(Lx, sp, _term_sites(codec, kind, index), _changed_links(codec, kind, index), meta, site_maps)
 
 
 def build_prepare(Lx, basis_index):

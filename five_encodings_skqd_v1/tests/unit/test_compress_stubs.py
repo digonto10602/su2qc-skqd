@@ -1,10 +1,8 @@
-"""Plan 004 step 7.0a / plan 003 step 7.1: unknown task ids and modes are a ValueError before anything else; the two LSH tasks stay stubs
-until plan 003 step 7.2 (the implemented tasks are tested in test_compress_evaluator.py)."""
+"""Plan 004 step 7.0a / plan 003 steps 7.1-7.2: unknown task ids and modes are a ValueError before anything else; all four tasks are implemented
+(tests/unit/test_compress_evaluator.py, test_compress_lsh_tasks.py)."""
 import pytest
 
 from fenc.compress import evaluate, tasks
-
-LSH = ("lsh-transcoder", "lsh-diag")
 
 
 @pytest.mark.parametrize("bad", ["no-such-task", "", "Twelve-Hop", "twelve"])
@@ -17,15 +15,11 @@ def test_unknown_task_id_is_a_value_error(bad, tmp_path):
         evaluate.embedded_terms(tmp_path / "does-not-exist.py", bad)
 
 
-@pytest.mark.parametrize("task", LSH)
-def test_lsh_tasks_are_still_stubs(task, tmp_path):
-    assert task in tasks.TASKS and task not in tasks.IMPLEMENTED
-    with pytest.raises(NotImplementedError):
-        tasks.get(task)
-    with pytest.raises(NotImplementedError):
-        evaluate.evaluate_program(tmp_path / "p.py", task)
-    with pytest.raises(NotImplementedError):
-        evaluate.embedded_terms(tmp_path / "p.py", task)
+def test_every_task_id_is_implemented():
+    assert tuple(tasks.IMPLEMENTED) == tuple(tasks.TASKS)
+    for t in tasks.TASKS:
+        task = tasks.get(t)
+        assert task.id == t and task.cases("trial") and task.cases("full")
 
 
 @pytest.mark.parametrize("task", tasks.TASKS)

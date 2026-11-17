@@ -39,10 +39,12 @@ import scipy.linalg as sla
 
 from .. import counts, sim, verify
 from ..codecs import get_codec
+from . import lsh_lattice
 from . import tasks as T
 
 MODES = T.MODES
 REASONS = ("ok", "contract", "build_error", "timeout", "gate_set", "wires", "skeleton", "inexact")
+TRIAL_ANGLES = 2             # mode trial evaluates the first TRIAL_ANGLES angles of the task (full: all)
 BUILD_STARTUP_S = 30.0       # wall allowance of the worker for start-up, imports and context set-up
 BUILD_PER_JOB_S = 5.0        # wall allowance per build (one build = one case at one angle); seed: ~0.4 s
 
@@ -87,6 +89,18 @@ def local_error(qc, n_data, states, h, theta):
     return float(err), float(slack.max())
 
 
+def target_error(qc, n_data, inputs, outputs, amps):
+    """(error, slack) for a "target" case: max over the inputs c of || U|inputs[c]>|0> - e^{i phi} amps[c] |outputs[c]>|0> || + slack, ONE global
+    phase phi (`verify.column_errors`).  `qc` as for `local_error`."""
+    tc = types.SimpleNamespace(circuit=qc, qubits=list(range(n_data)), n_anc=qc.num_qubits - n_data, meta={})
+    inputs = np.asarray(inputs, dtype=np.int64)
+    n = len(inputs)
+    cols = np.arange(n, dtype=np.int64)
+    K, C, A, slack = sim.apply(tc, inputs, cols, np.ones(n, dtype=complex), n)
+    err, _phi = verify.column_errors((K, C, A), (np.asarray(outputs, dtype=np.int64), cols, np.asarray(amps, dtype=complex)), n, slack)
+    return float(err), float(slack.max())
+
+
 def embed(task, case, qc, Lx, l):
     """(codec, term circuit) of the candidate circuit `qc` of `case` as the hopping term of link l on the 2 x Lx ladder.
     twelve-hop: C . core . C with C = prod_q CZ(q, x0) CZ(q, x1) over the mode qubits q of the sites strictly between the ends (Jordan-Wigner
@@ -109,19 +123,27 @@ def embed(task, case, qc, Lx, l):
             full.cz(bq, 0)
             full.cz(bq, 1)
         return codec, types.SimpleNamespace(circuit=full, qubits=[int(q) for q in local + between], n_anc=na, meta={})
+    if task.id == "lsh-diag":                  # the program's circuit IS the diagonal term of the lattice (data wires = the whole LSH register)
+        return get_codec("lsh", Lx), types.SimpleNamespace(circuit=qc, qubits=list(range(case.n_data)), n_anc=qc.num_qubits - case.n_data, meta={})
     codec = get_codec("spinnet", Lx)
     return codec, types.SimpleNamespace(circuit=qc, qubits=[int(q) for q in case._fields["support"]], n_anc=qc.num_qubits - case.n_data, meta={})
+
+
+def _term_kind(task):
+    return "diag" if task.id == "lsh-diag" else "hop"
 
 
 def _lattice_rows(task, case, qc, theta):
     """The embedded lattice terms of `case` on the PATTERN-COMPLETE cover of both sectors, one record per term (plan 004 section 3.3)."""
     rows = []
+    kind = _term_kind(task)
+    g2, m = T.diag_point(theta) if task.id == "lsh-diag" else (T.G2, T.MASS)
     for Lx, l in case.lattice:
         codec, tc = embed(task, case, qc, Lx, l)
-        cols = verify.pattern_cover(codec, tc, Lx, "hop", l, (0, 2))
-        err = verify.term_error(codec, tc, Lx, "hop", l, theta, T.G2, T.MASS, cols)
-        rows.append(dict(case=case.key, encoding=codec.name, Lx=Lx, term=f"hop{l}", theta=theta, cover="pattern", n_columns=len(cols),
-                         n_label_cover=len(verify.local_cover(Lx, "hop", l, (0, 2))), error=float(err)))
+        cols = verify.pattern_cover(codec, tc, Lx, kind, l, (0, 2))
+        err = verify.term_error(codec, tc, Lx, kind, l, theta, g2, m, cols)
+        rows.append(dict(case=case.key, encoding=codec.name, Lx=Lx, term="diag" if kind == "diag" else f"{kind}{l}", theta=theta, cover="pattern",
+                         n_columns=len(cols), n_label_cover=len(verify.local_cover(Lx, kind, l, (0, 2))), error=float(err)))
     return rows
 
 
@@ -282,16 +304,22 @@ def embedded_terms(path, task_id: str, mode: str = "full", theta=None) -> list:
         raise TimeoutError(f"build exceeded {limit:g} s") from exc
     if failure is not None:
         raise RuntimeError(f"{failure['reason']}: {failure['message']}")
-    out = []
+    out, circuits = [], {}
+    kind = _term_kind(task)
+    g2, m = T.diag_point(theta) if task.id == "lsh-diag" else (T.G2, T.MASS)
     for case, (qc, n_fixed) in zip(cases, built):
         bad = _gate_violations(qc)
         if bad:
             raise RuntimeError(f"gate_set: {case.key}: gates outside the allowed set: {bad}")
-        if n_fixed != case.n_data or qc.num_qubits > task.max_wires:
+        if n_fixed != case.n_data or qc.num_qubits < case.n_data or qc.num_qubits > task.max_wires:
             raise RuntimeError(f"wires: {case.key}: {n_fixed} data wires, {qc.num_qubits} wires")
-        for Lx, l in case.lattice:
-            codec, tc = embed(task, case, qc, Lx, l)
-            out.append(dict(case=case.key, encoding=codec.name, Lx=Lx, kind="hop", index=l, theta=theta, g2=T.G2, m=T.MASS, tc=tc))
+        circuits[case.key] = qc
+        if not task.task_level_lattice:
+            for Lx, l in case.lattice:
+                codec, tc = embed(task, case, qc, Lx, l)
+                out.append(dict(case=case.key, encoding=codec.name, Lx=Lx, kind=kind, index=l, theta=theta, g2=g2, m=m, tc=tc))
+    if task.task_level_lattice:
+        out += lsh_lattice.transcoder_terms(circuits, theta, mode)
     return out
 
 
@@ -309,21 +337,21 @@ def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
     task = T.get(task_id)
     source = path.read_bytes()
     sha = hashlib.sha256(source).hexdigest()
-    try:
-        head = _scan(source)
-    except (ContractError, SyntaxError, UnicodeDecodeError) as exc:
-        return _result(task_id, mode, path, sha, False, "contract", f"{type(exc).__name__}: {exc}", wall_s=time.time() - t0)
-    common = dict(summary=head["summary"], family=head["family"], parent=head["parent"], discoveries=head["discoveries"])
-    thetas = task.thetas[:2] if mode == "trial" else task.thetas
+    thetas = task.thetas[:TRIAL_ANGLES] if mode == "trial" else task.thetas
     cases = task.cases(mode)
     jobs = [(c.key, th) for c in cases for th in thetas]
     limit = build_timeout_s(len(jobs))
-    common.update(build_timeout_s=limit, n_build_jobs=len(jobs))
+    limits = dict(build_timeout_s=limit, n_build_jobs=len(jobs))             # recorded in every result, also for a contract failure
+    try:
+        head = _scan(source)
+    except (ContractError, SyntaxError, UnicodeDecodeError) as exc:
+        return _result(task_id, mode, path, sha, False, "contract", f"{type(exc).__name__}: {exc}", wall_s=time.time() - t0, **limits)
+    common = dict(summary=head["summary"], family=head["family"], parent=head["parent"], discoveries=head["discoveries"], **limits)
     try:
         built, failure = _build_in_subprocess(source, task_id, mode, jobs, limit)
     except subprocess.TimeoutExpired:
         return _result(task_id, mode, path, sha, False, "timeout", f"build exceeded {limit:g} s", wall_s=time.time() - t0, **common)
-    rows, worst, lattice = [], 0.0, []
+    rows, worst, lattice, first_qc = [], 0.0, [], {}
 
     def fail(reason, message):
         return _result(task_id, mode, path, sha, False, reason, message, cases=rows, lattice=lattice, wall_s=time.time() - t0, **common)
@@ -335,51 +363,71 @@ def evaluate_program(path, task_id: str, mode: str = "trial") -> dict:
             if j >= len(built):
                 break                                                     # the worker stopped at job j: its failure is reported below
             qc, n_fixed = built[j]
-            bad = _gate_violations(qc)
-            if bad:
-                return fail("gate_set", f"{case.key}: gates outside the allowed set: {bad}")
-            if n_fixed != case.n_data or qc.num_qubits > task.max_wires:
-                return fail("wires", f"{case.key}: {n_fixed} data wires, {qc.num_qubits} wires")
-            sk = [g for g in skeleton(qc) if len(g[1]) >= 2]              # the entangling skeleton: multi-qubit gates only
-            if skel is None:
-                skel = sk
-            elif sk != skel:
-                return fail("skeleton", f"{case.key}: gate skeleton differs at theta = {theta}")
-            nf = _nonfinite_circuit(qc)
-            if nf:                                                        # NaN / inf in a parameter or the global phase: inexact, never simulated
-                err = float("nan")
-            else:
-                states, h = case.local()
-                err, _slack = local_error(qc, case.n_data, states, h, theta)
-                if it == 0 and mode == "full":
-                    lr = _lattice_rows(task, case, qc, theta)
-                    lattice += lr
-                    for r in lr:
-                        err = _fmax(err, r["error"])
-            worst = _fmax(worst, err)
-            if it == 0:
-                if not nf:
-                    lg = counts.logical(qc)
-                    cost = dict(cx=lg["cx"], n_rot=lg["n_rot"], t_fixed=lg["t_fixed"], t_eps=counts.t_count(qc, task.eps), depth=lg["depth"])
+            try:                                                          # a delivered circuit is untrusted data: whatever is wrong with it is a build_error
+                bad = _gate_violations(qc)
+                if bad:
+                    return fail("gate_set", f"{case.key}: gates outside the allowed set: {bad}")
+                if n_fixed != case.n_data or qc.num_qubits < case.n_data or qc.num_qubits > task.max_wires:
+                    return fail("wires", f"{case.key}: {n_fixed} data wires, {qc.num_qubits} wires")
+                sk = [g for g in skeleton(qc) if len(g[1]) >= 2]          # the entangling skeleton: multi-qubit gates only
+                if skel is None:
+                    skel = sk
+                elif sk != skel:
+                    return fail("skeleton", f"{case.key}: gate skeleton differs at theta = {theta}")
+                nf = _nonfinite_circuit(qc)
+                if nf:                                                    # NaN / inf in a parameter or the global phase: inexact, never simulated
+                    err = float("nan")
                 else:
-                    cost = dict(cx=None, n_rot=None, t_fixed=None, t_eps=None, depth=None)
-                rows.append(dict(key=case.key, error=err, **cost, qubits=qc.num_qubits))
-            else:
-                rows[-1]["error"] = _fmax(rows[-1]["error"], err)
+                    if case.kind == "h":
+                        states, h = case.local()
+                        err, _slack = local_error(qc, case.n_data, states, h, theta)
+                    else:
+                        err, _slack = target_error(qc, case.n_data, *case.target(theta))
+                    if it == 0 and mode == "full" and case.lattice and not task.task_level_lattice:
+                        lr = _lattice_rows(task, case, qc, theta)
+                        lattice += lr
+                        for r in lr:
+                            err = _fmax(err, r["error"])
+                worst = _fmax(worst, err)
+                if it == 0:
+                    first_qc[case.key] = None if nf else qc
+                    if not nf:
+                        lg = counts.logical(qc)
+                        cost = dict(cx=lg["cx"], n_rot=lg["n_rot"], t_fixed=lg["t_fixed"], t_eps=counts.t_count(qc, task.eps), depth=lg["depth"])
+                    else:
+                        cost = dict(cx=None, n_rot=None, t_fixed=None, t_eps=None, depth=None)
+                    rows.append(dict(key=case.key, error=err, **cost, qubits=qc.num_qubits))
+                else:
+                    rows[-1]["error"] = _fmax(rows[-1]["error"], err)
+            except Exception as exc:  # noqa: BLE001  (reported with its type and text; the offending case is named)
+                return fail("build_error", f"{case.key}: malformed circuit: {type(exc).__name__}: {exc}")
         else:
             continue
         break                                                             # (the case loop is left when the worker's failure index is reached)
     if failure is not None:
         return fail(failure["reason"], failure["message"])
+    if task.task_level_lattice and mode == "full" and np.isfinite(worst) and worst <= task.tol:
+        # the lattice run needs the circuits of ALL cases together; it runs only when every case is locally valid (a wrong site map would
+        # cost minutes of lattice simulation to say what the local check already said)
+        try:
+            for t in lsh_lattice.transcoder_terms(first_qc, task.thetas[0], mode):
+                row = lsh_lattice.check_term(t)
+                lattice.append(row)
+                worst = _fmax(worst, row["error"])
+        except Exception as exc:  # noqa: BLE001
+            return fail("build_error", f"lattice run: malformed circuit: {type(exc).__name__}: {exc}")
     if not np.isfinite(worst):                                            # a non-finite error anywhere: inexact, the offending cases listed
-        bad = [r["key"] for r in rows if not np.isfinite(r["error"])]
+        bad = [r["key"] for r in rows if not np.isfinite(r["error"])] + [f"lattice {r['term']} 2x{r['Lx']}" for r in lattice if not np.isfinite(r["error"])]
         return _result(task_id, mode, path, sha, False, "inexact", f"non-finite error in {len(bad)} case(s): {bad}", error=worst, cases=rows,
                        lattice=lattice, wall_s=time.time() - t0, **common)
     agg = (lambda k: sum(r[k] for r in rows)) if task.aggregate == "sum" else (lambda k: max(r[k] for r in rows))
     metrics = dict(cx=agg("cx"), t_eps=agg("t_eps"), t_fixed=agg("t_fixed"), n_rot=agg("n_rot"),
                    depth=max(r["depth"] for r in rows), qubits=max(r["qubits"] for r in rows))
     valid = worst <= task.tol
-    return _result(task_id, mode, path, sha, valid, "ok" if valid else "inexact", "" if valid else f"error {worst:.3e} > {task.tol:g}",
+    if not valid:
+        badl = [f"{r['term']} 2x{r['Lx']}" for r in lattice if r["error"] > task.tol]
+        msg = f"error {worst:.3e} > {task.tol:g}" + (f" (lattice: {badl})" if badl else "")
+    return _result(task_id, mode, path, sha, valid, "ok" if valid else "inexact", "" if valid else msg,
                    error=worst, cases=rows, lattice=lattice, metrics=metrics,
                    key=[metrics["cx"], metrics["t_eps"], metrics["depth"], metrics["qubits"]], wall_s=time.time() - t0, **common)
 

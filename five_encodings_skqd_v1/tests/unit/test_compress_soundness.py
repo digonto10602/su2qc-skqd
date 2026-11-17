@@ -211,3 +211,54 @@ def test_N2_the_maximum_propagates_non_finite_values():
     f = evaluate._fmax
     assert not np.isfinite(f(0.0, float("nan"))) and not np.isfinite(f(float("nan"), 1.0)) and not np.isfinite(f(1.0, float("inf")))
     assert f(1e-14, 3e-14) == 3e-14 and f(0.0, 0.0) == 0.0
+
+
+# ---------------------------------------------------------------------------------------------- step 7.2: R1 malformed delivered circuits
+def _deliver(monkeypatch, qc, n_fixed=7):
+    monkeypatch.setattr(evaluate, "_build_in_subprocess", lambda source, task, mode, jobs, timeout: ([(qc, n_fixed)] * len(jobs), None))
+
+
+def test_R1_a_circuit_with_fewer_wires_than_n_data_is_a_verdict_not_a_traceback(monkeypatch, tmp_path):
+    from qiskit import QuantumCircuit
+
+    _deliver(monkeypatch, QuantumCircuit(2))
+    p = tmp_path / "seed.py"
+    p.write_text(SEED)
+    r = evaluate.evaluate_program(p, "twelve-hop")
+    assert r["valid"] is False and r["reason"] == "wires" and "2 wires" in r["message"]
+
+
+@pytest.mark.parametrize("make", ["unbound", "string_param", "bad_global_phase"])
+def test_R1_other_malformed_circuits_are_build_errors(monkeypatch, tmp_path, make):
+    from qiskit import QuantumCircuit
+    from qiskit.circuit import Parameter
+
+    qc = QuantumCircuit(7)
+    if make == "unbound":
+        qc.rz(Parameter("a"), 0)
+    elif make == "string_param":
+        qc.global_phase = Parameter("g")
+        qc.x(0)
+    else:
+        qc.rz(0.1, 0)
+        qc.cx(0, 1)
+        qc.cx(0, 1)
+        qc.global_phase = Parameter("g") * 2
+    _deliver(monkeypatch, qc)
+    p = tmp_path / "seed.py"
+    p.write_text(SEED)
+    r = evaluate.evaluate_program(p, "twelve-hop")
+    assert r["valid"] is False and r["reason"] == "build_error" and "malformed circuit" in r["message"] and "eta=i" in r["message"]
+    assert run_candidate.main([str(p), "--task", "twelve-hop"]) == 1
+
+
+def test_contract_failures_record_the_wall_limit_and_the_number_of_builds(tmp_path):
+    """Report 046 N3: every result carries build_timeout_s and n_build_jobs, a contract failure included."""
+    p = tmp_path / "bad.py"
+    p.write_text("def build(ctx):\n    return None\n")
+    for task, mode, n in (("twelve-hop", "trial", 2), ("lsh-diag", "trial", 4)):
+        r = evaluate.evaluate_program(p, task, mode)
+        assert r["reason"] == "contract" and r["n_build_jobs"] == n and r["build_timeout_s"] == evaluate.build_timeout_s(n)
+    p.write_text("def build(ctx:\n")
+    r = evaluate.evaluate_program(p, "twelve-hop", "full")
+    assert r["reason"] == "contract" and r["n_build_jobs"] == 9 and r["build_timeout_s"] == 75.0

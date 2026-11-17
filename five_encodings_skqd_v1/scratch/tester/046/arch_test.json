@@ -1,0 +1,67 @@
+[
+ [
+  "add valid F1/001 (identity padding)",
+  "OK",
+  "r01-F1-001"
+ ],
+ [
+  "add same bytes as 002 (duplicate sha)",
+  "ArchiveError",
+  "the program (sha256 4127dfa3a33d) is already archived as r01-F1-001; a changed program needs a new NNN"
+ ],
+ [
+  "add the same file twice",
+  "ArchiveError",
+  "the program (sha256 4127dfa3a33d) is already archived as r01-F1-001; a changed program needs a new NNN"
+ ],
+ [
+  "add F1/001-other (same id r01-F1-001, other sha)",
+  "ArchiveError",
+  "entry r01-F1-001 exists; entries are never overwritten"
+ ],
+ [
+  "add F1/001-other in round 2 (id r02-F1-001)",
+  "OK",
+  "r02-F1-001"
+ ],
+ [
+  "add FAMILY=F1 file in folder F2",
+  "ArchiveError",
+  "001-mismatch.py: FAMILY = 'F1' but the folder is 'F2'"
+ ],
+ [
+  "add program outside compress/programs",
+  "ArchiveError",
+  "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/046/arch_root_c/elsewhere.py: a program must be an existing file compress/programs/twelve-hop/<family>/NNN-slug.py under /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/046/arch_root_c"
+ ],
+ [
+  "add a spinnet-hop program under task twelve-hop",
+  "ArchiveError",
+  "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/046/arch_root_c/compress/programs/spinnet-hop/F1/001-x.py: a program must be an existing file compress/programs/twelve-hop/<family>/NNN-slug.py under /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/tester/046/"
+ ],
+ [
+  "add badly named file",
+  "ArchiveError",
+  "badname.py: the file name must be NNN-slug.py (NNN = three or more digits)"
+ ],
+ [
+  "unknown task",
+  "EXC ValueError",
+  "unknown task id 'nope'; fenc.compress.tasks.TASKS = ('twelve-hop', 'spinnet-hop', 'lsh-transcoder', 'lsh-diag')"
+ ],
+ [
+  "add invalid program (wrong angle)",
+  "OK",
+  "r04-F3-000"
+ ],
+ [
+  "add NaN program",
+  "OK",
+  "r04-F3-001"
+ ],
+ [
+  "add contract-failing program (no header)",
+  "OK",
+  "r05-F4-000"
+ ]
+]
