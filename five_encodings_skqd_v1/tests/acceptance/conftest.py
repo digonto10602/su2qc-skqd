@@ -1,4 +1,4 @@
-"""Shared fixtures and INDEPENDENT reference helpers of the locked acceptance tests (plan prompts/002).
+"""Shared fixtures and INDEPENDENT reference helpers of the locked acceptance tests (plans prompts/002 and prompts/003).
 
 Paths: the study code `src/fenc` (this folder), the package `../src/skqd` (read-only) and the vendored su2qc-encoding
 at commit 0eb4b72 (`vendor/su2qc-encoding-0eb4b72/src/su2plaq`, read-only).  Nothing here depends on the working
@@ -135,6 +135,20 @@ def encode_superpositions(codec, V):
     return coalesce(np.concatenate(K), np.concatenate(C), np.concatenate(A))
 
 
+def _dirty_norms(col, env, loc, amp, n_cols):
+    """Per column: the 2-norm of the sparse vector with entries `amp` at (col, env, loc), where entries with equal
+    (col, env, loc) are the SAME basis state and are added before the squares are taken."""
+    if len(col) == 0:
+        return np.zeros(n_cols)
+    order = np.lexsort((loc, env, col))
+    col, env, loc, amp = col[order], env[order], loc[order], amp[order]
+    first = np.ones(len(col), dtype=bool)
+    first[1:] = (col[1:] != col[:-1]) | (env[1:] != env[:-1]) | (loc[1:] != loc[:-1])
+    start = np.nonzero(first)[0]
+    merged = np.add.reduceat(amp, start)
+    return np.sqrt(np.bincount(col[start], weights=np.abs(merged) ** 2, minlength=n_cols).astype(float))
+
+
 def apply_term_circuit(tc, keys, cols, amps, n_cols):
     """Apply the term circuit `tc` to a sparse multi-column state on the data register.
 
@@ -143,7 +157,13 @@ def apply_term_circuit(tc, keys, cols, amps, n_cols):
     (keys, cols, amps, slack): the part of the output with all ancillas back in |0>, and per column the rigorous bound
         slack[c] = || part of column c with a dirty ancilla ||_2 + (certified pruning error of the simulator)
     on the norm of everything that was removed from the state.  `column_errors` adds it to the distance (triangle
-    inequality), so a dirty ancilla or a leak is an error, never a silent loss."""
+    inequality), so a dirty ancilla or a leak is an error, never a silent loss.
+
+    The dirty norm is EXACT (plan prompts/003 section 6, change C1): output entries of different inputs that land on the
+    same (column, spectator bits, local output incl. ancillas) are summed BEFORE squaring, so interference between the
+    keys of one encoded state is counted.  (Until fenc-acceptance-v1 the squares were summed entry by entry, which
+    under-reported a coherent leak by up to sqrt(#keys) and over-reported a leak that cancels in superposition:
+    reports/tests/009 item 3.)"""
     from su2plaq.evaluate.sparse_sim import run_batch
     qc = tc.circuit
     qubits = [int(q) for q in tc.qubits]
@@ -170,7 +190,7 @@ def apply_term_circuit(tc, keys, cols, amps, n_cols):
     src = start[inv][rep] + offs
     out_loc, out_amp, out_col = bk[src], amps[rep] * ba[src], cols[rep]
     dirty = (out_loc >> k) != 0
-    slack = np.sqrt(np.bincount(out_col[dirty], weights=np.abs(out_amp[dirty]) ** 2, minlength=n_cols).astype(float))
+    slack = _dirty_norms(out_col[dirty], env[rep][dirty], out_loc[dirty], out_amp[dirty], n_cols)
     # certified pruning error: per local input u the simulator's output is within dropped_l2[u] of the exact one
     slack = slack + np.bincount(cols, weights=np.abs(amps) * np.asarray(batch.dropped_l2, dtype=float)[inv], minlength=n_cols)
     out_loc, out_amp, out_col, out_env = out_loc[~dirty], out_amp[~dirty], out_col[~dirty], env[rep][~dirty]
@@ -240,6 +260,111 @@ def term_error(codec, tc, Lx, kind, index, theta, g2, m, columns):
     k0, c0, a0 = encode_columns(codec, columns)
     k1, c1, a1, slack = apply_term_circuit(tc, k0, c0, a0, len(columns))
     return column_errors((k1, c1, a1), ref, len(columns), slack)
+
+
+# ------------------------------------------------------------------------------------------------ plan 003 helpers
+# (added with prompts/003 for tests/acceptance/m4, m5, m7; nothing above this line changed except `_dirty_norms`)
+def hamiltonian(Lx: int, g2: float, m: float):
+    """H = sum of the term operators of `term_list` (assembled here from the package's raw term matrices, not by
+    Model.H / krylov.term_groups), csr."""
+    import scipy.sparse as sp
+    H = None
+    for kind, index in term_list(Lx):
+        O = sp.csr_matrix(term_operator(Lx, kind, index, g2, m))
+        H = O if H is None else H + O
+    return sp.csr_matrix(H)
+
+
+@functools.lru_cache(maxsize=None)
+def sector_spectrum(Lx: int, g2: float, twoB: int):
+    """(sector indices, all eigenvalues ascending, eigenvectors) by dense eigh of `hamiltonian` -- 2x2 and 2x3 only."""
+    assert Lx <= 3, "dense sector spectrum is for 2x2 and 2x3 only"
+    idx = np.asarray(skqd_model(Lx).basis.sector(twoB))
+    h = hamiltonian(Lx, g2, dict(POINTS)[g2])[idx][:, idx].toarray()
+    w, v = np.linalg.eigh((h + h.conj().T) / 2)
+    return idx, w, v
+
+
+def string_probabilities(codec, psi):
+    """{bit string: |<s|psi>|^2} of the encoded state sum_b psi_b |enc(b)> (exact, from codec.encode only)."""
+    psi = np.asarray(psi, dtype=np.complex128).reshape(-1, 1)
+    keys, _, amps = encode_superpositions(codec, psi)
+    return {int(k): float(abs(a) ** 2) for k, a in zip(keys, amps)}
+
+
+def circuit_ops(qc, drop_identity=True):
+    """[(gate name, qubit indices, parameters)] of a circuit in program order (barriers dropped).  With drop_identity,
+    one-qubit `p` / `rz` gates of angle 0 are dropped (the archive step programs called with alpha = 0 emit them)."""
+    out = []
+    for inst in qc.data:
+        op = inst.operation
+        if op.name == "barrier":
+            continue
+        params = tuple(float(x) for x in op.params)
+        if drop_identity and op.name in ("p", "rz") and abs(params[0]) < 1e-15:
+            continue
+        out.append((op.name, tuple(qc.find_bit(q).index for q in inst.qubits), params))
+    return out
+
+
+def same_ops(a, b, tol=1e-12):
+    """True iff two `circuit_ops` lists are equal gate for gate (names, qubits; parameters to `tol`)."""
+    if len(a) != len(b):
+        return False
+    for (n1, q1, p1), (n2, q2, p2) in zip(a, b):
+        if n1 != n2 or q1 != q2 or len(p1) != len(p2) or any(abs(x - y) > tol for x, y in zip(p1, p2)):
+            return False
+    return True
+
+
+@functools.lru_cache(maxsize=None)
+def archive_entry(encoding: str, entry_id: str) -> dict:
+    """The su2qc-encoding archive entry (vendored, read-only) with the absolute program path under key 'path'; asserts
+    that the program file has the sha256 recorded in the entry."""
+    import hashlib
+    f = VENDOR / "compress" / "archive" / encoding / "entries" / f"{entry_id}.json"
+    e = json.loads(f.read_text())
+    path = VENDOR / e["program_path"]
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == e["program_sha256"], f"vendored program {path} was modified"
+    assert e["valid"] is True and e["id"] == entry_id
+    return dict(e, path=str(path))
+
+
+def archive_circuit(encoding: str, entry_id: str, alpha: float, beta: float):
+    """(circuit, n_data, n_outer) of the archive STEP program built at (alpha, beta) by the vendored compression API:
+    wires 0..n_data-1 data, then n_outer outer wires, then the program's ancillas."""
+    import importlib.util
+    from su2plaq.compress.spec import default_spec, get_encoding
+    e = archive_entry(encoding, entry_id)
+    spec = importlib.util.spec_from_file_location("fenc_acc_prog_" + entry_id.replace("-", "_"), e["path"])
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    enc = get_encoding(encoding)
+    qc = mod.build(default_spec(encoding, "step").with_angles(float(alpha), float(beta))).circuit()
+    return qc, int(enc.n_data), int(enc.n_outer)
+
+
+def step_error(name: str, Lx: int, twoB: int, refs, ks, g2: float, m: float, variant: str = "general"):
+    """Max over the coarse steps k in `ks` of the error of fenc.terms.build_step(name, Lx, k dt, g2, variant=variant)
+    applied to the encoded references `refs`, against skqd.krylov.apply_groups (dt of the sector)."""
+    from skqd.krylov import apply_groups, basis_vector, term_groups
+    M = skqd_model(Lx); codec = fenc("codecs").get_codec(name, Lx)
+    dt = float(exact_reference(Lx, g2, twoB).dt)
+    groups = term_groups(M.terms, g2, m)
+    worst = 0.0
+    for k in ks:
+        theta = k * dt
+        step = fenc("terms").build_step(name, Lx, theta, g2, variant=variant)
+        K, C, A = encode_columns(codec, refs)
+        slack = np.zeros(len(refs))
+        for tc in step:
+            K, C, A, s = apply_term_circuit(tc, K, C, A, len(refs))
+            slack += s
+        V = np.stack([apply_groups(groups, basis_vector(M.basis.dim, int(r)), theta) for r in refs], axis=1)
+        V[np.abs(V) < 1e-15] = 0.0
+        err, _ = column_errors((K, C, A), encode_superpositions(codec, V), len(refs), slack)
+        worst = max(worst, err)
+    return worst
 
 
 @pytest.fixture(scope="session")
