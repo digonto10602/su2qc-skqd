@@ -1,0 +1,12 @@
+        D = script.load(results)
+        f = script.package_plaquette_facts(D)[0]
+        row = next(r for r in D.table_variants["rows"] if r["encoding"] == "spinnet")
+        cp = row["package_synthesis"]["ir_gates"]["cp"]
+        assert cp == 3 and script.CX_PER_CP == 2
+>       assert f["lowered"] == 99 + 2 * cp
+E       assert 99 == (99 + (2 * 3))
+
+../../tests/unit/test_m6_report_script.py:428: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/unit/test_m6_report_script.py::test_package_plaquette_uses_one_cx_counting_for_both_terms
+1 failed, 17 deselected in 0.09s

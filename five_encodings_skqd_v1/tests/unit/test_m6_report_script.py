@@ -58,7 +58,7 @@ def make_counts(enc, variant):
     specs = [("diag", "diag", 0, 4)] + [(f"hop{i}", "hop", i, 30 - 5 * (i % 2)) for i in range(4)] + [("plaq0", "plaq", 0, 10 if variant == "compressed" else 20)]
     for name, kind, idx, cx in specs:
         wires = 14 if (kind == "hop" and idx % 2 == 0) else 12                      # Ladder(2): links x y x y; twelve hop wires depend on the direction
-        terms.append({"term": name, "kind": kind, "index": idx, "construction": "c", "default": True, "hop_construction": None,
+        terms.append({"term": name, "kind": kind, "index": idx, "construction": ("package CircuitFactory.hop_gates" if (enc == "spinnet" and kind in ("hop", "diag")) else "c"), "default": True, "hop_construction": None,
                       "logical": {"cx": cx, "n_rot": 3, "t_fixed": 2, "depth": 7, "qubits": 5}, "T_1e-6": 10 * cx + 7, "ancillas": 1, "wires": wires, "data_qubits": 5,
                       "archive_id": ("r05-F4-005" if enc == "twelve" else "r02-F1-002") if (kind == "plaq" and variant == "compressed" and enc != "lsh") else None,
                       "derived": enc == "lsh" and kind == "plaq" and variant == "compressed",
@@ -98,7 +98,8 @@ def make_results(root, gap_b1=True):
     cells = {}
     for g2, m in POINTS:
         for twoB, dim in ((0, 38), (2, 20)):
-            cells[f"2x{LX}|g2={g2:.1f}|2B={twoB}"] = {"lattice": f"2x{LX}", "Lx": LX, "g2": g2, "m": m, "twoB": twoB, "dim": dim}
+            cells[f"2x{LX}|g2={g2:.1f}|2B={twoB}"] = {"lattice": f"2x{LX}", "Lx": LX, "g2": g2, "m": m, "twoB": twoB, "dim": dim, "dt": 0.25,
+                                                     "energies": [-1.0, -1.0 + (2.0 if twoB == 0 else 0.005), 0.0, 0.5, 1.0, 1.5]}
     put(root, "models/ks_references.json", {"provenance": prov(), "summary": {"status": "PASS"}, "cells": cells})
     for enc in ENCS:
         for sk in (True, False):
@@ -106,7 +107,7 @@ def make_results(root, gap_b1=True):
             for twoB in (0, 2):
                 s = {"name": enc, "Lx": LX, "twoB": twoB, "mode": "exhaustive", "n_qubits": NQ[enc], "dim": 38, "n_strings": 38, "strings_tested": 38, "flips": 100,
                      "detected": 90 if enc == "spinnet" else 100, "detected_fraction": 0.9 if enc == "spinnet" else 1.0, "random_acceptance": 0.01 if sk else 0.02,
-                     "detected_by_fraction": {"site": 0.5, "sector": 0.5 if sk else 0.0}}
+                     "detected_by_fraction": {"site": 0.5, "sector": 0.5 if sk else 0.0}, "detected_by": {"site": 50, "sector": 50 if sk else 0, "unknown": 0}}
                 if not sk:
                     s["with_sector"] = {"detected": 90 if enc == "spinnet" else 100}
                     s["detected"] = 50 if enc == "spinnet" else 100
@@ -116,10 +117,10 @@ def make_results(root, gap_b1=True):
             if enc == "twelve":
                 d["mode"] = "sampled"
                 for s_ in secs.values():
-                    s_.update({"mode": "sampled", "strings_tested": 2000, "n_strings": 2704486, "flips": 92000, "detected": 92000, "detected_fraction": 1.0,
+                    s_.update({"mode": "sampled", "strings_tested": 2000, "n_strings": 2704486, "flips": 40000, "detected": 40000, "detected_fraction": 1.0,
                                "detected_fraction_stderr": 0.0})
                     if "with_sector" in s_:
-                        s_["with_sector"]["detected"] = 92000
+                        s_["with_sector"]["detected"] = 40000
             if not sk:
                 d["sector_known"] = False
             put(root, f"decoder/{enc}_2x{LX}{'' if sk else '_nosector'}.json", d)
@@ -134,7 +135,7 @@ def make_results(root, gap_b1=True):
             vd = {"provenance": prov(), "encoding": enc, "Lx": LX, "variant": v, "terms": [{"term": "plaq0", "error": 1e-14}, {"term": "diag", "error": 2e-14}],
                   "summary": {"max_error": 2e-14, "tol": 1e-10, "status": "PASS"}}
             put(root, f"verify/{v}_{enc}_2x{LX}.json", vd)
-        row["package_synthesis"] = ({"cx": 99, "ir_gates": {"cx": 99, "ry": 7, "p": 1}} if enc == "spinnet" else None)
+        row["package_synthesis"] = ({"cx": 99, "ir_gates": {"cx": 99, "ry": 7, "p": 1, "cp": 3}} if enc == "spinnet" else None)
         rows.append(row)
     put(root, "counts/table_variants.json", {"provenance": prov(), "rows": rows, "summary": {"status": "PASS"}})
     put(root, f"verify/twelve_r05_F2_005_2x{LX}.json", {"provenance": prov(), "encoding": "twelve", "Lx": LX, "entry": "r05-F2-005", "summary": {"status": "PASS"},
@@ -317,11 +318,11 @@ def test_fixes_after_tester_036(script, results, tmp_path):
     assert "fraction of all single flips caught by each check" in md and "fraction of detected flips" not in md          # 6.1
     assert "`twelve` at 2x2, $B=0$: 2000 of 2704486 strings; $B=1$: 2000 of 2704486 strings" in md                        # 6.2 (read from the JSON)
     assert "$g^2=4$, $m=0.75$" in md and "$\\theta=0.25$" in md and "were not costed" not in md and "was not costed" in md     # 6.3 (theta from the counts JSON)
-    assert "per sector ($B=0$, $B=1$): 0 of 2000 sampled strings had an undetected flip (no undetected flip among 92000, 92000 flips" in md                # 6.4, R2
+    assert "per sector ($B=0$, $B=1$): 0 of 2000 sampled strings had an undetected flip (no undetected flip among 40000 flips per sector" in md                # 6.4, R2
     assert "the fraction of strings with an undetected flip is below $3/2000=0.0015$ at 95 % confidence, assuming independent strings" in md
     assert md.count("rule of three") == 1                                                                                   # stated once
     assert "This is an association over three encodings, not a cause" in md and "qubits per basis state" not in md          # R1
-    assert "weight in the exact ground state is below $1\\cdot10^{-8}$ each" in md and "all but $1\\cdot10^{-3}$" in md and "`skqd.skqd.support_metrics`" in md  # R3
+    assert "weight in the exact ground state is below $1\\cdot10^{-8}$ each" in md and "at least $1-1\\cdot10^{-3}$" in md and "`skqd.skqd.support_metrics`" in md  # R3
     assert "Records at the rounding floor" in md or "How good the certificates are" in md                                  # R4 (synthetic errors are above the floor)
     assert "is a sample" in md
     assert "| outer wires kept at zero: smallest error |" in md and "Used as it is" in md                                  # r05 table in the markdown
@@ -378,3 +379,59 @@ def test_certificate_ratio_exclusion_is_counted(script, results, tmp_path):
     assert script.main(["--results", str(results), "--out", str(out)]) == 0
     md = (out / "five_encodings_report.md").read_text()
     assert "Records at the rounding floor (error below $1\\cdot10^{-12}$) are left out of the ratio because it is then undefined: 2x2: 12 of 24" in md
+
+
+def test_step_6_3_audit_005_notes(script, results, tmp_path):
+    out = tmp_path / "out"
+    assert script.main(["--results", str(results), "--out", str(out)]) == 0
+    md = (out / "five_encodings_report.md").read_text()
+    import hashlib
+    sha = hashlib.sha256((STUDY / "scripts" / "m6_report.py").read_bytes()).hexdigest()
+    assert sha in md and "python scripts/m6_report.py --out results/report" in md and "Nothing else." in md and "from nothing else" not in md      # N6
+    assert "`skqd.lattice.Ladder`" in md and "`skqd.skqd.support_metrics`" in md
+    assert "**Different constructions are being compared.**" in md and "package CircuitFactory.hop_gates" in md                          # N1
+    assert "**T5 compares plaquettes only**" in md and "Implied package plaquette CX" in md and "baseline rather than a competitor" not in md
+    assert "**Spectral gaps**" in md                                                                                                     # N2
+    gaps = list(__import__("csv").DictReader((out / "tables" / "T7_spectral_gaps.csv").open()))
+    assert gaps and all(abs(float(r["gap E1-E0"]) - (2.0 if r["sector"] == "$B=0$" else 0.005)) < 1e-12 for r in gaps)
+    assert "gap E1-E0 of the sector" in (out / "tables" / "T7_shots_needed.csv").read_text() and "gap E1-E0 of the sector" in (out / "tables" / "T7_certificates.csv").read_text()
+    assert "threshold $1\\cdot10^{-2}$ exceeds the gap in 2x2 $g^2=4$ $B=1$ ($5.00\\cdot10^{-3}$)" in md
+    assert "**SKQD protocol**" in md and "plus the reference states, which are always in it" in md                                      # N3
+    assert "Decoder strength plays no part in these SKQD results" in md and "rejected 0 of the" in md                                     # study question
+    assert "no SKQD answer" in md
+    assert "Which check rejects the flips first" in md and "(order: twelve: sector → site;" in md                                       # N5 (synthetic keys)
+    assert "**every** single flip of each drawn string is tested (`twelve` 2x2: 2000 strings $\\times$ 20 bits = 40000 flips per sector)" in md
+    assert "under the sampling distribution" in md
+    assert "a flag or the intertwiner label" in md and "Notes cited as" in md                                                           # N9
+
+
+def test_paired_twelve_unit_counts_rounding_ties_as_equal(script):
+    from types import SimpleNamespace as NS
+
+    def rec(er):
+        return {"ER": er, "E0": -1.0, "error": er + 1.0, "size": 10}
+    cells = {("twelve", 3, 4.0, 0, 10): [rec(-0.5), rec(-0.4), rec(-0.3), rec(-0.2)],
+             ("spinnet", 3, 4.0, 0, 10): [rec(-0.4), rec(-0.4 + 1e-16), rec(-0.4), rec(-0.2)]}
+    D = NS(lattices=[2, 3], cells=cells)
+    lower, higher, equal, ratios, grow = script.paired_twelve_unit(D)
+    assert (lower, higher, equal) == (1, 1, 2) and len(ratios) == 1 and grow == [0.0]
+
+
+def test_package_plaquette_uses_one_cx_counting_for_both_terms(script, results, tmp_path):
+    """D1: the package step CX is raw (cp not lowered), the general step CX is lowered; the implied package plaquette CX must lower the cp
+    gates of the package step before subtracting (a mixed count would undercount by 2 per cp)."""
+    D = script.load(results)
+    f = script.package_plaquette_facts(D)[0]
+    row = next(r for r in D.table_variants["rows"] if r["encoding"] == "spinnet")
+    cp = row["package_synthesis"]["ir_gates"]["cp"]
+    assert cp == 3 and script.CX_PER_CP == 2
+    assert f["lowered"] == 99 + 2 * cp
+    assert f["implied"] == (99 + 2 * cp) - (row["general"]["cx"] - row["general"]["shares"]["plaq"]["cx"])
+    assert f["implied"] != 99 - (row["general"]["cx"] - row["general"]["shares"]["plaq"]["cx"])        # the mixed counting differs by 2 cp = 6
+    out = tmp_path / "out"
+    assert script.main(["--results", str(results), "--out", str(out)]) == 0
+    md = (out / "five_encodings_report.md").read_text()
+    assert f"{f['implied']} CX (" in md and "with its `cp` gates lowered to 2 CX each" in md
+    t5 = list(__import__("csv").DictReader((out / "tables" / "T5_package_baseline.csv").open()))[0]
+    assert int(t5["package CX, cp lowered to CX (counting of the other columns)"]) == 99 + 6
+    assert int(t5["package CX (cp lowered) minus general CX"]) == 99 + 6 - row["general"]["cx"]

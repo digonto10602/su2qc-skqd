@@ -34,6 +34,7 @@ VARIANTS = ("general", "compressed")
 ERR_FLOOR = 1e-12            # presentation: errors below this are printed as "< 1e-12" (the CSV keeps the raw value)
 PLOT_FLOOR = 1e-13           # presentation: figure values below this are drawn at this height
 SHOW_SHOTS = (100, 10000, 100000)    # presentation: the shot values printed in the markdown tables T7b and T7c (CSV has all)
+CX_PER_CP = 2     # a controlled-phase gate lowers to two CX (plus one-qubit phases); the other circuits of the report are counted lowered
 LEVELS = ("0.01", "0.001")   # the error thresholds of the plan, as strings of the summary file; used as float(level)
 
 
@@ -69,6 +70,8 @@ def sci_raw(x, d=2):
     if x is None:
         return "n/a"
     mant, exp = f"{x:.{d}e}".split("e")
+    if int(exp) == 0:
+        return f"${mant}$"
     return f"${mant}\\cdot10^{{{int(exp)}}}$"
 
 
@@ -422,11 +425,17 @@ def t4_steps(D):
     return tot, sh
 
 
+def package_cx_lowered(ps):
+    """Package step CX with its `cp` gates lowered to CX (CX_PER_CP each), the counting of every other circuit of the report; `cp` read from the JSON."""
+    return ps["cx"] + CX_PER_CP * ps["ir_gates"].get("cp", 0)
+
+
 def t5_package(D):
     t = Table("T5_package_baseline", "T5 spin-network package synthesis baseline", [
-        ("lattice", None), ("package CX (whole step)", str), ("package continuous-angle gates (ry + unitary1q + p + cp)", str),
+        ("lattice", None), ("package CX (raw IR count, cp not lowered)", str), ("package cp gates", str),
+        ("package CX, cp lowered to CX (counting of the other columns)", str), ("package continuous-angle gates (ry + unitary1q + p + cp)", str),
         ("package T(1e-6)", None), ("general CX", str), ("general T(1e-6)", str), ("compressed CX", str), ("compressed T(1e-6)", str),
-        ("package CX minus general CX", str), ("package gate list", None)])
+        ("package CX (cp lowered) minus general CX", str), ("package gate list", None)])
     if D.table_variants is None:
         return t
     for r in sorted(D.table_variants["rows"], key=lambda r: r["Lx"]):
@@ -436,8 +445,8 @@ def t5_package(D):
         g = ps["ir_gates"]
         cont = sum(g.get(k, 0) for k in ("ry", "unitary1q", "p", "cp"))
         gen, comp = r["general"], r["compressed"]
-        t.add(lat(r["Lx"]), ps["cx"], cont, "not defined (continuous angles, no Clifford+T synthesis)", gen["cx"], gen["T_1e-6"], comp["cx"],
-              comp["T_1e-6"], ps["cx"] - gen["cx"], ", ".join(f"{k}: {v}" for k, v in sorted(g.items())))
+        t.add(lat(r["Lx"]), ps["cx"], g.get("cp", 0), package_cx_lowered(ps), cont, "not computed (continuous-angle gates; they could be synthesised like rz, which was not done)",
+              gen["cx"], gen["T_1e-6"], comp["cx"], comp["T_1e-6"], package_cx_lowered(ps) - gen["cx"], ", ".join(f"{k}: {v}" for k, v in sorted(g.items())))
     return t
 
 
@@ -509,13 +518,13 @@ def n_circuits(D, enc, Lx, g2, twoB):
 def t7_shots_needed(D):
     t = Table("T7_shots_needed", "T7a shots needed", [
         ("lattice", None), ("g2", None), ("m", None), ("sector", None), ("circuits per cell", str), ("error threshold", None),
-        ("encoding", None), ("shots per circuit (max over 5 seeds <= threshold)", None), ("total shots (circuits x shots)", None)])
+        ("encoding", None), ("shots per circuit (max over 5 seeds <= threshold)", None), ("total shots (circuits x shots)", None), ("gap E1-E0 of the sector", None)])
     for (Lx, g2, twoB) in cell_keys(D):
         for lv in LEVELS:
             for e in D.encs:
                 f = first_shots(D, e, Lx, g2, twoB, float(lv))
                 nc = n_circuits(D, e, Lx, g2, twoB)
-                t.add(lat(Lx), g2, m_of(D, g2), sector_label(twoB), nc, float(lv), enc_label(e, nq(D, e, Lx)), f, None if f is None else f * nc)
+                t.add(lat(Lx), g2, m_of(D, g2), sector_label(twoB), nc, float(lv), enc_label(e, nq(D, e, Lx)), f, None if f is None else f * nc, gap_of(D, Lx, g2, twoB))
     return t
 
 
@@ -566,7 +575,8 @@ def t7_cert(D):
         ("lattice", None), ("g2", None), ("sector", None), ("encoding", None), ("records", str), ("variational_ok", str),
         ("gap_assumption_holds", str), ("weinstein contains E0 (among gap holds)", str),
         ("kato_temple_exact_E1 available (simulator only)", str), ("kato_temple_exact_E1 contains E0 (simulator only)", str),
-        ("largest shots: records with a certified bound", str), ("largest shots: largest certified width r_H over those", lambda v: "none" if v is None else sci_raw(v))])
+        ("largest shots: records with a certified bound", str), ("largest shots: largest certified width r_H over those", lambda v: "none" if v is None else sci_raw(v)),
+        ("gap E1-E0 of the sector", sci_raw)])
     for (Lx, g2, twoB) in cell_keys(D):
         for e in D.encs:
             rs = [r for n in D.shots for r in D.cells.get((e, Lx, g2, twoB, n), [])]
@@ -577,7 +587,7 @@ def t7_cert(D):
             t.add(lat(Lx), g2, sector_label(twoB), enc_label(e, nq(D, e, Lx)), len(rs), sum(1 for r in rs if r["variational_ok"]), len(gap),
                   sum(1 for r in gap if r["weinstein_contains_E0"]), len(kt),
                   sum(1 for r in kt if r["kato_temple_exact_E1"][0] <= r["E0"] + 1e-10), f"{len(topgap)} of {len(top)}",
-                  max((r["rH"] for r in topgap), default=None))
+                  max((r["rH"] for r in topgap), default=None), gap_of(D, Lx, g2, twoB))
     return t
 
 
@@ -766,13 +776,16 @@ def sampled_decoder_text(D):
             continue
         secs = sorted(d["sectors"].values(), key=lambda s: s["twoB"])
         labels = ", ".join(sector_label(x["twoB"]) for x in secs)
-        flips = ", ".join(str(x["flips"]) for x in secs)
-        ses = ", ".join(repr(x["detected_fraction_stderr"]) for x in secs)
+        fl = sorted({x["flips"] for x in secs})
+        se = sorted({x["detected_fraction_stderr"] for x in secs})
+        flips = f"{fl[0]} flips per sector" if len(fl) == 1 else " and ".join(f"{x['flips']}" for x in secs) + " flips in the respective sectors"
+        ses = f"{se[0]!r} in each sector" if len(se) == 1 else ", ".join(repr(x["detected_fraction_stderr"]) for x in secs) + " in the respective sectors"
         ns = sorted({x["strings_tested"] for x in secs})
         if all(x["detected"] == x["flips"] for x in secs) and len(ns) == 1:
             n = ns[0]
-            parts.append(f"`{e}` {lat(Lx)}, per sector ({labels}): 0 of {n} sampled strings had an undetected flip (no undetected flip among {flips} flips in the respective sectors; stored standard error {ses} in the respective sectors); "
-                         f"rule of three: the fraction of strings with an undetected flip is below $3/{n}={3.0 / n:.2g}$ at 95 % confidence, assuming independent strings")
+            parts.append(f"`{e}` {lat(Lx)}, per sector ({labels}): 0 of {n} sampled strings had an undetected flip (no undetected flip among {flips}; stored standard error {ses}); "
+                         f"rule of three: the fraction of strings with an undetected flip is below $3/{n}={3.0 / n:.2g}$ at 95 % confidence, assuming independent strings, "
+                         "under the sampling distribution (a uniform label of the sector, then a string with its Born probability), not uniformly over all accepted strings")
         else:
             parts.append(f"`{e}` {lat(Lx)}: " + "; ".join(f"{sector_label(x['twoB'])}: {x['flips'] - x['detected']} undetected of {x['flips']} flips in {x['strings_tested']} strings" for x in secs))
     return "; ".join(parts)
@@ -831,21 +844,6 @@ def check_link_directions(D):
                     raise ReportError(f"counts/{v}_twelve_2x{Lx}.json: the link directions of skqd.lattice.Ladder do not match the hop wire counts {w}")
 
 
-def package_text(D):
-    if D.table_variants is None:
-        return ""
-    parts = []
-    for r in sorted(D.table_variants["rows"], key=lambda r: r["Lx"]):
-        ps = r.get("package_synthesis")
-        if r["encoding"] != "spinnet" or not ps:
-            continue
-        diff = ps["cx"] - r["general"]["cx"]
-        g = ps["ir_gates"]
-        cont = sum(g.get(k, 0) for k in ("ry", "unitary1q"))
-        parts.append(f"{lat(r['Lx'])}: {ps['cx']} CX, {abs(diff)} {'fewer' if diff < 0 else 'more'} than the general circuit ({r['general']['cx']}), with {cont} generic rotations / one-qubit unitaries")
-    return ("Package against general circuit: " + "; ".join(parts) + ".") if parts else ""
-
-
 def support_constants():
     """(support tail eps, false-positive weight threshold) of `skqd.skqd.support_metrics`: the default of its `eps` argument and the literal
     in `prob_full[B] < <thr>` of its source.  Read from the package so that nothing is typed here; fails loudly if the source changes shape."""
@@ -860,6 +858,214 @@ def support_constants():
     if not isinstance(eps, float) or m is None:
         raise ReportError("cannot read the constants of skqd.skqd.support_metrics")
     return eps, float(m.group(1))
+
+
+def gap_of(D, Lx, g2, twoB):
+    e = ref_cell(D, Lx, g2, twoB)["energies"]
+    return e[1] - e[0]
+
+
+def t7_gaps(D):
+    t = Table("T7_spectral_gaps", "Spectral gaps of the sectors", [
+        ("lattice", None), ("g2", None), ("m", None), ("sector", None), ("E0", lambda v: fix(v, 4)), ("E1", lambda v: fix(v, 4)), ("gap E1-E0", sci_raw)])
+    for (Lx, g2, twoB) in cell_keys(D):
+        e = ref_cell(D, Lx, g2, twoB)["energies"]
+        t.add(lat(Lx), g2, m_of(D, g2), sector_label(twoB), e[0], e[1], e[1] - e[0])
+    return t
+
+
+def gap_context_text(D):
+    """N2: spectral gaps against the thresholds and against the missing certificates; everything computed from the JSON files."""
+    out = []
+    gaps = {k: gap_of(D, *k) for k in cell_keys(D)}
+    out.append("**Spectral gaps** ($E_1-E_0$ of each sector at each point, from `models/ks_references.json`; lattice units):")
+    out.append("")
+    t = t7_gaps(D)
+    out.append(t.md())
+    out.append("")
+    small = []
+    for lv in LEVELS:
+        cs = [k for k in cell_keys(D) if gaps[k] < float(lv)]
+        if cs:
+            small.append(f"threshold {sci_raw(float(lv), 0)} exceeds the gap in " + ", ".join(f"{lat(a)} $g^2={b:g}$ $B={c // 2}$ ({sci_raw(gaps[(a, b, c)])})" for a, b, c in cs))
+    if small:
+        out.append("Absolute thresholds against the gap: " + "; ".join(small) + ". In those cells an error below the threshold does not show that the ground state is resolved from the first excited state.")
+        out.append("")
+    uncert = []
+    for k in cell_keys(D):
+        rs = [r for r in D.records if (r["Lx"], r["g2"], r["twoB"]) == k]
+        if rs and not any(r["gap_assumption_holds"] for r in rs):
+            uncert.append(k)
+    if uncert:
+        order = sorted(cell_keys(D), key=lambda k: gaps[k])
+        smallest = set(order[:len(uncert)])
+        rH = {k: min(r["rH"] for r in D.records if (r["Lx"], r["g2"], r["twoB"]) == k) for k in uncert}
+        out.append("Why no certificate there: the Weinstein bracket certifies $E_0$ only if $r_H<E_1-E_R$, so it needs a residual below the gap. In "
+                   + "; in ".join(f"{lat(a)} $g^2={b:g}$ $B={c // 2}$ the gap is {sci_raw(gaps[(a, b, c)])} and the smallest $r_H$ of any record is {sci_raw(rH[(a, b, c)])}" for a, b, c in uncert)
+                   + ". " + ("These cells are exactly the cells with the smallest gaps of the grid. " if set(uncert) == smallest else "") + "")
+        out.append("")
+    kt = {}
+    for r in D.records:
+        if r["kato_temple_exact_E1"] is None:
+            kt[(r["Lx"], r["g2"], r["twoB"])] = kt.get((r["Lx"], r["g2"], r["twoB"]), 0) + 1
+    if kt:
+        mxgap = max(gaps[k] for k in kt)
+        smallest = sorted(gaps.values())[:len(kt)]
+        b1 = [g for k, g in gaps.items() if k[2] != 0]
+        b0 = [g for k, g in gaps.items() if k[2] == 0]
+        allb1 = all(k[2] != 0 for k in kt)
+        out.append(f"The {sum(kt.values())} records with an empty `kato_temple_exact_E1` ($E_R\\ge E_1$) lie in {len(kt)} cells only: "
+                   + "; ".join(f"{lat(a)} $g^2={b:g}$ $B={c // 2}$ ({n} records, gap {sci_raw(gaps[(a, b, c)])})" for (a, b, c), n in sorted(kt.items()))
+                   + f". {'All of them are $B=1$ cells; ' if allb1 else ''}" + (f"every $B=1$ gap (at most {sci_raw(max(b1))}) is smaller than every $B=0$ gap (at least {sci_raw(min(b0))}). " if b1 and b0 and max(b1) < min(b0) else "")
+                   + "The Kato–Temple bracket needs $E_R<E_1$, and a subspace that is still short of the ground state can have $E_R-E_0$ larger than the gap; so the condition is the gap relative to the subspace error (tracked by $r_H$), not the gap alone: a cell with a smaller gap can have no empty record if its subspace converges quickly enough.")
+        out.append("")
+    return out
+
+
+def paired_twelve_unit(D):
+    """Record-by-record comparison of E_R of twelve and spinnet (same cell, shots and seed; paired random streams) at the lattices where they differ."""
+    lower = higher = equal = 0
+    ratios, grow = [], []
+    for k, rs in D.cells.items():
+        if k[0] != "twelve" or k[1] == min(D.lattices):
+            continue
+        sp = D.cells.get(("spinnet",) + k[1:])
+        if not sp:
+            continue
+        for a, b in zip(rs, sp):
+            tol = 1e-12 * max(1.0, abs(a["E0"]))
+            d = a["ER"] - b["ER"]
+            if abs(d) <= tol:
+                equal += 1
+            elif d < 0:
+                lower += 1
+            else:
+                higher += 1
+        ea, eb = mean(r["error"] for r in rs), mean(r["error"] for r in sp)
+        if abs(ea) >= ERR_FLOOR and abs(eb) >= ERR_FLOOR:
+            ratios.append(ea / eb)
+        grow.append(100.0 * (mean(r["size"] for r in rs) / mean(r["size"] for r in sp) - 1.0))
+    return lower, higher, equal, ratios, grow
+
+
+def hop_construction_facts(D):
+    """Hop constructions per encoding from the counts files of the largest lattice (general variant)."""
+    Lb = max(D.lattices)
+    out = {}
+    for e in D.encs:
+        terms = [t for t in D.counts[("general", e, Lb)]["terms"] if t["kind"] == "hop"]
+        cons = {}
+        for t in terms:
+            cons.setdefault((t.get("hop_construction"), bool(t.get("default", True)), t["construction"]), []).append(t)
+        out[e] = cons
+    return out
+
+
+def protocol_text(D):
+    """N3: the SKQD protocol of METHODS section 11, with the numbers read from the JSON files."""
+    ks = sorted({st["k"] for (v, e, Lx), d in D.verify.items() for st in d.get("steps", []) if "k" in st})
+    K = max(ks) if ks else None
+    dts = [ref_cell(D, Lx, g2, twoB)["dt"] for (Lx, g2, twoB) in cell_keys(D)]
+    route = {}
+    for r in D.records:
+        route.setdefault(r["route"], []).append(r["size"])
+    refs = {}
+    if K:
+        for (Lx, g2, twoB) in cell_keys(D):
+            nc = n_circuits(D, D.encs[0], Lx, g2, twoB)
+            refs.setdefault(twoB, set()).add(nc / K)
+    out = ["**SKQD protocol** (METHODS §11; Yu et al., arXiv:2501.09702, adapted as in the package):",
+           "",
+           f"- For each sector, the time step is $\\Delta t=\\pi/W$ with $W=E_{{\\max}}-E_0$ the width of the spectrum of the sector ($\\Delta t$ from {fix(min(dts), 3)} to {fix(max(dts), 3)} over the cells; "
+           "`models/ks_references.json`, field `dt`).",
+           "- The sampled states are $S(k\\Delta t)|b_r\\rangle$: one coarse step at the angle $k\\Delta t$ applied to the reference basis state $b_r$"
+           + (f", with the Krylov index $k=1..{K}$ (the largest $k$ in the verification files)" if K else "")
+           + (f"; the number of references is the number of circuits divided by {K}: " + "; ".join(f"{sector_label(t)}: {', '.join(str(int(x)) for x in sorted(v))} (by lattice)" for t, v in sorted(refs.items())) if K else "")
+           + ". The states are computed classically and exactly (`fenc.ks.coarse_states`), not by simulating the circuits: this is why the variants `general` and `compressed` cannot differ in SKQD.",
+           "- Circuit $c$ of a cell uses its own random generator seeded with (seed, shots, $c$), so the three encodings make the same first draw for the same circuit: their samples are paired, and so is the `twelve`-against-unit-codec comparison below.",
+           "- The subspace is the set of decoded labels of all measured strings **plus the reference states, which are always in it** (so a cell with very few shots still contains its references); shots rejected by the decoder are counted and not used.",
+           f"- The Ritz value $E_R$ is the lowest eigenvalue of $H$ projected on the subspace. Routes used: dense diagonalisation in {len(route.get('dense', []))} records (subspace sizes up to {max(route.get('dense', [0]))}), "
+           f"sparse (ARPACK) in {len(route.get('sparse', []))} records (sizes from {min(route.get('sparse', [0]))}); if the two lowest Ritz values coincide the lowest eigenvector is not unique and the package's convention "
+           f"(first eigenvector of `numpy.linalg.eigh`) is used ({len([r for r in D.records if r['route'] not in ('dense', 'sparse')])} records took such a route)."]
+    return out
+
+
+def sampled_flip_text(D):
+    """'2000 strings x 46 bits = 92000 flips per sector' for every sampled decoder file whose numbers are consistent."""
+    parts = []
+    for (e, Lx, sk), d in sorted(D.decoder.items()):
+        if d["mode"] == "sampled" and sk:
+            c = {(x["strings_tested"], x["n_qubits"], x["flips"]) for x in d["sectors"].values()}
+            if len(c) == 1:
+                n, q, f = next(iter(c))
+                if n * q == f:
+                    parts.append(f"`{e}` {lat(Lx)}: {n} strings $\\times$ {q} bits = {f} flips per sector")
+    return "; ".join(parts)
+
+
+def reason_order_text(D):
+    """Order of the decoder checks (the order of the `detected_by` keys of the decoder files, `unknown` omitted), per encoding."""
+    parts = []
+    for e in D.encs:
+        d = D.decoder[(e, D.lattices[0], True)]
+        keys = [k for k in next(iter(d["sectors"].values()))["detected_by"] if k != "unknown"]
+        parts.append(f"{e}: " + " → ".join(keys))
+    return "; ".join(parts)
+
+
+def construction_text(D):
+    """N1: the hop constructions of the encodings, read from the counts files (general variant, largest lattice)."""
+    Lb = max(D.lattices)
+    f = hop_construction_facts(D)
+    out = []
+    for e in D.encs:
+        for (hc, default, cons), ts in sorted(f[e].items(), key=lambda kv: (not kv[0][1], str(kv[0][0]))):
+            cx = rng_int(min(t["logical"]["cx"] for t in ts), max(t["logical"]["cx"] for t in ts))
+            rot = rng_int(min(t["logical"]["n_rot"] for t in ts), max(t["logical"]["n_rot"] for t in ts))
+            tt = rng_int(min(t["T_1e-6"] for t in ts), max(t["T_1e-6"] for t in ts))
+            out.append(f"{e}: `{cons}`{' (not used in the step)' if not default else ''}: {cx} CX, {rot} rotations, $T(10^{{-6}})$ {tt} per hop term ({lat(Lb)})")
+    return out
+
+
+def package_plaquette_facts(D):
+    """Implied CX of the package's plaquettes (all plaquettes of a lattice): package step CX minus the hop and diagonal CX it shares with the
+    `general` spinnet step.  Valid only if the hop/diag constructions of the general spinnet step are the package's own (checked from the `construction` strings)."""
+    if D.table_variants is None:
+        return None
+    out = []
+    for r in sorted(D.table_variants["rows"], key=lambda r: r["Lx"]):
+        ps = r.get("package_synthesis")
+        if r["encoding"] != "spinnet" or not ps:
+            continue
+        terms = D.counts[("general", "spinnet", r["Lx"])]["terms"]
+        shared = all(t["construction"].startswith("package CircuitFactory") for t in terms if t["kind"] in ("hop", "diag"))
+        gen_plaq, comp_plaq = r["general"]["shares"]["plaq"], r["compressed"]["shares"]["plaq"]
+        implied = package_cx_lowered(ps) - (r["general"]["cx"] - gen_plaq["cx"])          # both terms counted with cp lowered
+        out.append({"Lx": r["Lx"], "shared": shared, "implied": implied, "gen": gen_plaq, "comp": comp_plaq, "cp": ps["ir_gates"].get("cp", 0),
+                    "package": ps["cx"], "lowered": package_cx_lowered(ps), "general": r["general"]["cx"]})
+    return out
+
+
+def package_text(D):
+    facts = package_plaquette_facts(D)
+    if not facts:
+        return ""
+    sh = all(f["shared"] for f in facts)
+    parts = []
+    for f in facts:
+        rel = "cheaper than" if f["implied"] < f["gen"]["cx"] else "costlier than"
+        parts.append(f"{lat(f['Lx'])}: {f['implied']} CX ({rel} the general plaquettes, {f['gen']['cx']} CX with $T(10^{{-6}})={f['gen']['T_1e-6']}$; "
+                     f"compressed {f['comp']['cx']} CX with $T(10^{{-6}})={f['comp']['T_1e-6']}$)")
+    cheaper = [lat(f["Lx"]) for f in facts if f["implied"] < min(f["gen"]["cx"], f["comp"]["cx"])]
+    txt = ("The package step and the `general` spinnet step " + ("are built from the same hop and diagonal circuits (the `construction` of every hop and diagonal term of the general spinnet step is the package's `CircuitFactory`), "
+           "so the whole difference of their CX is the plaquettes (this sharing rests on the identical `construction` strings in the counts files; it was not compared term by term with the package's own per-term counts, which lie outside `results/` and exist only for the smaller lattices). " if sh else "may differ in more than the plaquettes (not every hop or diagonal term of the general spinnet step is the package's own). ") +
+           "Implied package plaquette CX, summed over the plaquettes of the lattice, by subtraction: the package step CX **with its `cp` gates lowered to "
+           f"{CX_PER_CP} CX each** (as every other circuit of this report is counted; `cp` gates of the package step: "
+           + ", ".join(f"{lat(f['Lx'])}: {f['cp']}" for f in facts) + ") minus the hop and diagonal CX of the `general` spinnet step (also lowered): " + "; ".join(parts) + ". ")
+    if cheaper:
+        txt += f"At {', '.join(cheaper)} the package plaquettes are cheaper in CX than both archive variants, so there the package step is the cheapest spin-network step in CX; "
+    txt += "no $T(10^{-6})$ is computed for the package circuit."
+    return txt
 
 
 def lsh_registers(D):
@@ -895,7 +1101,7 @@ def meaning(D, tot, shares_t, ck):
             else:
                 lines.append(f"{v}: fewest CX {cx_best[2]} ({cx_best[0]} CX, $T(10^{{-6}})={cx_best[1]}$), fewest $T(10^{{-6}})$ {t_best[2]} "
                              f"({t_best[0]} CX, $T(10^{{-6}})={t_best[1]}$)")
-        L.append(f"- **Cheapest step at {lat(Lx)}.** " + "; ".join(lines) + ".")
+        L.append(f"- **Cheapest step at {lat(Lx)}** (the hop circuits are of different constructions, see T3, so this ranks constructions as much as encodings): " + "; ".join(lines) + ".")
     down = tdown = tup = tup_rot = 0
     dcx = []
     for e in D.encs:
@@ -919,14 +1125,13 @@ def meaning(D, tot, shares_t, ck):
              f"{pct(hi[0])} ({hi[1]}, {hi[2]}, {hi[3]}: {hi[4]} of {hi[5]} CX, hop $T(10^{{-6}})$ {hi[6]} of {hi[7]}) of a step's CX (T4), "
              "so the plaquette circuit, which is what the archive circuits replace, is the smaller part of the step.")
     if D.table_variants is not None:
-        ps = [(r["Lx"], r["package_synthesis"]["cx"], r["general"]["cx"], r["general"]["T_1e-6"], r["compressed"]["cx"], r["compressed"]["T_1e-6"])
+        ps = [(r["Lx"], package_cx_lowered(r["package_synthesis"]), r["general"]["cx"], r["general"]["T_1e-6"], r["compressed"]["cx"], r["compressed"]["T_1e-6"])
               for r in D.table_variants["rows"] if r["encoding"] == "spinnet" and r.get("package_synthesis")]
         if ps:
             L.append("- **Against the package's own spin-network synthesis** (T5): " + "; ".join(
-                f"{lat(a)}: package {b} CX, general {c} CX ($T(10^{{-6}})={t1}$), compressed {d} CX ($T(10^{{-6}})={t2}$)" for a, b, c, t1, d, t2 in sorted(ps)) +
+                f"{lat(a)}: package {b} CX (cp lowered), general {c} CX ($T(10^{{-6}})={t1}$), compressed {d} CX ($T(10^{{-6}})={t2}$)" for a, b, c, t1, d, t2 in sorted(ps)) +
                 ". Package minus general CX: " + "; ".join(f"{lat(a)}: {b - c:+d}" for a, b, c, t1, d, t2 in sorted(ps)) +
-                ". The package circuit is a generic synthesis (continuous rotations, dense one-qubit unitaries), a baseline for counting rather than an optimised design; "
-                "it has no Clifford+T count, so no $T(10^{-6})$ can accompany the package numbers.")
+                ". " + package_text(D))
     kn = {e: [] for e in D.encs}
     bl = {e: [] for e in D.encs}
     for (e, Lx, sk), d in sorted(D.decoder.items()):
@@ -966,15 +1171,25 @@ def meaning(D, tot, shares_t, ck):
              f"{span_or_none(f[LEVELS[1]])} shots per circuit; "
              f"{len(miss)} (encoding, cell, threshold) combinations do not reach their threshold at {top} shots per circuit"
              + ("" if not miss else " (" + ", ".join(f"{a} {b} $g^2={c:g}$ $B={d // 2}$ threshold {sci_raw(float(lv), 0)}" for a, b, c, d, lv in miss) + ")") + ".")
-    t = twelve_vs_unit(D)
-    cmp = [r for r in t.rows if r[6] is not None and r[0] != lat(2)]
-    lower = sum(1 for r in cmp if r[6] < 1.0)
-    higher = sum(1 for r in cmp if r[6] > 1.0)
-    big = [r for r in t.rows if r[0] != lat(2)]
-    L.append(f"- **twelve against the unit codecs.** At 2x3 and 2x4, among the {len(cmp)} (cell, shots) pairs where both mean errors are above {sci_raw(ERR_FLOOR, 0)}, "
-             f"the twelve mean error is lower than that of spinnet in {lower} and higher in {higher}; its mean subspace is larger in "
-             f"{sum(1 for r in big if r[9] > 1.0)} of {len(big)} pairs. The 12-qubit sampler draws the same class counts as the unit codecs and then picks a string inside each class "
-             "(one label can appear as several strings, and the decoder takes every string that overlaps the target sector), so its subspaces are different sets of labels, not copies.")
+    lower, higher, equal, ratios, grow = paired_twelve_unit(D)
+    nrec = lower + higher + equal
+    if nrec and ratios:
+        L.append(f"- **twelve against the unit codecs.** At the lattices where they differ ({', '.join(lat(Lx) for Lx in D.lattices if Lx != min(D.lattices))}), record by record (same cell, shots and seed; "
+                 f"paired streams): the twelve Ritz value is lower in {lower}, higher in {higher} and equal to rounding (tolerance $10^{{-12}}\\max(1,|E_0|)$) in {equal} of {nrec} records. "
+                 f"The ratio of mean errors twelve/spinnet over the {len(ratios)} (cell, shots) pairs with both errors above {sci_raw(ERR_FLOOR, 0)} is {min(ratios):.2f}–{max(ratios):.2f}, "
+                 f"and its mean subspace is larger by {min(grow):.1f}–{max(grow):.1f} % (range over cells and shots). "
+                 "The 12-qubit decoder (overlap rule) returns, for every measured string, every label of the target sector whose encoded vector overlaps that string, which adds intertwiner "
+                 f"partners within a sampled class; so the larger subspace, and with it the lower error, is consistent with this classical post-processing choice (the subspaces are not shown to be nested, {higher} records go the other way, and no control was run). A unit codec could in principle add the "
+                 "class-mates of each sampled label in the same way (not tested here), so the lower error is **not shown to be an advantage of the 12-qubit encoding itself**; a control "
+                 "'unit codec with class completion' would settle it.")
+    else:
+        L.append("- **twelve against the unit codecs.** No lattice of this data set has `twelve` and the unit codecs differing, so there is no comparison.")
+    nshots = sum(r["shots_total"] for r in D.records)
+    L.append(f"- **Decoder strength plays no part in these SKQD results.** The sampling is noiseless, so the decoder rejected {ck['rejected_shots']} of the {nshots} shots of the {ck['records']} records; "
+             "the decoder statistics of T2 matter once noise or hardware errors flip bits, which this study does not include.")
+    L.append("- **The compressed circuits: a cost answer and, by design, no SKQD answer.** The sampled states are exact coarse-step states (see the protocol under T7), and both variants reproduce "
+             "them to the verification error (first bullet), so noiseless SKQD cannot tell `general` from `compressed`; the comparison of the variants is the cost comparison of T3–T6. "
+             "A comparison of the variants in SKQD would need a noise model or hardware, which this study excludes.")
     # SKQD convergence
     lines = []
     for Lx in D.lattices:
@@ -1036,7 +1251,8 @@ def build(D):
     t7a, t7b, t7c, t7d = t7_shots_needed(D), t7_detail(D), twelve_vs_unit(D), t7_cert(D)
     ck = skqd_checks(D)
     prov = prov_table(D)
-    csvs = {tb.name: tb.csv_text() for tb in (t1, t2, t3t, t3g, t4a, t4b, t5, t6p, t6f, t7a, t7b, t7c, t7d, prov)}
+    tgap = t7_gaps(D)
+    csvs = {tb.name: tb.csv_text() for tb in (t1, t2, t3t, t3g, t4a, t4b, t5, t6p, t6f, t7a, t7b, t7c, t7d, tgap, prov)}
 
     figs = {
         "error_vs_shots": _fig_bytes(fig_vs_shots(D, "error", r"$E_R-E_0$ (lattice units)", floor=PLOT_FLOOR)),
@@ -1058,9 +1274,13 @@ def build(D):
     A = md.append
     A("# Three Kogut–Susskind encodings on the 2×L ladder: gate cost, decoder strength and noiseless SKQD")
     A("")
-    A(f"Rendered by `scripts/m6_report.py` from {len(D.srcs)} JSON files in `results/{{models,decoder,counts,verify,skqd}}` and from nothing else. "
-      "Every number below is read from one of those files or computed from numbers read from them; the files, their sha256 and git commits are listed in "
-      "the last section (provenance). `python scripts/m6_report.py --check` re-renders this folder and compares it byte for byte.")
+    script_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
+    A(f"Rendered by `scripts/m6_report.py` (sha256 `{script_sha}`) with the command `python scripts/m6_report.py --out results/report`. "
+      "Inputs, exactly: (1) the "
+      f"{len(D.srcs)} JSON files in `results/{{models,decoder,counts,verify,skqd}}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class "
+      "`skqd.lattice.Ladder` (`Ladder(Lx).links`), a geometry fact that is cross-checked against the hop wire counts of the counts files; (3) the two constants of the package function "
+      "`skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source. Nothing else. "
+      "Every number below is read from those inputs or computed from numbers read from them. `python scripts/m6_report.py --check` re-renders this folder and compares it byte for byte.")
     A("")
     A("## 1. What was asked")
     A("")
@@ -1069,11 +1289,11 @@ def build(D):
     A("")
     A("- `twelve`: the 12-qubit encoding of Paulo's notes (three qubits per link, two quark-mode qubits per site; a plaquette acts on twelve link qubits; "
       "one basis state can be represented by several bit strings, so the decoder keeps every label that overlaps a measured string),")
-    A("- `spinnet`: the spin-network encoding (one qubit per link and one flag qubit per site, the package's compact code; one bit string per basis state),")
+    A("- `spinnet`: the spin-network encoding (one qubit per link and one vertex qubit per site, holding the matter occupation $n/2$, a flag or the intertwiner label; the package's compact code; one bit string per basis state),")
     A("- `lsh`: the loop-string-hadron encoding (a 3- or 6-qubit register per site; one bit string per basis state), implemented here as a transcoder wrapped around the spin-network circuits. "
       f"**LSH register:** every LSH number in this report belongs to the unsolved register of {lsh_regs} qubits at "
       f"{', '.join(lat(Lx) for Lx in D.lattices)}, in which the virtual Abelian Gauss law is kept as a check bit (note N3 of audit 002); the "
-      "decoder statistics of a solved register with one bit fewer per interior vertex would differ, the physics and the circuits would not.")
+      "decoder statistics, qubit counts (T1) and transcoder costs (T4) of a solved register with one bit fewer per interior vertex would differ; the physics (energies) would not.")
     A("")
     A("Three questions: (a) what does one *coarse step* (a product-formula or Trotter step: the exponential $e^{-i\\theta H_\\gamma}$ of every term group $\\gamma$ applied once, with one angle $\\theta$) cost in gates (variants `general` = the vendored general plaquette circuit, "
       "`compressed` = the vendored archive plaquette circuit); (b) how well does each code detect a single flipped bit (decoder strength, with and without "
@@ -1089,7 +1309,7 @@ def build(D):
       "so the circuits of a cell are references times Krylov steps (their number is in T7a), and *shots per circuit* times *circuits* is the *total shots*; "
       "a **label** is the package's name of one physical basis state (link spins, matter occupations, intertwiners), a **class** is the set of labels with the same link spins and "
       "occupations (they differ only in the intertwiner, the choice of singlet at a vertex); the **sector** is fixed by $2B$ as above; **CX** = controlled-NOT, the entangling gate whose number "
-      "is the main cost; **CZ all-to-all** = the number of controlled-Z gates after Qiskit's `transpile` to {rz, sx, x, cz} with no connectivity restriction "
+      "is the main cost; **CZ all-to-all** = the number of controlled-Z gates after Qiskit's `transpile` to {rz, sx, x, cz} with no connectivity restriction, at the highest optimisation level (METHODS §9) "
       f"(seeds {', '.join(cz_seeds)} of the transpiler; mean and spread over those seeds are quoted); **T(1e-6)** = the number of T gates after approximating every "
       f"non-Clifford rotation by Clifford+T gates to accuracy $\\varepsilon={sci_raw(eps, 0).strip('$')}$ *per rotation* (pygridsynth, Ross–Selinger arXiv:1403.2975) plus the T gates that "
       "are already there; **rotations** = rotations that are not multiples of $\\pi/4$; the **sector dimension** is the number of basis states of the sector.")
@@ -1120,15 +1340,17 @@ def build(D):
     A("")
     A(t2.md(cols=range(13)))
     A("")
-    A("Which check catches the flips: each entry is the fraction of **all** single flips tested that is caught by that check (the entries of a row sum to the detected fraction of the "
-      "first table, which is 1 only where every flip is caught); `agl_*` = Abelian Gauss-law checks of the LSH register, `flag` = the spin-network validity flags, "
+    A("Which check rejects the flips first: the decoder applies its checks in a fixed order and assigns each rejected flip to the **first** check that rejects it (order: "
+      f"{reason_order_text(D)}). Each entry is the fraction of **all** single flips tested that is rejected first by that check; the entries of a row sum to the detected fraction of the "
+      "first table (1 only where every flip is detected). A check late in the order (for example `gauss` of `twelve`, or `sector`) may also reject flips that an earlier check "
+      "already caught, which the sector-blind rows show. `agl_*` = Abelian Gauss-law checks of the LSH register, `flag` = the spin-network validity flags, "
       "`code`, `gauss`, `sector`, `site` as named in the decoder files:")
     A("")
     A(t2.md(cols=[0, 1, 2, 13, 14]))
     A("")
     A("**Reason splits are not comparable between exhaustive and sampled rows.** In the exhaustive rows every accepted string of the sector counts once; in the sampled rows "
-      f"({sampled_rows_text(D)}) the strings are drawn (a uniform basis state of the sector, then a string with its Born probability) and the flips are drawn with "
-      "replacement, so the reason fractions of those rows estimate a differently weighted average. The sampled rows' detected fraction is an estimate: "
+      f"({sampled_rows_text(D)}) the strings are drawn **with replacement** (a uniform basis state of the sector, then a string with its Born probability) and **every** single flip of each "
+      f"drawn string is tested ({sampled_flip_text(D)}), so the reason fractions of those rows estimate a differently weighted average. The sampled rows' detected fraction is an estimate: "
       f"{sampled_decoder_text(D)}. The stored standard error is 0 when no failure was seen and gives no bound, hence the rule-of-three line. "
       "The claim 'every flip is detected' for the sampled lattice therefore rests on that bound, the exhaustive rows at the smaller lattices and the structural argument "
       "(a flipped mode or matter bit also breaks a vertex singlet or an Abelian Gauss law).")
@@ -1153,6 +1375,16 @@ def build(D):
         A("")
         A(t3g.md())
     A("")
+    A("")
+    A("**Different constructions are being compared.** The hopping circuits of the encodings are not built the same way (from the `construction` and `hop_construction` fields of the counts files):")
+    A("")
+    for line in construction_text(D):
+        A("- " + line)
+    A("")
+    A("`spinnet` and `lsh` (which reuses the spin-network circuits) use the package's generic block synthesis of each hop; the `twelve` step uses its structured construction. Hopping carries most of "
+      "every step's CX and $T(10^{-6})$ (T4), so cross-encoding differences in the CX and $T$ of the step largely reflect which hop construction was used, not necessarily a property of the encoding; "
+      "the hop-compression loop of the plan targets exactly this.")
+    A("")
     A("### T4. Per step: totals and shares")
     A("")
     A("Costed at the single point and angles stated at the top of T3. A step is the product of all term exponentials once (plan 003 §3). The synthesis error bound is the number of rotations times $\\varepsilon$ "
@@ -1170,9 +1402,8 @@ def build(D):
     A("")
     A("### T5. Spin-network package synthesis baseline")
     A("")
-    A("The package's own circuit for the spin network (`CircuitFactory.coarse_step`, one step at the point of T3) is the baseline against which the general and compressed circuits are compared. "
-      "It is a generic synthesis: built from continuous-angle rotations and dense one-qubit unitaries, not an optimised design, so it is a baseline for counting rather than a competitor, "
-      "and no $T(10^{-6})$ is defined for it; the gate counts of the package circuit are listed. " + package_text(D))
+    A("The package's own circuit for the spin network (`CircuitFactory.coarse_step`, one step at the point of T3) is a generic synthesis: continuous-angle rotations and dense one-qubit unitaries. "
+      "**T5 compares plaquettes only**: the hop and diagonal circuits are shared with the `general` spinnet step. " + package_text(D))
     A("")
     A(t5.md())
     A("")
@@ -1195,12 +1426,15 @@ def build(D):
       "The *support* of the ground state is defined below with the package's `support_metrics` (METHODS §11). "
       "**The primary support metric is the captured weight $\\sum_{b\\in B}|\\Omega_b|^2$ of the subspace $B$**; *recall* (the fraction of the support found) depends on how states of equal "
       "weight at the cut are ordered (audit 004 N1), so it is shown as a secondary, tie-dependent number with its minimum and maximum over seeds. "
-      "Energies are those of the package Hamiltonian $H$ of METHODS §1, in lattice units (the units in which the hopping term has coefficient $\\tfrac12$); the errors carry that unit. "
+      "Energies are those of the package Hamiltonian $H$ of METHODS §1, in lattice units ($a=1$: energies in units of $1/a$, $H$ as in METHODS §1); the errors carry that unit. "
       "*False positives* are sampled labels whose weight in the exact ground state is below "
-      f"{sci_raw(support_constants()[1], 0)} each; the *exact support* is the smallest set of labels carrying all but {sci_raw(support_constants()[0], 0)} of $|\\Omega|^2$ "
+      f"{sci_raw(support_constants()[1], 0)} each; the *exact support* is the smallest set of labels whose weight in $|\\Omega|^2$ is at least $1-{sci_raw(support_constants()[0], 0).strip('$')}$ "
       "(both constants are those of `skqd.skqd.support_metrics`, read from the package source), and *exact support size* is the number of labels in it. "
       "**The SKQD energies here do not depend on whether the `general` or the `compressed` circuits are used**: the sampled states are the exact coarse-step states in the sector basis, "
       "and both variants reproduce them to the verification error (section 3, first bullet), so SKQD does not distinguish the variants; it compares the encodings through their codes and decoders.")
+    A("")
+    for line in protocol_text(D):
+        A(line)
     A("")
     A("#### T7a. Shots needed")
     A("")
@@ -1208,6 +1442,8 @@ def build(D):
       "The total number of shots is circuits × shots per circuit.")
     A("")
     A(t7a_md(D, t7a))
+    A("")
+    A("The gap column is $E_1-E_0$ of the sector (see 'Spectral gaps' under T7d for what it means for the thresholds); the thresholds are absolute energies.")
     A("")
     A(f"Computed: on this grid no (encoding, cell, threshold) crosses back above its threshold at a larger shot value: {_yn(ck['never_back'])}.")
     A("")
@@ -1246,6 +1482,9 @@ def build(D):
     for line in cert_text(D):
         A(line)
     A("")
+    for line in gap_context_text(D):
+        A(line)
+    A("")
     A("## 3. What it means")
     A("")
     for line in meaning(D, t4a, t4b, ck):
@@ -1271,18 +1510,18 @@ def build(D):
 # ---- text pieces that need data -----------------------------------------------------------------------------------------
 def t7a_md(D, t):
     """Wide form of T7a: one row per (cell, threshold), one column per encoding: 'shots per circuit (total)'."""
-    head = ["lattice", "point", "sector", "circuits", "threshold"] + [
+    head = ["lattice", "point", "sector", "gap $E_1-E_0$", "circuits", "threshold"] + [
         (f"lsh [{lsh_registers(D)}-qubit unsolved register by lattice]" if e == "lsh" else e) + ": shots per circuit (total shots)" for e in D.encs]
     out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"]
     byk = {}
     for r in t.rows:
-        byk.setdefault((r[0], r[1], r[2], r[3], r[4], r[5]), {})[r[6].split(" ")[0]] = (r[7], r[8])
-    for (lat_, g2, m, sec, nc, lv), d in byk.items():
+        byk.setdefault((r[0], r[1], r[2], r[3], r[4], r[5], r[9]), {})[r[6].split(" ")[0]] = (r[7], r[8])
+    for (lat_, g2, m, sec, nc, lv, gp), d in byk.items():
         cells = []
         for e in D.encs:
             v = d.get(e)
             cells.append("not reached on the grid" if v is None or v[0] is None else f"{v[0]} ({v[1]})")
-        out.append("| " + " | ".join([lat_, point_label(g2, m), sec, str(nc), sci_raw(lv, 0)] + cells) + " |")
+        out.append("| " + " | ".join([lat_, point_label(g2, m), sec, sci_raw(gp), str(nc), sci_raw(lv, 0)] + cells) + " |")
     return "\n".join(out)
 
 
@@ -1427,6 +1666,7 @@ def problems(D, ck, eps):
     L.append("- **`twelve` reproducibility.** The `twelve` SKQD records are bit-for-bit reproducible only on the recorded machine and BLAS build with one BLAS thread: string weights that "
              "are exactly zero can come out as tiny rounding noise elsewhere and shift the random stream; the sampled distribution is unchanged (audit 004 N3). Rendering this report "
              "from the committed JSON is unaffected.")
+    L.append("- **Not run.** A control 'unit codec with class completion' that would show whether the `twelve` advantage in SKQD is the encoding or its overlap-rule decoder (see section 3).")
     L.append("- **Not in this report.** Hopping-compression loop (M7) results; device noise, hardware runs, static charges; link spin beyond $j_{\\max}=\\frac12$. The smallest raw error of any record is "
              f"{sci_raw(min(r['error'] for r in D.records))} (negative values are rounding), so errors below {sci_raw(ERR_FLOOR, 0)} are printed as upper limits.")
     if ck["summary_agrees"] is not None:
