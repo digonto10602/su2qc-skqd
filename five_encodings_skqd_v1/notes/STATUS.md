@@ -13,7 +13,7 @@ Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use 
 
 ## Current milestone / step
 M0 DONE (0.1 folder/vendor; 0.2-0.3 planner kickoff: R001, plan 002, METHODS, tests m1-m3 = 191 collected, 50 slow).
-M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor running. M2 step 2.1 DONE (tester PASS, reports/tests/003); step 2.2 (lsh codec) next.
+M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor PASS WITH NOTES (reports/audits/001); notes N1-N3, N5 → builder step 1.5 after 2.2, then regenerate ks_references.json on a clean tree, benchmark, tag. M2 steps 2.1-2.2 DONE (tester PASS, reports/tests/003, 004). Builder on step 1.5 (audit notes).
 
 ## Open failures (attempt counters)
 | Check | Builder attempts | Tester rounds w/o progress | Fixer runs | Notes |
@@ -36,6 +36,11 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
   LSH register 12/24/36 qubits (Q2); M7 hopping compression not started (Q3); 12-qubit sampling = overlap rule (confirmed);
   12-qubit compressed = archive `r05-F4-005` (outer-blind, 111 CX), not `r05-F2-005`.
 
+- 2026-11-16 (coordinator): audit 001 notes handled as step 1.5 (builder): N1 provenance states unseeded ARPACK start;
+  N2 regenerate results on a clean committed tree + hash of data/references.json; N3 full_space_check refuses Lx≠2 and
+  reports orthonormality/leakage; N5 no silent git-error fallback, strict length check, PASS includes dim/W/dt.
+  N4 (K1/G1 partly test the wrapper; add stored Δ0 to R2) goes to the planner run at the M3 gate (tests are planner-only).
+
 ## Known issues
 - Vendored `build_UB` circuits use macro gates (ccx, rccx, mcx); CX counts must come from the lowered circuit
   (su2plaq metrics), not raw `count_ops` (smoke test: twelve 50 / spinnet 12 macro-level cx).
@@ -54,3 +59,4 @@ M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Dig
 - 2026-11-16: steps 1.1-1.2 built (src/fenc skeleton + fenc.ks); tester PASS 18/18 m1 non-slow, 29 unit, 123 pending all NotImplementedError (reports/tests/001).
 - 2026-11-16: steps 1.3-1.4 built (full_space_check, scripts/m1_references.py → results/models/ks_references.json, max |ΔE| 2.8e-14 over 8 stored cells); tester full M1 PASS 19/19 + 31 unit, F1 246 s, controls 0.04-1.41 (reports/tests/002).
 - 2026-11-16: step 2.1 spinnet codec (wraps DedupCodec); tester PASS, exhaustive accept/reject identical to package incl. all 2^18 strings (reports/tests/003).
+- 2026-11-16: step 2.2 LSH codec 12/24/36; tester PASS; rules-accepted strings at 2x4 counted by transfer sum = 37165 = basis dim (rules ⇔ codewords proved); single flips detected exactly 1 at 2x2/2x3 (reports/tests/004).
