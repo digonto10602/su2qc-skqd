@@ -1,4 +1,5 @@
-"""Shared fixtures and INDEPENDENT reference helpers of the locked acceptance tests (plans prompts/002 and prompts/003).
+"""Shared fixtures and INDEPENDENT reference helpers of the locked acceptance tests (plans prompts/002, prompts/003 and
+prompts/004).
 
 Paths: the study code `src/fenc` (this folder), the package `../src/skqd` (read-only) and the vendored su2qc-encoding
 at commit 0eb4b72 (`vendor/su2qc-encoding-0eb4b72/src/su2plaq`, read-only).  Nothing here depends on the working
@@ -220,9 +221,12 @@ def column_errors(out, ref, n_cols, slack=None):
 def local_cover(Lx: int, kind: str, index: int, twoBs=(0, 2), cap=None, seed=SEED):
     """Basis indices (in the sectors `twoBs`) that cover every LOCAL label of the term at least once: one state per
     distinct (flux of every link end, occupation, intertwiner) of the touched vertices and, for a hopping term,
-    occupation parity of the sites strictly between its ends (the Jordan-Wigner sign).  A term acts on its local label
-    only (every other tensor factor is a spectator), so exactness on a cover is exactness on the whole sector.
-    `cap` (int) keeps a seeded random subset of the cover."""
+    occupation parity of the sites strictly between its ends (the Jordan-Wigner sign).  This is the LABEL cover.  The
+    OPERATOR H_gamma depends on this label only; a term CIRCUIT, however, reads every qubit of tc.qubits, and for a
+    hopping term that jumps over a site some of these are not fixed by the label (the bits of the site in between, the
+    transcoded LSH wires).  Exactness on a label cover is therefore exactness on the data patterns it shows, not on the
+    whole sector (audit 003 N1; docstring corrected by plan prompts/004, the function is unchanged).  The cover that
+    shows every pattern is `pattern_cover` below.  `cap` (int) keeps a seeded random subset of the cover."""
     M = skqd_model(Lx); lat = M.lat; ends = lat.ends()
     if kind == "diag":
         idx = np.concatenate([M.basis.sector(t) for t in twoBs])
@@ -365,6 +369,181 @@ def step_error(name: str, Lx: int, twoB: int, refs, ks, g2: float, m: float, var
         err, _ = column_errors((K, C, A), encode_superpositions(codec, V), len(refs), slack)
         worst = max(worst, err)
     return worst
+
+
+# ------------------------------------------------------------------------------------------------ plan 004 helpers
+# (added with prompts/004 for the pattern-complete covers, audit 003 N1; above this line only the docstring of
+#  `local_cover` and the first line of the module docstring changed)
+def _restrict(keys, qubits):
+    """Bits of `keys` on `qubits` as integers: bit i of the result = bit qubits[i] of the key."""
+    keys = np.asarray(keys, dtype=np.int64)
+    out = np.zeros(len(keys), dtype=np.int64)
+    for i, q in enumerate(qubits):
+        out |= ((keys >> int(q)) & 1) << i
+    return out
+
+
+def data_patterns(codec, qubits, indices):
+    """The set of bit patterns that the encoded basis states `indices` show on the data qubits `qubits` (bit i of a
+    pattern = qubit qubits[i]).  Unit codecs: one pattern per state; `twelve`: one per bit string of the state.  Brute
+    force from `codec.encode` only."""
+    parts = [np.asarray(codec.encode(int(k))[0], dtype=np.int64) for k in indices]
+    if not parts:
+        return set()
+    return set(int(v) for v in np.unique(_restrict(np.concatenate(parts), qubits)))
+
+
+def sector_indices(Lx: int, twoBs=(0, 2)):
+    """Basis indices of the sectors `twoBs`, sector after sector, ascending inside a sector."""
+    M = skqd_model(Lx)
+    return [int(k) for t in twoBs for k in M.basis.sector(t)]
+
+
+def between_occupation_key(Lx: int, index: int, k: int):
+    """Hopping link `index`, basis state k: (flux of every link end, occupation, intertwiner) of the two end vertices
+    and the OCCUPATION n_z of every site strictly between them -- the key of `local_cover` with the occupations in
+    place of their parity."""
+    M = skqd_model(Lx); lat = M.lat; ends = lat.ends()
+    x, y, _ = lat.links[index]
+    j2, n, io = M.basis.labels[int(k)]
+    return tuple((tuple(j2[l] for l, _ in ends[s]), n[s], io[s]) for s in (x, y)) + tuple(n[z] for z in range(x + 1, y))
+
+
+def pattern_cover(codec, qubits, Lx: int, kind: str, index: int, twoBs=(0, 2)):
+    """PATTERN-COMPLETE cover of a term circuit whose data wires are the qubits `qubits` (plan prompts/004, METHODS
+    section 8): the label cover `local_cover(Lx, kind, index, twoBs)` (uncapped) plus
+
+      * unit codecs (`spinnet`, `lsh`): the first basis state (sectors in the order of `twoBs`, ascending index inside)
+        of every bit pattern of `qubits` that the code words of the sectors show and the states taken so far do not;
+      * `twelve`, hopping term: the first basis state of every (sector, `between_occupation_key`).  The mode qubits of a
+        site z between the ends carry 00 for n_z = 0, 11 for n_z = 2 and 01 / 10 with weight 1/2 each for n_z = 1 (the
+        colour of a single quark in a vertex singlet), so the bit strings of a state on `qubits`, with their weights,
+        are fixed by this key; the label key holds only the parity of n_z and so shows 00 or 11, not both;
+      * `twelve`, plaquette, and every diagonal term: the label cover itself (it fixes all of `qubits`).
+
+    Every basis state of the sectors then has the same error column as a state of the cover (unit codecs: equal data
+    pattern, the rest of the register is a spectator; `twelve`: equal local vectors with equal weights)."""
+    base = local_cover(Lx, kind, index, twoBs)
+    if kind == "diag":
+        return base
+    M = skqd_model(Lx)
+    if codec.unit:
+        seen = data_patterns(codec, qubits, base)
+        idx = sector_indices(Lx, twoBs)
+        pat = _restrict(np.array([int(codec.encode(k)[0][0]) for k in idx], dtype=np.int64), qubits)
+        extra = []
+        for k, p in zip(idx, pat.tolist()):
+            if p not in seen:
+                seen.add(p)
+                extra.append(k)
+        return sorted(set(base) | set(extra))
+    if kind != "hop":
+        return base
+    first = {}
+    for t in twoBs:
+        for k in M.basis.sector(t):
+            first.setdefault((t,) + between_occupation_key(Lx, index, int(k)), int(k))
+    return sorted(set(base) | set(first.values()))
+
+
+def term_locality(codec, qubits, Lx: int, kind: str, index: int, twoBs=(0, 2)):
+    """Unit codecs.  Asserts that the encoded term H_gamma is LOCAL on the data qubits `qubits` within the sectors
+    `twoBs`, which is what turns "exact on every data pattern" into "exact on the sector":
+      (i)   H_gamma maps the sectors into themselves and never changes a bit outside `qubits`;
+      (ii)  its matrix element between two code words depends only on their two patterns on `qubits` (one matrix h on
+            the patterns);
+      (iii) closure: every basis state has exactly as many non-zero matrix elements in its column as its pattern has in
+            h, i.e. whenever h connects the pattern of a code word to another pattern, the string with that pattern and
+            the same remaining bits is a code word of the sectors too.
+    Then exp(-i theta H_gamma)|enc(b)> = (exp(-i theta h)|pattern(b)>) (x) |other bits of b>, so a circuit on `qubits`
+    has the same error on all states with the same pattern.  Returns {"patterns", "elements"} (sizes of h)."""
+    import scipy.sparse as sp
+    assert codec.unit, "term_locality is for unit codecs"
+    qubits = [int(q) for q in qubits]
+    idx = np.asarray(sector_indices(Lx, twoBs), dtype=np.int64)
+    keys = np.array([int(codec.encode(int(k))[0][0]) for k in idx], dtype=np.int64)
+    mask = 0
+    for q in qubits:
+        mask |= 1 << q
+    pat, env = _restrict(keys, qubits), keys & ~np.int64(mask)
+    O = sp.csc_matrix(term_operator(Lx, kind, index, *POINTS[0]))
+    cols_all = O[:, idx]
+    block = sp.csr_matrix(cols_all)[idx].tocoo()
+    keep = np.abs(block.data) > 1e-14
+    r, c, v = block.row[keep], block.col[keep], block.data[keep]
+    assert int((np.abs(cols_all.data) > 1e-14).sum()) == len(v), "the term leaves the sectors"
+    assert np.array_equal(env[r], env[c]), "the term changes a bit outside the circuit's data qubits"
+    pair = (pat[r] << len(qubits)) | pat[c]
+    uniq, first, inv = np.unique(pair, return_index=True, return_inverse=True)
+    inv = np.asarray(inv).ravel()
+    assert len(v) == 0 or float(np.abs(v - v[first][inv]).max()) <= 1e-12, "matrix elements depend on bits outside the data qubits"
+    per_pattern = {}
+    for u in (uniq & ((1 << len(qubits)) - 1)).tolist():
+        per_pattern[u] = per_pattern.get(u, 0) + 1
+    in_column = np.bincount(c, minlength=len(idx))
+    want = np.array([per_pattern.get(int(p), 0) for p in pat.tolist()])
+    assert np.array_equal(in_column, want), "closure fails: a pattern connected by h is missing for some code word"
+    return {"patterns": len(set(pat.tolist())), "elements": int(len(uniq))}
+
+
+def corrupt_on_pattern(tc, pattern: int):
+    """Negative control: a term-circuit object equal to `tc` preceded by a sign flip of exactly ONE pattern of its data
+    wires (bit i of `pattern` = wire i = qubit tc.qubits[i]): the circuit is tc o Z^[data = pattern].  It is wrong by a
+    factor -1 on the inputs that show this pattern and identical to `tc` on all others.  Built from x, ccx, cz with
+    len(tc.qubits) - 2 further ancilla wires (appended after the ancillas of `tc`), which return to |0>."""
+    import types
+    from qiskit import QuantumCircuit
+    k, n0 = len(tc.qubits), tc.circuit.num_qubits
+    assert k >= 3 and 0 <= int(pattern) < (1 << k)
+    qc = QuantumCircuit(n0 + k - 2)
+    anc = list(range(n0, n0 + k - 2))
+    zeros = [i for i in range(k) if not (int(pattern) >> i) & 1]
+    ladder = [(0, 1, anc[0])] + [(i, anc[i - 2], anc[i - 1]) for i in range(2, k - 1)]
+    for i in zeros:
+        qc.x(i)
+    for a, b, t in ladder:
+        qc.ccx(a, b, t)
+    qc.cz(anc[k - 3], k - 1)
+    for a, b, t in reversed(ladder):
+        qc.ccx(a, b, t)
+    for i in zeros:
+        qc.x(i)
+    qc.compose(tc.circuit, qubits=list(range(n0)), inplace=True)
+    return types.SimpleNamespace(circuit=qc, qubits=[int(q) for q in tc.qubits], n_anc=(n0 - k) + (k - 2),
+                                 meta={"corrupted_pattern": int(pattern)})
+
+
+def term_error_chunked(codec, tc, Lx, kind, index, theta, g2, m, columns, chunk=None):
+    """`term_error` for column sets too large for one dense reference block: the columns are processed `chunk` at a
+    time and the phase of every chunk is returned, so that the caller can require ONE global phase for all of them.
+    Returns (max error over the chunks, [phi of each chunk]).
+
+    kind "hop" / "plaq": each chunk is `term_error` (default chunk 400).  kind "diag": the operator is diagonal (asserted),
+    so exp(-i theta H)|b> = exp(-i theta H_bb)|b> exactly and the reference needs no dense block (default chunk 4000)."""
+    columns = [int(k) for k in columns]
+    if chunk is None:
+        chunk = 4000 if kind == "diag" else 400
+    worst, phis = 0.0, []
+    if kind != "diag":
+        for lo in range(0, len(columns), chunk):
+            err, phi = term_error(codec, tc, Lx, kind, index, theta, g2, m, columns[lo:lo + chunk])
+            worst = max(worst, err)
+            phis.append(phi)
+        return worst, phis
+    import scipy.sparse as sp
+    O = sp.csc_matrix(term_operator(Lx, kind, index, g2, m))
+    h = np.asarray(O.diagonal())
+    assert (O - sp.diags(h)).count_nonzero() == 0 and float(np.abs(h.imag).max()) == 0.0, "the diagonal term is not diagonal"
+    dim = skqd_model(Lx).basis.dim
+    for lo in range(0, len(columns), chunk):
+        cols = np.asarray(columns[lo:lo + chunk], dtype=np.int64)
+        V = sp.csc_matrix((np.exp(-1j * theta * h.real[cols]), (cols, np.arange(len(cols)))), shape=(dim, len(cols)))
+        k0, c0, a0 = encode_columns(codec, cols)
+        k1, c1, a1, slack = apply_term_circuit(tc, k0, c0, a0, len(cols))
+        err, phi = column_errors((k1, c1, a1), encode_superpositions(codec, V), len(cols), slack)
+        worst = max(worst, err)
+        phis.append(phi)
+    return worst, phis
 
 
 @pytest.fixture(scope="session")

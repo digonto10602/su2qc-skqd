@@ -8,7 +8,7 @@ $B=0$, $B=1$) in the three Kogut–Susskind encodings of su2qc-encoding — 12-q
 general and compressed circuits; compare qubits, gate counts, decoder strength, SKQD energies.
 
 ## Plan in force
-`prompts/003-compressed-skqd-report-hopping-compression-plan.md` (locked: commit 83402a04, tag `fenc-acceptance-v2`;
+`prompts/003-compressed-skqd-report-hopping-compression-plan.md` **as amended by `prompts/004-m7-pattern-complete-cover-evaluator-amendment.md`** (004 locked: tag `fenc-acceptance-v3`; 003 locked: commit 83402a04, tag `fenc-acceptance-v2`;
 continues 002 for M0–M3, replaces its §4.4 and M4–M7). Plan 002 locked at 22706f6c, tag `fenc-acceptance-v1`.
 Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use plan 002 §9 commands.
 
@@ -75,7 +75,7 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
 
 ## Next action
 M1-M6 CLOSED (tags fenc-milestone-1..6). M6 history: step 6.1 (scripts/m6_report.py): builder R1-R4 wording
-fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6); results/report/ rendered on clean 468196c6 and committed → M6 gate done (tests 038, audit 005 + step 6.3, benchmark 005, tag fenc-milestone-6). NEXT before M7: planner on audit 003 N1 (pattern-complete cover, METHODS §8).
+fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6); results/report/ rendered on clean 468196c6 and committed → M6 gate done (tests 038, audit 005 + step 6.3, benchmark 005, tag fenc-milestone-6). Planner prompts/004 done and locked (fenc-acceptance-v3). NEXT: M7 step 7.0a (builder) per plan 004 §5. Lock check now against fenc-acceptance-v3. Proposer runs: coordinator compares `git status --porcelain -- five_encodings_skqd_v1` before/after each run + lock check (plan 004 §8.1); every proposer brief overrides su2qc-encoding commands in ~/.claude/agents/proposer.md (§8.2). next-num resolves against the repo root: run it from the repo root with the study prefix, as done.
 
 ## Log
 - 2026-11-16: plan 001 written, reviewed, approved with scope cut. Vendor copy `vendor/su2qc-encoding-0eb4b72/` (287 files,
@@ -135,3 +135,4 @@ fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6);
 - 2026-11-17: results/report re-rendered on clean 32a9e16e (19 files, 2.1 s, --check PASS in worktree and repo, identical to builder render) and committed. Next: tester benchmark, tag fenc-milestone-6.
 - 2026-11-17: benchmark reports/benchmarks/005-m6-report.md PASS (render median 3.7 s, check 3.5 s, 0.12 GiB; byte-identical; src/acceptance unchanged since M5). M6 gate complete → tag fenc-milestone-6. Next: planner on audit 003 N1 before M7 step 7.1.
 - 2026-11-17: planner running: prompts/004-m7-pattern-complete-cover-evaluator-amendment.md (audit 003 N1 pattern-complete cover for verify + M7 evaluator, METHODS §8/§14 wording, new locked tests → fenc-acceptance-v3; tasks.get ValueError; proposer write-path hook check; --with-m7 fit).
+- 2026-11-17: planner prompts/004 (research 003): pattern_cover (unit codecs: label cover + missed tc.qubits patterns; twelve: key with between-site occupations), negative control locked, M7 evaluator trial/full use pattern-complete sets, steps 7.0a-7.0d before 7.1 (7.0c regenerates 21 results/verify + re-renders M6 report; no table number may change). Tests: m3/test_pattern_cover.py 119 green; m7 *_patterns 117 red until steps; m1-m5 green on 5cc3b73b (scratch/planner/p004/logs). Owner questions Q8 (regenerate verify + re-render, default yes) and Q9 (proposer confinement by coordinator check, default) open, defaults in use. Locked fenc-acceptance-v3. Counters reset.

@@ -1,0 +1,193 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 50%]
+..............................................FFFFFF...................  [100%]
+=================================== FAILURES ===================================
+______ test_M7_V1_production_pattern_cover_is_pattern_complete[2-twelve] _______
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M7_V1_production_pattern_cover_is_pattern_complete(name, Lx):
+        """Every hopping and plaquette term of the lattice: the production cover is an ascending list of basis indices of
+        the two sectors, contains the production label cover (so every column verified before plan 004 is still verified),
+        shows every data pattern of the sectors, and has no state beyond those the rule asks for."""
+        verify = fenc("verify"); codec = _codec(name, Lx); theta = _dt(Lx)
+        M = skqd_model(Lx)
+        everything = sector_indices(Lx)
+        sector_of = {int(k): t for t in (0, 2) for k in M.basis.sector(t)}
+        for kind, index in term_list(Lx):
+            tag = f"{name} 2x{Lx} {kind}{index}"
+            tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2)
+            prod = verify.pattern_cover(codec, tc, Lx, kind, index)
+            assert isinstance(prod, list) and all(isinstance(k, int) for k in prod), tag
+>           assert prod == sorted(set(prod)) and set(prod) <= set(everything), tag
+E           AssertionError: twelve 2x2 diag0
+E           assert ([3, 5, 6, 9, 10, 12, ...] == [3, 5, 6, 7, 9, 10, ...]
+E             
+E             At index 3 diff: 9 != 7
+E             Use -v to get more diff)
+
+../../tests/acceptance/m7/test_verify_patterns.py:65: AssertionError
+______ test_M7_V1_production_pattern_cover_is_pattern_complete[2-spinnet] ______
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M7_V1_production_pattern_cover_is_pattern_complete(name, Lx):
+        """Every hopping and plaquette term of the lattice: the production cover is an ascending list of basis indices of
+        the two sectors, contains the production label cover (so every column verified before plan 004 is still verified),
+        shows every data pattern of the sectors, and has no state beyond those the rule asks for."""
+        verify = fenc("verify"); codec = _codec(name, Lx); theta = _dt(Lx)
+        M = skqd_model(Lx)
+        everything = sector_indices(Lx)
+        sector_of = {int(k): t for t in (0, 2) for k in M.basis.sector(t)}
+        for kind, index in term_list(Lx):
+            tag = f"{name} 2x{Lx} {kind}{index}"
+            tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2)
+            prod = verify.pattern_cover(codec, tc, Lx, kind, index)
+            assert isinstance(prod, list) and all(isinstance(k, int) for k in prod), tag
+>           assert prod == sorted(set(prod)) and set(prod) <= set(everything), tag
+E           AssertionError: spinnet 2x2 diag0
+E           assert ([3, 5, 6, 9, 10, 12, ...] == [3, 5, 6, 7, 9, 10, ...]
+E             
+E             At index 3 diff: 9 != 7
+E             Use -v to get more diff)
+
+../../tests/acceptance/m7/test_verify_patterns.py:65: AssertionError
+________ test_M7_V1_production_pattern_cover_is_pattern_complete[2-lsh] ________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 2
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M7_V1_production_pattern_cover_is_pattern_complete(name, Lx):
+        """Every hopping and plaquette term of the lattice: the production cover is an ascending list of basis indices of
+        the two sectors, contains the production label cover (so every column verified before plan 004 is still verified),
+        shows every data pattern of the sectors, and has no state beyond those the rule asks for."""
+        verify = fenc("verify"); codec = _codec(name, Lx); theta = _dt(Lx)
+        M = skqd_model(Lx)
+        everything = sector_indices(Lx)
+        sector_of = {int(k): t for t in (0, 2) for k in M.basis.sector(t)}
+        for kind, index in term_list(Lx):
+            tag = f"{name} 2x{Lx} {kind}{index}"
+            tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2)
+            prod = verify.pattern_cover(codec, tc, Lx, kind, index)
+            assert isinstance(prod, list) and all(isinstance(k, int) for k in prod), tag
+>           assert prod == sorted(set(prod)) and set(prod) <= set(everything), tag
+E           AssertionError: lsh 2x2 diag0
+E           assert ([3, 5, 6, 9, 10, 12, ...] == [3, 5, 6, 7, 9, 10, ...]
+E             
+E             At index 3 diff: 9 != 7
+E             Use -v to get more diff)
+
+../../tests/acceptance/m7/test_verify_patterns.py:65: AssertionError
+______ test_M7_V1_production_pattern_cover_is_pattern_complete[3-twelve] _______
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'twelve', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M7_V1_production_pattern_cover_is_pattern_complete(name, Lx):
+        """Every hopping and plaquette term of the lattice: the production cover is an ascending list of basis indices of
+        the two sectors, contains the production label cover (so every column verified before plan 004 is still verified),
+        shows every data pattern of the sectors, and has no state beyond those the rule asks for."""
+        verify = fenc("verify"); codec = _codec(name, Lx); theta = _dt(Lx)
+        M = skqd_model(Lx)
+        everything = sector_indices(Lx)
+        sector_of = {int(k): t for t in (0, 2) for k in M.basis.sector(t)}
+        for kind, index in term_list(Lx):
+            tag = f"{name} 2x{Lx} {kind}{index}"
+            tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2)
+            prod = verify.pattern_cover(codec, tc, Lx, kind, index)
+            assert isinstance(prod, list) and all(isinstance(k, int) for k in prod), tag
+>           assert prod == sorted(set(prod)) and set(prod) <= set(everything), tag
+E           AssertionError: twelve 2x3 diag0
+E           assert ([7, 11, 13, 14, 19, 21, ...] == [7, 11, 13, 14, 15, 19, ...]
+E             
+E             At index 4 diff: 19 != 15
+E             Use -v to get more diff)
+
+../../tests/acceptance/m7/test_verify_patterns.py:65: AssertionError
+______ test_M7_V1_production_pattern_cover_is_pattern_complete[3-spinnet] ______
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'spinnet', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M7_V1_production_pattern_cover_is_pattern_complete(name, Lx):
+        """Every hopping and plaquette term of the lattice: the production cover is an ascending list of basis indices of
+        the two sectors, contains the production label cover (so every column verified before plan 004 is still verified),
+        shows every data pattern of the sectors, and has no state beyond those the rule asks for."""
+        verify = fenc("verify"); codec = _codec(name, Lx); theta = _dt(Lx)
+        M = skqd_model(Lx)
+        everything = sector_indices(Lx)
+        sector_of = {int(k): t for t in (0, 2) for k in M.basis.sector(t)}
+        for kind, index in term_list(Lx):
+            tag = f"{name} 2x{Lx} {kind}{index}"
+            tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2)
+            prod = verify.pattern_cover(codec, tc, Lx, kind, index)
+            assert isinstance(prod, list) and all(isinstance(k, int) for k in prod), tag
+>           assert prod == sorted(set(prod)) and set(prod) <= set(everything), tag
+E           AssertionError: spinnet 2x3 diag0
+E           assert ([7, 11, 13, 14, 19, 21, ...] == [7, 11, 13, 14, 15, 19, ...]
+E             
+E             At index 4 diff: 19 != 15
+E             Use -v to get more diff)
+
+../../tests/acceptance/m7/test_verify_patterns.py:65: AssertionError
+________ test_M7_V1_production_pattern_cover_is_pattern_complete[3-lsh] ________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+name = 'lsh', Lx = 3
+
+    @pytest.mark.parametrize("name", ENCODINGS)
+    @pytest.mark.parametrize("Lx", LATTICES)
+    def test_M7_V1_production_pattern_cover_is_pattern_complete(name, Lx):
+        """Every hopping and plaquette term of the lattice: the production cover is an ascending list of basis indices of
+        the two sectors, contains the production label cover (so every column verified before plan 004 is still verified),
+        shows every data pattern of the sectors, and has no state beyond those the rule asks for."""
+        verify = fenc("verify"); codec = _codec(name, Lx); theta = _dt(Lx)
+        M = skqd_model(Lx)
+        everything = sector_indices(Lx)
+        sector_of = {int(k): t for t in (0, 2) for k in M.basis.sector(t)}
+        for kind, index in term_list(Lx):
+            tag = f"{name} 2x{Lx} {kind}{index}"
+            tc = fenc("terms").build_term(name, Lx, kind, index, theta, G2)
+            prod = verify.pattern_cover(codec, tc, Lx, kind, index)
+            assert isinstance(prod, list) and all(isinstance(k, int) for k in prod), tag
+>           assert prod == sorted(set(prod)) and set(prod) <= set(everything), tag
+E           AssertionError: lsh 2x3 diag0
+E           assert ([7, 11, 13, 14, 19, 21, ...] == [7, 11, 13, 14, 15, 19, ...]
+E             
+E             At index 4 diff: 19 != 15
+E             Use -v to get more diff)
+
+../../tests/acceptance/m7/test_verify_patterns.py:65: AssertionError
+============================= slowest 10 durations =============================
+14.55s call     tests/acceptance/m7/test_evaluator.py::test_M7_E0_tasks
+13.42s call     tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-spinnet]
+8.56s call     tests/acceptance/m7/test_evaluator_patterns.py::test_M7_E11_wrong_on_a_pattern_the_label_cover_misses_is_inexact_in_trial_mode
+6.54s call     tests/acceptance/m7/test_m7_variant.py::test_M7_W4_m7_is_never_worse_and_names_its_archive_entries[4-twelve]
+3.76s call     tests/acceptance/m7/test_verify_patterns.py::test_M7_V3_production_verification_sees_a_sign_error_on_an_unreached_pattern[spinnet-3-2]
+3.22s call     tests/acceptance/m7/test_evaluator.py::test_M7_E1_seed_program_is_valid_and_costs_what_production_costs[spinnet-hop]
+2.34s call     tests/acceptance/m7/test_verify_patterns.py::test_M7_V3_production_verification_sees_a_sign_error_on_an_unreached_pattern[lsh-3-3]
+1.97s call     tests/acceptance/m7/test_verify_patterns.py::test_M7_V3_production_verification_sees_a_sign_error_on_an_unreached_pattern[twelve-3-5]
+1.77s call     tests/acceptance/m7/test_m7_variant.py::test_M7_W2_m7_terms_at_a_second_angle_and_coupling[3-twelve]
+1.39s call     tests/acceptance/m7/test_m7_variant_patterns.py::test_M7_W6_m7_hops_on_every_pattern_at_a_second_angle_and_coupling[3-twelve]
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m7/test_verify_patterns.py::test_M7_V1_production_pattern_cover_is_pattern_complete[2-twelve]
+FAILED ../../tests/acceptance/m7/test_verify_patterns.py::test_M7_V1_production_pattern_cover_is_pattern_complete[2-spinnet]
+FAILED ../../tests/acceptance/m7/test_verify_patterns.py::test_M7_V1_production_pattern_cover_is_pattern_complete[2-lsh]
+FAILED ../../tests/acceptance/m7/test_verify_patterns.py::test_M7_V1_production_pattern_cover_is_pattern_complete[3-twelve]
+FAILED ../../tests/acceptance/m7/test_verify_patterns.py::test_M7_V1_production_pattern_cover_is_pattern_complete[3-spinnet]
+FAILED ../../tests/acceptance/m7/test_verify_patterns.py::test_M7_V1_production_pattern_cover_is_pattern_complete[3-lsh]
+6 failed, 137 passed in 40.16s
