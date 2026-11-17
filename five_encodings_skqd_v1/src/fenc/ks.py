@@ -82,5 +82,32 @@ def coarse_states(Lx: int, g2: float, twoB: int, m=None, kmax: int = KMAX):
 
 
 def full_space_check(Lx: int = 2) -> dict:
-    """Second route through skqd.fullspace.FullSpace (step 1.3): dim_kernel, sector_dims {2B: n}, max_gauss, max_term_deviation."""
-    raise NotImplementedError("fenc.ks.full_space_check: plan 002 step 1.3")
+    """Second route through skqd.fullspace.FullSpace (the un-gauge-fixed 5^4 * 4^4 space at 2 x 2; gate E1 of the package).
+
+    Returns dim_kernel (dimension of ker sum_{x,a} G_a(x)^2), sector_dims {2B: n} of that kernel, max_gauss (largest
+    |G_a(x) |b>| entry over the embedded dressed-site states), max_term_deviation (largest entry of
+    |<b'|H_full|b> - H_dressed[b', b]|, with H at the first parameter point of POINTS) and the parameters used.
+    Takes about 7 minutes and a few GB at 2 x 2; other lattices are not feasible."""
+    import scipy.sparse as sp
+
+    from skqd.fullspace import FullSpace
+
+    M = model(Lx)
+    fs = FullSpace(M.lat)
+    P, twoB = fs.physical_kernel()
+    vals, cnt = np.unique(twoB, return_counts=True)
+    D = fs.embed_dressed(M.basis, M.builder)
+    Ds = sp.csr_matrix(D)
+    max_gauss = max(float(abs(fs.gauss(x, a) @ Ds).max()) for x in range(M.lat.n_sites) for a in range(3))
+    g2, m = next(iter(POINTS.items()))
+    Hfull = fs.hamiltonian(g2, m)
+    dev = float(np.abs(D.conj().T @ (Hfull @ Ds).toarray() - M.H(g2, m).toarray()).max())
+    return {
+        "dim_kernel": int(P.shape[1]),
+        "sector_dims": {int(v): int(c) for v, c in zip(vals, cnt)},
+        "max_gauss": max_gauss,
+        "max_term_deviation": dev,
+        "dim_full_space": int(fs.dim),
+        "g2": float(g2),
+        "m": float(m),
+    }

@@ -13,7 +13,7 @@ Lock tools: `acceptance-lock`/`acceptance-check` do not fit this subfolder; use 
 
 ## Current milestone / step
 M0 DONE (0.1 folder/vendor; 0.2-0.3 planner kickoff: R001, plan 002, METHODS, tests m1-m3 = 191 collected, 50 slow).
-M1 steps 1.1-1.2 DONE (tester PASS, reports/tests/001). Step 1.3-1.4 (full-space check, m1_references.py): builder running.
+M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester full PASS (002); auditor running.
 
 ## Open failures (attempt counters)
 | Check | Builder attempts | Tester rounds w/o progress | Fixer runs | Notes |
@@ -45,10 +45,11 @@ M1 steps 1.1-1.2 DONE (tester PASS, reports/tests/001). Step 1.3-1.4 (full-space
 - `tools/pytest-safe` needs absolute test paths; run with `PYTHONDONTWRITEBYTECODE=1`; `FENC_SRC` must be unset.
 
 ## Next action
-Builder steps 1.3-1.4 → tester → commit → M1 gate (tester full → auditor → benchmark → tag fenc-milestone-1).
+M1 gate: auditor → tester benchmark → tag fenc-milestone-1 → report to Digonto → M2 step 2.1.
 
 ## Log
 - 2026-11-16: plan 001 written, reviewed, approved with scope cut. Vendor copy `vendor/su2qc-encoding-0eb4b72/` (287 files,
   4.4 MB, `results/spinnet/tester/` dropped); smoke import of su2plaq twelve/spinnet/lsh circuits + skqd codec_dedup/krylov/skqd OK.
 - 2026-11-16: planner kickoff done; acceptance locked (22706f6c, tag fenc-acceptance-v1); builder step 1.1 launched.
 - 2026-11-16: steps 1.1-1.2 built (src/fenc skeleton + fenc.ks); tester PASS 18/18 m1 non-slow, 29 unit, 123 pending all NotImplementedError (reports/tests/001).
+- 2026-11-16: steps 1.3-1.4 built (full_space_check, scripts/m1_references.py → results/models/ks_references.json, max |ΔE| 2.8e-14 over 8 stored cells); tester full M1 PASS 19/19 + 31 unit, F1 246 s, controls 0.04-1.41 (reports/tests/002).

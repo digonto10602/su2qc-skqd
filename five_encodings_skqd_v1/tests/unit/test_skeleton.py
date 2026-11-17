@@ -69,9 +69,3 @@ def test_other_stubs():
         fenc.terms.build_term("lsh", 2, "bad", 0, 0.1, 4.0)
     tc = fenc.terms.TermCircuit(circuit=None, qubits=[0], n_anc=0)
     assert tc.meta == {}
-
-
-def test_full_space_check_is_a_stub():
-    import fenc.ks
-    with pytest.raises(NotImplementedError):
-        fenc.ks.full_space_check(2)
