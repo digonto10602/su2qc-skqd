@@ -53,6 +53,10 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
   after M2 tag. N2's "decoder assumes target sector" point → planner at M3 gate (touches METHODS §10 + locked test).
   N3 (LSH numbers are for the 12/24/36 register) → M6 report.
 
+- 2026-11-17 (Digonto, chat: "yes to everything"): Q1 second point $(g^2,m)=(2,0.375)$ accepted; Q2 LSH register
+  12/24/36 accepted; Q3 M7 (hopping-circuit compression loop with the proposer) approved — runs after M6 as plan 002 §5;
+  the planner run at the M3 gate (prompts/003) also plans M7.
+
 ## Known issues
 - (fixed 2026-11-17, step 2.6) provenance dirty flag per output file; results regenerated on clean a1bd38a4.
 - Vendored `build_UB` circuits use macro gates (ccx, rccx, mcx); CX counts must come from the lowered circuit
