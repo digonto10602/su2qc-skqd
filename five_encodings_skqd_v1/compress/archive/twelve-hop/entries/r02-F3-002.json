@@ -1,0 +1,234 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F3/002-relphase-fold.py",
+ "program_sha256": "cf9f8621fb7537bbf033efed923bbe54bbced0c3eed59d76ae2192403e5e7245",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.0947325743925014e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.549914066893096e-14,
+   "cx": 130,
+   "n_rot": 28,
+   "t_fixed": 88,
+   "t_eps": 1852,
+   "depth": 222,
+   "qubits": 8
+  },
+  {
+   "key": "eta=+1",
+   "error": 1.0805699429655523e-14,
+   "cx": 130,
+   "n_rot": 28,
+   "t_fixed": 88,
+   "t_eps": 1852,
+   "depth": 222,
+   "qubits": 8
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.0947325743925014e-14,
+   "cx": 130,
+   "n_rot": 28,
+   "t_fixed": 88,
+   "t_eps": 1852,
+   "depth": 222,
+   "qubits": 8
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 1.0804997344991845e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 1.0804997344991844e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.9811690539273003e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.549914066893096e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.8331760144832948e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6201845208861024e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 1.0805658878109917e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 1.0805699429655523e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 1.0805699429655523e-14
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 1.080539163261593e-14
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.0947325743925014e-14
+  }
+ ],
+ "metrics": {
+  "cx": 130,
+  "t_eps": 1852,
+  "t_fixed": 88,
+  "n_rot": 28,
+  "depth": 222,
+  "qubits": 8
+ },
+ "key": [
+  130,
+  1852,
+  222,
+  8
+ ],
+ "summary": "F3 fold-route with relative-phase Toffolis: the parent's fold/core frame (001) with four of its six Toffoli-class gates replaced by relative-phase versions (three 4-CX CCX.CSdg, one 3-CX rccx, inside CCH where needed) and one free S gate on x0 inside the frame that makes every pivot coupling real again; re-fitted H-conjugated Rz parity-network multiplexer (28 Walsh terms, 34-CX tour); eta by p(-+arg eta) on x0,x1",
+ "family": "F3",
+ "parent": "001",
+ "discoveries": [
+  "DISCOVERY: The 4-CX relative Toffoli CCX.CSdg(controls) (and CCH built on it) leaves the parent frame's pivot form intact for 128 of the 4096 variant assignments; its control-only phase only turns some pivot couplings imaginary (+-i), and single-qubit S/T gates inside the frame repair them (Z4 linear system over pushable phase positions) for assignment (ccx, rel4-CCH, ccx, rel4-CCH, rel4-CCH, rccx) with just one S on x0 after 19 frame ops: 9 CX saved per frame direction.",
+  "DISCOVERY: In all 30 cheapest residue-free assignments the 3-CX rccx (Margolus, its phase depends on the target) sits only at the last core Toffoli (either control order); the other frame Toffolis need the 4-CX CCX.CSdg form, consistent with r01-F3-001.",
+  "DISCOVERY: Changing the frame's relative phases changes the multiplexer sign pattern and hence its Walsh support (27 -> 28-29 terms, tour 30 -> 34-36 CX), so about half of the frame saving is lost in the core; the best of six phase-repaired variants gives 130 CX."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 3.0403356552124023,
+ "id": "r02-F3-002",
+ "round": 2,
+ "provenance": {
+  "git_commit": "0385a2b6",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F3/002-relphase-fold.py": "cf9f8621fb7537bbf033efed923bbe54bbced0c3eed59d76ae2192403e5e7245"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F3/002-relphase-fold.py --round 2",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 2
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T03:52:36Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
