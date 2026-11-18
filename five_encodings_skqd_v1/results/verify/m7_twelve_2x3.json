@@ -1,0 +1,973 @@
+{
+ "provenance": {
+  "git_commit": "17869f75",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/clean_17869f75/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m7_counts.py": "f04d54414f8a182f6d842084ec38d3584b8ae93acb85bc006bef51b2b7d192ff"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m7_counts.py --only twelve,3 --what verify --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/m7_results_17869f75/out",
+  "parameters": {
+   "encoding": "twelve",
+   "Lx": 3,
+   "variant": "m7",
+   "points": {
+    "4.0": 0.75,
+    "2.0": 0.375
+   },
+   "cover": "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2",
+   "terms_verified": "every term (diag, hop, plaq); the diagonal on every code word of both sectors",
+   "m7_entries": {
+    "twelve-hop": "r05-F1-005"
+   },
+   "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..4",
+   "tol": 1e-10,
+   "dry_run": false
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T22:13:51Z",
+  "provenance_errors": []
+ },
+ "encoding": "twelve",
+ "Lx": 3,
+ "variant": "m7",
+ "terms": [
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "diag",
+   "kind": "diag",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": null,
+   "m7_task": null,
+   "m7_program": null,
+   "m7_program_sha256": null,
+   "m7_all": [],
+   "m7_adopted": false,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 1103,
+   "n_label_cover": 1103,
+   "error": 5.117875266520903e-16,
+   "cx": 0,
+   "wall_s": 0.6
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop0",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.898359674763298e-14,
+   "cx": 84,
+   "wall_s": 0.23
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop1",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 8.574563583711185e-15,
+   "cx": 76,
+   "wall_s": 0.08
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop2",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.55545866191931e-14,
+   "cx": 84,
+   "wall_s": 0.09
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop3",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.5609641051673616e-14,
+   "cx": 84,
+   "wall_s": 0.09
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop4",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.548432046609028e-14,
+   "cx": 76,
+   "wall_s": 0.11
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop5",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.9846420527237457e-14,
+   "cx": 84,
+   "wall_s": 0.08
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop6",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 8.574563583711187e-15,
+   "cx": 76,
+   "wall_s": 0.04
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "plaq0",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": "r05-F4-005",
+   "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
+   "derived": false,
+   "m7_entry": null,
+   "m7_task": null,
+   "m7_program": null,
+   "m7_program_sha256": null,
+   "m7_all": [],
+   "m7_adopted": false,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 8.720529067473977e-14,
+   "cx": 111,
+   "wall_s": 0.43
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "plaq1",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": "r05-F4-005",
+   "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
+   "derived": false,
+   "m7_entry": null,
+   "m7_task": null,
+   "m7_program": null,
+   "m7_program_sha256": null,
+   "m7_all": [],
+   "m7_adopted": false,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 8.861815971705413e-14,
+   "cx": 111,
+   "wall_s": 0.49
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "diag",
+   "kind": "diag",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": null,
+   "m7_task": null,
+   "m7_program": null,
+   "m7_program_sha256": null,
+   "m7_all": [],
+   "m7_adopted": false,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 1103,
+   "n_label_cover": 1103,
+   "error": 5.266250202865052e-16,
+   "cx": 0,
+   "wall_s": 0.08
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop0",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.7692594884603103e-14,
+   "cx": 84,
+   "wall_s": 0.13
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop1",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 6.506176209919996e-15,
+   "cx": 76,
+   "wall_s": 0.08
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop2",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.4082798265955216e-14,
+   "cx": 84,
+   "wall_s": 0.09
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop3",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.475886574931818e-14,
+   "cx": 84,
+   "wall_s": 0.09
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop4",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.5817820095530015e-14,
+   "cx": 76,
+   "wall_s": 0.12
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop5",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.8257988669818676e-14,
+   "cx": 84,
+   "wall_s": 0.09
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop6",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r05-F1-005",
+   "m7_task": "twelve-hop",
+   "m7_program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "m7_program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "m7_all": [
+    "twelve-hop/r05-F1-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 6.5061762099199955e-15,
+   "cx": 76,
+   "wall_s": 0.04
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "plaq0",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": "r05-F4-005",
+   "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
+   "derived": false,
+   "m7_entry": null,
+   "m7_task": null,
+   "m7_program": null,
+   "m7_program_sha256": null,
+   "m7_all": [],
+   "m7_adopted": false,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 8.545876297093887e-14,
+   "cx": 111,
+   "wall_s": 0.38
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "plaq1",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": "r05-F4-005",
+   "program_sha256": "43d02e768894d11d1b74dd6d8df07bfc578e0232d54c338e59c0b80b2d7a80d5",
+   "derived": false,
+   "m7_entry": null,
+   "m7_task": null,
+   "m7_program": null,
+   "m7_program_sha256": null,
+   "m7_all": [],
+   "m7_adopted": false,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 8.674539153594295e-14,
+   "cx": 111,
+   "wall_s": 0.49
+  }
+ ],
+ "steps": [
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 1,
+   "theta": 0.15644331744992485,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 1.0154948028121114e-13,
+   "error_per_reference": [
+    7.658224539168113e-14,
+    9.461683663353103e-14,
+    9.572995459628467e-14,
+    9.509046298295899e-14,
+    9.649727333340156e-14,
+    8.861860145615469e-14,
+    9.929201442053531e-14,
+    1.0154948028121114e-13
+   ],
+   "wall_s": 1.7
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 2,
+   "theta": 0.3128866348998497,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 1.5914480310235922e-13,
+   "error_per_reference": [
+    1.1943953494738273e-13,
+    1.3653723233247913e-13,
+    1.4147136020038323e-13,
+    1.413100196785097e-13,
+    1.4365180520159834e-13,
+    1.2389506503173206e-13,
+    1.5032351678500718e-13,
+    1.5914480310235922e-13
+   ],
+   "wall_s": 1.8
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 3,
+   "theta": 0.46932995234977454,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 2.412938175423987e-13,
+   "error_per_reference": [
+    1.77553262728726e-13,
+    1.9681009479261704e-13,
+    2.0536264691434198e-13,
+    2.071359062577972e-13,
+    2.0738618565125596e-13,
+    1.7394160109126328e-13,
+    2.241887802615688e-13,
+    2.412938175423987e-13
+   ],
+   "wall_s": 1.9
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 4,
+   "theta": 0.6257732697996994,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 3.4911773551408575e-13,
+   "error_per_reference": [
+    2.7782718431180604e-13,
+    2.8079956965070854e-13,
+    2.881298340065177e-13,
+    3.0024762091985767e-13,
+    2.948518413694265e-13,
+    2.412125423898444e-13,
+    3.253531321756396e-13,
+    3.4911773551408575e-13
+   ],
+   "wall_s": 1.8
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 1,
+   "theta": 0.18697342148539833,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 7.684715099204804e-14,
+   "error_per_reference": [
+    7.371924746926867e-14,
+    7.26640727871859e-14,
+    7.684715099204804e-14
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 2,
+   "theta": 0.37394684297079667,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 1.055607853103005e-13,
+   "error_per_reference": [
+    9.20057788351479e-14,
+    9.415414495264506e-14,
+    1.055607853103005e-13
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 3,
+   "theta": 0.560920264456195,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 1.6506669713081215e-13,
+   "error_per_reference": [
+    1.333874951199166e-13,
+    1.4547762977609107e-13,
+    1.6506669713081215e-13
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 4,
+   "theta": 0.7478936859415933,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 2.504432401111792e-13,
+   "error_per_reference": [
+    1.8745156610504775e-13,
+    2.2618310918294766e-13,
+    2.504432401111792e-13
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 1,
+   "theta": 0.25679933973334196,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 1.3383714765682778e-13,
+   "error_per_reference": [
+    9.599321409426447e-14,
+    1.1352249726004521e-13,
+    1.186976712134975e-13,
+    1.1854284947761754e-13,
+    1.199400724253563e-13,
+    1.0707538683756901e-13,
+    1.279664038071841e-13,
+    1.3383714765682778e-13
+   ],
+   "wall_s": 1.7
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 2,
+   "theta": 0.5135986794666839,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 2.808345409623388e-13,
+   "error_per_reference": [
+    2.1544404558517582e-13,
+    2.271502782222858e-13,
+    2.3496831792154443e-13,
+    2.3944415880496504e-13,
+    2.43646032900865e-13,
+    1.971395636667111e-13,
+    2.6075399051184146e-13,
+    2.808345409623388e-13
+   ],
+   "wall_s": 1.8
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 3,
+   "theta": 0.7703980192000259,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 4.797387598478201e-13,
+   "error_per_reference": [
+    3.81620570690281e-13,
+    3.76083687933233e-13,
+    3.8767623053165237e-13,
+    4.0784694291204986e-13,
+    4.025696230830983e-13,
+    3.206143311856828e-13,
+    4.5455187089586563e-13,
+    4.797387598478201e-13
+   ],
+   "wall_s": 1.9
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 4,
+   "theta": 1.0271973589333678,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 7.003096476428863e-13,
+   "error_per_reference": [
+    5.727083068546623e-13,
+    5.21945559658567e-13,
+    5.42379228594065e-13,
+    5.88505117924469e-13,
+    5.623730509449588e-13,
+    4.564785251930075e-13,
+    6.62478489184164e-13,
+    7.003096476428863e-13
+   ],
+   "wall_s": 1.9
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 1,
+   "theta": 0.30522599047298377,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 9.602118410450725e-14,
+   "error_per_reference": [
+    8.831391260577827e-14,
+    8.979385176923176e-14,
+    9.602118410450725e-14
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 2,
+   "theta": 0.6104519809459675,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 1.9669601992046047e-13,
+   "error_per_reference": [
+    1.6152693558547257e-13,
+    1.7552917611165172e-13,
+    1.9669601992046047e-13
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 3,
+   "theta": 0.9156779714189514,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 3.4124487923695587e-13,
+   "error_per_reference": [
+    2.459431849972059e-13,
+    3.124801073689846e-13,
+    3.4124487923695587e-13
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 4,
+   "theta": 1.220903961891935,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 4.904892079208181e-13,
+   "error_per_reference": [
+    3.195961222640485e-13,
+    4.721274545502333e-13,
+    4.904892079208181e-13
+   ],
+   "wall_s": 1.0
+  }
+ ],
+ "summary": {
+  "max_error": 7.003096476428863e-13,
+  "tol": 1e-10,
+  "checks": {
+   "all_errors_within_tol": true,
+   "every_term_verified": true,
+   "all_rows_variant_m7": true,
+   "provenance": true
+  },
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "status": "PASS",
+  "wall_s": 27.0
+ }
+}

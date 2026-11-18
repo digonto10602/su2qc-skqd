@@ -1,0 +1,1001 @@
+{
+ "provenance": {
+  "git_commit": "17869f75",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/clean_17869f75/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m7_counts.py": "f04d54414f8a182f6d842084ec38d3584b8ae93acb85bc006bef51b2b7d192ff"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m7_counts.py --only lsh,3 --what verify --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/m7_results_17869f75/out",
+  "parameters": {
+   "encoding": "lsh",
+   "Lx": 3,
+   "variant": "m7",
+   "points": {
+    "4.0": 0.75,
+    "2.0": 0.375
+   },
+   "cover": "pattern-complete cover (METHODS section 8), sectors 2B = 0 and 2",
+   "terms_verified": "every term (diag, hop, plaq); the diagonal on every code word of both sectors",
+   "m7_entries": {
+    "lsh-transcoder": "r02-F1-002",
+    "lsh-diag": "r02-F1-002",
+    "spinnet-hop": "r05-F4-005"
+   },
+   "theta_rule": "term: dt of B = 0 at each point; step: k dt of the sector at each point, k = 1..4",
+   "tol": 1e-10,
+   "dry_run": false
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T22:14:18Z",
+  "provenance_errors": []
+ },
+ "encoding": "lsh",
+ "Lx": 3,
+ "variant": "m7",
+ "terms": [
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "diag",
+   "kind": "diag",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-diag",
+   "m7_program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+   "m7_program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+   "m7_all": [
+    "lsh-diag/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 1103,
+   "n_label_cover": 1103,
+   "error": 2.237726045655905e-15,
+   "cx": 0,
+   "wall_s": 3.72
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop0",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 173,
+   "n_label_cover": 152,
+   "error": 1.039554324409325e-14,
+   "cx": 104,
+   "wall_s": 5.03
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop1",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 6.25364851115216e-15,
+   "cx": 49,
+   "wall_s": 0.28
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop2",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 299,
+   "n_label_cover": 152,
+   "error": 1.034447830286587e-14,
+   "cx": 126,
+   "wall_s": 0.53
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop3",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 309,
+   "n_label_cover": 152,
+   "error": 9.886939330308504e-15,
+   "cx": 128,
+   "wall_s": 0.52
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop4",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 6.843008575873933e-15,
+   "cx": 121,
+   "wall_s": 0.5
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop5",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 189,
+   "n_label_cover": 152,
+   "error": 9.096964701257029e-15,
+   "cx": 94,
+   "wall_s": 0.46
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "hop6",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 6.392754173510221e-15,
+   "cx": 49,
+   "wall_s": 0.28
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "plaq0",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 1.650321357819818e-14,
+   "cx": 201,
+   "wall_s": 0.36
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.15644331744992485,
+   "term": "plaq1",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 1.719685185269766e-14,
+   "cx": 201,
+   "wall_s": 0.16
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "diag",
+   "kind": "diag",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-diag",
+   "m7_program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+   "m7_program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+   "m7_all": [
+    "lsh-diag/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 1103,
+   "n_label_cover": 1103,
+   "error": 2.1812421540521875e-15,
+   "cx": 0,
+   "wall_s": 0.04
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop0",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 173,
+   "n_label_cover": 152,
+   "error": 1.0732999690079848e-14,
+   "cx": 104,
+   "wall_s": 0.18
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop1",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 6.174790696616905e-15,
+   "cx": 49,
+   "wall_s": 0.11
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop2",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 299,
+   "n_label_cover": 152,
+   "error": 1.039392822924409e-14,
+   "cx": 126,
+   "wall_s": 0.2
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop3",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 309,
+   "n_label_cover": 152,
+   "error": 9.703446463440977e-15,
+   "cx": 128,
+   "wall_s": 0.2
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop4",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 7.795085502813641e-15,
+   "cx": 121,
+   "wall_s": 0.18
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop5",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 189,
+   "n_label_cover": 152,
+   "error": 8.922878334263702e-15,
+   "cx": 94,
+   "wall_s": 0.16
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "hop6",
+   "kind": "hop",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 6.270913347592381e-15,
+   "cx": 49,
+   "wall_s": 0.1
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "plaq0",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 1.6661612368000326e-14,
+   "cx": 201,
+   "wall_s": 0.14
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "theta": 0.25679933973334196,
+   "term": "plaq1",
+   "kind": "plaq",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": null,
+   "m7_fallback": null,
+   "n_columns": 577,
+   "n_label_cover": 577,
+   "error": 1.7019707254672158e-14,
+   "cx": 201,
+   "wall_s": 0.16
+  }
+ ],
+ "steps": [
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 1,
+   "theta": 0.15644331744992485,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 4.3368410792843345e-14,
+   "error_per_reference": [
+    4.239541311929892e-14,
+    4.217178517678844e-14,
+    4.271271658654549e-14,
+    4.291064418777684e-14,
+    4.116191404697965e-14,
+    4.3368410792843345e-14,
+    4.225676846171981e-14,
+    4.180263928631475e-14
+   ],
+   "wall_s": 0.3
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 2,
+   "theta": 0.3128866348998497,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 5.147534600847882e-14,
+   "error_per_reference": [
+    5.147534600847882e-14,
+    5.0896564011680786e-14,
+    5.1468039136035005e-14,
+    4.952605995652163e-14,
+    4.94485096583111e-14,
+    4.9835211563348326e-14,
+    4.934088002819081e-14,
+    4.92696215308358e-14
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 3,
+   "theta": 0.46932995234977454,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 5.795596498854983e-14,
+   "error_per_reference": [
+    5.489829022102594e-14,
+    5.564148454444121e-14,
+    5.706352094667953e-14,
+    5.766637147828281e-14,
+    5.520511568684675e-14,
+    5.385114273000726e-14,
+    5.795596498854983e-14,
+    5.568608561369747e-14
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 0,
+   "k": 4,
+   "theta": 0.6257732697996994,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 7.397416200991593e-14,
+   "error_per_reference": [
+    7.397416200991593e-14,
+    6.631294402198362e-14,
+    6.661759164307479e-14,
+    6.756600671122395e-14,
+    6.578243313946433e-14,
+    6.125349615401836e-14,
+    6.824052092557192e-14,
+    6.704091333330955e-14
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 1,
+   "theta": 0.18697342148539833,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 4.383525928138714e-14,
+   "error_per_reference": [
+    4.363469723925159e-14,
+    4.35910619924575e-14,
+    4.383525928138714e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 2,
+   "theta": 0.37394684297079667,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 4.9123349833435415e-14,
+   "error_per_reference": [
+    4.7437756041828293e-14,
+    4.729963965051143e-14,
+    4.9123349833435415e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 3,
+   "theta": 0.560920264456195,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 5.577403799065695e-14,
+   "error_per_reference": [
+    5.0756316206149363e-14,
+    5.344150923377307e-14,
+    5.577403799065695e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 4.0,
+   "m": 0.75,
+   "twoB": 2,
+   "k": 4,
+   "theta": 0.7478936859415933,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 7.982124025362937e-14,
+   "error_per_reference": [
+    7.245082674252669e-14,
+    7.525263163523399e-14,
+    7.982124025362937e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 1,
+   "theta": 0.25679933973334196,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 4.70736589210208e-14,
+   "error_per_reference": [
+    4.6652015810088735e-14,
+    4.582130651477197e-14,
+    4.70736589210208e-14,
+    4.51119275850433e-14,
+    4.565838463742381e-14,
+    4.534364218746156e-14,
+    4.591759539208436e-14,
+    4.554062148967272e-14
+   ],
+   "wall_s": 0.3
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 2,
+   "theta": 0.5135986794666839,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 6.278025111138759e-14,
+   "error_per_reference": [
+    6.278025111138759e-14,
+    6.077877587283229e-14,
+    6.152952920502704e-14,
+    6.257141842864494e-14,
+    6.067751537909414e-14,
+    5.701550380621119e-14,
+    6.265055921624767e-14,
+    6.174978501607193e-14
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 3,
+   "theta": 0.7703980192000259,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 8.313219916367319e-14,
+   "error_per_reference": [
+    8.080496400851276e-14,
+    8.115453592952198e-14,
+    8.075781858329729e-14,
+    8.212437635400316e-14,
+    8.041476771087451e-14,
+    7.292512225727211e-14,
+    8.313219916367319e-14,
+    8.178090195495729e-14
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 0,
+   "k": 4,
+   "theta": 1.0271973589333678,
+   "references": [
+    25,
+    795,
+    525,
+    333,
+    169,
+    117,
+    86,
+    70
+   ],
+   "error": 1.0265844152859909e-13,
+   "error_per_reference": [
+    1.0265844152859909e-13,
+    9.631546081074491e-14,
+    9.611385571569002e-14,
+    1.0000151918379923e-13,
+    9.52552472995243e-14,
+    8.657206326742937e-14,
+    1.0125542412009031e-13,
+    9.979896767653962e-14
+   ],
+   "wall_s": 0.9
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 1,
+   "theta": 0.30522599047298377,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 4.81635943205051e-14,
+   "error_per_reference": [
+    4.81635943205051e-14,
+    4.763033525095338e-14,
+    4.801888063493041e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 2,
+   "theta": 0.6104519809459675,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 6.326693635516842e-14,
+   "error_per_reference": [
+    5.934914428491457e-14,
+    5.963436875833079e-14,
+    6.326693635516842e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 3,
+   "theta": 0.9156779714189514,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 7.911266179869564e-14,
+   "error_per_reference": [
+    6.823727555760603e-14,
+    7.444947870235591e-14,
+    7.911266179869564e-14
+   ],
+   "wall_s": 0.8
+  },
+  {
+   "g2": 2.0,
+   "m": 0.375,
+   "twoB": 2,
+   "k": 4,
+   "theta": 1.220903961891935,
+   "references": [
+    57,
+    29,
+    27
+   ],
+   "error": 8.952640639254862e-14,
+   "error_per_reference": [
+    7.318096439365972e-14,
+    8.636848461274903e-14,
+    8.952640639254862e-14
+   ],
+   "wall_s": 0.8
+  }
+ ],
+ "summary": {
+  "max_error": 1.0265844152859909e-13,
+  "tol": 1e-10,
+  "checks": {
+   "all_errors_within_tol": true,
+   "every_term_verified": true,
+   "all_rows_variant_m7": true,
+   "provenance": true
+  },
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "status": "PASS",
+  "wall_s": 26.9
+ }
+}

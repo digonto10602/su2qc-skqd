@@ -1,0 +1,360 @@
+{
+ "provenance": {
+  "git_commit": "17869f75",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/clean_17869f75/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m7_counts.py": "f04d54414f8a182f6d842084ec38d3584b8ae93acb85bc006bef51b2b7d192ff"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m7_counts.py --what compress --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/m7_results_17869f75/out",
+  "parameters": {
+   "task": "lsh-transcoder",
+   "archive": "compress/archive/lsh-transcoder",
+   "m7_pin": null
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T22:14:18Z",
+  "provenance_errors": []
+ },
+ "task": "lsh-transcoder",
+ "encoding": "lsh",
+ "loop": {
+  "task": "lsh-transcoder",
+  "stop_reason": "b",
+  "stop_reason_text": "round maximum reached",
+  "proposer_runs": 7,
+  "rounds": 3,
+  "families": [
+   "F1",
+   "F2"
+  ]
+ },
+ "archive_problems": [],
+ "best": {
+  "id": "r02-F1-002",
+  "key": [
+   22,
+   16,
+   22,
+   6
+  ],
+  "family": "F1"
+ },
+ "adopted": {
+  "id": "r02-F1-002",
+  "key": [
+   22,
+   16,
+   22,
+   6
+  ],
+  "program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+  "program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+  "family": "F1"
+ },
+ "entries": [
+  {
+   "id": "r00-seed-000",
+   "round": 0,
+   "family": "seed",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.565760516801179e-14,
+   "key": [
+    29,
+    27,
+    33,
+    6
+   ],
+   "metrics": {
+    "cx": 29,
+    "t_eps": 27,
+    "t_fixed": 27,
+    "n_rot": 0,
+    "depth": 33,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/seed/000-general.py",
+   "program_sha256": "fef498f2e32af8e63be23eab49394172630a965e8f86b117412bba853d54d05b",
+   "summary": "seed = the production circuit of the study (general variant), re-emitted through the Builder",
+   "discoveries": [],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.565760516801179e-14
+  },
+  {
+   "id": "r01-F1-001",
+   "round": 1,
+   "family": "F1",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.4301762440863966e-14,
+   "key": [
+    23,
+    16,
+    26,
+    6
+   ],
+   "metrics": {
+    "cx": 23,
+    "t_eps": 16,
+    "t_fixed": 16,
+    "n_rot": 0,
+    "depth": 26,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/F1/001-parity-gadget-search.py",
+   "program_sha256": "6efef80d661ecae9786a5e4fd8252565c5dfd426e82775f1a532996819befca3",
+   "summary": "care-state search with generalized relative-phase Toffoli gadgets (parity controls in the Hadamard frame, polarity by T/Tdg signs) + Z/4 S/Z phase repair: corner 7 CX, interior 16 CX (3 gadgets + 6 CX)",
+   "discoveries": [
+    "DISCOVERY: with plain relative-phase Toffolis (3 CX each) the interior optimum is 17 CX (3 Toffolis + 8 CX); a level-restricted meet-in-the-middle over care tuples, complete to 8 linear CX, finds no 7",
+    "DISCOVERY: a relative-phase Toffoli whose inner control is a 2-wire parity costs 4 CX (h t cx(f,t) tdg cx(g1,t) cx(g2,t) t cx(f,t) tdg h), not 3+2; it gives the interior 16 CX, optimal in the gadget model (gadget CX <= 5): 3 gadgets need >= 7 extra, 4 need >= 4, 5 plain Toffolis without CX fail",
+    "DISCOVERY: control polarities cost no X gates: each (pf, pg) has a T/Tdg sign pattern of the 4-T gadget with quarter-turn relative phases, and every phase is repaired by S/Z/Sdg from a Z/4 linear solve"
+   ],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.4301762440863966e-14
+  },
+  {
+   "id": "r01-F2-001",
+   "round": 1,
+   "family": "F2",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.4293578946497998e-14,
+   "key": [
+    23,
+    16,
+    24,
+    6
+   ],
+   "metrics": {
+    "cx": 23,
+    "t_eps": 16,
+    "t_fixed": 16,
+    "n_rot": 0,
+    "depth": 24,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/F2/001-hframe-walk.py",
+   "program_sha256": "8be739dffd8c11c3e4de46d5da32346fb5a9e1a06bce7e326f4cabcffff8468c",
+   "summary": "H-frame blocks (H_t, CX walk into t with pi/4 phases fixed only on care patterns, H_t) from a class-path-guided care-set search; corner 7 CX, interior 16 CX; S/Z/T phase repair solved mod 8 from ctx at build time",
+   "discoveries": [
+    "DISCOVERY: The ideation int17 has no CX into a Toffoli target next to that Toffoli, so peephole H-frame merging of it gains nothing; walks as search moves do: a 4-CX walk (H_t; CX 2,1,3,2 into t; H_t) is a Toffoli on (q2, q1^q3) without computing the XOR (17 -> 16 CX).",
+    "DISCOVERY: H-frame blocks with up to 5 pi/4 parity terms reach exactly the Toffoli affine classes of the interior (3055 forward, 141 backward), so 3 blocks are needed; with walks <= 5 CX and linear runs <= 3 CX the bidirectional search (meeting across block 2) finds no interior circuit below 16 CX.",
+    "DISCOVERY: Shifting two parity coefficients of one block by pi each leaves its flip function unchanged; used to turn every 3pi/4 phase (S T) into Tdg, interior depth 34 -> 24 at equal CX and T."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.4293578946497998e-14
+  },
+  {
+   "id": "r02-F1-002",
+   "round": 2,
+   "family": "F1",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.4718636900041964e-14,
+   "key": [
+    22,
+    16,
+    22,
+    6
+   ],
+   "metrics": {
+    "cx": 22,
+    "t_eps": 16,
+    "t_fixed": 16,
+    "n_rot": 0,
+    "depth": 22,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "summary": "corner 6 CX (was 7): numerically found CX skeleton (b,c),(a,c),(a,b) x2 with general U(2) layers, snapped to Clifford+T (T = 4) and verified exactly from ctx; interior 16 CX (r01 plan, 3 H-frame blocks + 6 CX) with every T/Tdg pattern and S/Z/Sdg repair solved over Z/4 into idle out-of-frame slots: key (22, 16, 22, 6)",
+   "discoveries": [
+    "DISCOVERY: corner is 6 CX, not 7: k CX on undirected pairs + arbitrary U(2) layers (environment sweeps, 60 restarts per placement) reaches max fidelity 0.8727 at k = 4 and 0.9326 at k = 5, but 1 at k = 6 for (1,2),(0,2),(0,1),(1,2),(0,2),(0,1); angle snapping to pi/4 gives an exact Clifford+T circuit with T = 4 that is not a permutation on the 2 don't-care inputs (outside the H-frame gadget model)",
+    "DISCOVERY: interior in the H-frame block model (one target per block, any 4-T walk <= 5 CX, T/Tdg/S on every visited parity so any parity of the walked wires is added for free): complete MITM finds nothing below 16 CX, and no 2-block circuit exists even with arbitrary quadratic flips (T >= 12); the corner result shows this model is not tight, so 16 is not a proven bound",
+    "DISCOVERY: interior depth of the 16-CX plans: core 21 + 1 fix layer = 22 at best (26 in r01); placing S/Z/Sdg only in idle out-of-frame slots is what removes the fix layers; the last 3-CX block leaves (-1)^(t_out p_L), which only the final value of its own target repairs"
+   ],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.4718636900041964e-14
+  },
+  {
+   "id": "r02-F2-002",
+   "round": 2,
+   "family": "F2",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.4293578946497998e-14,
+   "key": [
+    22,
+    16,
+    24,
+    6
+   ],
+   "metrics": {
+    "cx": 22,
+    "t_eps": 16,
+    "t_fixed": 16,
+    "n_rot": 0,
+    "depth": 24,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/F2/002-corner6-numeric-snap.py",
+   "program_sha256": "acb05744ad77747703472a2deb02db3a119d3348845e0f0cf16a793b5e10d31e",
+   "summary": "corner 6 CX (skeleton (0,1)(0,2)(1,2)(0,1)(0,2)(1,2) with Clifford+T one-qubit layers from a numeric fit with general one-qubit gates snapped to the pi/4 grid, 4 T, intermediate states not basis states; input/output phases solved mod 8 from ctx) + interior r01 H-frame walk circuit 16 CX; corner 7 -> 6 CX, total 23 -> 22",
+   "discoveries": [
+    "DISCOVERY: With general one-qubit gates the corner needs 6 CX, not 7: k=6 fits exactly (fidelity 1 on several triangle-twice skeletons), k=5 tops out at infidelity 0.130 (all 48 undirected skeletons x 6 restarts, 33 of them x 30 restarts), k=4 at 0.278; the 6-CX fit snaps to Clifford+T with 4 T (no snap gave fewer), and its states between CX are superpositions (weights cos^2(pi/8)/2, sin^2(pi/8)/2).",
+    "DISCOVERY: The 6-CX corner is outside every H-frame model: exhaustive over directed 6-CX skeletons, one frame (H on t, any CX network inside, the y-carrying wire may change, pi/4 phases on any wire, solved mod 8) or one two-target frame finds nothing; the same check reproduces the 16 known 7-CX corners. Overlapping frames (H on a wire that already carries a path variable) are needed.",
+    "DISCOVERY: No interior saving from general one-qubit gates in windows of the 16-CX plan: drop-one on the full 16-CX skeleton (6 restarts each, best 0.10), all 3-wire windows (4-5 CX), the 4-wire windows 0-3 (6 CX; 5 CX: 938 of the 3750 skeletons x 2 restarts, best 0.126) and 2-5 (8 and 9 CX; delete-one + change-one neighbours, best 0.061), 300 random 7-CX skeletons for the 8-CX window (best 0.160); snapping that window gives 8 T, never fewer."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.4293578946497998e-14
+  },
+  {
+   "id": "r03-F1-003",
+   "round": 3,
+   "family": "F1",
+   "parent": "002",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.4718636900041964e-14,
+   "key": [
+    22,
+    16,
+    22,
+    6
+   ],
+   "metrics": {
+    "cx": 22,
+    "t_eps": 16,
+    "t_fixed": 16,
+    "n_rot": 0,
+    "depth": 22,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/F1/003-r02-reemit-15cx-negative.py",
+   "program_sha256": "2bcef57a8ee1f6cde412f3ae8e286d87317b768e94078817b03069a3b47e4498",
+   "summary": "re-emits r02-F1-002 unchanged (corner 6 CX, interior 16 CX, every gate verified exactly from ctx at build time, fallback ctx.baseline()): key (22, 16, 22, 6); the round-3 whole-interior numerical search for a 15-CX interior found none",
+   "discoveries": [
+    "DISCOVERY: no 15-CX interior near the 16-CX plan: 6 wires, general U(2) on both wires after every CX, fitted on the 13 care inputs by polar sweeps with fidelity |sum_k <out_k|U|in_k>|/13 (absorbs every input- and output-linear phase); all 4079 commutation-canonical delete-one+move-one and delete-one+change-one neighbours (10-12 restarts) plus 1016 skeletons from a hill climb top out at 0.97268, and the top 30 refitted with 96 restarts reproduce their values; the 16-CX skeleton itself reaches 1 in 8 of 64 restarts",
+    "DISCOVERY: the 15-CX landscape: plain delete-one gives at most 0.9488 (drop the first CX of the wire-0 walk); every skeleton above 0.959 keeps the first six CX (wires 0-3) intact and removes one CX from the wire 2-5 part, and hill climbs from the three best end in local maxima 0.9694-0.9727, so the interior saving, if any, needs a non-local rearrangement"
+   ],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.4718636900041964e-14
+  },
+  {
+   "id": "r03-F2-003",
+   "round": 3,
+   "family": "F2",
+   "parent": "002",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.4398700748599303e-14,
+   "key": [
+    22,
+    16,
+    22,
+    6
+   ],
+   "metrics": {
+    "cx": 22,
+    "t_eps": 16,
+    "t_fixed": 16,
+    "n_rot": 0,
+    "depth": 22,
+    "qubits": 6
+   },
+   "program": "compress/programs/lsh-transcoder/F2/003-depth-ilp-22.py",
+   "program_sha256": "6af8ee7673334f3f200a12f79e127573d9b5b70dd12d6a33595b9429c9c9ff5c",
+   "summary": "interior depth 24 -> 22 at 16 CX / 12 T: exact depth ILP (layers over the commutation DAG; in-frame pi/4 values and S/Z/Sdg repairs in idle classical slots solved jointly mod 8) emitted as a full hint verified exactly on ctx.codes; corner 6 CX / 4 T (r02 snap, phases solved from ctx) phase-merged and list-scheduled to depth 20; key (22, 16, 22, 6)",
+   "discoveries": [
+    "DISCOVERY: Depth 22 is optimal for 16-CX H-frame block circuits at T = 12: an exact ILP (in-frame values v_j free under the same-flip condition sum_j v_j (1 - 2 P_j(x)) = 4 f(x) mod 8 on every care state, block phase sum_j v_j P_j(x) + 4 P_k(x) t_out(x), even repairs in classical intervals) finds all 40 depth-21 candidates infeasible over the 33 r01 sequences x every 2-4 CX walk per block; without the T bound depth 21 exists (T = 15).",
+    "DISCOVERY: No 15-CX interior from general one-qubit gates in the 4-wire windows: window 0-3 (6 CX) at 5 CX, all 2376 skeletons up to commuting adjacent disjoint pairs x 2-3 restarts, best infidelity 0.126; window 2-5 (8 CX) at 7 CX, 1259 systematic skeletons (delete one + change <= 2 pairs; delete two + insert one) x 2-6 restarts, best 0.061.",
+    "DISCOVERY: Overlapping frames as a move do not fit: moving a frame-opening H before the last read of its wire (H0 before cx(0,1), H3 before cx(3,0), H4 before cx(4,3) or cx(4,5)) with a free rz on every wire after every gate gives best infidelity 0.284 (12 restarts); the window searches contain every overlapping-frame circuit on those wires at those CX counts."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 30,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.4398700748599303e-14
+  }
+ ],
+ "summary": {
+  "n_entries": 7,
+  "n_valid": 7,
+  "checks": {
+   "archive_consistent": true,
+   "provenance": true,
+   "has_entries": true,
+   "valid_entries_have_lattice_rows_on_the_pattern_cover": true,
+   "adopted_entry_is_the_archive_best_or_pinned": true
+  },
+  "status": "PASS",
+  "wall_s": 0.0
+ }
+}

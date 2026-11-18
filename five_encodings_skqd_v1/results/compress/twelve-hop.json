@@ -1,0 +1,777 @@
+{
+ "provenance": {
+  "git_commit": "17869f75",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/clean_17869f75/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m7_counts.py": "f04d54414f8a182f6d842084ec38d3584b8ae93acb85bc006bef51b2b7d192ff"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m7_counts.py --what compress --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/m7_results_17869f75/out",
+  "parameters": {
+   "task": "twelve-hop",
+   "archive": "compress/archive/twelve-hop",
+   "m7_pin": null
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T22:14:18Z",
+  "provenance_errors": []
+ },
+ "task": "twelve-hop",
+ "encoding": "twelve",
+ "loop": {
+  "task": "twelve-hop",
+  "stop_reason": "b",
+  "stop_reason_text": "round maximum reached",
+  "proposer_runs": 18,
+  "rounds": 5,
+  "families": [
+   "F1",
+   "F2",
+   "F3",
+   "F4"
+  ]
+ },
+ "archive_problems": [],
+ "best": {
+  "id": "r05-F1-005",
+  "key": [
+   76,
+   1048,
+   116,
+   8
+  ],
+  "family": "F1"
+ },
+ "adopted": {
+  "id": "r05-F1-005",
+  "key": [
+   76,
+   1048,
+   116,
+   8
+  ],
+  "program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+  "program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+  "family": "F1"
+ },
+ "entries": [
+  {
+   "id": "r00-seed-000",
+   "round": 0,
+   "family": "seed",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.108350631830378e-13,
+   "key": [
+    544,
+    1932,
+    975,
+    12
+   ],
+   "metrics": {
+    "cx": 544,
+    "t_eps": 1932,
+    "t_fixed": 568,
+    "n_rot": 22,
+    "depth": 975,
+    "qubits": 12
+   },
+   "program": "compress/programs/twelve-hop/seed/000-general.py",
+   "program_sha256": "fef498f2e32af8e63be23eab49394172630a965e8f86b117412bba853d54d05b",
+   "summary": "seed = the production circuit of the study (general variant), re-emitted through the Builder",
+   "discoveries": [],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.108350631830378e-13
+  },
+  {
+   "id": "r01-F1-001",
+   "round": 1,
+   "family": "F1",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.410831797885514e-14,
+   "key": [
+    142,
+    930,
+    257,
+    10
+   ],
+   "metrics": {
+    "cx": 142,
+    "t_eps": 930,
+    "t_fixed": 138,
+    "n_rot": 12,
+    "depth": 257,
+    "qubits": 10
+   },
+   "program": "compress/programs/twelve-hop/F1/001-endframe-givens.py",
+   "program_sha256": "11c3a861f66345886e541599684a7b3f0428d07643b7bfc33fda8cae082d56fc",
+   "summary": "F1 endframe-givens: Toffoli/CX end frame P (41 CX) + CZ/CCZ landing fixes + ch(j,mp) and flagged H(x0) put all 13 bright/center pairs on one pivot (qj); core = H-conjugated parity-network Rz multiplexer over 2 flag ancillas; eta handled by p(+-arg eta) on x0,x1",
+   "discoveries": [
+    "DISCOVERY: After the end frame every physical slot is occupied on the qj=1 side (the j1 block is full), so the core multiplexer has no don't-care slots; flag ancillas (z = j0-slot, y = z & !w1 & !w3) cut it from 64 CX (Gray code) to ~14 CX + 12 CX of flags.",
+    "DISCOVERY: rccx used as a temporary basis change around an operator that never modifies its three wires cancels exactly (rccx^2 = I, phases commute), so rccx(0,1,5) maps the 16 j0 slots onto the cube w4=w5=0 for 6 CX instead of 12.",
+    "DISCOVERY: Replacing any Toffoli of the end frame P by rccx breaks chain-constant phases; no correction with <=2 CZ/CS terms after P repairs it (only one Toffoli, saving 1 CX/side)."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.410831797885514e-14
+  },
+  {
+   "id": "r01-F2-001",
+   "round": 1,
+   "family": "F2",
+   "parent": "000",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.7761788034058056e-14,
+   "key": [
+    134,
+    1128,
+    183,
+    10
+   ],
+   "metrics": {
+    "cx": 134,
+    "t_eps": 1128,
+    "t_fixed": 104,
+    "n_rot": 16,
+    "depth": 183,
+    "qubits": 10
+   },
+   "program": "compress/programs/twelve-hop/F2/001-tau-spin1.py",
+   "program_sha256": "779406ca65c6bea9ef742cd35eb3b3492da37ca6faf0c781064bed99dc74f7d1",
+   "summary": "spin1-diag: a 9-CX linear tau-frame splits the 80 codes into 8 hop-invariant blocks; a Toffoli frame + CZ/CS sign fix + one CH put all 12 weak 3-chains on one pair (m=m'=0, target qj) -> one 3-control Gray-code Rx(theta); the strong 6-chain gets a CH/rccx frame and one 3-control Rx(2 theta)",
+   "discoveries": [
+    "DISCOVERY: twelve-hop: the 9-CX linear frame of build() makes tau=(x1,y0,y1) hop-invariant: 8 blocks of 10 codes = 1 isolated (tau=000), 1 strong 6-chain (011), 6 blocks with two weak 3-chains each (center j0, two j1 leaves)",
+    "DISCOVERY: twelve-hop: in the tau frame the 12 weak chains fall into 3 affine classes (A/D: not t1; B/C: t1 and t2=t3; E: t1 and t2!=t3) whose leaves vary in m, m', w; chain signs are (-1)^(c+t1+t2), relative leaf sign -1 only in A/D, so 4-5 CX of CZ/CS fix all 12",
+    "DISCOVERY: twelve-hop: strong 6-chain = one pair (A+B)/sqrt2 <-> w_b, coupling 1; after CH(qj->m), CH(qj->m'), CH(!qj->w), rccx(m,!m'->qj) it is the pair 0000/0100 with the other (w=0,qj=0) pair empty: a 3-control Rx(2 theta) (8 CX) on the tau=011 flag"
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.7761788034058056e-14
+  },
+  {
+   "id": "r01-F3-001",
+   "round": 1,
+   "family": "F3",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.8188101196760217e-14,
+   "key": [
+    144,
+    1812,
+    225,
+    8
+   ],
+   "metrics": {
+    "cx": 144,
+    "t_eps": 1812,
+    "t_fixed": 112,
+    "n_rot": 27,
+    "depth": 225,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F3/001-fold-route.py",
+   "program_sha256": "9bd8d7bebcbd16a944e04af337ae6133fc32f1139fc41e1b470db262a7aa710b",
+   "summary": "F3 fold-route: per-end fold frames (parity CX, Fredkin colour route ccx, CCH resolving the T middle; 17 CX/end) put the three spin-1 chains of each end on one (sigma,p) pattern with a spectator label, a 16-CX core frame (CCH+CCX) puts every bright/center pair on pivot x1, two rccx relocate the free-label singlets, then an H-conjugated Rz parity-network multiplexer (27 Walsh terms, 30-CX Hamming tour) over the 7 other wires; eta by p(-+arg eta) on x0,x1",
+   "discoveries": [
+    "DISCOVERY: After the fold frames both ends share one chain pattern code (sigma,p): T = 00-11-10, colour chains = 10-11-00, pattern 01 inert, and (q,j) is a spectator label; but one singlet per end lands on the m0 slot of the free label (q,j)=(1,0), no GF(2) relabel moves it to the inert pattern, and the resulting pivot multiplexer fills all 64 slots of its 6 free bits (64 Walsh terms, no don't-cares).",
+    "DISCOVERY: Two rccx on non-pivot wires placed directly around the multiplexer (their relative phase is diagonal on non-pivot wires, so it commutes with the multiplexer and cancels) relocate the killed singlet slots and cut the multiplexer from 64 to 27 Walsh terms (30-CX tour); a single kill flag a with lambda = G(a, w2, w3, w6) needs at least 4 Toffoli-class gates (exhaustive search over <=3 gates found none), which only ties.",
+    "DISCOVERY: cx(5,0) ccx(1,0->5) cx(5,0) cx(0,5) in the fold frame is a Fredkin followed by cx(0,5) = cx(0,5) ccx(1,5->0) (saves 2 CX per end per direction); rccx or a 4-CX relative Toffoli (CCX x CS^dag on the controls) in place of any frame Toffoli/CCH, or dropping any frame control, breaks the pivot form (all subsets checked)."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.8188101196760217e-14
+  },
+  {
+   "id": "r01-F4-001",
+   "round": 1,
+   "family": "F4",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 2.781553161949097e-14,
+   "key": [
+    160,
+    944,
+    267,
+    12
+   ],
+   "metrics": {
+    "cx": 160,
+    "t_eps": 944,
+    "t_fixed": 152,
+    "n_rot": 12,
+    "depth": 267,
+    "qubits": 12
+   },
+   "program": "compress/programs/twelve-hop/F4/001-pair-frame-flags.py",
+   "program_sha256": "679359ec3fe9daa49fa41a9cabff16f81af78137a3f9a98a35cc6bd8828b373b",
+   "summary": "pair frame (3 doubly-controlled H + 3 Toffolis) turns all 13 hopping components into qubit-qj pairs; shared rccx indicators drive two multiplexed Rx (weak chains merged into one flag, strong pair alone); eta as a phase frame",
+   "discoveries": [
+    "DISCOVERY: every component of the eta=+1 hop becomes a two-level pair differing only in qj (strong pair: in qj, x0, y0) after a Clifford+Toffoli frame of 47 CX; 12 weak pairs then share one +theta rotation flag after one CZ(y1,qj) and one Z(x0) sign fix in the frame.",
+    "DISCOVERY: relative-phase Toffolis (rccx) are safe for every indicator computed from non-qj wires inside the core (their diagonal phases commute with the qj-multiplexor), but not for the frame Toffolis (T1, T2 fail in all six rccx+CZ/CS variants; T3 fails as rccx)."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 2.781553161949097e-14
+  },
+  {
+   "id": "r02-F1-002",
+   "round": 2,
+   "family": "F1",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.515686629647825e-14,
+   "key": [
+    128,
+    910,
+    220,
+    10
+   ],
+   "metrics": {
+    "cx": 128,
+    "t_eps": 910,
+    "t_fixed": 118,
+    "n_rot": 12,
+    "depth": 220,
+    "qubits": 10
+   },
+   "program": "compress/programs/twelve-hop/F1/002-fanout-relccz.py",
+   "program_sha256": "5007e22390ce44f572f284389f748c0e59d1d31623aff8342b245feecec35ced",
+   "summary": "F1 endframe-givens, trimmed: the two Toffolis of P sharing controls (x0, qj) become one fanned-out Toffoli + cx, and the three landing sign fixes collapse to one relative-phase CCZ(!x1, y1, qmp) (4 CX) because every j0 code has qmp = 0 after P; same pivot (qj), same flags and Rz multiplexer as 001",
+   "discoveries": [
+    "DISCOVERY: After the end frame P every j0 code has w4 = 0, so cz(1,4) cz(6,4) ccz(an,6,4) (8 CX) equal the j-free phase (-1)^(w4 w3 !w1) on all physical codes; the CS^dag(w1,w3) left by a 4-CX relative CCZ is harmless because w1, w3 are never changed afterwards and the core multiplexes on them.",
+    "DISCOVERY: Toffolis w4 ^= w0 w6 and w5 ^= w0 !w6 of P are cx(0,5) plus one Toffoli fanned out to w4 and w5 (cx(4,5) ccx cx(4,5)): 9 CX instead of 12, no ancilla."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.515686629647825e-14
+  },
+  {
+   "id": "r02-F2-002",
+   "round": 2,
+   "family": "F2",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 4.0700956257670084e-14,
+   "key": [
+    104,
+    1110,
+    195,
+    9
+   ],
+   "metrics": {
+    "cx": 104,
+    "t_eps": 1110,
+    "t_fixed": 86,
+    "n_rot": 16,
+    "depth": 195,
+    "qubits": 9
+   },
+   "program": "compress/programs/twelve-hop/F2/002-rccx-phasefix.py",
+   "program_sha256": "8925cb2bda8135f3de9b563ac8fd3e5a45139d3fa6d73904582a172b16511b08",
+   "summary": "spin1-diag with phase-solved rccx frames: same tau-block datapath as 001, but the tau frame takes 7 CX (same linear map), every Toffoli of the weak frame (incl. the old A1 offset flag) is an rccx whose relative phases are cancelled by free S/Z gates placed inside the frame (Z4 linear solve) plus 3 CX of CZ/CS, and the Y1 restore commutes out of the core",
+   "discoveries": [
+    "DISCOVERY: twelve-hop: free 1q phase gates at intermediate frame times (solve d(leaf)-d(center)=R per chain as a Z4/Z8 linear system over (time, wire) phase variables; CZ/CS only as costed extras) turn all 5 Toffoli-class gates of the weak frame into rccx and shrink the 5-CX end-of-frame sign fix to 3 CX",
+    "DISCOVERY: twelve-hop: the 9-CX tau frame of 001 has a 7-CX realization of the identical linear map (BFS-minimal): cx(qj,x0) cx(x0,x1) cx(m,x0) cx(qj,y0) cx(y0,y1) cx(x0,y0) cx(mp,y0)",
+    "DISCOVERY: twelve-hop: exhaustive searches found no weak frame with <=3 generalized Toffolis (2 D-aligning + 1-2 side-only moves) that separates bright from dark/isolated for one 3-control rotation, and no classical strong-frame tail of cost <=7 after the 3 CH that allows a 2-control strong rotation (001's rccx tail at cost 3 is optimal)"
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 4.0700956257670084e-14
+  },
+  {
+   "id": "r02-F3-002",
+   "round": 2,
+   "family": "F3",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.0947325743925014e-14,
+   "key": [
+    130,
+    1852,
+    222,
+    8
+   ],
+   "metrics": {
+    "cx": 130,
+    "t_eps": 1852,
+    "t_fixed": 88,
+    "n_rot": 28,
+    "depth": 222,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F3/002-relphase-fold.py",
+   "program_sha256": "cf9f8621fb7537bbf033efed923bbe54bbced0c3eed59d76ae2192403e5e7245",
+   "summary": "F3 fold-route with relative-phase Toffolis: the parent's fold/core frame (001) with four of its six Toffoli-class gates replaced by relative-phase versions (three 4-CX CCX.CSdg, one 3-CX rccx, inside CCH where needed) and one free S gate on x0 inside the frame that makes every pivot coupling real again; re-fitted H-conjugated Rz parity-network multiplexer (28 Walsh terms, 34-CX tour); eta by p(-+arg eta) on x0,x1",
+   "discoveries": [
+    "DISCOVERY: The 4-CX relative Toffoli CCX.CSdg(controls) (and CCH built on it) leaves the parent frame's pivot form intact for 128 of the 4096 variant assignments; its control-only phase only turns some pivot couplings imaginary (+-i), and single-qubit S/T gates inside the frame repair them (Z4 linear system over pushable phase positions) for assignment (ccx, rel4-CCH, ccx, rel4-CCH, rel4-CCH, rccx) with just one S on x0 after 19 frame ops: 9 CX saved per frame direction.",
+    "DISCOVERY: In all 30 cheapest residue-free assignments the 3-CX rccx (Margolus, its phase depends on the target) sits only at the last core Toffoli (either control order); the other frame Toffolis need the 4-CX CCX.CSdg form, consistent with r01-F3-001.",
+    "DISCOVERY: Changing the frame's relative phases changes the multiplexer sign pattern and hence its Walsh support (27 -> 28-29 terms, tour 30 -> 34-36 CX), so about half of the frame saving is lost in the core; the best of six phase-repaired variants gives 130 CX."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.0947325743925014e-14
+  },
+  {
+   "id": "r02-F4-002",
+   "round": 2,
+   "family": "F4",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.7840410138727723e-14,
+   "key": [
+    102,
+    1112,
+    156,
+    10
+   ],
+   "metrics": {
+    "cx": 102,
+    "t_eps": 1112,
+    "t_fixed": 88,
+    "n_rot": 16,
+    "depth": 156,
+    "qubits": 10
+   },
+   "program": "compress/programs/twelve-hop/F4/002-relay-tau-rccx-weakframe.py",
+   "program_sha256": "28cf3a3bd1817b5442514614c6c8513bb12f7ea143dc3f92fe6421bf0cd93e2b",
+   "summary": "F2-style spin1 block frame rebuilt with a 7-CX relay tau and a new all-rccx weak frame (3 CX + 5 rccx + 2 CZ, found by Z8 syndrome search) that lands all 12 weak 3-chains on (qj, target m) with one 3-control Gray-code Rx(theta); strong pair unchanged (rccx flag + 3-control Rx(2 theta)); eta as a p(-+arg eta) frame on x0, x1",
+   "discoveries": [
+    "DISCOVERY: The relative phases of rccx (i^{c1 c2} (-1)^{c1 t}) inside a CX/Toffoli frame are linear constraints over Z/8 in the per-position single-qubit phases; a Smith-form syndrome of the rhs decides in one solve whether k extra CZ/CS gates can fix them, so every rccx/Margolus/ccx choice and orientation of a frame is screened in milliseconds.",
+    "DISCOVERY: For the 4-Toffoli F2 weak frame no number of extra CZ/CS gates makes an all-rccx version exact (the needed phase is cubic); the 5-Toffoli frame cx(mp,x0) tof(x0,qj->m) tof(x1,m->x0) cx(y0,x0) tof(!x0,!qj->mp) tof(qj,A1->x0) tof(!y1,m->mp) cx(x0,mp) is all-rccx exact with 2 CZ at its entry."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.7840410138727723e-14
+  },
+  {
+   "id": "r03-F1-003",
+   "round": 3,
+   "family": "F1",
+   "parent": "002",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.183197575855109e-14,
+   "key": [
+    82,
+    1054,
+    150,
+    8
+   ],
+   "metrics": {
+    "cx": 82,
+    "t_eps": 1054,
+    "t_fixed": 62,
+    "n_rot": 16,
+    "depth": 150,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F1/003-z8-rccx-frame.py",
+   "program_sha256": "6938f8510d980ac8485ad3c51f62f80d86e1fcc5b6b371c9cd1f7c7f0607f9c7",
+   "summary": "F1 endframe-givens with a Z/8-phase-solved rccx end frame: all five Toffolis of P become rccx (first four complex-conjugated) and the 002 landing sign fixes (relative CCZ + CZ, 5 CX) are dropped; their phases and the rccx relative phases are absorbed by S/Z gates inside P (Z/8 linear solve, one free sign per chain taken up by the multiplexer) plus one CS(y1,qmp); core = flag-free 16-term Rz multiplexer on (x0,x1,y0,qmp,qm,an), 22 CX",
+   "discoveries": [
+    "DISCOVERY: The 002 landing sign fixes CCZ(!x1,y1,qmp) and CZ(qj,x0) (5 CX per side) are absorbable into free S/Z gates at intermediate positions of P once the Z/8 system lets each chain flip its centre-vs-leaf sign (the multiplexer refits the sign); with 4 rccx + 1 ccx this needs no extra gate, with 5 rccx one CS(y1,qmp) after P (no single CZ works).",
+    "DISCOVERY: The chain-sign coset left by the rccx phases decides the multiplexer: exact-ccx P gives 36 Walsh terms (38-44 CX tour) on (x0,x1,y0,qmp,qm,an), the rccx P gives 16 terms (22 CX), so the z/y flag ancillas of 001/002 (18 CX) are not needed; a 20-CX sign pattern exists but no rccx/rccxc orientation with <= 1 CZ realizes it.",
+    "DISCOVERY: The single controlled H(x0) on an = !x1 & !y1 cannot be replaced by H(x0) controlled on one wire (any wire, either polarity) or by an uncontrolled H(x0): no sign choice gives pivot form; dropping or de-controlling any CX or Toffoli of P is infeasible too."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.183197575855109e-14
+  },
+  {
+   "id": "r03-F2-003",
+   "round": 3,
+   "family": "F2",
+   "parent": "002",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.5231103363988855e-14,
+   "key": [
+    99,
+    1112,
+    176,
+    9
+   ],
+   "metrics": {
+    "cx": 99,
+    "t_eps": 1112,
+    "t_fixed": 88,
+    "n_rot": 16,
+    "depth": 176,
+    "qubits": 9
+   },
+   "program": "compress/programs/twelve-hop/F2/003-open-gray-mux.py",
+   "program_sha256": "c53982986346fa4aa509dc8522e14ff93b1474ec4f05d81f83ba2890a44528c7",
+   "summary": "tau-block spin1 datapath (7-CX tau, F4's all-rccx 5-Toffoli weak frame) with open-ended Gray-code multiplexers (closing CX of both 3-control muxes dropped; the stray CZ(mp,qj) / CZ(qj,m) is absorbed by free Z gates at intermediate frame times) and the strong flag A3 = A2 and Y0 replaced by two in-mux rccx(Y0,A2 -> m) plus one CZ(Y0,qj): 9 wires, 102 -> 99 CX",
+   "discoveries": [
+    "DISCOVERY: twelve-hop: a Gray-code uniformly controlled Rz can drop its closing CX when the stray CZ(c_last, target) left at the frame boundary lies in the GF(2) span of the classical frame's wire-time functions on the 80 codes; this saves exactly 1 CX per mux (both ends cannot be opened: no Gray Hamiltonian path joins two weight-1 parities), and the stray must commute with the CH between frame and mux (weak mux: c_last = mp works, A2 does not; strong mux: c_last = qj works, x0/A3 do not).",
+    "DISCOVERY: twelve-hop: inside the strong Rx(2 theta) mux the A3 control (2 CX) can be replaced by two rccx(Y0, A2 -> m) (6 CX); their relative phases leave (-1)^{Y0 qj}, not absorbable by free Z but fixed by one CZ(Y0,qj) that commutes with the whole mux, so the A3 flag (2 x 3 CX) and its wire disappear: net -1 CX and -1 wire."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.5231103363988855e-14
+  },
+  {
+   "id": "r03-F3-003",
+   "round": 3,
+   "family": "F3",
+   "parent": "002",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.2474731540687605e-14,
+   "key": [
+    122,
+    1212,
+    191,
+    8
+   ],
+   "metrics": {
+    "cx": 122,
+    "t_eps": 1212,
+    "t_fixed": 88,
+    "n_rot": 18,
+    "depth": 191,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F3/003-killpair-fold.py",
+   "program_sha256": "459cc1ec8f23db45b396a553e1dff0fe5b9e453ebc128f904c353d8c23f3b354",
+   "summary": "F3 fold-route with a jointly searched kill pair: 002's fold/core frame (relative-phase Toffolis, one S fix) unchanged, but the two kill Toffolis around the multiplexer become rccx(w0,!w2->anc) then rccx(!w5,!w6->w0) (same 3 CX each), which cuts the H-conjugated Rz parity-network multiplexer from 28 to 18 Walsh terms (tour 34 -> 26 CX, 28 -> 18 rotations); eta by p(-+arg eta) on x0,x1",
+   "discoveries": [
+    "DISCOVERY: Kill Toffolis around the multiplexer act jointly, not one by one: the best single non-pivot Toffoli cuts the no-kill multiplexer only 64 -> 33 Walsh terms and rccx(!w2,!w3->w0) alone not at all, yet ordered pairs reach 18 terms (31 pairs, out of ~59k screened with the first gate among the 142 best singles); 002's pair gives 27-28.",
+    "DISCOVERY: Among the 18-term kill pairs the Hamming tour of the Walsh masks varies from 26 to 36 CX, so pairs must be ranked by refitted support AND tour; a third kill reaches 16 terms but does not repay its 6 CX, and a non-pivot CX around the multiplexer never shortened the tour.",
+    "DISCOVERY: For this frame, pure sign changes of the chain couplings (free Z, or a 1-CX CZ, inserted where they keep the pivot form) never shortened the multiplexer, and the CS-repaired rel4 frame variants of r02 tie at 122 CX with the new kills."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.2474731540687605e-14
+  },
+  {
+   "id": "r03-F4-003",
+   "round": 3,
+   "family": "F4",
+   "parent": "002",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.495518905938531e-14,
+   "key": [
+    100,
+    1104,
+    181,
+    10
+   ],
+   "metrics": {
+    "cx": 100,
+    "t_eps": 1104,
+    "t_fixed": 80,
+    "n_rot": 16,
+    "depth": 181,
+    "qubits": 10
+   },
+   "program": "compress/programs/twelve-hop/F4/003-strong-in-weak-coords.py",
+   "program_sha256": "6ad6cf4e963a6b30473f3731668310bb8d16106d7be9c2c9fd651c05d97187fd",
+   "summary": "002 with the strong segment moved inside the weak frame (after its Toffolis, before its ch(qj,m)): there x0 is a common spectator of the strong bright pair, so the strong frame is h + cx + ch + rccx (5 CX/side instead of 6) with cell (A3, x0=1, qj=0) and pivot m; tau frame, A1/A2/A3 flags, all-rccx weak frame and both 3-control Gray-code rotations unchanged (100 CX)",
+   "discoveries": [
+    "DISCOVERY: twelve-hop: after the 002 weak frame (before its ch(qj,m)) all 8 tau blocks have the same occupancy on (x0,mp,m,qj) (qj=0 only at (mp,m)=(1,0), qj=1 full) and the strong bright pair is |->_x0 (x) {|10,0>, (i|01>+|10>)/sqrt2 |1>}; the strong frame there is h(x0) cx(m->mp) sdg(m) x(m) ch(qj->m) x(m) rccx(mp,m->qj) = 5 CX, and it commutes with the weak rotation (A3=1 vs A2=0 subspaces), so it can sit anywhere inside the weak frame.",
+    "DISCOVERY: twelve-hop: isolating the strong pair always needs one Toffoli-class move after the basis fix (no linear frame puts it alone in a 2-condition cell: the empty slots all have qj=0); with A2 instead of A3 as the block control, a classical search over cx/rccx found no frame of cost <=5 for an (A2 + 1 or 2 bits) cell, and the cost-6 (two rccx) frames only tie with A3 + one rccx.",
+    "DISCOVERY: twelve-hop: in weak-frame coordinates the A2=0 cells other than (mp,m)=(1,0) hold only qj=1 states (qj=0 empty) and every A2=1 cell holds qj=1 states of both the tau-000 and tau-010 blocks, so the strong pair cannot take a free 2-theta cell of the weak multiplexer without extra Toffoli-class moves."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.495518905938531e-14
+  },
+  {
+   "id": "r04-F1-004",
+   "round": 4,
+   "family": "F1",
+   "parent": "003",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.212445106889986e-14,
+   "key": [
+    76,
+    1052,
+    138,
+    8
+   ],
+   "metrics": {
+    "cx": 76,
+    "t_eps": 1052,
+    "t_fixed": 60,
+    "n_rot": 16,
+    "depth": 138,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F1/004-free-cs-exact-tour.py",
+   "program_sha256": "ab493438a613a0c8b16c3a1807932c50ea614d2707fc7ffb5ff51e0f60d6ae0d",
+   "summary": "F1 endframe-givens, 003 with a free CS and an exact multiplexer cycle: cx(qmp->y1) of P is commuted behind tof(!qmp&qj->y0) and cx(y0->y1) so it acts on the final (y1, qmp), where two T-type (odd Z/8) phases around it supply the i^(y1 qmp) term and the CS(y1,qmp) of 003 (2 CX per side) is dropped; same 5-rccx P, an flag and two ch; 16-term Rz multiplexer on (x0,x1,y0,qmp,qm,an) toured by an exact Held-Karp cycle (20 CX instead of 22): 2 x (23 + 3 + 2) + 20 = 76 CX",
+   "discoveries": [
+    "DISCOVERY: A CS on the pair of an existing CX is free with odd (T-type) single-qubit phases, because a xor b = a + b - 2ab; moving cx(qmp->y1) of P after tof(!qmp&qj->y0) and cx(y0->y1) (they commute) makes it act on the final (y1, qmp), and then all 512 Z/8-solvable rccx/rccxc orientations need no CS (T phases on qmp after the first Toffoli and on y1 before the moved CX; 2 T instead of the CS's 3).",
+    "DISCOVERY: The 003 multiplexer's best cycle is 20 CX (exact Held-Karp DP), and 20 is the floor here: over all 4096 chain-sign vectors the minimal Walsh support on (x0,x1,y0,y1,qmp,qm,an) is 16 (512 vectors), their exact cycles are >= 20, a CX frame switch inside the multiplexer (all 42 single CX, 45 tested CX pairs) only ties, and of the open-walk strays that commute with the two ch only CZ(y0,qj) is absorbable, which never shortens the walk.",
+    "DISCOVERY: The control an = !x1 & !y1 of ch(x0) is irreducible for this P: no XOR of <= 3 wire-time functions of P, and no Toffoli control product of P (alone or xor one wire-time function), gives pivot form, so the an rccx (3 CX per side) stays; copying one wire-time function as a second multiplexer feature does not lower the 16-term support either."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.212445106889986e-14
+  },
+  {
+   "id": "r04-F2-004",
+   "round": 4,
+   "family": "F2",
+   "parent": "003",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.5987283754703105e-14,
+   "key": [
+    96,
+    1104,
+    181,
+    9
+   ],
+   "metrics": {
+    "cx": 96,
+    "t_eps": 1104,
+    "t_fixed": 80,
+    "n_rot": 16,
+    "depth": 181,
+    "qubits": 9
+   },
+   "program": "compress/programs/twelve-hop/F2/004-merged-tau-strong-in-frame.py",
+   "program_sha256": "f5e30bf491493af0dc01e5bbdf3b063759f7c125d919dacfcd806f9444de938a",
+   "summary": "tau-block spin1 datapath with the weak frame's first CX folded into a 7-CX tau frame (X0 = x0+m+qj+mp, BFS realization), the weak-frame phases re-solved over Z/8 (two input CZ + four S/Z), F4's 5-CX strong frame placed inside the weak frame (strong sandwich commutes with the weak rotation) with the A3-free in-mux rccx(Y0,A2->m), and the open-ended weak Gray multiplexer (stray CZ(mp,qj) absorbed by three Z): 96 CX, 9 wires",
+   "discoveries": [
+    "DISCOVERY: twelve-hop: the 7-CX tau frame absorbs the weak frame's leading cx(mp,x0) at no cost (cx(qj,x0) cx(x0,x1) cx(m,x0) cx(mp,x0) cx(qj,y0) cx(y0,y1) cx(x0,y0)), but then the weak-frame phases need two CZ (e.g. CZ(x0,x1) CZ(y0,mp) on the raw inputs) under any free S/Z placement, any of the 30 7-CX and 2350 8-CX realizations of that linear map, and any rccx/rccx-conjugate/control-order variant; with a free chain sign (-1)^{X1} one CZ suffices, but CZ(qj,X1) lies outside the span of the frame's wire-time functions, so the sign costs 2 CX in the multiplexer (tie).",
+    "DISCOVERY: twelve-hop: inside the weak frame the strong sandwich (frame, Rx(2 theta) mux, frame^-1) commutes with the weak rotation, so F4's 5-CX strong frame can sit there and keep the tau-frame merge on both ends; its classical tail after the CH is only x(m) rccx(mp,m->qj), so the open-end stray CZ(qj,m) of the strong mux cannot be absorbed (needs a Z on a function that the CH mixes), and no classical tail of cost <= 3 (CX) other than F4's rccx gives a 2- or 3-control strong cell.",
+    "DISCOVERY: twelve-hop: in this datapath the strong mux needs a block flag (all 8 tau blocks share one occupancy pattern on (X0,mp,m,qj)), the weak mux has no don't-care cells (qj=1 is full in every block), and the weak frame's A1 Toffoli has no 2-literal replacement (252 rccx substitutes, with or without one extra CX): the family floor is about 93-96 CX, far from F1's 82."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.5987283754703105e-14
+  },
+  {
+   "id": "r04-F3-004",
+   "round": 4,
+   "family": "F3",
+   "parent": "003",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 4.295609081895306e-14,
+   "key": [
+    107,
+    1200,
+    192,
+    8
+   ],
+   "metrics": {
+    "cx": 107,
+    "t_eps": 1200,
+    "t_fixed": 76,
+    "n_rot": 18,
+    "depth": 192,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F3/004-z8-allrccx-fold.py",
+   "program_sha256": "7ef2eaa40b724a870ed72a7bcec0657048fb7b8fdac6144e08843bd93cd814fc",
+   "summary": "F3 fold-route with every frame Toffoli relative-phase: 003's fold/core frame and kill pair, but the two fold Toffolis become 3-CX rccx (were 6-CX ccx) and the core Toffoli rccx(1,!0->3), with the rccx/rel4 relative phases cancelled by five free Sdg gates found by a Z/8 linear solve (42 CX per frame side instead of 48); the H-conjugated Rz parity-network multiplexer (18 Walsh terms) is an open path that drops its first and last CX steps, the stray CZ(y0,x1) and CZ(y0,x1)CZ(y1,x1) being realized by S/Sdg gates around the frame's own cx(1,2) and cx(1,3) (26 -> 23 CX); eta by p(-+arg eta) on x0,x1",
+   "discoveries": [
+    "DISCOVERY: Tracking the relative phases of rccx/rel4 as Z/8 phase polynomials through the frame's classical segments (a phase may pass a controlled H only if it is equal on the two states the H mixes; at the end it only has to give each bright slot a 0 or pi coupling phase) gives a 41 x 251 system mod 8; with it all eight Toffoli-class gates of the 003 frame take their cheapest relative-phase form (rccx 3 CX, rel4-CCH 4 CX) and need only five Sdg gates, but the reachable sign patterns span only 2^6 of the 2^12 multiplexer sign patterns, and a reweighted-L1 screen of 3314 of the 4096 patterns (and of 1500 kill pairs x 32 reachable patterns) found nothing below 18 Walsh terms.",
+    "DISCOVERY: An H-conjugated Rz parity network may start and end at a nonzero mask s, e: it then equals CZ(e,p) M CZ(s,p), and the CZs are free when a frame CX with the pivot as control acts on the same wire pair near the frame end (here cx(1,2), cx(1,3): CZ = S S before, Sdg after); the open-path search with s, e in {y0, y1, y0+y1} saves 3 CX.",
+    "DISCOVERY: Floor of this fold-route datapath: 15 linear CX + 2 fold rccx + 3 rel4-CCH + 1 core rccx + 2 kill rccx = 42 CX per side even with all Toffolis relative-phase, so 84 CX before any multiplexer; F3 cannot reach the task best (76) without a different frame."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 4.295609081895306e-14
+  },
+  {
+   "id": "r04-F4-004",
+   "round": 4,
+   "family": "F4",
+   "parent": "003",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.111449526215185e-14,
+   "key": [
+    96,
+    1102,
+    180,
+    8
+   ],
+   "metrics": {
+    "cx": 96,
+    "t_eps": 1102,
+    "t_fixed": 78,
+    "n_rot": 16,
+    "depth": 180,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F4/004-phase-slot-trims.py",
+   "program_sha256": "741bf2145504dc8b156fa27478ad38d196da2adf7debb031c03131a3ed8ca8bb",
+   "summary": "003 with phase-level trims from a Z/8 phase-slot solve over all classical frame positions: weak-frame entry CZ(x0,y0) dropped (-2 CX), weak Gray-code Rx(theta) opened (-1 CX), A3 flag replaced by two in-mux rccx(y0,A2->m) + CZ(y0,qj) (-1 CX), A1 flag replaced by one RC3X (-1 wire), negated controls folded into T signs, rccx/cz/ch lowered so a peephole merges h-h and T-power neighbours: 96 CX, 8 wires, depth 180",
+   "discoveries": [
+    "DISCOVERY: twelve-hop: with free Z/8 phases at all classical positions of tau + flags + weak frame on both sides (solve D_out U0 D_in = e^{ig} T mod 8 on the 80 codes), the entry CZ(x0,y0) of the 003 weak frame is redundant, but CZ(x1,qj) is not, and none of the 30 BFS-minimal 7-CX tau circuits carries the x0^x1 wire value that would absorb it.",
+    "DISCOVERY: twelve-hop: after the tau-linear map L (x1^=x0, y1^=y0, mp^=x0, m^=x0^y0^mp; 5 CX) the leaf pairs of the X, Y and XY weak classes differ by e_b+e_d, e_b+e_c, e_b+e_c+e_d (b = x0^mp, c = y0, d = x0), so Toffoli(!X, b -> c) and Toffoli(!Y, b -> d) align all 24 leaves on one H bit b; what stays class-dependent is the centre-to-bright offset (no affine map over all 12 chains), so centre placement needs class-controlled Toffolis and the F4 datapath cannot reach the F1 76 CX.",
+    "DISCOVERY: twelve-hop: the strong 6-chain with one Hadamard on its middle pair is K_{2,2} between {A,B} and {nu0,nu1} with coupling 1/2, i.e. two commuting perfect matchings (A-nu0, B-nu1) and (A-nu1, B-nu0), each exactly a weak-type Rx(theta) pair; the strong Gray mux cannot be opened (its stray CZ does not commute with ch(qj,m))."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.111449526215185e-14
+  },
+  {
+   "id": "r05-F1-005",
+   "round": 5,
+   "family": "F1",
+   "parent": "004",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 3.479018380428954e-14,
+   "key": [
+    76,
+    1048,
+    116,
+    8
+   ],
+   "metrics": {
+    "cx": 76,
+    "t_eps": 1048,
+    "t_fixed": 56,
+    "n_rot": 16,
+    "depth": 116,
+    "qubits": 8
+   },
+   "program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+   "program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+   "summary": "F1 endframe-givens, 004 re-lowered with exact rewrites: the two x0 Toffolis of P swap order (tof(qmp,y1->x0) first) so the Z/8 frame solve can put an Sdg between the last rccx and ch(an,x0), where their H gates and the rccx's last T / the ch's first T cancel (-2 T per side); negated rccx controls folded into T signs (no X gates); free diagonal gates at the multiplexer boundary dropped; Z/8 diagonal runs merged and the gate list list-scheduled on its commutation DAG: same 76 CX and 16 rotations as 004, T_fixed 60 -> 56, depth 138 -> 116",
+   "discoveries": [
+    "DISCOVERY: A free S/Sdg frame phase between an rccx and a following controlled-H on the same target lets H.H and T.Tdg cancel, so rccx + CH cost 1 T fewer than apart (over all 1-qubit Clifford+T words up to T-count 5 this 1-T merged form is the floor; an odd phase there costs 4 instead); with tof(qmp,y1->x0) before tof(!y0,qj->x0) the frame solve reaches it at no CX cost.",
+    "DISCOVERY: The frame phase between the two x0 Toffolis must be S-type (never 0 or Z) in all 1024 rccx/rccx-conjugate orientations, both orders and any chain signs, so those two rccx cannot share their H gates; the 2 odd (T) frame phases per side stay (no weight-1 odd solution in the 004 or the all-rccx orientation).",
+    "DISCOVERY: Negating an rccx control costs no gate (X on c2 swaps the signs of the two middle T; X on c1 swaps the last two and adds a Z on the target); 13k random topological reorders of P's ops gave no schedule below 116, and moving cx(qm->y0) before tof(!qmp,qj->y0) (to run tof->y0 and tof->qm in parallel) makes the Z/8 system unsolvable."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 11,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 3.479018380428954e-14
+  }
+ ],
+ "summary": {
+  "n_entries": 18,
+  "n_valid": 18,
+  "checks": {
+   "archive_consistent": true,
+   "provenance": true,
+   "has_entries": true,
+   "valid_entries_have_lattice_rows_on_the_pattern_cover": true,
+   "adopted_entry_is_the_archive_best_or_pinned": true
+  },
+  "status": "PASS",
+  "wall_s": 0.0
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "provenance": {
+  "git_commit": "17869f75",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/clean_17869f75/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m7_counts.py": "f04d54414f8a182f6d842084ec38d3584b8ae93acb85bc006bef51b2b7d192ff"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m7_counts.py --what compress --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/m7_results_17869f75/out",
+  "parameters": {
+   "task": "lsh-diag",
+   "archive": "compress/archive/lsh-diag",
+   "m7_pin": null
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T22:14:18Z",
+  "provenance_errors": []
+ },
+ "task": "lsh-diag",
+ "encoding": "lsh",
+ "loop": {
+  "task": "lsh-diag",
+  "stop_reason": "b",
+  "stop_reason_text": "round maximum reached",
+  "proposer_runs": 3,
+  "rounds": 2,
+  "families": [
+   "F1"
+  ]
+ },
+ "archive_problems": [],
+ "best": {
+  "id": "r02-F1-002",
+  "key": [
+   2,
+   2294,
+   3,
+   36
+  ],
+  "family": "F1"
+ },
+ "adopted": {
+  "id": "r02-F1-002",
+  "key": [
+   2,
+   2294,
+   3,
+   36
+  ],
+  "program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+  "program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+  "family": "F1"
+ },
+ "entries": [
+  {
+   "id": "r00-seed-000",
+   "round": 0,
+   "family": "seed",
+   "parent": null,
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 1.617937681268281e-14,
+   "key": [
+    504,
+    5220,
+    84,
+    36
+   ],
+   "metrics": {
+    "cx": 504,
+    "t_eps": 5220,
+    "t_fixed": 420,
+    "n_rot": 75,
+    "depth": 84,
+    "qubits": 36
+   },
+   "program": "compress/programs/lsh-diag/seed/000-general.py",
+   "program_sha256": "fef498f2e32af8e63be23eab49394172630a965e8f86b117412bba853d54d05b",
+   "summary": "seed = the production circuit of the study (general variant), re-emitted through the Builder",
+   "discoveries": [],
+   "mode": "full",
+   "n_lattice_rows": 3,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 1.5921134907096893e-14
+  },
+  {
+   "id": "r01-F1-001",
+   "round": 1,
+   "family": "F1",
+   "parent": "000",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 5.6159839109739496e-14,
+   "key": [
+    2,
+    2310,
+    3,
+    36
+   ],
+   "metrics": {
+    "cx": 2,
+    "t_eps": 2310,
+    "t_fixed": 0,
+    "n_rot": 37,
+    "depth": 3,
+    "qubits": 36
+   },
+   "program": "compress/programs/lsh-diag/F1/001-codeword-linear.py",
+   "program_sha256": "60fb1671e786039941f37b532f8c419f2d9ac24d03221c499f9d53a3dfbf9131",
+   "summary": "LSH diagonal as a phase polynomial on the code words: M (staggered occupation) and E (link Casimir from the site flux bits) built from the layout, each reduced to affine-in-the-bits plus the fewest per-site parity terms valid for both (2x2: one cx-rz-cx, 2x3/2x4: none), one rz per wire of a minimal-support representation of m M + g^2/2 E",
+   "discoveries": [
+    "DISCOVERY: On the code words of 2B = 0, 2 the electric term E = (3/8) sum over site ends of the end flux is affine in the LSH bits at 2x3 and 2x4 (0 CX); at 2x2 it needs exactly one parity n_i XOR n_o of one site (2 CX); the mass term is affine everywhere. The skeleton follows from M and E separately, so it is valid for every (g^2, m).",
+    "DISCOVERY: The code words satisfy d = 1 / 3 / 6 linear relations among the bits (2x2 / 2x3 / 2x4: Gauss-law identities of the loop and quark bits); using them as don't-care freedom cuts the rotations to the minimal support (generic (g^2, m): 14 at 2x3, 20 at 2x4; at g^2/m = 16/3 a further 2 coefficients cancel)."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 3,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 1.8031129374386218e-14
+  },
+  {
+   "id": "r02-F1-002",
+   "round": 2,
+   "family": "F1",
+   "parent": "001",
+   "valid": true,
+   "reason": "ok",
+   "message": "",
+   "error": 1.831212505341762e-13,
+   "key": [
+    2,
+    2294,
+    3,
+    36
+   ],
+   "metrics": {
+    "cx": 2,
+    "t_eps": 2294,
+    "t_fixed": 0,
+    "n_rot": 37,
+    "depth": 3,
+    "qubits": 36
+   },
+   "program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+   "program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+   "summary": "r01 phase polynomial (affine in the LSH bits on the code words, plus one n_i XOR n_o parity between a CX pair at 2x2) with the CX orientation fixed from the structure (target column pinned to zero, one skeleton at every coupling incl. m = 0 and g^2 = 0), the rotation support recomputed from ctx (g^2, m) by exact integer Gauss-law relations, and among the minimal-support angle vectors (plus Clifford/T values on zeroed wires and single T toggles) the one with the lowest qiskit-gridsynth T count emitted",
+   "discoveries": [
+    "DISCOVERY: At the evaluator couplings the minimal-support representation is not unique (distinct angle vectors: 2x2 1 with the pinned CX target, 2x3 2, 2x4 32); their true T(1e-6) spans 750-752 at 2x3 and 1108-1126 at 2x4, and choosing by qiskit's gridsynth T count (which matches the evaluator's pygridsynth count for only about half of single angles) picked the true minimum in both, 2310 -> 2294 T.",
+    "DISCOVERY: The code-word relations are integer and mostly unimodular on the zeroing sets (2x4: 40256 of 42232 blocks with det 1, 1968 det 2, 8 det 4), so the equivalent angle vectors form a lattice: shifting a zeroed wire to k pi/4 moves the others by multiples of pi/4 (or pi/8 for det 2). Explicit t + rz(phi - pi/4) toggles would save another 14 T at the evaluator point with the exact count, invisible to the qiskit proxy."
+   ],
+   "mode": "full",
+   "n_lattice_rows": 3,
+   "lattice_cover": [
+    "pattern"
+   ],
+   "lattice_max_error": 4.517625588040198e-14
+  }
+ ],
+ "summary": {
+  "n_entries": 3,
+  "n_valid": 3,
+  "checks": {
+   "archive_consistent": true,
+   "provenance": true,
+   "has_entries": true,
+   "valid_entries_have_lattice_rows_on_the_pattern_cover": true,
+   "adopted_entry_is_the_archive_best_or_pinned": true
+  },
+  "status": "PASS",
+  "wall_s": 0.0
+ }
+}

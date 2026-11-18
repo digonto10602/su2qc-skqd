@@ -1,0 +1,1567 @@
+{
+ "provenance": {
+  "git_commit": "17869f75",
+  "git_dirty_study": false,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/clean_17869f75/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/scripts/m7_counts.py": "f04d54414f8a182f6d842084ec38d3584b8ae93acb85bc006bef51b2b7d192ff"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python scripts/m7_counts.py --only lsh,4 --what counts --out /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/coordinator/m7_results_17869f75/out",
+  "parameters": {
+   "encoding": "lsh",
+   "Lx": 4,
+   "variant": "m7",
+   "g2": 4.0,
+   "m": 0.75,
+   "theta": 0.11469820342078275,
+   "m7_entries": {
+    "lsh-transcoder": "r02-F1-002",
+    "lsh-diag": "r02-F1-002",
+    "spinnet-hop": "r05-F4-005"
+   },
+   "m7_pins": {},
+   "theta_rule": "dt of the B = 0 sector at g2 = 4 (counts do not depend on the angle; T(eps) does)",
+   "eps_T": 1e-06,
+   "cz_seeds": [
+    7,
+    8,
+    9
+   ],
+   "step_cz_timeout_s": 600.0,
+   "dry_run": false
+  },
+  "seeds": {
+   "cz_transpiler_seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T22:14:45Z",
+  "provenance_errors": []
+ },
+ "encoding": "lsh",
+ "Lx": 4,
+ "variant": "m7",
+ "n_qubits": 36,
+ "terms": [
+  {
+   "term": "diag",
+   "kind": "diag",
+   "index": 0,
+   "construction": "loop program r02-F1-002 (lsh-diag, 2x4) on the LSH register, no transcoder",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-diag",
+   "m7_program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+   "m7_program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+   "m7_all": [
+    "lsh-diag/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 264,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 0,
+    "n_rot": 18,
+    "t_fixed": 0,
+    "depth": 1,
+    "qubits": 36
+   },
+   "data_qubits": 36,
+   "ancillas": 0,
+   "wires": 36,
+   "T_1e-6": 1118,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 0,
+      "depth": 1,
+      "depth_2q": 0,
+      "n_1q": 0,
+      "rz": 18
+     },
+     "8": {
+      "cz": 0,
+      "depth": 1,
+      "depth_2q": 0,
+      "n_1q": 0,
+      "rz": 18
+     },
+     "9": {
+      "cz": 0,
+      "depth": 1,
+      "depth_2q": 0,
+      "n_1q": 0,
+      "rz": 18
+     }
+    },
+    "min": 0,
+    "median": 0,
+    "max": 0
+   },
+   "wall_s": 2.03
+  },
+  {
+   "term": "hop0",
+   "kind": "hop",
+   "index": 0,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 344,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 104,
+    "n_rot": 19,
+    "t_fixed": 72,
+    "depth": 121,
+    "qubits": 13
+   },
+   "data_qubits": 12,
+   "ancillas": 1,
+   "wires": 13,
+   "T_1e-6": 1222,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 102,
+      "depth": 214,
+      "depth_2q": 51,
+      "n_1q": 249,
+      "rz": 196
+     },
+     "8": {
+      "cz": 102,
+      "depth": 214,
+      "depth_2q": 51,
+      "n_1q": 249,
+      "rz": 196
+     },
+     "9": {
+      "cz": 102,
+      "depth": 214,
+      "depth_2q": 51,
+      "n_1q": 249,
+      "rz": 196
+     }
+    },
+    "min": 102,
+    "median": 102,
+    "max": 102
+   },
+   "wall_s": 5.37
+  },
+  {
+   "term": "hop1",
+   "kind": "hop",
+   "index": 1,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 82,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 49,
+    "n_rot": 9,
+    "t_fixed": 28,
+    "depth": 79,
+    "qubits": 6
+   },
+   "data_qubits": 6,
+   "ancillas": 0,
+   "wires": 6,
+   "T_1e-6": 584,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 49,
+      "depth": 116,
+      "depth_2q": 28,
+      "n_1q": 124,
+      "rz": 93
+     },
+     "8": {
+      "cz": 49,
+      "depth": 116,
+      "depth_2q": 28,
+      "n_1q": 124,
+      "rz": 93
+     },
+     "9": {
+      "cz": 49,
+      "depth": 116,
+      "depth_2q": 28,
+      "n_1q": 124,
+      "rz": 93
+     }
+    },
+    "min": 49,
+    "median": 49,
+    "max": 49
+   },
+   "wall_s": 0.94
+  },
+  {
+   "term": "hop2",
+   "kind": "hop",
+   "index": 2,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 350,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 126,
+    "n_rot": 19,
+    "t_fixed": 88,
+    "depth": 121,
+    "qubits": 16
+   },
+   "data_qubits": 15,
+   "ancillas": 1,
+   "wires": 16,
+   "T_1e-6": 1238,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 114,
+      "depth": 212,
+      "depth_2q": 50,
+      "n_1q": 267,
+      "rz": 214
+     },
+     "8": {
+      "cz": 114,
+      "depth": 212,
+      "depth_2q": 50,
+      "n_1q": 267,
+      "rz": 214
+     },
+     "9": {
+      "cz": 114,
+      "depth": 212,
+      "depth_2q": 50,
+      "n_1q": 267,
+      "rz": 214
+     }
+    },
+    "min": 114,
+    "median": 114,
+    "max": 114
+   },
+   "wall_s": 1.07
+  },
+  {
+   "term": "hop3",
+   "kind": "hop",
+   "index": 3,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 1620,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 169,
+    "n_rot": 32,
+    "t_fixed": 120,
+    "depth": 134,
+    "qubits": 20
+   },
+   "data_qubits": 18,
+   "ancillas": 2,
+   "wires": 20,
+   "T_1e-6": 2060,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 165,
+      "depth": 240,
+      "depth_2q": 57,
+      "n_1q": 370,
+      "rz": 293
+     },
+     "8": {
+      "cz": 165,
+      "depth": 240,
+      "depth_2q": 57,
+      "n_1q": 370,
+      "rz": 293
+     },
+     "9": {
+      "cz": 165,
+      "depth": 240,
+      "depth_2q": 57,
+      "n_1q": 370,
+      "rz": 293
+     }
+    },
+    "min": 165,
+    "median": 165,
+    "max": 165
+   },
+   "wall_s": 1.72
+  },
+  {
+   "term": "hop4",
+   "kind": "hop",
+   "index": 4,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 466,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 121,
+    "n_rot": 24,
+    "t_fixed": 88,
+    "depth": 130,
+    "qubits": 13
+   },
+   "data_qubits": 12,
+   "ancillas": 1,
+   "wires": 13,
+   "T_1e-6": 1564,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 121,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 279,
+      "rz": 215
+     },
+     "8": {
+      "cz": 121,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 279,
+      "rz": 215
+     },
+     "9": {
+      "cz": 121,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 279,
+      "rz": 215
+     }
+    },
+    "min": 121,
+    "median": 121,
+    "max": 121
+   },
+   "wall_s": 1.15
+  },
+  {
+   "term": "hop5",
+   "kind": "hop",
+   "index": 5,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 660,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 157,
+    "n_rot": 24,
+    "t_fixed": 112,
+    "depth": 130,
+    "qubits": 19
+   },
+   "data_qubits": 18,
+   "ancillas": 1,
+   "wires": 19,
+   "T_1e-6": 1588,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 145,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 332,
+      "rz": 262
+     },
+     "8": {
+      "cz": 145,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 332,
+      "rz": 262
+     },
+     "9": {
+      "cz": 145,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 332,
+      "rz": 262
+     }
+    },
+    "min": 145,
+    "median": 145,
+    "max": 145
+   },
+   "wall_s": 1.24
+  },
+  {
+   "term": "hop6",
+   "kind": "hop",
+   "index": 6,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 352,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 128,
+    "n_rot": 19,
+    "t_fixed": 88,
+    "depth": 125,
+    "qubits": 16
+   },
+   "data_qubits": 15,
+   "ancillas": 1,
+   "wires": 16,
+   "T_1e-6": 1238,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 126,
+      "depth": 221,
+      "depth_2q": 51,
+      "n_1q": 286,
+      "rz": 229
+     },
+     "8": {
+      "cz": 126,
+      "depth": 221,
+      "depth_2q": 51,
+      "n_1q": 286,
+      "rz": 229
+     },
+     "9": {
+      "cz": 126,
+      "depth": 221,
+      "depth_2q": 51,
+      "n_1q": 286,
+      "rz": 229
+     }
+    },
+    "min": 126,
+    "median": 126,
+    "max": 126
+   },
+   "wall_s": 1.02
+  },
+  {
+   "term": "hop7",
+   "kind": "hop",
+   "index": 7,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 466,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 121,
+    "n_rot": 24,
+    "t_fixed": 88,
+    "depth": 129,
+    "qubits": 13
+   },
+   "data_qubits": 12,
+   "ancillas": 1,
+   "wires": 13,
+   "T_1e-6": 1564,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 121,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 278,
+      "rz": 218
+     },
+     "8": {
+      "cz": 121,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 278,
+      "rz": 218
+     },
+     "9": {
+      "cz": 121,
+      "depth": 235,
+      "depth_2q": 56,
+      "n_1q": 278,
+      "rz": 218
+     }
+    },
+    "min": 121,
+    "median": 121,
+    "max": 121
+   },
+   "wall_s": 0.86
+  },
+  {
+   "term": "hop8",
+   "kind": "hop",
+   "index": 8,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 314,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 94,
+    "n_rot": 11,
+    "t_fixed": 64,
+    "depth": 92,
+    "qubits": 12
+   },
+   "data_qubits": 12,
+   "ancillas": 0,
+   "wires": 12,
+   "T_1e-6": 750,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 94,
+      "depth": 180,
+      "depth_2q": 45,
+      "n_1q": 218,
+      "rz": 175
+     },
+     "8": {
+      "cz": 94,
+      "depth": 180,
+      "depth_2q": 45,
+      "n_1q": 218,
+      "rz": 175
+     },
+     "9": {
+      "cz": 94,
+      "depth": 180,
+      "depth_2q": 45,
+      "n_1q": 218,
+      "rz": 175
+     }
+    },
+    "min": 94,
+    "median": 94,
+    "max": 94
+   },
+   "wall_s": 0.95
+  },
+  {
+   "term": "hop9",
+   "kind": "hop",
+   "index": 9,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": false,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002",
+    "spinnet-hop/r05-F4-005"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 82,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 49,
+    "n_rot": 9,
+    "t_fixed": 28,
+    "depth": 79,
+    "qubits": 6
+   },
+   "data_qubits": 6,
+   "ancillas": 0,
+   "wires": 6,
+   "T_1e-6": 584,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 47,
+      "depth": 121,
+      "depth_2q": 32,
+      "n_1q": 125,
+      "rz": 95
+     },
+     "8": {
+      "cz": 47,
+      "depth": 121,
+      "depth_2q": 32,
+      "n_1q": 125,
+      "rz": 95
+     },
+     "9": {
+      "cz": 47,
+      "depth": 121,
+      "depth_2q": 32,
+      "n_1q": 125,
+      "rz": 95
+     }
+    },
+    "min": 47,
+    "median": 47,
+    "max": 47
+   },
+   "wall_s": 0.91
+  },
+  {
+   "term": "plaq0",
+   "kind": "plaq",
+   "index": 0,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 229,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 201,
+    "n_rot": 17,
+    "t_fixed": 160,
+    "depth": 235,
+    "qubits": 25
+   },
+   "data_qubits": 18,
+   "ancillas": 7,
+   "wires": 25,
+   "T_1e-6": 1246,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 185,
+      "depth": 388,
+      "depth_2q": 90,
+      "n_1q": 441,
+      "rz": 352
+     },
+     "8": {
+      "cz": 185,
+      "depth": 388,
+      "depth_2q": 90,
+      "n_1q": 441,
+      "rz": 352
+     },
+     "9": {
+      "cz": 185,
+      "depth": 388,
+      "depth_2q": 90,
+      "n_1q": 441,
+      "rz": 352
+     }
+    },
+    "min": 185,
+    "median": 185,
+    "max": 185
+   },
+   "wall_s": 1.24
+  },
+  {
+   "term": "plaq1",
+   "kind": "plaq",
+   "index": 1,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 351,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 311,
+    "n_rot": 25,
+    "t_fixed": 272,
+    "depth": 389,
+    "qubits": 31
+   },
+   "data_qubits": 24,
+   "ancillas": 7,
+   "wires": 31,
+   "T_1e-6": 1854,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 297,
+      "depth": 637,
+      "depth_2q": 147,
+      "n_1q": 693,
+      "rz": 552
+     },
+     "8": {
+      "cz": 297,
+      "depth": 637,
+      "depth_2q": 147,
+      "n_1q": 693,
+      "rz": 552
+     },
+     "9": {
+      "cz": 297,
+      "depth": 637,
+      "depth_2q": 147,
+      "n_1q": 693,
+      "rz": 552
+     }
+    },
+    "min": 297,
+    "median": 297,
+    "max": 297
+   },
+   "wall_s": 2.3
+  },
+  {
+   "term": "plaq2",
+   "kind": "plaq",
+   "index": 2,
+   "construction": "T^dagger C_spinnet T (T: per-site flux-form maps + CX clearing the second copy of each changed link); site maps supplied (M7 program)",
+   "variant": "m7",
+   "archive_id": null,
+   "program_sha256": null,
+   "derived": true,
+   "m7_entry": "r02-F1-002",
+   "m7_task": "lsh-transcoder",
+   "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+   "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+   "m7_all": [
+    "lsh-transcoder/r02-F1-002"
+   ],
+   "m7_adopted": true,
+   "cx_compressed": 229,
+   "m7_fallback": null,
+   "logical": {
+    "cx": 201,
+    "n_rot": 21,
+    "t_fixed": 160,
+    "depth": 228,
+    "qubits": 25
+   },
+   "data_qubits": 18,
+   "ancillas": 7,
+   "wires": 25,
+   "T_1e-6": 1494,
+   "cz_all_to_all": {
+    "per_seed": {
+     "7": {
+      "cz": 199,
+      "depth": 418,
+      "depth_2q": 97,
+      "n_1q": 469,
+      "rz": 367
+     },
+     "8": {
+      "cz": 199,
+      "depth": 418,
+      "depth_2q": 97,
+      "n_1q": 469,
+      "rz": 367
+     },
+     "9": {
+      "cz": 199,
+      "depth": 418,
+      "depth_2q": 97,
+      "n_1q": 469,
+      "rz": 367
+     }
+    },
+    "min": 199,
+    "median": 199,
+    "max": 199
+   },
+   "wall_s": 0.48
+  }
+ ],
+ "steps": [
+  {
+   "label": "step",
+   "n_circuits": 16,
+   "circuits": [
+    {
+     "kind": "diag",
+     "index": 0,
+     "construction": "loop program r02-F1-002 (lsh-diag, 2x4) on the LSH register, no transcoder",
+     "step_construction": "diagonal (loop program) on the LSH register before the transcoder",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 0,
+      "n_rot": 18,
+      "t_fixed": 0,
+      "depth": 1,
+      "qubits": 36
+     },
+     "T_1e-6": 1118,
+     "ancillas": 0,
+     "wires": 36,
+     "data_qubits": 36,
+     "m7_entry": "r02-F1-002",
+     "m7_task": "lsh-diag",
+     "m7_program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+     "m7_program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+     "m7_all": [
+      "lsh-diag/r02-F1-002"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "transcoder",
+     "index": null,
+     "construction": "site maps supplied (M7 program) + link-copy CX",
+     "step_construction": "transcoder once at the start",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 98,
+      "n_rot": 0,
+      "t_fixed": 64,
+      "depth": 22,
+      "qubits": 36
+     },
+     "T_1e-6": 64,
+     "ancillas": 0,
+     "wires": 36,
+     "data_qubits": 36,
+     "m7_entry": "r02-F1-002",
+     "m7_task": "lsh-transcoder",
+     "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+     "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+     "m7_all": [
+      "lsh-transcoder/r02-F1-002"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 0,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop0)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 46,
+      "n_rot": 19,
+      "t_fixed": 32,
+      "depth": 79,
+      "qubits": 8
+     },
+     "T_1e-6": 1182,
+     "ancillas": 1,
+     "wires": 8,
+     "data_qubits": 7,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 1,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop1)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 23,
+      "n_rot": 9,
+      "t_fixed": 12,
+      "depth": 43,
+      "qubits": 5
+     },
+     "T_1e-6": 568,
+     "ancillas": 0,
+     "wires": 5,
+     "data_qubits": 5,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 2,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop2)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 48,
+      "n_rot": 19,
+      "t_fixed": 32,
+      "depth": 79,
+      "qubits": 9
+     },
+     "T_1e-6": 1182,
+     "ancillas": 1,
+     "wires": 9,
+     "data_qubits": 8,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 3,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop3)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 71,
+      "n_rot": 32,
+      "t_fixed": 48,
+      "depth": 92,
+      "qubits": 11
+     },
+     "T_1e-6": 1988,
+     "ancillas": 2,
+     "wires": 11,
+     "data_qubits": 9,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 4,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop4)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 55,
+      "n_rot": 24,
+      "t_fixed": 40,
+      "depth": 88,
+      "qubits": 8
+     },
+     "T_1e-6": 1516,
+     "ancillas": 1,
+     "wires": 8,
+     "data_qubits": 7,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 5,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop5)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 59,
+      "n_rot": 24,
+      "t_fixed": 40,
+      "depth": 88,
+      "qubits": 10
+     },
+     "T_1e-6": 1516,
+     "ancillas": 1,
+     "wires": 10,
+     "data_qubits": 9,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 6,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop6)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 50,
+      "n_rot": 19,
+      "t_fixed": 32,
+      "depth": 83,
+      "qubits": 9
+     },
+     "T_1e-6": 1182,
+     "ancillas": 1,
+     "wires": 9,
+     "data_qubits": 8,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 7,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop7)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 55,
+      "n_rot": 24,
+      "t_fixed": 40,
+      "depth": 87,
+      "qubits": 8
+     },
+     "T_1e-6": 1516,
+     "ancillas": 1,
+     "wires": 8,
+     "data_qubits": 7,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 8,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop8)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 36,
+      "n_rot": 11,
+      "t_fixed": 24,
+      "depth": 48,
+      "qubits": 7
+     },
+     "T_1e-6": 710,
+     "ancillas": 0,
+     "wires": 7,
+     "data_qubits": 7,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "hop",
+     "index": 9,
+     "construction": "C_spinnet between T and T^dagger of the step: loop program r05-F4-005 (spinnet-hop, 2x4-hop9)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 23,
+      "n_rot": 9,
+      "t_fixed": 12,
+      "depth": 43,
+      "qubits": 5
+     },
+     "T_1e-6": 568,
+     "ancillas": 0,
+     "wires": 5,
+     "data_qubits": 5,
+     "m7_entry": "r05-F4-005",
+     "m7_task": "spinnet-hop",
+     "m7_program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+     "m7_program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+     "m7_all": [
+      "spinnet-hop/r05-F4-005"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "plaq",
+     "index": 0,
+     "construction": "C_spinnet between T and T^dagger of the step: wrapped su2qc archive r02-F1-002 at (alpha, beta) = (0, -theta/2g^2)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
+     "derived": true,
+     "logical": {
+      "cx": 105,
+      "n_rot": 17,
+      "t_fixed": 96,
+      "depth": 197,
+      "qubits": 15
+     },
+     "T_1e-6": 1182,
+     "ancillas": 7,
+     "wires": 15,
+     "data_qubits": 8,
+     "m7_entry": null,
+     "m7_task": null,
+     "m7_program": null,
+     "m7_program_sha256": null,
+     "m7_all": [],
+     "m7_adopted": false,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "plaq",
+     "index": 1,
+     "construction": "C_spinnet between T and T^dagger of the step: wrapped su2qc archive r02-F1-002 at (alpha, beta) = (0, -theta/2g^2)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
+     "derived": true,
+     "logical": {
+      "cx": 175,
+      "n_rot": 25,
+      "t_fixed": 176,
+      "depth": 351,
+      "qubits": 19
+     },
+     "T_1e-6": 1758,
+     "ancillas": 7,
+     "wires": 19,
+     "data_qubits": 12,
+     "m7_entry": null,
+     "m7_task": null,
+     "m7_program": null,
+     "m7_program_sha256": null,
+     "m7_all": [],
+     "m7_adopted": false,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "plaq",
+     "index": 2,
+     "construction": "C_spinnet between T and T^dagger of the step: wrapped su2qc archive r02-F1-002 at (alpha, beta) = (0, -theta/2g^2)",
+     "step_construction": "spin-network term on the transcoded wires",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": "750151e9ad417de7d52e4c59a203f1dc493bdea3be5742aa331533170a0ec650",
+     "derived": true,
+     "logical": {
+      "cx": 105,
+      "n_rot": 21,
+      "t_fixed": 96,
+      "depth": 190,
+      "qubits": 15
+     },
+     "T_1e-6": 1430,
+     "ancillas": 7,
+     "wires": 15,
+     "data_qubits": 8,
+     "m7_entry": null,
+     "m7_task": null,
+     "m7_program": null,
+     "m7_program_sha256": null,
+     "m7_all": [],
+     "m7_adopted": false,
+     "cx_compressed": null,
+     "m7_fallback": null
+    },
+    {
+     "kind": "transcoder_dagger",
+     "index": null,
+     "construction": "site maps supplied (M7 program) + link-copy CX",
+     "step_construction": "transcoder^dagger once at the end",
+     "variant": "m7",
+     "archive_id": null,
+     "program_sha256": null,
+     "derived": false,
+     "logical": {
+      "cx": 98,
+      "n_rot": 0,
+      "t_fixed": 64,
+      "depth": 22,
+      "qubits": 36
+     },
+     "T_1e-6": 64,
+     "ancillas": 0,
+     "wires": 36,
+     "data_qubits": 36,
+     "m7_entry": "r02-F1-002",
+     "m7_task": "lsh-transcoder",
+     "m7_program": "compress/programs/lsh-transcoder/F1/002-corner6-idle-slot-repair.py",
+     "m7_program_sha256": "c712495adae264b6eda7db8572d9d3709b604ca2777604aee2942d92b2b8d5b1",
+     "m7_all": [
+      "lsh-transcoder/r02-F1-002"
+     ],
+     "m7_adopted": true,
+     "cx_compressed": null,
+     "m7_fallback": null
+    }
+   ],
+   "logical_whole_step": {
+    "cx": 1047,
+    "n_rot": 271,
+    "t_fixed": 808,
+    "depth": 1397,
+    "qubits": 43
+   },
+   "logical_sum_of_circuits": {
+    "cx": 1047,
+    "n_rot": 271,
+    "t_fixed": 808
+   },
+   "logical_additive": true,
+   "shares": {
+    "diag": {
+     "n_circuits": 1,
+     "cx": 0,
+     "T_1e-6": 1118,
+     "cx_fraction": 0.0
+    },
+    "hop": {
+     "n_circuits": 10,
+     "cx": 466,
+     "T_1e-6": 11928,
+     "cx_fraction": 0.44508118433619864
+    },
+    "plaq": {
+     "n_circuits": 3,
+     "cx": 385,
+     "T_1e-6": 4370,
+     "cx_fraction": 0.36771728748806115
+    },
+    "transcoder": {
+     "n_circuits": 2,
+     "cx": 196,
+     "T_1e-6": 128,
+     "cx_fraction": 0.1872015281757402
+    }
+   },
+   "shares_cx_total_matches_step": true,
+   "T_1e-6": 17544,
+   "T_mode": "sum_of_circuits (T_fixed + sum of pygridsynth T per rotation, exact additivity)",
+   "ancillas": 7,
+   "wires": 43,
+   "cz_sum_of_terms": {
+    "per_seed": {
+     "7": 1023,
+     "8": 1023,
+     "9": 1023
+    },
+    "min": 1023,
+    "median": 1023,
+    "max": 1023
+   },
+   "cz_mode": "whole_step",
+   "cz_whole_step": {
+    "per_seed": {
+     "7": {
+      "cz": 1021,
+      "depth": 2373,
+      "depth_2q": 561,
+      "n_1q": 2336,
+      "rz": 1772
+     },
+     "8": {
+      "cz": 1021,
+      "depth": 2373,
+      "depth_2q": 561,
+      "n_1q": 2336,
+      "rz": 1772
+     },
+     "9": {
+      "cz": 1021,
+      "depth": 2373,
+      "depth_2q": 561,
+      "n_1q": 2336,
+      "rz": 1772
+     }
+    },
+    "min": 1021,
+    "median": 1021,
+    "max": 1021
+   },
+   "cz_attempt": {
+    "timeout_s": 600.0,
+    "seeds": {
+     "7": {
+      "status": "ok",
+      "seconds": 0.9
+     },
+     "8": {
+      "status": "ok",
+      "seconds": 0.9
+     },
+     "9": {
+      "status": "ok",
+      "seconds": 0.8
+     }
+    }
+   },
+   "cz": {
+    "per_seed": {
+     "7": {
+      "cz": 1021,
+      "depth": 2373,
+      "depth_2q": 561,
+      "n_1q": 2336,
+      "rz": 1772
+     },
+     "8": {
+      "cz": 1021,
+      "depth": 2373,
+      "depth_2q": 561,
+      "n_1q": 2336,
+      "rz": 1772
+     },
+     "9": {
+      "cz": 1021,
+      "depth": 2373,
+      "depth_2q": 561,
+      "n_1q": 2336,
+      "rz": 1772
+     }
+    },
+    "min": 1021,
+    "median": 1021,
+    "max": 1021
+   },
+   "wall_s": 3.0,
+   "cx_compressed_step": 4553
+  }
+ ],
+ "summary": {
+  "checks": {
+   "provenance": true,
+   "step_logical_additive": true,
+   "shares_sum_to_step": true,
+   "n_rows": true,
+   "all_rows_variant_m7": true,
+   "never_worse_than_compressed_per_term": true,
+   "never_worse_than_compressed_step": true
+  },
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "n_terms_adopted": 14,
+  "n_terms": 14,
+  "status": "PASS",
+  "wall_s": 28.0
+ }
+}
