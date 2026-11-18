@@ -1,0 +1,233 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F1/002-fanout-relccz.py",
+ "program_sha256": "5007e22390ce44f572f284389f748c0e59d1d31623aff8342b245feecec35ced",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.515686629647825e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.3111469399370173e-14,
+   "cx": 128,
+   "n_rot": 12,
+   "t_fixed": 118,
+   "t_eps": 910,
+   "depth": 220,
+   "qubits": 10
+  },
+  {
+   "key": "eta=+1",
+   "error": 1.1341450258338767e-14,
+   "cx": 128,
+   "n_rot": 12,
+   "t_fixed": 118,
+   "t_eps": 910,
+   "depth": 220,
+   "qubits": 10
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.515686629647825e-14,
+   "cx": 128,
+   "n_rot": 12,
+   "t_fixed": 118,
+   "t_eps": 910,
+   "depth": 220,
+   "qubits": 10
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 7.030451357143959e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 7.030451357143958e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6957030753488732e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.3111469399370173e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.1811899704277594e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.620092695160445e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 7.030450144372346e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 7.03049630756062e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 7.03049630756062e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 7.360831786016012e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.515686629647825e-14
+  }
+ ],
+ "metrics": {
+  "cx": 128,
+  "t_eps": 910,
+  "t_fixed": 118,
+  "n_rot": 12,
+  "depth": 220,
+  "qubits": 10
+ },
+ "key": [
+  128,
+  910,
+  220,
+  10
+ ],
+ "summary": "F1 endframe-givens, trimmed: the two Toffolis of P sharing controls (x0, qj) become one fanned-out Toffoli + cx, and the three landing sign fixes collapse to one relative-phase CCZ(!x1, y1, qmp) (4 CX) because every j0 code has qmp = 0 after P; same pivot (qj), same flags and Rz multiplexer as 001",
+ "family": "F1",
+ "parent": "001",
+ "discoveries": [
+  "DISCOVERY: After the end frame P every j0 code has w4 = 0, so cz(1,4) cz(6,4) ccz(an,6,4) (8 CX) equal the j-free phase (-1)^(w4 w3 !w1) on all physical codes; the CS^dag(w1,w3) left by a 4-CX relative CCZ is harmless because w1, w3 are never changed afterwards and the core multiplexes on them.",
+  "DISCOVERY: Toffolis w4 ^= w0 w6 and w5 ^= w0 !w6 of P are cx(0,5) plus one Toffoli fanned out to w4 and w5 (cx(4,5) ccx cx(4,5)): 9 CX instead of 12, no ancilla."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 13.675265550613403,
+ "id": "r02-F1-002",
+ "round": 2,
+ "provenance": {
+  "git_commit": "af73db90",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F1/002-fanout-relccz.py": "5007e22390ce44f572f284389f748c0e59d1d31623aff8342b245feecec35ced"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F1/002-fanout-relccz.py --round 2",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 2
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T02:52:36Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
