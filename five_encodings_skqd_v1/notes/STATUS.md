@@ -76,12 +76,10 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
 ## Next action
 RESUME POINT (2026-11-18, M7 step 7.4 in progress; see the ledger at the end of this file).
 - twelve-hop STOPPED (round max); final best r05-F1-005 (76,1048,116,8), tester 053 PASS.
-- spinnet-hop round 3 done; best r03-F3-003 (843,21716,177,11), tester 054 PASS. Round 4 in flight: proposers F3 (core 15),
-  F1 (core 16), F2 (core 17) -> spinnet-hop/<F>/004-*.py; F4 launches when a core frees (brief r04-F4.md). On resume: archive
-  each 004 program not in compress/archive/spinnet-hop/index.json (`--round 4`); relaunch a family cut off with no program.
-  Confinement snapshot scratch/coordinator/loop/pre_r04_spinnet.txt. Round end: tester 055 on the r04 best (template 054),
-  stop rules 7.5, r05 briefs (3 runs left after r04). Prompts: 3 GB ulimit, no wait loops, measured hint-free fallback
-  (table off + search lists emptied) with slowest build well under 30 s.
+- spinnet-hop round 4 done (all four 004 programs archived); best r04-F4-004 (843,21632,111,11). In flight: tester 055
+  (cores 13-14) -> reports/tests/055-m7-r04-spinnet-best-check.md (template 054, plus T of the r04 entries at five angles).
+  On resume: relaunch 055 if missing. On PASS: commit, render r05 briefs, launch the last 3 spinnet runs (round 5 = round
+  max; 3 runs for 4 families, coordinator picks 3 and logs why). Programs numbered 005; same prompt rules as r04.
 - Per-run procedure: confinement check (git status, lock diff vs fenc-acceptance-v3, vendor/su2qc-encoding-0eb4b72 sums),
   archive full mode on core 9 `--round N`, ledger row, commit explicit paths.
 - Then P3/P4 (lsh-transcoder 1+6, lsh-diag 1+2): ideation + rounds after P2 stops. Then step 7.6 (variant m7,
