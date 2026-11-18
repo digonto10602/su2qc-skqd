@@ -1,0 +1,234 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F2/004-merged-tau-strong-in-frame.py",
+ "program_sha256": "f5e30bf491493af0dc01e5bbdf3b063759f7c125d919dacfcd806f9444de938a",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.5987283754703105e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.1546620533657994e-14,
+   "cx": 96,
+   "n_rot": 16,
+   "t_fixed": 80,
+   "t_eps": 1104,
+   "depth": 181,
+   "qubits": 9
+  },
+  {
+   "key": "eta=+1",
+   "error": 7.78257565411061e-15,
+   "cx": 96,
+   "n_rot": 16,
+   "t_fixed": 80,
+   "t_eps": 1104,
+   "depth": 181,
+   "qubits": 9
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.5987283754703105e-14,
+   "cx": 96,
+   "n_rot": 16,
+   "t_fixed": 80,
+   "t_eps": 1104,
+   "depth": 181,
+   "qubits": 9
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 8.710970943989538e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 8.710970943989538e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6252092705075205e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.0776251002361017e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.1546620533657994e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.7085720764436816e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 7.78257565411061e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 7.78257565411061e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 7.78257565411061e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 8.408397175019997e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.5987283754703105e-14
+  }
+ ],
+ "metrics": {
+  "cx": 96,
+  "t_eps": 1104,
+  "t_fixed": 80,
+  "n_rot": 16,
+  "depth": 181,
+  "qubits": 9
+ },
+ "key": [
+  96,
+  1104,
+  181,
+  9
+ ],
+ "summary": "tau-block spin1 datapath with the weak frame's first CX folded into a 7-CX tau frame (X0 = x0+m+qj+mp, BFS realization), the weak-frame phases re-solved over Z/8 (two input CZ + four S/Z), F4's 5-CX strong frame placed inside the weak frame (strong sandwich commutes with the weak rotation) with the A3-free in-mux rccx(Y0,A2->m), and the open-ended weak Gray multiplexer (stray CZ(mp,qj) absorbed by three Z): 96 CX, 9 wires",
+ "family": "F2",
+ "parent": "003",
+ "discoveries": [
+  "DISCOVERY: twelve-hop: the 7-CX tau frame absorbs the weak frame's leading cx(mp,x0) at no cost (cx(qj,x0) cx(x0,x1) cx(m,x0) cx(mp,x0) cx(qj,y0) cx(y0,y1) cx(x0,y0)), but then the weak-frame phases need two CZ (e.g. CZ(x0,x1) CZ(y0,mp) on the raw inputs) under any free S/Z placement, any of the 30 7-CX and 2350 8-CX realizations of that linear map, and any rccx/rccx-conjugate/control-order variant; with a free chain sign (-1)^{X1} one CZ suffices, but CZ(qj,X1) lies outside the span of the frame's wire-time functions, so the sign costs 2 CX in the multiplexer (tie).",
+  "DISCOVERY: twelve-hop: inside the weak frame the strong sandwich (frame, Rx(2 theta) mux, frame^-1) commutes with the weak rotation, so F4's 5-CX strong frame can sit there and keep the tau-frame merge on both ends; its classical tail after the CH is only x(m) rccx(mp,m->qj), so the open-end stray CZ(qj,m) of the strong mux cannot be absorbed (needs a Z on a function that the CH mixes), and no classical tail of cost <= 3 (CX) other than F4's rccx gives a 2- or 3-control strong cell.",
+  "DISCOVERY: twelve-hop: in this datapath the strong mux needs a block flag (all 8 tau blocks share one occupancy pattern on (X0,mp,m,qj)), the weak mux has no don't-care cells (qj=1 is full in every block), and the weak frame's A1 Toffoli has no 2-literal replacement (252 rccx substitutes, with or without one extra CX): the family floor is about 93-96 CX, far from F1's 82."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 2.5627658367156982,
+ "id": "r04-F2-004",
+ "round": 4,
+ "provenance": {
+  "git_commit": "28965e19",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F2/004-merged-tau-strong-in-frame.py": "f5e30bf491493af0dc01e5bbdf3b063759f7c125d919dacfcd806f9444de938a"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F2/004-merged-tau-strong-in-frame.py --round 4",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 4
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T08:13:48Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
