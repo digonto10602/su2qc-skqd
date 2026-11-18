@@ -74,8 +74,19 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
 - `tools/pytest-safe` needs absolute test paths; run with `PYTHONDONTWRITEBYTECODE=1`; `FENC_SRC` must be unset.
 
 ## Next action
-M1-M6 CLOSED (tags fenc-milestone-1..6). M6 history: step 6.1 (scripts/m6_report.py): builder R1-R4 wording
-fixes done; tester re-check reports/tests/037 PASS; script committed (468196c6); results/report/ rendered on clean 468196c6 and committed → M6 gate done (tests 038, audit 005 + step 6.3, benchmark 005, tag fenc-milestone-6). Planner prompts/004 done and locked (fenc-acceptance-v3). Steps 7.0a-7.0d, 7.1, 7.1b, 7.2 DONE (evaluator frozen at 8e9e9dd3). NEXT: step 7.3 ideation (P1 twelve-hop, P2 spinnet-hop first; P3/P4 after P1, P2 stop). Was: step 7.2 (LSH tasks, spec/brief/archive, seeds) — fold in: R1 of report 045 (per-job checks wrapped → build_error), NaN error stored as null + flag in archive JSON, tester per-round forgery check = in-process rebuild gate-for-gate (scratch/tester/045/detect_forgery.py), brief section 'This study's contract' (plan 004 §8.2). Lock check now against fenc-acceptance-v3. Proposer runs: coordinator compares `git status --porcelain -- five_encodings_skqd_v1` before/after each run + lock check (plan 004 §8.1); every proposer brief overrides su2qc-encoding commands in ~/.claude/agents/proposer.md (§8.2). next-num resolves against the repo root: run it from the repo root with the study prefix, as done.
+RESUME POINT (2026-11-17, M7 step 7.4 in progress; see the ledger at the end of this file).
+- In flight when last saved (background proposers; if the session ended, their programs may or may not exist):
+  twelve-hop r02 F3 (core 16) -> compress/programs/twelve-hop/F3/002-*.py; twelve-hop r02 F4 (core 17) -> F4/002-*.py;
+  spinnet-hop r02 F2 (core 15) -> compress/programs/spinnet-hop/F2/002-*.py.
+  On resume: for each 002 program that exists and is NOT in compress/archive/<task>/index.json, run the confinement check
+  (git status vs scratch/coordinator/loop/pre_r02b.txt, lock check vs fenc-acceptance-v3, vendor sums) and archive it:
+  `cd five_encodings_skqd_v1 && env PATH=$HOME/miniforge3/envs/coding/bin:$PATH OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m fenc.compress.archive --task <T> --add <program> --round 2`.
+  A family whose run was cut off with no program: relaunch it (counts as a run).
+- Remaining round 2: spinnet-hop F1, F3, F4 (briefs compress/briefs/spinnet-hop/r02-F*.md). ≤3 proposers, cores 15-17, 3 GB ulimit, programs numbered 002.
+- After each task's round 2: tester (cores 12-14) checks the new task best like reports/tests/047 (twelve) / 048 (spinnet; 2x4 chunked); commit; ledger; render r03 briefs; stop rules 7.5 (2 rounds no improvement / round max / run max; family stops after 2 invalid in a row).
+- Then P3/P4 (lsh-transcoder, lsh-diag): ideation + rounds after P1, P2 stop. Then step 7.6 (variant m7, scripts/m7_counts.py, m6_report --with-m7), then the M7 gate.
+- Owner questions Q4-Q9 still open with defaults in use.
+Earlier history: M1-M6 CLOSED (tags fenc-milestone-1..6); prompts/004 locked (fenc-acceptance-v3); steps 7.0a-7.2 done (evaluator frozen 8e9e9dd3); 7.3 ideation done (7b5975d7). Proposer briefs override su2qc-encoding commands (plan 004 §8.2); next-num must run from the repo root with the study prefix.
 
 ## Log
 - 2026-11-16: plan 001 written, reviewed, approved with scope cut. Vendor copy `vendor/su2qc-encoding-0eb4b72/` (287 files,
