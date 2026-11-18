@@ -9,7 +9,9 @@
                                                      in the same mode.  Without the flag `counts/m7_*.json`, `verify/m7_*.json` and `compress/` are IGNORED.
 
 Input: `<results>/{models,decoder,counts,verify,skqd}/*.json` (default `results/`; with --with-m7 also `<results>/compress/*.json`), nothing else.  One deliberate exception that
-is not a result: the direction (x or y) of a link comes from the geometry class `skqd.lattice.Ladder` of the package.  Every
+is not a result: the direction (x or y) of a link comes from the geometry class `skqd.lattice.Ladder` of the package.  Two more constants are read from code,
+only with --with-m7, in the section T8: the evaluator's angles, eps and (theta, g^2, m) points of the compression loop (`fenc.compress.tasks`) and the package's
+parameter line (`skqd.exact.mass_default`), so that the section states them without typing them.  Every
 number in the report is either read from a JSON file or computed from numbers read from JSON files; the report states the file.
 Every source JSON must have `git_dirty_study == false` and an empty `provenance_errors`, otherwise the run stops (ReportError).
 
@@ -1372,7 +1374,10 @@ def build(D):
       "Inputs, exactly: (1) the "
       f"{len(D.srcs)} JSON files in `results/{{{folders}}}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class "
       "`skqd.lattice.Ladder` (`Ladder(Lx).links`), a geometry fact that is cross-checked against the hop wire counts of the counts files; (3) the two constants of the package function "
-      "`skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source. Nothing else. "
+      "`skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source"
+      + ("; (4) with `--with-m7` only, in T8: the angles of the compression-loop evaluator and its $(\\theta,g^2,m)$ points (`fenc.compress.tasks`) and the package line "
+         "$m=\\tfrac{3}{16}g^2$ (`skqd.exact.mass_default`), read from the code" if D.with_m7 else "")
+      + ". Nothing else. "
       "Every number below is read from those inputs or computed from numbers read from them. `" + cmd + " --check` re-renders this folder and compares it byte for byte.")
     A("")
     A("## 1. What was asked")
@@ -1840,7 +1845,8 @@ def t8_loop(D):
         ("proposer runs", None), ("seed CX", None), ("best CX", None), ("best key (CX / T(1e-6) / depth / wires)", None), ("best entry", None),
         ("adopted by m7 (entry)", None), ("adopted key", None), ("adopted program sha256", None)])
     tr = Table("T8_loop_rounds", "T8 compression loop, per round", [
-        ("task", None), ("round", str), ("entries", str), ("valid", str), ("invalid", str), ("best valid key of the round", None),
+        ("task", None), ("round", str), ("entries", str), ("valid", str), ("invalid", str), ("families with an entry", None),
+        ("families of the task with no entry", None), ("best valid key of the round", None),
         ("best valid key so far", None), ("best CX so far", None)])
     te = Table("T8_loop_entries", "T8 compression loop, every archive entry", [
         ("task", None), ("entry", None), ("round", str), ("family", None), ("parent", None), ("valid", None), ("reason", None), ("error", sci_raw),
@@ -1866,7 +1872,9 @@ def t8_loop(D):
             bk = min((e["key"] for e in vr), default=None)
             if bk is not None and (run is None or bk < run):
                 run = bk
-            tr.add(t, r, len(er), len(vr), len(er) - len(vr), key_str(bk), key_str(run), run[0] if run else None)
+            fr = sorted({e["family"] for e in er if e["family"] != "seed"})
+            tr.add(t, r, len(er), len(vr), len(er) - len(vr), ", ".join(fr) or ("seed" if r == 0 else "none"),
+                   (", ".join(f for f in fams if f not in fr) or "none") if r > 0 else "n/a", key_str(bk), key_str(run), run[0] if run else None)
         for e in sorted(ents, key=lambda x: x["id"]):
             k = e["key"] or [None] * 4
             te.add(t, e["id"], e["round"], e["family"], e["parent"], e["valid"], e["reason"], e["error"], *k, e["n_lattice_rows"], ", ".join(e["lattice_cover"]) or "none",
@@ -1912,6 +1920,97 @@ def m7_text(D, tot):
              "The locked tests `tests/acceptance/m7/test_m7_variant.py` and `test_m7_variant_patterns.py` check the same circuits with the helpers of `tests/acceptance/conftest.py`, not with the code that produced these files.")
     L.append(f"- **Fallbacks.** A loop program that falls back to the production circuit (`ctx.baseline()`) cannot be cheaper and is never adopted; the build detects the fallback and records it. "
              f"Fallbacks recorded in the `m7` counts files: {nfb}.")
+    return L
+
+
+def evaluator_constants():
+    """(THETAS, EPS_T, DIAG_POINTS) of the compression-loop evaluator (`fenc.compress.tasks`) and the package's `skqd.exact.mass_default`: read from the
+    code at render time, so that T8 states the angle of the key's T without typing it."""
+    for p in (str(STUDY / "src"), str(STUDY.parent / "src")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    from fenc.compress import tasks as T
+    from skqd.exact import mass_default
+    if not (len(T.THETAS) >= 1 and float(T.DIAG_POINTS[T.THETAS[0]][0]) > 0.0):
+        raise ReportError("cannot read the angles and points of fenc.compress.tasks")
+    return tuple(T.THETAS), float(T.EPS_T), {float(k): (float(v[0]), float(v[1])) for k, v in T.DIAG_POINTS.items()}, mass_default
+
+
+def m7_angles(D):
+    """{Lx: (theta, g2, m, theta_rule)}: the production angle and point of the counts files (`cost_point`, which requires all variants to agree) and the
+    `theta_rule` string of the `m7` files (all of which must carry the same one)."""
+    g2, m, th = cost_point(D)
+    rules = {c["provenance"]["parameters"]["theta_rule"] for (v, e, L), c in D.counts.items() if v == "m7"}
+    if len(rules) != 1:
+        raise ReportError(f"counts/m7_*.json: the files disagree on theta_rule: {sorted(rules)}")
+    return {Lx: (th[Lx], g2, m, next(iter(rules))) for Lx in D.lattices}
+
+
+def angle_lines(D):
+    """T8: the angle of the T in the loop keys and of the m7 rows; the line m = 3 g^2 / 16 of the lsh-diag T; the statements about angle and build-order
+    dependence that cite tester reports (no number is typed: angles, couplings and the line come from the code and the JSON files)."""
+    L = []
+    A = L.append
+    thetas, eps, dpts, mass_default = evaluator_constants()
+    if eps != D.eps_T:
+        raise ReportError(f"the evaluator's EPS_T ({eps}) differs from eps_T of the counts files ({D.eps_T})")
+    ang = m7_angles(D)
+    A("**At which angle $T$ is counted.** The $T(10^{-6})$ in the key (CX, $T$, depth, wires) of a loop entry is counted by the evaluator at its **first angle only**, "
+      f"$\\theta={thetas[0]:g}$ (`fenc.compress.tasks.THETAS[0]`, read from the code when the report is rendered; $\\epsilon=10^{{{round(math.log10(eps))}}}$, equal to `eps_T` of the counts files). "
+      f"The other evaluator angles, {', '.join(f'${t:g}$' for t in thetas[1:])}, test exactness (and the CX skeleton) only. "
+      "The rows of variant `m7` in T3 and T4 are counted at the production angle $\\theta=\\Delta t$ of each lattice (the $B=0$ sector at the first coupling), read from `provenance.parameters.theta` of `counts/m7_*.json`: "
+      + ", ".join(f"{lat(Lx)}: $\\theta={ang[Lx][0]:.4f}$" for Lx in D.lattices)
+      + f". The counts files say: \"{next(iter(ang.values()))[3]}\". So the $T$ of a loop key and the $T$ of an `m7` row are counted at different angles and are not to be compared digit for digit; the CX counts do not depend on the angle.")
+    A("")
+    pts = {}
+    for g2, m in D.points:
+        pts.setdefault((g2, m), set()).add("the SKQD study points (`skqd/*.json`)")
+    for Lx in D.lattices:
+        pts.setdefault((ang[Lx][1], ang[Lx][2]), set()).add("the `m7` counts files")
+    for th, (g2, m) in sorted(dpts.items()):
+        pts.setdefault((g2, m), set()).add("the evaluator's `lsh-diag` points")
+    rel = {k: abs(k[1] - mass_default(k[0])) <= 1e-12 * abs(k[1]) for k in pts}
+    desc = "; ".join(f"{point_label(g2, m)} ($m/g^2={m / g2:.4f}$; {', '.join(sorted(src))})" for (g2, m), src in sorted(pts.items(), reverse=True))
+    ratio = mass_default(1.0)
+    if all(rel.values()):
+        A("**`lsh-diag` $T$ and the coupling ratio.** The diagonal circuit of the loop is exact at every coupling, but its $T$ count is the cost of the *minimal* set of rotations at the couplings it was scored at. "
+          f"The couplings of this study all lie on the package line $m=\\tfrac{{3}}{{16}}g^2$ (`skqd.exact.mass_default`; computed here from the points of the data, $m/g^2={ratio:.4f}$): {desc}. "
+          "On that line the electric coefficient of one end flux, $\\tfrac{g^2}{2}\\cdot\\tfrac38=\\tfrac{3}{16}g^2$, equals the mass coefficient $m$, so two rotations of the diagonal cancel and the minimal rotation support shrinks. "
+          "Hence the $T$ of the `lsh-diag` key (and of the `lsh-diag` circuit in the `m7` rows) is the true $T$ count for every coupling used in this study, but it **understates** the cost at a generic coupling (off the line), where the diagonal needs more rotations; "
+          "the size of that excess was measured in `reports/tests/057` and `reports/tests/060` (the report does not recompute it: no committed result holds it). CX does not depend on the coupling.")
+    else:
+        off = ", ".join(point_label(g2, m) for (g2, m), ok in sorted(rel.items(), reverse=True) if not ok)
+        A(f"**`lsh-diag` $T$ and the coupling ratio.** Points off the package line $m=\\tfrac{{3}}{{16}}g^2$ appear in the data: {off}. Where the electric coefficient of one end flux, $\\tfrac{{g^2}}{{2}}\\cdot\\tfrac38$, "
+          f"differs from $m$ the two rotation angles of the diagonal do not coincide; the points of this report are: {desc}. See `reports/tests/057` and `reports/tests/060` for the size of the effect.")
+    A("")
+    ad = D.compress["spinnet-hop"]["adopted"]
+    A("**Angle and build-order dependence of the loop's $T$ (statements from the tester reports, not recomputed here).** "
+      "(i) `spinnet-hop`: the $T$ gains of the round-4 entries were tuned to the scoring angle, and their ranking by $T$ was reversed at most of the other angles tested (`reports/tests/055`), so the order of the round-4 entries by $T$ is an artefact of that angle. "
+      f"The adopted round-5 entry `{ad['id']}` has lower $T$ than the round-4 entries at every angle tested (`reports/tests/055` and `reports/tests/056`); its choice over the other round-5 entries is also fixed by depth, which does not depend on the angle. "
+      f"(ii) `lsh-diag`: at points other than the scoring point ($\\theta={thetas[0]:g}$, {point_label(*dpts[thetas[0]])}; the dependence also occurs at the scoring angle with the other coupling point of the study) its $T$ depends on the order in which circuits were built in the same process (`reports/tests/060`, `reports/tests/061`); `scripts/m7_counts.py` builds in a fixed order and the committed counts were identical over several histories, "
+      "so the committed numbers are reproducible with that script, but they are not a property of the circuit alone. Exactness and CX are not affected in either case. Whether $T$ should be counted at several angles in a future loop is an open question for the owner (audit 006, Q10).")
+    A("")
+    return L
+
+
+def family_lines(D):
+    """T8: which families ran in each round of each task (archive entries), derived from results/compress/*.json."""
+    L = []
+    A = L.append
+    parts = []
+    for t in M7_TASKS:
+        ents = D.compress[t]["entries"]
+        fams = sorted({e["family"] for e in ents if e["family"] != "seed"})
+        short = []
+        for r in sorted({e["round"] for e in ents if e["round"] > 0}):
+            fr = sorted({e["family"] for e in ents if e["round"] == r and e["family"] != "seed"})
+            if fr != fams:
+                short.append(f"round {r}: {', '.join(fr) or 'none'} (no entry from {', '.join(f for f in fams if f not in fr)})")
+        parts.append(f"`{t}` (families with entries: {', '.join(fams)}): " + ("every family that has entries has an entry in every round" if not short else "; ".join(short)))
+    A("**Which families ran in each round** (an entry in the archive is the evidence that a family ran; the columns \"families with an entry\" and \"families of the task with no entry\" of `tables/T8_loop_rounds.csv` give the same for every round). "
+      "Rounds in which a family of the task has no archive entry: " + ". ".join(parts) + ". "
+      "A family without an entry in a round was skipped (a budget decision recorded in `notes/STATUS.md`) or produced nothing archived; the archive cannot tell the two apart.")
+    A("")
     return L
 
 
@@ -1966,6 +2065,10 @@ def loop_lines(D):
         f"`{t}`: " + (f"{D.compress[t]['loop']['stop_reason']} ({D.compress[t]['loop']['stop_reason_text']}), {D.compress[t]['loop']['proposer_runs']} proposer runs, "
                       f"{D.compress[t]['loop']['rounds']} rounds" if D.compress[t]["loop"] else "loop not closed (no `loop.json`)") for t in M7_TASKS) + ".")
     A("")
+    for line in family_lines(D):
+        A(line)
+    for line in angle_lines(D):
+        A(line)
     A("**Archive integrity and traceability.** "
       + "; ".join(f"`{t}`: {len(D.compress[t]['archive_problems'])} integrity problems (program hashes, index), "
                   f"{sum(1 for e in D.compress[t]['entries'] if e['valid'] and e['n_lattice_rows'] and e['lattice_cover'] == ['pattern'])} of "

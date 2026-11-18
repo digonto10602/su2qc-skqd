@@ -502,11 +502,16 @@ def _entry(task, eid, rnd, fam, key, valid=True, reason="ok", summary="SUMMARY: 
             "lattice_max_error": 1e-14}
 
 
+M7_POINT = (4.0, 0.75)
+
+
 def add_m7(root, loop=True):
     root = pathlib.Path(root)
     for enc in ENCS:
         c = make_counts(enc, "compressed")
         c["variant"] = "m7"
+        c["provenance"] = dict(c["provenance"], parameters=dict(c["provenance"].get("parameters", {}), theta=0.25, g2=M7_POINT[0], m=M7_POINT[1],
+                                                                  theta_rule="dt of the B = 0 sector at g2 = 4 (counts do not depend on the angle; T(eps) does)"))
         task = {"twelve": "twelve-hop", "spinnet": "spinnet-hop", "lsh": "lsh-transcoder"}[enc]
         for t in c["terms"]:
             t["variant"] = "m7"
@@ -588,3 +593,31 @@ def test_with_m7_reports_a_loop_that_is_not_closed(script, results, tmp_path):
     add_m7(results, loop=False)
     script.render(results, tmp_path / "m", with_m7=True)
     assert "not closed" in (tmp_path / "m" / "five_encodings_report.md").read_text()
+
+
+def test_t8_states_angles_the_line_and_the_families(script, results, tmp_path):
+    add_m7(results)
+    script.render(results, tmp_path / "m", with_m7=True)
+    md = (tmp_path / "m" / "five_encodings_report.md").read_text()
+    thetas, eps, dpts, _ = script.evaluator_constants()
+    assert f"first angle only**, $\\theta={thetas[0]:g}$" in md                      # read from the code, not typed in the renderer
+    assert "$\\theta=0.2500$" in md and "counts do not depend on the angle" in md      # the m7 angle comes from the counts files
+    assert "all lie on the package line $m=\\tfrac{3}{16}g^2$" in md and "$m/g^2=0.1875$" in md and "**understates** the cost" in md
+    assert "reports/tests/055" in md and "reports/tests/056" in md and "reports/tests/060" in md and "reports/tests/061" in md
+    # families per round: the synthetic archive has F2 only in round 1 (invalid) and F1 in round 2
+    assert "round 2: F1 (no entry from F2)" in md
+    rounds = (tmp_path / "m" / "tables" / "T8_loop_rounds.csv").read_text().splitlines()
+    assert rounds[0].startswith("task,round,entries,valid,invalid,families with an entry,families of the task with no entry,")
+    assert any(r.startswith("twelve-hop,2,1,1,0,F1,F2,") for r in rounds)
+
+
+def test_t8_says_so_when_a_point_is_off_the_line(script, results, tmp_path):
+    add_m7(results)
+    for f in sorted((results / "counts").glob("*.json")):
+        d = json.loads(f.read_text())
+        if "terms" in d:
+            d["provenance"]["parameters"]["m"] = 0.3
+            f.write_text(json.dumps(d))
+    script.render(results, tmp_path / "y", with_m7=True)
+    md = (tmp_path / "y" / "five_encodings_report.md").read_text()
+    assert "Points off the package line" in md and "$m=0.3$" in md and "all lie on the package line" not in md

@@ -1,6 +1,6 @@
 # Three Kogut–Susskind encodings on the 2×L ladder: gate cost, decoder strength and noiseless SKQD
 
-Rendered by `scripts/m6_report.py` (sha256 `a2a926f747d8c8d3da0dc497a7f0abc6bcc87bac0b480eaa6dd48001985c3996`) with the command `python scripts/m6_report.py --with-m7 --out results/report`. Inputs, exactly: (1) the 100 JSON files in `results/{models,decoder,counts,verify,skqd,compress}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class `skqd.lattice.Ladder` (`Ladder(Lx).links`), a geometry fact that is cross-checked against the hop wire counts of the counts files; (3) the two constants of the package function `skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source. Nothing else. Every number below is read from those inputs or computed from numbers read from them. `python scripts/m6_report.py --with-m7 --check` re-renders this folder and compares it byte for byte.
+Rendered by `scripts/m6_report.py` (sha256 `82b198b077f90a5ca7c5949a067b3c5d562a0cadd69be384122c91c7d830363d`) with the command `python scripts/m6_report.py --with-m7 --out results/report`. Inputs, exactly: (1) the 100 JSON files in `results/{models,decoder,counts,verify,skqd,compress}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class `skqd.lattice.Ladder` (`Ladder(Lx).links`), a geometry fact that is cross-checked against the hop wire counts of the counts files; (3) the two constants of the package function `skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source; (4) with `--with-m7` only, in T8: the angles of the compression-loop evaluator and its $(\theta,g^2,m)$ points (`fenc.compress.tasks`) and the package line $m=\tfrac{3}{16}g^2$ (`skqd.exact.mass_default`), read from the code. Nothing else. Every number below is read from those inputs or computed from numbers read from them. `python scripts/m6_report.py --with-m7 --check` re-renders this folder and compares it byte for byte.
 
 ## 1. What was asked
 
@@ -568,27 +568,27 @@ Per task (rounds, families, stop reasons from `loop.json`; keys are those of the
 
 Best valid key by round (every round of the archive; `tables/T8_loop_rounds.csv`):
 
-| task | round | entries | valid | invalid | best valid key of the round | best valid key so far | best CX so far |
-|---|---|---|---|---|---|---|---|
-| twelve-hop | 0 | 1 | 1 | 0 | 544 / 1932 / 975 / 12 | 544 / 1932 / 975 / 12 | 544 |
-| twelve-hop | 1 | 4 | 4 | 0 | 134 / 1128 / 183 / 10 | 134 / 1128 / 183 / 10 | 134 |
-| twelve-hop | 2 | 4 | 4 | 0 | 102 / 1112 / 156 / 10 | 102 / 1112 / 156 / 10 | 102 |
-| twelve-hop | 3 | 4 | 4 | 0 | 82 / 1054 / 150 / 8 | 82 / 1054 / 150 / 8 | 82 |
-| twelve-hop | 4 | 4 | 4 | 0 | 76 / 1052 / 138 / 8 | 76 / 1052 / 138 / 8 | 76 |
-| twelve-hop | 5 | 1 | 1 | 0 | 76 / 1048 / 116 / 8 | 76 / 1048 / 116 / 8 | 76 |
-| spinnet-hop | 0 | 1 | 1 | 0 | 5596 / 209760 / 8412 / 9 | 5596 / 209760 / 8412 / 9 | 5596 |
-| spinnet-hop | 1 | 4 | 4 | 0 | 902 / 21680 / 202 / 11 | 902 / 21680 / 202 / 11 | 902 |
-| spinnet-hop | 2 | 4 | 4 | 0 | 872 / 21712 / 164 / 11 | 872 / 21712 / 164 / 11 | 872 |
-| spinnet-hop | 3 | 4 | 4 | 0 | 843 / 21716 / 177 / 11 | 843 / 21716 / 177 / 11 | 843 |
-| spinnet-hop | 4 | 4 | 4 | 0 | 843 / 21632 / 111 / 11 | 843 / 21632 / 111 / 11 | 843 |
-| spinnet-hop | 5 | 3 | 3 | 0 | 843 / 21344 / 92 / 11 | 843 / 21344 / 92 / 11 | 843 |
-| lsh-transcoder | 0 | 1 | 1 | 0 | 29 / 27 / 33 / 6 | 29 / 27 / 33 / 6 | 29 |
-| lsh-transcoder | 1 | 2 | 2 | 0 | 23 / 16 / 24 / 6 | 23 / 16 / 24 / 6 | 23 |
-| lsh-transcoder | 2 | 2 | 2 | 0 | 22 / 16 / 22 / 6 | 22 / 16 / 22 / 6 | 22 |
-| lsh-transcoder | 3 | 2 | 2 | 0 | 22 / 16 / 22 / 6 | 22 / 16 / 22 / 6 | 22 |
-| lsh-diag | 0 | 1 | 1 | 0 | 504 / 5220 / 84 / 36 | 504 / 5220 / 84 / 36 | 504 |
-| lsh-diag | 1 | 1 | 1 | 0 | 2 / 2310 / 3 / 36 | 2 / 2310 / 3 / 36 | 2 |
-| lsh-diag | 2 | 1 | 1 | 0 | 2 / 2294 / 3 / 36 | 2 / 2294 / 3 / 36 | 2 |
+| task | round | entries | valid | invalid | families with an entry | families of the task with no entry | best valid key of the round | best valid key so far | best CX so far |
+|---|---|---|---|---|---|---|---|---|---|
+| twelve-hop | 0 | 1 | 1 | 0 | seed | n/a | 544 / 1932 / 975 / 12 | 544 / 1932 / 975 / 12 | 544 |
+| twelve-hop | 1 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 134 / 1128 / 183 / 10 | 134 / 1128 / 183 / 10 | 134 |
+| twelve-hop | 2 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 102 / 1112 / 156 / 10 | 102 / 1112 / 156 / 10 | 102 |
+| twelve-hop | 3 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 82 / 1054 / 150 / 8 | 82 / 1054 / 150 / 8 | 82 |
+| twelve-hop | 4 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 76 / 1052 / 138 / 8 | 76 / 1052 / 138 / 8 | 76 |
+| twelve-hop | 5 | 1 | 1 | 0 | F1 | F2, F3, F4 | 76 / 1048 / 116 / 8 | 76 / 1048 / 116 / 8 | 76 |
+| spinnet-hop | 0 | 1 | 1 | 0 | seed | n/a | 5596 / 209760 / 8412 / 9 | 5596 / 209760 / 8412 / 9 | 5596 |
+| spinnet-hop | 1 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 902 / 21680 / 202 / 11 | 902 / 21680 / 202 / 11 | 902 |
+| spinnet-hop | 2 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 872 / 21712 / 164 / 11 | 872 / 21712 / 164 / 11 | 872 |
+| spinnet-hop | 3 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 843 / 21716 / 177 / 11 | 843 / 21716 / 177 / 11 | 843 |
+| spinnet-hop | 4 | 4 | 4 | 0 | F1, F2, F3, F4 | none | 843 / 21632 / 111 / 11 | 843 / 21632 / 111 / 11 | 843 |
+| spinnet-hop | 5 | 3 | 3 | 0 | F1, F3, F4 | F2 | 843 / 21344 / 92 / 11 | 843 / 21344 / 92 / 11 | 843 |
+| lsh-transcoder | 0 | 1 | 1 | 0 | seed | n/a | 29 / 27 / 33 / 6 | 29 / 27 / 33 / 6 | 29 |
+| lsh-transcoder | 1 | 2 | 2 | 0 | F1, F2 | none | 23 / 16 / 24 / 6 | 23 / 16 / 24 / 6 | 23 |
+| lsh-transcoder | 2 | 2 | 2 | 0 | F1, F2 | none | 22 / 16 / 22 / 6 | 22 / 16 / 22 / 6 | 22 |
+| lsh-transcoder | 3 | 2 | 2 | 0 | F1, F2 | none | 22 / 16 / 22 / 6 | 22 / 16 / 22 / 6 | 22 |
+| lsh-diag | 0 | 1 | 1 | 0 | seed | n/a | 504 / 5220 / 84 / 36 | 504 / 5220 / 84 / 36 | 504 |
+| lsh-diag | 1 | 1 | 1 | 0 | F1 | none | 2 / 2310 / 3 / 36 | 2 / 2310 / 3 / 36 | 2 |
+| lsh-diag | 2 | 1 | 1 | 0 | F1 | none | 2 / 2294 / 3 / 36 | 2 / 2294 / 3 / 36 | 2 |
 
 **What the improvements consist of.** For each task, the valid entries that lowered the running best key, in order, with the `SUMMARY` line of the program (the full `SUMMARY` and `DISCOVERY` lines of every entry are in `tables/T8_loop_entries.csv`):
 
@@ -634,6 +634,14 @@ Best valid key by round (every round of the archive; `tables/T8_loop_rounds.csv`
 - `lsh-diag`: no invalid entry among 3.
 
 **Stop reasons.** `twelve-hop`: b (round maximum reached), 18 proposer runs, 5 rounds; `spinnet-hop`: b (round maximum reached), 21 proposer runs, 5 rounds; `lsh-transcoder`: b (round maximum reached), 7 proposer runs, 3 rounds; `lsh-diag`: b (round maximum reached), 3 proposer runs, 2 rounds.
+
+**Which families ran in each round** (an entry in the archive is the evidence that a family ran; the columns "families with an entry" and "families of the task with no entry" of `tables/T8_loop_rounds.csv` give the same for every round). Rounds in which a family of the task has no archive entry: `twelve-hop` (families with entries: F1, F2, F3, F4): round 5: F1 (no entry from F2, F3, F4). `spinnet-hop` (families with entries: F1, F2, F3, F4): round 5: F1, F3, F4 (no entry from F2). `lsh-transcoder` (families with entries: F1, F2): every family that has entries has an entry in every round. `lsh-diag` (families with entries: F1): every family that has entries has an entry in every round. A family without an entry in a round was skipped (a budget decision recorded in `notes/STATUS.md`) or produced nothing archived; the archive cannot tell the two apart.
+
+**At which angle $T$ is counted.** The $T(10^{-6})$ in the key (CX, $T$, depth, wires) of a loop entry is counted by the evaluator at its **first angle only**, $\theta=0.37$ (`fenc.compress.tasks.THETAS[0]`, read from the code when the report is rendered; $\epsilon=10^{-6}$, equal to `eps_T` of the counts files). The other evaluator angles, $-0.91$, $1.7$, test exactness (and the CX skeleton) only. The rows of variant `m7` in T3 and T4 are counted at the production angle $\theta=\Delta t$ of each lattice (the $B=0$ sector at the first coupling), read from `provenance.parameters.theta` of `counts/m7_*.json`: 2x2: $\theta=0.2450$, 2x3: $\theta=0.1564$, 2x4: $\theta=0.1147$. The counts files say: "dt of the B = 0 sector at g2 = 4 (counts do not depend on the angle; T(eps) does)". So the $T$ of a loop key and the $T$ of an `m7` row are counted at different angles and are not to be compared digit for digit; the CX counts do not depend on the angle.
+
+**`lsh-diag` $T$ and the coupling ratio.** The diagonal circuit of the loop is exact at every coupling, but its $T$ count is the cost of the *minimal* set of rotations at the couplings it was scored at. The couplings of this study all lie on the package line $m=\tfrac{3}{16}g^2$ (`skqd.exact.mass_default`; computed here from the points of the data, $m/g^2=0.1875$): $g^2=4$, $m=0.75$ ($m/g^2=0.1875$; the SKQD study points (`skqd/*.json`), the `m7` counts files, the evaluator's `lsh-diag` points); $g^2=2$, $m=0.375$ ($m/g^2=0.1875$; the SKQD study points (`skqd/*.json`), the evaluator's `lsh-diag` points). On that line the electric coefficient of one end flux, $\tfrac{g^2}{2}\cdot\tfrac38=\tfrac{3}{16}g^2$, equals the mass coefficient $m$, so two rotations of the diagonal cancel and the minimal rotation support shrinks. Hence the $T$ of the `lsh-diag` key (and of the `lsh-diag` circuit in the `m7` rows) is the true $T$ count for every coupling used in this study, but it **understates** the cost at a generic coupling (off the line), where the diagonal needs more rotations; the size of that excess was measured in `reports/tests/057` and `reports/tests/060` (the report does not recompute it: no committed result holds it). CX does not depend on the coupling.
+
+**Angle and build-order dependence of the loop's $T$ (statements from the tester reports, not recomputed here).** (i) `spinnet-hop`: the $T$ gains of the round-4 entries were tuned to the scoring angle, and their ranking by $T$ was reversed at most of the other angles tested (`reports/tests/055`), so the order of the round-4 entries by $T$ is an artefact of that angle. The adopted round-5 entry `r05-F4-005` has lower $T$ than the round-4 entries at every angle tested (`reports/tests/055` and `reports/tests/056`); its choice over the other round-5 entries is also fixed by depth, which does not depend on the angle. (ii) `lsh-diag`: at points other than the scoring point ($\theta=0.37$, $g^2=4$, $m=0.75$; the dependence also occurs at the scoring angle with the other coupling point of the study) its $T$ depends on the order in which circuits were built in the same process (`reports/tests/060`, `reports/tests/061`); `scripts/m7_counts.py` builds in a fixed order and the committed counts were identical over several histories, so the committed numbers are reproducible with that script, but they are not a property of the circuit alone. Exactness and CX are not affected in either case. Whether $T$ should be counted at several angles in a future loop is an open question for the owner (audit 006, Q10).
 
 **Archive integrity and traceability.** `twelve-hop`: 0 integrity problems (program hashes, index), 18 of 18 valid entries have lattice records, all on the pattern cover; `spinnet-hop`: 0 integrity problems (program hashes, index), 20 of 20 valid entries have lattice records, all on the pattern cover; `lsh-transcoder`: 0 integrity problems (program hashes, index), 7 of 7 valid entries have lattice records, all on the pattern cover; `lsh-diag`: 0 integrity problems (program hashes, index), 3 of 3 valid entries have lattice records, all on the pattern cover. Every circuit of the `m7` counts files that comes from the loop names its task, entry and the program's sha256, and the renderer checks that entry against the digest (it stops otherwise).
 
