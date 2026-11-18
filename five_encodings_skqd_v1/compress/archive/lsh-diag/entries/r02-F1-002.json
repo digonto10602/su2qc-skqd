@@ -1,0 +1,145 @@
+{
+ "task": "lsh-diag",
+ "mode": "full",
+ "program": "compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py",
+ "program_sha256": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 1.831212505341762e-13,
+ "cases": [
+  {
+   "key": "2x2",
+   "error": 7.134090061665839e-14,
+   "cx": 2,
+   "n_rot": 7,
+   "t_fixed": 0,
+   "t_eps": 436,
+   "depth": 3,
+   "qubits": 12
+  },
+  {
+   "key": "2x3",
+   "error": 2.1920386477274586e-14,
+   "cx": 0,
+   "n_rot": 12,
+   "t_fixed": 0,
+   "t_eps": 750,
+   "depth": 1,
+   "qubits": 24
+  },
+  {
+   "key": "2x4",
+   "error": 1.831212505341762e-13,
+   "cx": 0,
+   "n_rot": 18,
+   "t_fixed": 0,
+   "t_eps": 1108,
+   "depth": 1,
+   "qubits": 36
+  }
+ ],
+ "lattice": [
+  {
+   "case": "2x2",
+   "encoding": "lsh",
+   "Lx": 2,
+   "term": "diag",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 58,
+   "error": 1.542037060121081e-14
+  },
+  {
+   "case": "2x3",
+   "encoding": "lsh",
+   "Lx": 3,
+   "term": "diag",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 1103,
+   "n_label_cover": 1103,
+   "error": 5.4188096759441145e-15
+  },
+  {
+   "case": "2x4",
+   "encoding": "lsh",
+   "Lx": 4,
+   "term": "diag",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 21777,
+   "n_label_cover": 21777,
+   "error": 4.517625588040198e-14
+  }
+ ],
+ "metrics": {
+  "cx": 2,
+  "t_eps": 2294,
+  "t_fixed": 0,
+  "n_rot": 37,
+  "depth": 3,
+  "qubits": 36
+ },
+ "key": [
+  2,
+  2294,
+  3,
+  36
+ ],
+ "summary": "r01 phase polynomial (affine in the LSH bits on the code words, plus one n_i XOR n_o parity between a CX pair at 2x2) with the CX orientation fixed from the structure (target column pinned to zero, one skeleton at every coupling incl. m = 0 and g^2 = 0), the rotation support recomputed from ctx (g^2, m) by exact integer Gauss-law relations, and among the minimal-support angle vectors (plus Clifford/T values on zeroed wires and single T toggles) the one with the lowest qiskit-gridsynth T count emitted",
+ "family": "F1",
+ "parent": "001",
+ "discoveries": [
+  "DISCOVERY: At the evaluator couplings the minimal-support representation is not unique (distinct angle vectors: 2x2 1 with the pinned CX target, 2x3 2, 2x4 32); their true T(1e-6) spans 750-752 at 2x3 and 1108-1126 at 2x4, and choosing by qiskit's gridsynth T count (which matches the evaluator's pygridsynth count for only about half of single angles) picked the true minimum in both, 2310 -> 2294 T.",
+  "DISCOVERY: The code-word relations are integer and mostly unimodular on the zeroing sets (2x4: 40256 of 42232 blocks with det 1, 1968 det 2, 8 det 4), so the equivalent angle vectors form a lattice: shifting a zeroed wire to k pi/4 moves the others by multiples of pi/4 (or pi/8 for det 2). Explicit t + rz(phi - pi/4) toggles would save another 14 T at the evaluator point with the exact count, invisible to the qiskit proxy."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 9.764570951461792,
+ "id": "r02-F1-002",
+ "round": 2,
+ "provenance": {
+  "git_commit": "cb4775d7",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py": "100d50a320de4fe97c456c4d326d44629184fa896353545b668934f341e575c6"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task lsh-diag --add compress/programs/lsh-diag/F1/002-pinned-skeleton-tselect.py --round 2",
+  "parameters": {
+   "task": "lsh-diag",
+   "mode": "full",
+   "round": 2
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T21:21:47Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
