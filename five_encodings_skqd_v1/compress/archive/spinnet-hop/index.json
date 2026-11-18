@@ -358,5 +358,25 @@
   "program_sha256": "536f60cd09f50db384391f65a171e7fcd104a6858cabf106a0646a25eb826a3b",
   "summary": "canon-gadget v5: the 843-CX frame + open-walk plans of 004 (roles recipe, sparse exact search, verified hints) followed by an exact, angle-independent post-pass on the lowered gate list: phase folding over path variables in which the theta-free Clebsch Givens rotations rz(+-pi/6) (62 T) are shifted by pi/4 into the odd pi/12 class (58 T) with one T^-1 on the same parity (-3 T on each of the 96 Givens rotations, 21648 -> 21360 T at theta = 0.37 and -288 T at -0.91 and 1.7 too), CZ lowered with its H off the pivot, h/x/cx cancellation, shortest words for one-qubit Clifford runs, the Givens multiplexers walked in the control order that schedules best, and a commutation-aware ASAP layering (max depth 126 -> 104); hint-free fallback 843 CX, 21412 T",
   "entry": "compress/archive/spinnet-hop/entries/r05-F3-005.json"
+ },
+ {
+  "id": "r05-F4-005",
+  "round": 5,
+  "family": "F4",
+  "parent": "004",
+  "valid": true,
+  "reason": "ok",
+  "error": 1.097495059328056e-14,
+  "error_finite": true,
+  "key": [
+   843,
+   21344,
+   92,
+   11
+  ],
+  "program": "compress/programs/spinnet-hop/F4/005-rccx-margolus-pi12-depth-schedule.py",
+  "program_sha256": "1cefbee4d56305d219aaf8e1deb2b689f79b61601f961c2002ea6ea85ff47edc",
+  "summary": "walsh-mux of 004 (same class frames, Z/8 frame phases, Walsh supports, rotation angles, 843 CX) with angle-independent T and depth layers: each Clebsch rz(+-pi/6) is emitted as rz(-+pi/12) . T^(+-1) (pi/12 class, 59 instead of 62 T, -288 T, idea relayed from r05-F3), the real Margolus as S_t . rccx(a,b,t) . Sdg_t with its X-conjugated controls folded into T/Tdg signs, CH lowered as sdg h tdg . CX . t h s, diagonal phases slid and merged over Z-type control ends, the common Jordan-Wigner parity of the Walsh tour moved off the pivot by a CX basis change of equal CX count, the equal-CX tour with the shortest schedule (per-class hints, verified exactly) and a commutation-aware list schedule (cz oriented per placement): expected (843, 21344, 92, 11), max depth 2x4-hop3; roles-only fallback and a final ctx.baseline() fallback.",
+  "entry": "compress/archive/spinnet-hop/entries/r05-F4-005.json"
  }
 ]
