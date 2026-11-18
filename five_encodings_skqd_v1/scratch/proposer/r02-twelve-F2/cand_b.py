@@ -1,0 +1,93 @@
+"""SUMMARY: draft
+"""
+import math
+
+FAMILY = "F2"
+PARENT = "001"
+
+X0, X1, Y0, Y1, MP, M, QJ = range(7)
+
+
+def _inv(ops):
+    out = []
+    swap = {"s": "sdg", "sdg": "s", "t": "tdg", "tdg": "t"}
+    for o in reversed(ops):
+        k = o[0]
+        if k in swap:
+            out.append((swap[k],) + o[1:])
+        elif k in ("rz", "p", "cp"):
+            out.append((k, -o[1]) + o[2:])
+        else:  # x z h cx cz ch ccx rccx are self-inverse (rccx^2 = 1)
+            out.append(o)
+    return out
+
+
+def _mux(target, controls, fn):
+    k = len(controls)
+    n = 2 ** k
+    phi = [fn(tuple((i >> j) & 1 for j in range(k))) for i in range(n)]
+    a = [sum(phi[i] * (-1) ** bin(i & s).count("1") for i in range(n)) / n for s in range(n)]
+    ops = [("rz", a[0], target)]
+    cur = 0
+    for s in [i ^ (i >> 1) for i in range(1, n)] + [0]:
+        j = (s ^ cur).bit_length() - 1
+        ops.append(("cx", controls[j], target))
+        cur = s
+        if s:
+            ops.append(("rz", a[s], target))
+    return ops
+
+
+def _phase(b, lam, q):
+    lam = math.remainder(lam, 2 * math.pi)
+    for val, name in ((0.0, None), (math.pi / 2, "s"), (-math.pi / 2, "sdg"), (math.pi, "z"), (-math.pi, "z")):
+        if abs(lam - val) < 1e-12:
+            if name:
+                getattr(b, name)(q)
+            return
+    b.p(lam, q)
+
+
+def _cs(a, q):
+    """controlled-S as T gates: diag(1,1,1,i)."""
+    return [("t", a), ("t", q), ("cx", a, q), ("tdg", q), ("cx", a, q)]
+
+
+def build(ctx):
+    b = ctx.new_builder()
+    A1, A2, A3 = b.alloc(3)
+    th = float(ctx.theta)
+    phi = math.atan2(ctx.eta.imag, ctx.eta.real)
+
+    tauf = [("cx", M, X0), ("cx", M, X1), ("cx", Y0, Y1), ("cx", QJ, Y1), ("cx", MP, Y0), ("cx", QJ, X0),
+            ("cx", QJ, Y0), ("cx", X0, X1), ("cx", X0, Y0)]
+    flags = [("x", X1), ("x", Y0), ("rccx", X1, Y0, A1), ("x", Y0), ("x", Y1), ("rccx", X1, Y1, A2), ("x", X1), ("x", Y1)]
+    sflag = [("rccx", A2, Y0, A3)]
+    sfr = [("ch", QJ, M), ("ch", QJ, MP), ("x", QJ), ("ch", QJ, X0), ("x", QJ), ("x", MP), ("rccx", M, MP, QJ), ("x", MP)]
+    strong = sfr + [("s", M), ("h", M)] + _mux(M, [X0, QJ, A3], lambda c: -2 * th if c == (0, 0, 1) else 0.0) \
+        + [("h", M), ("sdg", M)] + _inv(sfr)
+    W = [('cz', X1, QJ), ('cx', A1, X0), ('s', MP), ('cx', M, MP)] + _cs(X1, MP) + [('cz', Y0, MP),
+         ('x', X1), ('s', M), ('rccx', MP, X1, M), ('x', X1),
+         ('cx', M, X0), ('s', M), ('rccx', QJ, X0, M), ('s', X0), ('cx', M, X0),
+         ('cx', X1, Y1), ('x', Y1), ('s', MP), ('cx', MP, M), ('rccx', M, Y1, MP), ('cx', MP, M),
+         ('x', Y0), ('s', M), ('rccx', QJ, Y0, M), ('s', QJ), ('x', Y0), ('s', MP), ('s', QJ)]
+    # (x(Y1), cx(X1,Y1)) restoring Y1 commute with the core and are dropped on both sides
+    wk = W + [("ch", QJ, MP)]
+    rot = [("h", QJ)] + _mux(QJ, [M, MP, A2], lambda c: th if c == (0, 0, 0) else 0.0) + [("h", QJ)]
+    pre = tauf + flags
+    ops = pre + sflag + strong + sflag + wk + rot + _inv(wk) + _inv(pre)
+
+    _phase(b, -phi, X0)
+    _phase(b, -phi, X1)
+    for o in ops:
+        k = o[0]
+        if k in ("rz", "p"):
+            getattr(b, k)(o[1], o[2])
+        elif k == "cp":
+            b.cp(o[1], o[2], o[3])
+        else:
+            getattr(b, k)(*o[1:])
+    _phase(b, phi, X0)
+    _phase(b, phi, X1)
+    b.free([A1, A2, A3])
+    return b
