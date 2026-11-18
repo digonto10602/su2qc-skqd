@@ -76,13 +76,13 @@ M1 steps 1.1-1.4 DONE (tester PASS, reports/tests/001, 002). M1 gate: tester ful
 ## Next action
 RESUME POINT (2026-11-17, M7 step 7.4 in progress; see the ledger at the end of this file).
 - In flight when last saved (background proposers; if the session ended, their programs may or may not exist):
-  twelve-hop r02 F4 (core 17) -> F4/002-*.py;
+  spinnet-hop r02 F4 (core 17) -> F4/002-*.py;
   spinnet-hop r02 F1 (core 15) -> F1/002-*.py; spinnet-hop r02 F3 (core 16) -> F3/002-*.py (twelve F1/F2/F3 002 and spinnet F2 002 archived).
   On resume: for each 002 program that exists and is NOT in compress/archive/<task>/index.json, run the confinement check
   (git status vs scratch/coordinator/loop/pre_r02b.txt, lock check vs fenc-acceptance-v3, vendor sums) and archive it:
   `cd five_encodings_skqd_v1 && env PATH=$HOME/miniforge3/envs/coding/bin:$PATH OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m fenc.compress.archive --task <T> --add <program> --round 2`.
   A family whose run was cut off with no program: relaunch it (counts as a run).
-- Remaining round 2: spinnet-hop F4 (briefs compress/briefs/spinnet-hop/r02-F*.md). ≤3 proposers, cores 15-17, 3 GB ulimit, programs numbered 002.
+- Remaining round 2: none to launch (spinnet F1, F3, F4 in flight); twelve r02 done, tester 049 on r02-F4-002 (briefs compress/briefs/spinnet-hop/r02-F*.md). ≤3 proposers, cores 15-17, 3 GB ulimit, programs numbered 002.
 - After each task's round 2: tester (cores 12-14) checks the new task best like reports/tests/047 (twelve) / 048 (spinnet; 2x4 chunked); commit; ledger; render r03 briefs; stop rules 7.5 (2 rounds no improvement / round max / run max; family stops after 2 invalid in a row).
 - Then P3/P4 (lsh-transcoder, lsh-diag): ideation + rounds after P1, P2 stop. Then step 7.6 (variant m7, scripts/m7_counts.py, m6_report --with-m7), then the M7 gate.
 - Owner questions Q4-Q9 still open with defaults in use.
@@ -161,8 +161,8 @@ Earlier history: M1-M6 CLOSED (tags fenc-milestone-1..6); prompts/004 locked (fe
 ## M7 proposer-run ledger (cap 52)
 | task | ideation | rounds | runs used | best key | stop |
 |---|---|---|---|---|---|
-| twelve-hop (P1) | done: F1 endframe-givens, F2 spin1-diag, F3 fold-route, F4 shared-indicators (all kept) | r01 done: F1 (142,930,257,10), F2 (134,1128,183,10), F3 (144,1812,225,8), F4 (160,944,267,12), all valid; tester 047 PASS on best (2x2 8.8e-15, 2x3 3.4e-14, key reproduced, rebuild 0 mismatches); r02 briefs rendered, r02: F2 r02-F2-002 valid (104,1110,195,9); F1 r02-F1-002 valid (128,910,220,10); F3 r02-F3-002 valid (130,1852,222,8); F4 running (core 17) | 15 | (104,1110,195,9) r02-F2-002 | — |
-| spinnet-hop (P2) | done: F1 vertex-frame, F2 class-mux, F3 canon-gadget, F4 walsh-mux (all kept) | r01 done: F1 (974,23134,167,11), F2 (902,21680,202,11), F3 (1084,21738,157,12), F4 (1116,22492,219,11), all valid; tester 048 PASS on best (2x2 1.9e-14, 2x3 3.2e-14, 2x4 5.5e-14; keys reproduced; rebuild 0 mismatches); r02 briefs rendered, r02: F2 r02-F2-002 valid (890,21680,202,11); F1 running (core 15), F3 running (core 16) | 8 | (890,21680,202,11) r02-F2-002 | — |
+| twelve-hop (P1) | done: F1 endframe-givens, F2 spin1-diag, F3 fold-route, F4 shared-indicators (all kept) | r01 done: F1 (142,930,257,10), F2 (134,1128,183,10), F3 (144,1812,225,8), F4 (160,944,267,12), all valid; tester 047 PASS on best (2x2 8.8e-15, 2x3 3.4e-14, key reproduced, rebuild 0 mismatches); r02 briefs rendered, r02: F2 r02-F2-002 valid (104,1110,195,9); F1 r02-F1-002 valid (128,910,220,10); F3 r02-F3-002 valid (130,1852,222,8); F4 r02-F4-002 valid (102,1112,156,10); r02 done, tester 049 checking best | 15 | (102,1112,156,10) r02-F4-002 | — |
+| spinnet-hop (P2) | done: F1 vertex-frame, F2 class-mux, F3 canon-gadget, F4 walsh-mux (all kept) | r01 done: F1 (974,23134,167,11), F2 (902,21680,202,11), F3 (1084,21738,157,12), F4 (1116,22492,219,11), all valid; tester 048 PASS on best (2x2 1.9e-14, 2x3 3.2e-14, 2x4 5.5e-14; keys reproduced; rebuild 0 mismatches); r02 briefs rendered, r02: F2 r02-F2-002 valid (890,21680,202,11); F1 running (core 15), F3 running (core 16), F4 running (core 17) | 9 | (890,21680,202,11) r02-F2-002 | — |
 | lsh-transcoder (P3) | after P1,P2 stop | 0 | 0 | (29,27,33,6) seed | — |
 | lsh-diag (P4) | after P1,P2 stop | 0 | 0 | (504,5220,84,36) seed | — |
 - 2026-11-17: step 7.3 ideation done; confinement check clean (only compress/ideation/ and scratch/proposer/ new; lock + vendor OK). Two empty stray files mk045.py/run45.sh in the repo root (created 14:35 during tester 045) removed. Families kept: 4 + 4 (recorded in ledger). Round-1 briefs rendered; round 1 starts (3 proposers in parallel, cores 15/16/17).
@@ -181,3 +181,4 @@ Earlier history: M1-M6 CLOSED (tags fenc-milestone-1..6); prompts/004 locked (fe
 - 2026-11-17: spinnet r02 F2 returned (confinement clean, lock + vendor OK), archived valid (890,21680,202,11) = new spinnet best (-12 CX: free flag polarity; flag XORed into a between-ends data wire). Note for tester: the program memoises per-case choices under a role-label signature, refitted and verified exactly at build with a general-search fallback -- tester must confirm the fallback path is exact and that no case depends on a hard-coded table. spinnet r02 F1 launched on core 15. Runs used 16/52.
 - 2026-11-17: the API 5-hour usage limit stopped the three in-flight proposers (twelve r02 F3, F4; spinnet r02 F1) before any wrote a program. After the reset all three were resumed with their saved context (same run, not counted again). Runs used stays 16/52.
 - 2026-11-18: twelve r02 F3 returned (confinement clean, lock + vendor OK), archived valid (130,1852,222,8): F3 family improves 144 -> 130, not a task best. spinnet r02 F3 launched on core 16. Runs used 17/52.
+- 2026-11-18: twelve r02 F4 returned (confinement clean, lock + vendor OK, no leftover process), archived valid (102,1112,156,10) = new twelve best (all-rccx 5-Toffoli weak frame found by a Z8 Smith-form syndrome search; PARENT 001 but datapath of r01-F2-001). twelve-hop round 2 complete: improvement 134 -> 102, so no stop. Tester 049 (cores 12-14) on r02-F4-002; spinnet r02 F4 launched on core 17. Runs used 18/52.

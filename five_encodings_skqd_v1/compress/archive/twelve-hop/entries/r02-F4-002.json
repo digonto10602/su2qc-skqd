@@ -1,0 +1,233 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F4/002-relay-tau-rccx-weakframe.py",
+ "program_sha256": "28cf3a3bd1817b5442514614c6c8513bb12f7ea143dc3f92fe6421bf0cd93e2b",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.7840410138727723e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.3961597825328174e-14,
+   "cx": 102,
+   "n_rot": 16,
+   "t_fixed": 88,
+   "t_eps": 1112,
+   "depth": 156,
+   "qubits": 10
+  },
+  {
+   "key": "eta=+1",
+   "error": 8.652080367285403e-15,
+   "cx": 102,
+   "n_rot": 16,
+   "t_fixed": 88,
+   "t_eps": 1112,
+   "depth": 156,
+   "qubits": 10
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.7840410138727723e-14,
+   "cx": 102,
+   "n_rot": 16,
+   "t_fixed": 88,
+   "t_eps": 1112,
+   "depth": 156,
+   "qubits": 10
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 9.820808438044725e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 9.820808438044725e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.7493967451705606e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.1704949228306365e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.3961597825328174e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.8840233213956137e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 8.652079965248352e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 8.652080367285403e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 8.652080367285403e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 9.501109966681975e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.7840410138727723e-14
+  }
+ ],
+ "metrics": {
+  "cx": 102,
+  "t_eps": 1112,
+  "t_fixed": 88,
+  "n_rot": 16,
+  "depth": 156,
+  "qubits": 10
+ },
+ "key": [
+  102,
+  1112,
+  156,
+  10
+ ],
+ "summary": "F2-style spin1 block frame rebuilt with a 7-CX relay tau and a new all-rccx weak frame (3 CX + 5 rccx + 2 CZ, found by Z8 syndrome search) that lands all 12 weak 3-chains on (qj, target m) with one 3-control Gray-code Rx(theta); strong pair unchanged (rccx flag + 3-control Rx(2 theta)); eta as a p(-+arg eta) frame on x0, x1",
+ "family": "F4",
+ "parent": "001",
+ "discoveries": [
+  "DISCOVERY: The relative phases of rccx (i^{c1 c2} (-1)^{c1 t}) inside a CX/Toffoli frame are linear constraints over Z/8 in the per-position single-qubit phases; a Smith-form syndrome of the rhs decides in one solve whether k extra CZ/CS gates can fix them, so every rccx/Margolus/ccx choice and orientation of a frame is screened in milliseconds.",
+  "DISCOVERY: For the 4-Toffoli F2 weak frame no number of extra CZ/CS gates makes an all-rccx version exact (the needed phase is cubic); the 5-Toffoli frame cx(mp,x0) tof(x0,qj->m) tof(x1,m->x0) cx(y0,x0) tof(!x0,!qj->mp) tof(qj,A1->x0) tof(!y1,m->mp) cx(x0,mp) is all-rccx exact with 2 CZ at its entry."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 2.191195011138916,
+ "id": "r02-F4-002",
+ "round": 2,
+ "provenance": {
+  "git_commit": "0a54bab4",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F4/002-relay-tau-rccx-weakframe.py": "28cf3a3bd1817b5442514614c6c8513bb12f7ea143dc3f92fe6421bf0cd93e2b"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F4/002-relay-tau-rccx-weakframe.py --round 2",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 2
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T04:45:13Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
