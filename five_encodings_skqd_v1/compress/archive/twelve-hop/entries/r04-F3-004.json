@@ -1,0 +1,234 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F3/004-z8-allrccx-fold.py",
+ "program_sha256": "7ef2eaa40b724a870ed72a7bcec0657048fb7b8fdac6144e08843bd93cd814fc",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 4.295609081895306e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.39498551483108e-14,
+   "cx": 107,
+   "n_rot": 18,
+   "t_fixed": 76,
+   "t_eps": 1200,
+   "depth": 192,
+   "qubits": 8
+  },
+  {
+   "key": "eta=+1",
+   "error": 1.0006058494644028e-14,
+   "cx": 107,
+   "n_rot": 18,
+   "t_fixed": 76,
+   "t_eps": 1200,
+   "depth": 192,
+   "qubits": 8
+  },
+  {
+   "key": "eta=-1",
+   "error": 4.295609081895306e-14,
+   "cx": 107,
+   "n_rot": 18,
+   "t_fixed": 76,
+   "t_eps": 1200,
+   "depth": 192,
+   "qubits": 8
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 1.129254266053425e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 1.1292542660534248e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.9645862542472988e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.9678876630997038e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.39498551483108e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.08682784885329e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 1.0005824398846831e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 1.0006058494644028e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 1.0006058494644028e-14
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 1.1072439374356816e-14
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 4.295609081895306e-14
+  }
+ ],
+ "metrics": {
+  "cx": 107,
+  "t_eps": 1200,
+  "t_fixed": 76,
+  "n_rot": 18,
+  "depth": 192,
+  "qubits": 8
+ },
+ "key": [
+  107,
+  1200,
+  192,
+  8
+ ],
+ "summary": "F3 fold-route with every frame Toffoli relative-phase: 003's fold/core frame and kill pair, but the two fold Toffolis become 3-CX rccx (were 6-CX ccx) and the core Toffoli rccx(1,!0->3), with the rccx/rel4 relative phases cancelled by five free Sdg gates found by a Z/8 linear solve (42 CX per frame side instead of 48); the H-conjugated Rz parity-network multiplexer (18 Walsh terms) is an open path that drops its first and last CX steps, the stray CZ(y0,x1) and CZ(y0,x1)CZ(y1,x1) being realized by S/Sdg gates around the frame's own cx(1,2) and cx(1,3) (26 -> 23 CX); eta by p(-+arg eta) on x0,x1",
+ "family": "F3",
+ "parent": "003",
+ "discoveries": [
+  "DISCOVERY: Tracking the relative phases of rccx/rel4 as Z/8 phase polynomials through the frame's classical segments (a phase may pass a controlled H only if it is equal on the two states the H mixes; at the end it only has to give each bright slot a 0 or pi coupling phase) gives a 41 x 251 system mod 8; with it all eight Toffoli-class gates of the 003 frame take their cheapest relative-phase form (rccx 3 CX, rel4-CCH 4 CX) and need only five Sdg gates, but the reachable sign patterns span only 2^6 of the 2^12 multiplexer sign patterns, and a reweighted-L1 screen of 3314 of the 4096 patterns (and of 1500 kill pairs x 32 reachable patterns) found nothing below 18 Walsh terms.",
+  "DISCOVERY: An H-conjugated Rz parity network may start and end at a nonzero mask s, e: it then equals CZ(e,p) M CZ(s,p), and the CZs are free when a frame CX with the pivot as control acts on the same wire pair near the frame end (here cx(1,2), cx(1,3): CZ = S S before, Sdg after); the open-path search with s, e in {y0, y1, y0+y1} saves 3 CX.",
+  "DISCOVERY: Floor of this fold-route datapath: 15 linear CX + 2 fold rccx + 3 rel4-CCH + 1 core rccx + 2 kill rccx = 42 CX per side even with all Toffolis relative-phase, so 84 CX before any multiplexer; F3 cannot reach the task best (76) without a different frame."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 2.7583870887756348,
+ "id": "r04-F3-004",
+ "round": 4,
+ "provenance": {
+  "git_commit": "f7b061f0",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F3/004-z8-allrccx-fold.py": "7ef2eaa40b724a870ed72a7bcec0657048fb7b8fdac6144e08843bd93cd814fc"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F3/004-z8-allrccx-fold.py --round 4",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 4
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T08:57:22Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
