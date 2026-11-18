@@ -318,5 +318,25 @@
   "program_sha256": "290df79539503eea38577c54d7627ef91b70582f91cfd5d475ccca3298dd2bb7",
   "summary": "canon-gadget v4: the round-3 Z/8-slot frame + open-walk planner rebuilt on a sparse (row, column, amplitude) simulator of the code columns (50-100x faster), so a hint-free roles recipe (clean rccx flag + Clebsch C2Ry at intertwiner ends, flagless L path at the other 3-valent ends, L-path variants direct/B/Q/M, canonical Bell CX.CH + real Margolus on (not L', not q) + CZ.CH core, JW CZ options) finds the 843-CX plan of every link by exact search; the hint table is keyed by a hash of the local problem (roles, code patterns, generator) and every entry is rebuilt and checked exactly; equal-CX plans are ranked by rotation count and fixed T, and the hint keeps, among plans equal in (CX, rotations, fixed T), the one with the fewest gridsynth T at the nominal angle 0.37 (21700 -> 21648); Ry chains are emitted in the Y frame (max depth 177 -> 126)",
   "entry": "compress/archive/spinnet-hop/entries/r04-F3-004.json"
+ },
+ {
+  "id": "r04-F4-004",
+  "round": 4,
+  "family": "F4",
+  "parent": "003",
+  "valid": true,
+  "reason": "ok",
+  "error": 1.0412485595528202e-14,
+  "error_finite": true,
+  "key": [
+   843,
+   21632,
+   111,
+   11
+  ],
+  "program": "compress/programs/spinnet-hop/F4/004-z8-sign-group-open-walk.py",
+  "program_sha256": "06f9ef3864334b032197547b2fccad9f7ff9038e16a76359e5229000b275362a",
+  "summary": "walsh-mux of 003 (class frames, Y-frame Ry chains) with the free Z/8 phases of the frame solved as one linear system per frame: every classical wire-time of W is a Z/8 phase generator; its sign-valid part is a sign group of the generator (dim 4-6) that replaces the hand-made pi/4 path phases, Z gauges and free signs, and the masks r with 4 L.r in the module are absorbable walk ends, so R = H_L . open parity walk from {} through the Walsh support of D.sigma to the cheapest absorbable end (exact branch and bound) . H_L with CZ(r,L) cancelled by phases in W^dagger; M is accumulated on either end wire, Z gauges stay explicit only on Clebsch-rotated vertex wires; among equal-CX plans the sign pattern, support and walk end with the fewest T (rotation angles, odd phases) are hinted per link class and verified exactly at build time (843 CX, 21632 T, depth 111 expected), roles-only fallback (hints off) also 843 CX at 21716 T.",
+  "entry": "compress/archive/spinnet-hop/entries/r04-F4-004.json"
  }
 ]
