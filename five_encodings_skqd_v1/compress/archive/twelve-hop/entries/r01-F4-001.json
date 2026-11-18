@@ -1,0 +1,233 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F4/001-pair-frame-flags.py",
+ "program_sha256": "679359ec3fe9daa49fa41a9cabff16f81af78137a3f9a98a35cc6bd8828b373b",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 2.781553161949097e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.5498558087026472e-14,
+   "cx": 160,
+   "n_rot": 12,
+   "t_fixed": 152,
+   "t_eps": 944,
+   "depth": 267,
+   "qubits": 12
+  },
+  {
+   "key": "eta=+1",
+   "error": 1.0148763386109669e-14,
+   "cx": 160,
+   "n_rot": 12,
+   "t_fixed": 152,
+   "t_eps": 944,
+   "depth": 267,
+   "qubits": 12
+  },
+  {
+   "key": "eta=-1",
+   "error": 2.781553161949097e-14,
+   "cx": 160,
+   "n_rot": 12,
+   "t_fixed": 152,
+   "t_eps": 944,
+   "depth": 267,
+   "qubits": 12
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 1.0148821773729995e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 1.0148821773729995e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.9306932239730593e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.5498558087026472e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.7934850616375654e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.5744164899262534e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 1.0148754885198726e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 1.0148763386109669e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 1.0148763386109669e-14
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 1.01487733329363e-14
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 2.781553161949097e-14
+  }
+ ],
+ "metrics": {
+  "cx": 160,
+  "t_eps": 944,
+  "t_fixed": 152,
+  "n_rot": 12,
+  "depth": 267,
+  "qubits": 12
+ },
+ "key": [
+  160,
+  944,
+  267,
+  12
+ ],
+ "summary": "pair frame (3 doubly-controlled H + 3 Toffolis) turns all 13 hopping components into qubit-qj pairs; shared rccx indicators drive two multiplexed Rx (weak chains merged into one flag, strong pair alone); eta as a phase frame",
+ "family": "F4",
+ "parent": null,
+ "discoveries": [
+  "DISCOVERY: every component of the eta=+1 hop becomes a two-level pair differing only in qj (strong pair: in qj, x0, y0) after a Clifford+Toffoli frame of 47 CX; 12 weak pairs then share one +theta rotation flag after one CZ(y1,qj) and one Z(x0) sign fix in the frame.",
+  "DISCOVERY: relative-phase Toffolis (rccx) are safe for every indicator computed from non-qj wires inside the core (their diagonal phases commute with the qj-multiplexor), but not for the frame Toffolis (T1, T2 fail in all six rccx+CZ/CS variants; T3 fails as rccx)."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 2.22452712059021,
+ "id": "r01-F4-001",
+ "round": 1,
+ "provenance": {
+  "git_commit": "7b5975d7",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F4/001-pair-frame-flags.py": "679359ec3fe9daa49fa41a9cabff16f81af78137a3f9a98a35cc6bd8828b373b"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F4/001-pair-frame-flags.py --round 1",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 1
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T00:22:11Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}

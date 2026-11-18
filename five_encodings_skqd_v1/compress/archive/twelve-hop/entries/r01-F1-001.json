@@ -1,0 +1,234 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F1/001-endframe-givens.py",
+ "program_sha256": "11c3a861f66345886e541599684a7b3f0428d07643b7bfc33fda8cae082d56fc",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.410831797885514e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.2775777482770822e-14,
+   "cx": 142,
+   "n_rot": 12,
+   "t_fixed": 138,
+   "t_eps": 930,
+   "depth": 257,
+   "qubits": 10
+  },
+  {
+   "key": "eta=+1",
+   "error": 1.0938089824059912e-14,
+   "cx": 142,
+   "n_rot": 12,
+   "t_fixed": 138,
+   "t_eps": 930,
+   "depth": 257,
+   "qubits": 10
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.410831797885514e-14,
+   "cx": 142,
+   "n_rot": 12,
+   "t_fixed": 138,
+   "t_eps": 930,
+   "depth": 257,
+   "qubits": 10
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 7.112935113971215e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 7.112935113971212e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6711846503089556e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.2775777482770822e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.956157990385565e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6369040058201608e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 7.112975569704952e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 7.112963627184286e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 7.112963627184286e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 7.661024722652861e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.410831797885514e-14
+  }
+ ],
+ "metrics": {
+  "cx": 142,
+  "t_eps": 930,
+  "t_fixed": 138,
+  "n_rot": 12,
+  "depth": 257,
+  "qubits": 10
+ },
+ "key": [
+  142,
+  930,
+  257,
+  10
+ ],
+ "summary": "F1 endframe-givens: Toffoli/CX end frame P (41 CX) + CZ/CCZ landing fixes + ch(j,mp) and flagged H(x0) put all 13 bright/center pairs on one pivot (qj); core = H-conjugated parity-network Rz multiplexer over 2 flag ancillas; eta handled by p(+-arg eta) on x0,x1",
+ "family": "F1",
+ "parent": null,
+ "discoveries": [
+  "DISCOVERY: After the end frame every physical slot is occupied on the qj=1 side (the j1 block is full), so the core multiplexer has no don't-care slots; flag ancillas (z = j0-slot, y = z & !w1 & !w3) cut it from 64 CX (Gray code) to ~14 CX + 12 CX of flags.",
+  "DISCOVERY: rccx used as a temporary basis change around an operator that never modifies its three wires cancels exactly (rccx^2 = I, phases commute), so rccx(0,1,5) maps the 16 j0 slots onto the cube w4=w5=0 for 6 CX instead of 12.",
+  "DISCOVERY: Replacing any Toffoli of the end frame P by rccx breaks chain-constant phases; no correction with <=2 CZ/CS terms after P repairs it (only one Toffoli, saving 1 CX/side)."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 6.101510047912598,
+ "id": "r01-F1-001",
+ "round": 1,
+ "provenance": {
+  "git_commit": "7b5975d7",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F1/001-endframe-givens.py": "11c3a861f66345886e541599684a7b3f0428d07643b7bfc33fda8cae082d56fc"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F1/001-endframe-givens.py --round 1",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 1
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-17T22:26:21Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
