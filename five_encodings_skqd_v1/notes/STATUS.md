@@ -84,9 +84,7 @@ RESUME POINT (2026-11-18, M7 step 7.4 in progress; see the ledger at the end of 
   m7/test_m7_variant_patterns.py W5-W7), then the M7 gate (tester full m1-m7, auditor with the logged notes, benchmark, tag).
 - Per-run procedure: confinement check (git status, lock diff vs fenc-acceptance-v3, vendor/su2qc-encoding-0eb4b72 sums),
   archive full mode on core 9 `--round N`, ledger row, commit explicit paths.
-- Then P3/P4 (lsh-transcoder 1+6, lsh-diag 1+2): ideation + rounds after P2 stops. Then step 7.6 (variant m7,
-  scripts/m7_counts.py, m6_report --with-m7), then the M7 gate.
-- Owner questions Q4-Q9 still open with defaults in use.
+- Owner questions Q4-Q10 still open with defaults in use.
 Earlier history: M1-M6 CLOSED (tags fenc-milestone-1..6); prompts/004 locked (fenc-acceptance-v3); steps 7.0a-7.2 done (evaluator frozen 8e9e9dd3); 7.3 ideation done (7b5975d7). Proposer briefs override su2qc-encoding commands (plan 004 §8.2); next-num must run from the repo root with the study prefix.
 
 ## Log
