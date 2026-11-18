@@ -338,5 +338,25 @@
   "program_sha256": "741bf2145504dc8b156fa27478ad38d196da2adf7debb031c03131a3ed8ca8bb",
   "summary": "003 with phase-level trims from a Z/8 phase-slot solve over all classical frame positions: weak-frame entry CZ(x0,y0) dropped (-2 CX), weak Gray-code Rx(theta) opened (-1 CX), A3 flag replaced by two in-mux rccx(y0,A2->m) + CZ(y0,qj) (-1 CX), A1 flag replaced by one RC3X (-1 wire), negated controls folded into T signs, rccx/cz/ch lowered so a peephole merges h-h and T-power neighbours: 96 CX, 8 wires, depth 180",
   "entry": "compress/archive/twelve-hop/entries/r04-F4-004.json"
+ },
+ {
+  "id": "r05-F1-005",
+  "round": 5,
+  "family": "F1",
+  "parent": "004",
+  "valid": true,
+  "reason": "ok",
+  "error": 3.479018380428954e-14,
+  "error_finite": true,
+  "key": [
+   76,
+   1048,
+   116,
+   8
+  ],
+  "program": "compress/programs/twelve-hop/F1/005-merged-ch-tdepth.py",
+  "program_sha256": "60835240dfd255e942f9830ddf038319d5bb0ced1e99c1f9f9f2ab96af5bc04b",
+  "summary": "F1 endframe-givens, 004 re-lowered with exact rewrites: the two x0 Toffolis of P swap order (tof(qmp,y1->x0) first) so the Z/8 frame solve can put an Sdg between the last rccx and ch(an,x0), where their H gates and the rccx's last T / the ch's first T cancel (-2 T per side); negated rccx controls folded into T signs (no X gates); free diagonal gates at the multiplexer boundary dropped; Z/8 diagonal runs merged and the gate list list-scheduled on its commutation DAG: same 76 CX and 16 rotations as 004, T_fixed 60 -> 56, depth 138 -> 116",
+  "entry": "compress/archive/twelve-hop/entries/r05-F1-005.json"
  }
 ]

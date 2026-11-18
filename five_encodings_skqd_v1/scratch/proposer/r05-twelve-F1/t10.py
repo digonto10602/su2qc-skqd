@@ -1,0 +1,6 @@
+exec(open('t9.py').read().split('t0 = time.time()')[0])
+gs = build_gates(ops, ph0, path, terms, wl, ctx.theta)
+g2 = merge_diag(gs)
+d, ch = critical(g2)
+print('critical', d)
+print(' '.join('%s%s' % (g2[i][0], wires(g2[i])) for i in ch))
