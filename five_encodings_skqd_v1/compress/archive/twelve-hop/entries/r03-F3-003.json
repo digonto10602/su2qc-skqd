@@ -1,0 +1,234 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F3/003-killpair-fold.py",
+ "program_sha256": "459cc1ec8f23db45b396a553e1dff0fe5b9e453ebc128f904c353d8c23f3b354",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.2474731540687605e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.0298718350981922e-14,
+   "cx": 122,
+   "n_rot": 18,
+   "t_fixed": 88,
+   "t_eps": 1212,
+   "depth": 191,
+   "qubits": 8
+  },
+  {
+   "key": "eta=+1",
+   "error": 9.897660472262258e-15,
+   "cx": 122,
+   "n_rot": 18,
+   "t_fixed": 88,
+   "t_eps": 1212,
+   "depth": 191,
+   "qubits": 8
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.2474731540687605e-14,
+   "cx": 122,
+   "n_rot": 18,
+   "t_fixed": 88,
+   "t_eps": 1212,
+   "depth": 191,
+   "qubits": 8
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 9.682004463826554e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 9.682004463826554e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6298280826865132e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.0207798256758377e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.0298718350981922e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.6530652299084536e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 9.89760888395333e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 9.897660472262258e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 9.897660472262258e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 9.910902355931906e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.2474731540687605e-14
+  }
+ ],
+ "metrics": {
+  "cx": 122,
+  "t_eps": 1212,
+  "t_fixed": 88,
+  "n_rot": 18,
+  "depth": 191,
+  "qubits": 8
+ },
+ "key": [
+  122,
+  1212,
+  191,
+  8
+ ],
+ "summary": "F3 fold-route with a jointly searched kill pair: 002's fold/core frame (relative-phase Toffolis, one S fix) unchanged, but the two kill Toffolis around the multiplexer become rccx(w0,!w2->anc) then rccx(!w5,!w6->w0) (same 3 CX each), which cuts the H-conjugated Rz parity-network multiplexer from 28 to 18 Walsh terms (tour 34 -> 26 CX, 28 -> 18 rotations); eta by p(-+arg eta) on x0,x1",
+ "family": "F3",
+ "parent": "002",
+ "discoveries": [
+  "DISCOVERY: Kill Toffolis around the multiplexer act jointly, not one by one: the best single non-pivot Toffoli cuts the no-kill multiplexer only 64 -> 33 Walsh terms and rccx(!w2,!w3->w0) alone not at all, yet ordered pairs reach 18 terms (31 pairs, out of ~59k screened with the first gate among the 142 best singles); 002's pair gives 27-28.",
+  "DISCOVERY: Among the 18-term kill pairs the Hamming tour of the Walsh masks varies from 26 to 36 CX, so pairs must be ranked by refitted support AND tour; a third kill reaches 16 terms but does not repay its 6 CX, and a non-pivot CX around the multiplexer never shortened the tour.",
+  "DISCOVERY: For this frame, pure sign changes of the chain couplings (free Z, or a 1-CX CZ, inserted where they keep the pivot form) never shortened the multiplexer, and the CS-repaired rel4 frame variants of r02 tie at 122 CX with the new kills."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 2.7564308643341064,
+ "id": "r03-F3-003",
+ "round": 3,
+ "provenance": {
+  "git_commit": "fda6fb94",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F3/003-killpair-fold.py": "459cc1ec8f23db45b396a553e1dff0fe5b9e453ebc128f904c353d8c23f3b354"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F3/003-killpair-fold.py --round 3",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 3
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T07:08:56Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
