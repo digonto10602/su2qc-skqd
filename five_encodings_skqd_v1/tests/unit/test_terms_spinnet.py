@@ -45,8 +45,8 @@ def test_plaq_term_is_the_wrapped_vendored_circuit_and_kinds_are_validated():
     assert tc.qubits == ref.qubits and tc.n_anc == ref.n_anc and tc.circuit == ref.circuit
     with pytest.raises(ValueError):
         build_term("spinnet", 2, "nope", 0, theta, G2)
-    with pytest.raises(NotImplementedError):
-        build_term("spinnet", 2, "hop", 0, theta, G2, variant="m7")
+    with pytest.raises(ValueError):
+        build_term("spinnet", 2, "hop", 0, theta, G2, variant="nope")      # "m7" exists since plan 003 step 7.6 (tests/unit/test_terms_m7.py)
 
 
 def test_cx_per_term_ceilings():

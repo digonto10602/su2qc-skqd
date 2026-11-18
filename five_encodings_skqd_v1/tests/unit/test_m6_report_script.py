@@ -488,3 +488,103 @@ def test_plaquette_rows_must_have_no_added_columns(script, results, tmp_path, ca
     assert script.main(["--results", str(results), "--out", str(tmp_path / "o")]) == 2
     err = capsys.readouterr().err
     assert "plaquette row plaq0" in err and "n_columns 9 != n_label_cover 7" in err
+
+
+# ------------------------------------------------------------------------------------------------ step 7.6: --with-m7
+M7_TASKS = ("twelve-hop", "spinnet-hop", "lsh-transcoder", "lsh-diag")
+SHA = {t: (str(i) * 64)[:64] for i, t in enumerate(M7_TASKS)}
+
+
+def _entry(task, eid, rnd, fam, key, valid=True, reason="ok", summary="SUMMARY: s", disc=()):
+    return {"id": eid, "round": rnd, "family": fam, "parent": None if fam == "seed" else "000", "valid": valid, "reason": reason, "message": "" if valid else "wrong angle at case x",
+            "error": 1e-14 if valid else 0.3, "key": key if valid else None, "metrics": {"cx": key[0]}, "program": f"compress/programs/{task}/{fam}/{eid}.py",
+            "program_sha256": SHA[task], "summary": summary, "discoveries": list(disc), "mode": "full", "n_lattice_rows": 3, "lattice_cover": ["pattern"],
+            "lattice_max_error": 1e-14}
+
+
+def add_m7(root, loop=True):
+    root = pathlib.Path(root)
+    for enc in ENCS:
+        c = make_counts(enc, "compressed")
+        c["variant"] = "m7"
+        task = {"twelve": "twelve-hop", "spinnet": "spinnet-hop", "lsh": "lsh-transcoder"}[enc]
+        for t in c["terms"]:
+            t["variant"] = "m7"
+            t["m7_adopted"] = t["kind"] == "hop"
+            t["m7_entry"] = "r02-F1-002" if t["kind"] == "hop" else None
+            t["m7_task"] = task if t["kind"] == "hop" else None
+            t["m7_program"] = "p.py" if t["kind"] == "hop" else None
+            t["m7_program_sha256"] = SHA[task] if t["kind"] == "hop" else None
+            t["m7_all"] = [f"{task}/r02-F1-002"] if t["kind"] == "hop" else []
+            t["cx_compressed"] = t["logical"]["cx"]
+            t["m7_fallback"] = None
+            if t["kind"] == "hop":
+                t["logical"]["cx"] //= 2
+                t["wires"] += 1
+        for cc in c["steps"][0]["circuits"]:
+            cc["variant"] = "m7"
+            cc["m7_entry"], cc["m7_task"], cc["m7_program_sha256"], cc["m7_all"] = None, None, None, []
+            if cc["kind"] == "hop":
+                cc["logical"]["cx"] //= 2
+                cc["m7_entry"], cc["m7_task"], cc["m7_program_sha256"], cc["m7_all"] = "r02-F1-002", task, SHA[task], [f"{task}/r02-F1-002"]
+        s = c["steps"][0]
+        cx = sum(x["logical"]["cx"] for x in s["circuits"])
+        s["logical_whole_step"]["cx"] = s["logical_sum_of_circuits"]["cx"] = cx
+        c["summary"] = {"status": "PASS", "n_terms_adopted": 4, "n_terms": len(c["terms"]), "n_fallbacks": 0, "fallbacks": []}
+        put(root, f"counts/m7_{enc}_2x{LX}.json", c)
+        terms = [{"term": "plaq0", "error": 1e-14, "n_columns": 7, "n_label_cover": 7}, {"term": "diag", "error": 2e-14, "n_columns": 9, "n_label_cover": 5},
+                 {"term": "hop0", "error": 3e-14, "n_columns": 10, "n_label_cover": 8}]
+        put(root, f"verify/m7_{enc}_2x{LX}.json", {"provenance": prov(parameters={"cover": COVER}), "encoding": enc, "Lx": LX, "variant": "m7", "terms": terms,
+                                                   "summary": {"max_error": 3e-14, "tol": 1e-10, "status": "PASS", "n_fallbacks": 0}})
+    for t in M7_TASKS:
+        ents = [_entry(t, "r00-seed-000", 0, "seed", [100, 5000, 50, 9]), _entry(t, "r01-F1-001", 1, "F1", [60, 5000, 40, 9]),
+                _entry(t, "r01-F2-001", 1, "F2", [0, 0, 0, 0], valid=False, reason="inexact"),
+                _entry(t, "r02-F1-002", 2, "F1", [50, 4900, 30, 9], disc=["DISCOVERY: a thing found"])]
+        put(root, f"compress/{t}.json", {"provenance": prov(), "task": t, "encoding": "x", "loop": ({"task": t, "stop_reason": "b", "stop_reason_text": "round maximum reached", "proposer_runs": 8,
+                                                                                                        "rounds": 2, "families": ["F1", "F2"]} if loop else None),
+                                         "archive_problems": [], "best": {"id": "r02-F1-002"}, "adopted": {"id": "r02-F1-002", "key": [50, 4900, 30, 9], "program": "p.py", "program_sha256": SHA[t], "family": "F1"},
+                                         "entries": ents, "summary": {"status": "PASS"}})
+
+
+def test_m7_files_are_ignored_without_the_flag(script, results, tmp_path):
+    script.render(results, tmp_path / "a")
+    add_m7(results)
+    script.render(results, tmp_path / "b")
+    assert read_tree(tmp_path / "a") == read_tree(tmp_path / "b")
+    assert "m7" not in (tmp_path / "b" / "five_encodings_report.md").read_text().split("## 5. Provenance")[1]
+
+
+def test_with_m7_renders_rows_loop_section_and_the_command(script, results, tmp_path, capsys):
+    add_m7(results)
+    script.render(results, tmp_path / "m", with_m7=True)
+    md = (tmp_path / "m" / "five_encodings_report.md").read_text()
+    assert "python scripts/m6_report.py --with-m7 --out results/report" in md and "python scripts/m6_report.py --with-m7 --check" in md
+    assert "### T8. The compression loop and variant `m7`" in md and "Hopping-compression loop (M7) results" not in md
+    assert "| m7 |" in md and "loop: twelve-hop/r02-F1-002" in md or "loop: twelve-hop/r02-F1-002" in (tmp_path / "m" / "tables" / "T3_terms.csv").read_text()
+    for name in ("T8_loop_tasks", "T8_loop_rounds", "T8_loop_entries"):
+        assert (tmp_path / "m" / "tables" / f"{name}.csv").is_file()
+    assert "r01-F2-001" in md and "inexact" in md                                    # what failed is named
+    assert script.check(results, tmp_path / "m", with_m7=True) == 0
+    assert script.check(results, tmp_path / "m", with_m7=False) == 1                  # the check re-renders in the given mode only
+    capsys.readouterr()
+
+
+def test_with_m7_stops_on_an_untraceable_loop_circuit_or_a_missing_digest(script, results, tmp_path):
+    add_m7(results)
+    f = results / "counts" / "m7_twelve_2x2.json"
+    d = json.loads(f.read_text())
+    next(t for t in d["terms"] if t["kind"] == "hop")["m7_program_sha256"] = "f" * 64
+    f.write_text(json.dumps(d))
+    with pytest.raises(script.ReportError, match="not a valid entry"):
+        script.render(results, tmp_path / "x", with_m7=True)
+    d["terms"][1]["m7_program_sha256"] = SHA["twelve-hop"]
+    f.write_text(json.dumps(d))
+    (results / "compress" / "lsh-diag.json").unlink()
+    with pytest.raises(script.ReportError, match="compress/lsh-diag.json is missing"):
+        script.render(results, tmp_path / "y", with_m7=True)
+
+
+def test_with_m7_reports_a_loop_that_is_not_closed(script, results, tmp_path):
+    add_m7(results, loop=False)
+    script.render(results, tmp_path / "m", with_m7=True)
+    assert "not closed" in (tmp_path / "m" / "five_encodings_report.md").read_text()

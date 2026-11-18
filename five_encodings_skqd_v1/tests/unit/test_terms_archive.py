@@ -86,9 +86,9 @@ def test_plaquette_archive_outer_none_refuses_a_program_with_a_gate_on_an_outer_
         twelve.plaquette_archive(2, 0, 0.4, 4.0, entry_id="r05-F2-005", outer="none")
 
 
-def test_m7_is_not_in_this_step_twelve():
-    with pytest.raises(NotImplementedError):
-        build_term("twelve", 2, "diag", 0, 0.4, 4.0, variant="m7")
+def test_unknown_variant_is_refused_twelve():
+    with pytest.raises(ValueError):
+        build_term("twelve", 2, "diag", 0, 0.4, 4.0, variant="nope")      # "m7" exists since plan 003 step 7.6 (tests/unit/test_terms_m7.py)
 
 
 # ------------------------------------------------------------------------------------------------ step 4.2: outer modes
@@ -270,9 +270,9 @@ def test_spinnet_general_meta_has_no_inner_span():
     assert "inner_span" not in tc.meta and tc.meta["variant"] == "general"
 
 
-def test_spinnet_m7_is_not_in_this_step():
-    with pytest.raises(NotImplementedError):
-        build_term("spinnet", 2, "plaq", 0, 0.4, 4.0, variant="m7")
+def test_spinnet_unknown_variant_is_refused():
+    with pytest.raises(ValueError):
+        build_term("spinnet", 2, "plaq", 0, 0.4, 4.0, variant="nope")
 
 
 def test_strip_outer_refuses_a_gate_on_an_outer_wire():
@@ -309,9 +309,9 @@ def test_lsh_compressed_is_the_general_transcoder_around_the_compressed_spinnet_
     assert g.meta["variant"] == "general" and "derived" not in g.meta
 
 
-def test_lsh_m7_is_not_in_this_step():
-    with pytest.raises(NotImplementedError):
-        build_term("lsh", 2, "plaq", 0, 0.4, 4.0, variant="m7")
+def test_lsh_unknown_variant_is_refused():
+    with pytest.raises(ValueError):
+        build_term("lsh", 2, "plaq", 0, 0.4, 4.0, variant="nope")
 
 
 # ------------------------------------------------------------------------------------------------ step 4.5: other terms, steps

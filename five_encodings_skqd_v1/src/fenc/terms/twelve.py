@@ -41,8 +41,14 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general", hop_constr
         tc = build_term(Lx, kind, index, theta, g2, m, "general", hop_construction)
         tc.meta["variant"] = "compressed"
         return tc
+    if variant == "m7":
+        # plaquette and diagonal as "compressed"; the hopping circuit of the loop program where it is cheaper (fenc.terms.m7)
+        from . import m7
+
+        cur = build_term(Lx, kind, index, theta, g2, m, "compressed", hop_construction)
+        return m7.twelve_hop(Lx, index, theta, g2, m, cur) if kind == "hop" else m7._tag(cur)
     if variant != "general":
-        raise NotImplementedError("twelve variants other than 'general' and 'compressed' ('m7': plan 003 M7)")
+        raise ValueError(f"unknown twelve variant {variant!r}; use 'general', 'compressed' or 'm7'")
     m = ks._mass(g2, m)
     codec = get_codec("twelve", Lx)
     if kind == "diag":

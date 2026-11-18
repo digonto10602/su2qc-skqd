@@ -342,14 +342,20 @@ def build_term(Lx, kind, index, theta, g2, m=None, variant="general", site_maps=
     DERIVED row (plan 003 section 3.1: su2qc-encoding has no LSH archive entry): the same transcoder around the compressed
     spin-network plaquette of `fenc.terms.spinnet`; meta["derived"] is True, meta["archive_id"] is None; meta["inner"] is the
     spin-network term's meta (its inner_span / inner_wires index the spin-network circuit, not this one).  Compressed diag / hop:
-    the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": not yet (M7)."""
+    the general circuit gate for gate with meta["variant"] = "compressed" (plan 003 step 4.5).  "m7": `fenc.terms.m7.lsh_term` (loop programs where cheaper)."""
     if variant == "compressed" and kind != "plaq":
         # the compressed variant changes the plaquette only (plan 003 step 4.5): the general circuit, gate for gate
         tc = build_term(Lx, kind, index, theta, g2, m, "general", site_maps)
         tc.meta["variant"] = "compressed"
         return tc
+    if variant == "m7":
+        from . import m7
+
+        if site_maps is not None:
+            raise ValueError("variant 'm7' takes its site maps from the loop archive (fenc.terms.m7); site_maps= is for the evaluator's variant 'compressed'")
+        return m7.lsh_term(Lx, kind, index, theta, g2, m)
     if variant not in ("general", "compressed"):
-        raise NotImplementedError(f"lsh variant {variant!r}: 'general' and 'compressed' (plaquette) only until plan 003 M7")
+        raise ValueError(f"unknown lsh variant {variant!r}; use 'general', 'compressed' or 'm7'")
     from . import build_term as _build
 
     Lx = int(Lx)
@@ -382,8 +388,12 @@ def build_step(Lx, theta, g2, m=None, variant="general"):
     spin-network bits after T (`transcoder(...).meta['spin_wire']`)."""
     from . import _plain_step
 
+    if variant == "m7":
+        from . import m7
+
+        return m7.lsh_step(Lx, theta, g2, m)
     if variant not in ("general", "compressed"):
-        raise NotImplementedError(f"lsh step variant {variant!r}: 'general' and 'compressed' only until plan 003 M7")
+        raise ValueError(f"unknown lsh step variant {variant!r}; use 'general', 'compressed' or 'm7'")
     Lx = int(Lx)
     T = transcoder(Lx, None, True, False)
     Td = transcoder(Lx, None, True, True)

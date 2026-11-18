@@ -43,10 +43,10 @@ def test_other_stubs():
     # subspace / solve are implemented since plan 003 step 5.3 (tests/unit/test_skqd_solve.py)
     # run_cell is implemented since plan 003 step 5.4 (tests/unit/test_skqd_solve.py)
     # terms and steps are implemented (steps 3.2-3.8; tests/unit/test_terms_*.py, test_steps.py)
-    # variant "compressed" exists since plan 003 steps 4.1-4.5; variant "m7" is a stub until plan 003 step 7.6
+    # variant "compressed" exists since plan 003 steps 4.1-4.5, variant "m7" since step 7.6 (tests/unit/test_terms_m7.py); an unknown variant is refused
     for name in ("twelve", "spinnet", "lsh"):
-        with pytest.raises(NotImplementedError):
-            fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0, variant="m7")
+        with pytest.raises(ValueError):
+            fenc.terms.build_term(name, 2, "diag", 0, 0.1, 4.0, variant="nope")
     with pytest.raises(ValueError):
         fenc.terms.build_term("lsh", 2, "bad", 0, 0.1, 4.0)
     tc = fenc.terms.TermCircuit(circuit=None, qubits=[0], n_anc=0)

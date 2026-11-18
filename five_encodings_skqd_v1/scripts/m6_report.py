@@ -4,8 +4,11 @@
     python scripts/m6_report.py --out DIR            renders DIR/five_encodings_report.md, DIR/tables/*.csv, DIR/figures/*.pdf
     python scripts/m6_report.py --check [--out DIR]  re-renders into a temporary folder and compares byte for byte with DIR
                                                      (default results/report); exit 0 iff identical
+    --with-m7                                        (step 7.6, plan 004 section 5) adds the variant `m7` (rows of T3, T4, T6 and the stacked-CX figure)
+                                                     and the section on the compression loop (T8); valid with and without --check; the check re-renders
+                                                     in the same mode.  Without the flag `counts/m7_*.json`, `verify/m7_*.json` and `compress/` are IGNORED.
 
-Input: `<results>/{models,decoder,counts,verify,skqd}/*.json` (default `results/`), nothing else.  One deliberate exception that
+Input: `<results>/{models,decoder,counts,verify,skqd}/*.json` (default `results/`; with --with-m7 also `<results>/compress/*.json`), nothing else.  One deliberate exception that
 is not a result: the direction (x or y) of a link comes from the geometry class `skqd.lattice.Ladder` of the package.  Every
 number in the report is either read from a JSON file or computed from numbers read from JSON files; the report states the file.
 Every source JSON must have `git_dirty_study == false` and an empty `provenance_errors`, otherwise the run stops (ReportError).
@@ -31,6 +34,8 @@ REPORT_NAME = "five_encodings_report.md"
 SOURCE_DIRS = ("models", "decoder", "counts", "verify", "skqd")
 ENCODINGS = ("twelve", "spinnet", "lsh")                      # names only; every number comes from a JSON file
 VARIANTS = ("general", "compressed")
+VARIANTS_M7 = VARIANTS + ("m7",)     # with --with-m7
+M7_PREFIX = "m7_"                    # counts/m7_*.json and verify/m7_*.json: read only with --with-m7
 ERR_FLOOR = 1e-12            # presentation: errors below this are printed as "< 1e-12" (the CSV keeps the raw value)
 PLOT_FLOOR = 1e-13           # presentation: figure values below this are drawn at this height
 SHOW_SHOTS = (100, 10000, 100000)    # presentation: the shot values printed in the markdown tables T7b and T7c (CSV has all)
@@ -169,14 +174,16 @@ class Data:
     pass
 
 
-def load(results_dir: pathlib.Path) -> Data:
+def load(results_dir: pathlib.Path, with_m7: bool = False) -> Data:
     results_dir = pathlib.Path(results_dir)
     srcs = []
-    for sub in SOURCE_DIRS:
+    for sub in SOURCE_DIRS + (("compress",) if with_m7 else ()):
         d = results_dir / sub
         if not d.is_dir():
             raise ReportError(f"missing source folder {d}")
         for f in sorted(d.glob("*.json")):
+            if not with_m7 and sub in ("counts", "verify") and f.name.startswith(M7_PREFIX):
+                continue                                  # without --with-m7 the M7 files are ignored (they must not change a default render)
             raw = f.read_bytes()
             try:
                 data = json.loads(raw)
@@ -202,6 +209,9 @@ def load(results_dir: pathlib.Path) -> Data:
     D = Data()
     D.srcs = srcs
     D.refs = None
+    D.with_m7 = bool(with_m7)
+    D.variants = VARIANTS_M7 if with_m7 else VARIANTS
+    D.compress = {}
     D.counts, D.verify, D.r05, D.decoder, D.skqd_files = {}, {}, {}, {}, []
     D.table_variants = D.skqd_summary = None
     for s in srcs:
@@ -226,6 +236,8 @@ def load(results_dir: pathlib.Path) -> Data:
                 D.skqd_files.append(d)
             elif "cells" in d:
                 D.skqd_summary = d
+        elif sub == "compress":
+            D.compress[d["task"]] = d
     if D.refs is None or not D.counts or not D.decoder or not D.skqd_files:
         raise ReportError("incomplete sources: need models/ks_references, counts, decoder and skqd job files")
     D.lattices = sorted({k[2] for k in D.counts})
@@ -241,6 +253,8 @@ def load(results_dir: pathlib.Path) -> Data:
     D.eps_T = eps.pop()
     check_link_directions(D)
     check_pattern_cover(D)
+    if with_m7:
+        check_m7_sources(D)
     D.cells = {}
     for r in sorted(D.records, key=lambda r: (r["name"], r["Lx"], -r["g2"], r["twoB"], r["shots"], r["seed"])):
         D.cells.setdefault((r["name"], r["Lx"], r["g2"], r["twoB"], r["shots"]), []).append(r)
@@ -265,7 +279,7 @@ def link_dirs(Lx):
 
 def nq(D, enc, Lx):
     n = D.counts[("general", enc, Lx)]["n_qubits"]
-    for v in VARIANTS:
+    for v in D.variants:
         if D.counts[(v, enc, Lx)]["n_qubits"] != n:
             raise ReportError(f"counts: n_qubits of {enc} 2x{Lx} differs between variants")
     for sk in (True, False):
@@ -321,6 +335,18 @@ def t2_decoder(D):
     return t
 
 
+def vnames(D, conj="and"):
+    """'`general` and `compressed`' (default render) or '`general`, `compressed` and `m7`' (--with-m7)."""
+    return f"`general`, `compressed` {conj} `m7`" if D.with_m7 else f"`general` {conj} `compressed`"
+
+
+def entry_label(term):
+    """The 'archive entry' cell of T3: the su2qc-encoding archive id of a plaquette, or (variant m7) the loop entries a circuit was built from."""
+    if term.get("variant") == "m7" and term.get("m7_all"):
+        return "loop: " + ", ".join(term["m7_all"])
+    return term.get("archive_id")
+
+
 def _group_label(term, dirs):
     kind = term["kind"]
     if kind == "hop":
@@ -345,7 +371,7 @@ def t3_terms(D):
     for e in D.encs:
         for Lx in D.lattices:
             dirs = link_dirs(Lx)
-            for v in VARIANTS:
+            for v in D.variants:
                 c = D.counts[(v, e, Lx)]
                 seeds = None
                 buckets = {}
@@ -356,7 +382,7 @@ def t3_terms(D):
                     lab = _group_label(term, dirs)
                     row = [enc_label(e, c["n_qubits"]), lat(Lx), v, term["term"], lab, term["construction"], lg["cx"], lg["n_rot"], lg["t_fixed"],
                            term["T_1e-6"], mean(per), min(per), max(per), lg["depth"], term["data_qubits"], term["ancillas"], term["wires"],
-                           term.get("archive_id"), term.get("derived")]
+                           entry_label(term), term.get("derived")]
                     terms.add(*row)
                     buckets.setdefault(lab, []).append((term, mean(per), max(per) - min(per)))
                 for lab in buckets:
@@ -392,7 +418,7 @@ def t4_steps(D):
     sh = Table("T4_step_shares", "T4 per step: shares", scols)
     for e in D.encs:
         for Lx in D.lattices:
-            for v in VARIANTS:
+            for v in D.variants:
                 c = D.counts[(v, e, Lx)]
                 s = c["steps"][0]
                 cz = [x["cz"] for _, x in sorted(s["cz"]["per_seed"].items())]
@@ -412,9 +438,9 @@ def t4_steps(D):
     # cross-check against table_variants (when present)
     if D.table_variants is not None:
         for r in D.table_variants["rows"]:
-            for v in VARIANTS:
+            for v in D.variants:
                 c = D.counts.get((v, r["encoding"], r["Lx"]))
-                if c is None:
+                if c is None or v not in r:                      # table_variants.json knows general and compressed only
                     continue
                 s = c["steps"][0]
                 if r[v]["cx"] != s["logical_sum_of_circuits"]["cx"] or r[v]["T_1e-6"] != s["T_1e-6"]:
@@ -452,11 +478,15 @@ def t5_package(D):
 
 
 def t6_archive(D):
-    """Archive circuits on the ladder: per plaquette family, general against compressed, with the verification errors."""
-    p = Table("T6_plaquettes", "T6 plaquette circuits, general against compressed", [
+    """Archive circuits on the ladder: per plaquette family, general against compressed (and m7), with the verification errors."""
+    cols6 = [
         ("encoding", None), ("lattice", None), ("plaquettes", str), ("archive entry", None), ("derived", None),
         ("CX general", None), ("T(1e-6) general", None), ("CX compressed", None), ("T(1e-6) compressed", None),
-        ("wires general", None), ("wires compressed", None), ("max verification error of the compressed plaquettes", sci_raw)])
+        ("wires general", None), ("wires compressed", None), ("max verification error of the compressed plaquettes", sci_raw)]
+    if D.with_m7:
+        cols6 += [("CX m7", None), ("T(1e-6) m7", None), ("wires m7", None), ("max verification error of the m7 plaquettes", sci_raw),
+                  ("loop entries in the m7 plaquettes", None)]
+    p = Table("T6_plaquettes", "T6 plaquette circuits, general against compressed" + (" and m7" if D.with_m7 else ""), cols6)
     for e in D.encs:
         for Lx in D.lattices:
             g = [x for x in D.counts[("general", e, Lx)]["terms"] if x["kind"] == "plaq"]
@@ -466,9 +496,16 @@ def t6_archive(D):
             ids = sorted({str(x["archive_id"]) if x.get("archive_id") else "none (derived)" for x in c})
             der = sorted({bool(x.get("derived")) for x in c})
             r = lambda xs, f: rng_int(min(f(x) for x in xs), max(f(x) for x in xs))
-            p.add(enc_label(e, D.counts[("general", e, Lx)]["n_qubits"]), lat(Lx), len(c), ", ".join(ids), ", ".join(str(x).lower() for x in der),
-                  r(g, lambda x: x["logical"]["cx"]), r(g, lambda x: x["T_1e-6"]), r(c, lambda x: x["logical"]["cx"]),
-                  r(c, lambda x: x["T_1e-6"]), r(g, lambda x: x["wires"]), r(c, lambda x: x["wires"]), err)
+            row6 = [enc_label(e, D.counts[("general", e, Lx)]["n_qubits"]), lat(Lx), len(c), ", ".join(ids), ", ".join(str(x).lower() for x in der),
+                    r(g, lambda x: x["logical"]["cx"]), r(g, lambda x: x["T_1e-6"]), r(c, lambda x: x["logical"]["cx"]),
+                    r(c, lambda x: x["T_1e-6"]), r(g, lambda x: x["wires"]), r(c, lambda x: x["wires"]), err]
+            if D.with_m7:
+                m = [x for x in D.counts[("m7", e, Lx)]["terms"] if x["kind"] == "plaq"]
+                vm = D.verify.get(("m7", e, Lx))
+                errm = max(x["error"] for x in vm["terms"] if x["term"].startswith("plaq")) if vm else None
+                row6 += [r(m, lambda x: x["logical"]["cx"]), r(m, lambda x: x["T_1e-6"]), r(m, lambda x: x["wires"]), errm,
+                         ", ".join(sorted({y for x in m for y in x.get("m7_all", [])})) or "none"]
+            p.add(*row6)
     f2 = Table("T6_r05_F2_005", "T6 archive entry r05-F2-005 (twelve)", [
         ("lattice", None), ("plaquette rows (plaquettes x points)", str), ("as is (outer wires kept)", None),
         ("outer wires kept at zero: smallest error", sci_raw), ("outer wires kept at zero: CX", None), ("rewired to the Gauss-law parity: largest error", sci_raw),
@@ -719,7 +756,7 @@ def fig_stacked_cx(D, steps_tot, shares):
     for ax, Lx in zip(axes, D.lattices):
         labels, data, tvals = [], {k: [] for k in comps}, []
         for e in D.encs:
-            for v in VARIANTS:
+            for v in D.variants:
                 s = step_shares(D.counts[(v, e, Lx)]["steps"][0])
                 labels.append(f"{e}\n{v}")
                 for k in comps:
@@ -859,6 +896,8 @@ def cover_text(D):
     """Rows with added columns and the total of added columns per encoding, from the verification files."""
     per = {}
     for (v, e, Lx), d in sorted(D.verify.items()):
+        if v == "m7":
+            continue                                     # the m7 files verify every term; they are described in the loop section (T8)
         for t in verify_term_rows(d):
             add = t["n_columns"] - t["n_label_cover"]
             r = per.setdefault(e, [0, 0, 0])
@@ -880,7 +919,7 @@ def check_link_directions(D):
             idx = {t["index"] for t in d["terms"] if t["kind"] == "hop"}
             if idx != set(range(len(dirs))):
                 raise ReportError(f"counts/{v}_{e}_2x{Lx}.json: hop terms {sorted(idx)} do not match the {len(dirs)} links of Ladder({Lx})")
-            if e == "twelve":
+            if e == "twelve" and v != "m7":              # the wires of an m7 hop follow the loop program (T3), not only the link direction
                 w = {"x": set(), "y": set()}
                 for t in d["terms"]:
                     if t["kind"] == "hop" and t.get("default", True):
@@ -1026,7 +1065,7 @@ def protocol_text(D):
            "- The sampled states are $S(k\\Delta t)|b_r\\rangle$: one coarse step at the angle $k\\Delta t$ applied to the reference basis state $b_r$"
            + (f", with the Krylov index $k=1..{K}$ (the largest $k$ in the verification files)" if K else "")
            + (f"; the number of references is the number of circuits divided by {K}: " + "; ".join(f"{sector_label(t)}: {', '.join(str(int(x)) for x in sorted(v))} (by lattice)" for t, v in sorted(refs.items())) if K else "")
-           + ". The states are computed classically and exactly (`fenc.ks.coarse_states`), not by simulating the circuits: this is why the variants `general` and `compressed` cannot differ in SKQD.",
+           + ". The states are computed classically and exactly (`fenc.ks.coarse_states`), not by simulating the circuits: this is why the variants " + vnames(D) + " cannot differ in SKQD.",
            "- Circuit $c$ of a cell uses its own random generator seeded with (seed, shots, $c$), so the three encodings make the same first draw for the same circuit: their samples are paired, and so is the `twelve`-against-unit-codec comparison below.",
            "- The subspace is the set of decoded labels of all measured strings **plus the reference states, which are always in it** (so a cell with very few shots still contains its references); shots rejected by the decoder are counted and not used.",
            f"- The Ritz value $E_R$ is the lowest eigenvalue of $H$ projected on the subspace. Routes used: dense diagonalisation in {len(route.get('dense', []))} records (subspace sizes up to {max(route.get('dense', [0]))}), "
@@ -1139,7 +1178,7 @@ def meaning(D, tot, shares_t, ck):
     rows = {(r[0], r[1], r[2]): r for r in tot.rows}
     for Lx in D.lattices:
         lines = []
-        for v in VARIANTS:
+        for v in D.variants:
             cand = [(rows[(enc_label(e, nq(D, e, Lx)), lat(Lx), v)][4], rows[(enc_label(e, nq(D, e, Lx)), lat(Lx), v)][5], enc_label(e, nq(D, e, Lx))) for e in D.encs]
             cx_best, t_best = min(cand), min(cand, key=lambda x: (x[1], x[0]))
             if cx_best[2] == t_best[2]:
@@ -1165,6 +1204,8 @@ def meaning(D, tot, shares_t, ck):
              f"smallest change: {max(dcx)[1]} {lat(max(dcx)[2])}, {max(dcx)[3]} to {max(dcx)[4]} CX, {max(dcx)[0]:.1f} %, with $T(10^{{-6}})$ {max(dcx)[5]} to {max(dcx)[6]}); "
              f"its $T(10^{{-6}})$ is lower in {tdown} rows and higher in {tup} rows (in {tup_rot} of those {tup} rows the number of rotations to synthesise is also higher). "
              "CX and $T$ therefore do not rank the circuits the same way, which is why every CX number of T3, T4 and T6 is shown with the $T(10^{-6})$ of the same row.")
+    if D.with_m7:
+        L += m7_text(D, tot)
     hs = [(r[6], r[0], r[1], r[2], r[5], r[3], r[7], r[4]) for r in shares_t.rows]       # hop CX share, label, lattice, variant, hop CX, step CX, hop T, step T
     lo, hi = min(hs), max(hs)
     L.append(f"- **Where the CX are.** The hopping terms carry {pct(lo[0])} ({lo[1]}, {lo[2]}, {lo[3]}: {lo[4]} of {lo[5]} CX, hop $T(10^{{-6}})$ {lo[6]} of {lo[7]}) to "
@@ -1233,8 +1274,8 @@ def meaning(D, tot, shares_t, ck):
     nshots = sum(r["shots_total"] for r in D.records)
     L.append(f"- **Decoder strength plays no part in these SKQD results.** The sampling is noiseless, so the decoder rejected {ck['rejected_shots']} of the {nshots} shots of the {ck['records']} records; "
              "the decoder statistics of T2 matter once noise or hardware errors flip bits, which this study does not include.")
-    L.append("- **The compressed circuits: a cost answer and, by design, no SKQD answer.** The sampled states are exact coarse-step states (see the protocol under T7), and both variants reproduce "
-             "them to the verification error (first bullet), so noiseless SKQD cannot tell `general` from `compressed`; the comparison of the variants is the cost comparison of T3–T6. "
+    L.append("- **The compressed circuits: a cost answer and, by design, no SKQD answer.** The sampled states are exact coarse-step states (see the protocol under T7), and " + ("all three variants" if D.with_m7 else "both variants") + " reproduce "
+             "them to the verification error (first bullet), so noiseless SKQD cannot tell " + ("`general`, `compressed` and `m7` apart" if D.with_m7 else "`general` from `compressed`") + "; the comparison of the variants is the cost comparison of T3–T6. "
              "A comparison of the variants in SKQD would need a noise model or hardware, which this study excludes.")
     # SKQD convergence
     lines = []
@@ -1298,7 +1339,11 @@ def build(D):
     ck = skqd_checks(D)
     prov = prov_table(D)
     tgap = t7_gaps(D)
-    csvs = {tb.name: tb.csv_text() for tb in (t1, t2, t3t, t3g, t4a, t4b, t5, t6p, t6f, t7a, t7b, t7c, t7d, tgap, prov)}
+    all_tables = [t1, t2, t3t, t3g, t4a, t4b, t5, t6p, t6f, t7a, t7b, t7c, t7d, tgap, prov]
+    t8 = loop_lines(D) if D.with_m7 else None
+    if t8:
+        all_tables += list(t8[0][0:3])
+    csvs = {tb.name: tb.csv_text() for tb in all_tables}
 
     figs = {
         "error_vs_shots": _fig_bytes(fig_vs_shots(D, "error", r"$E_R-E_0$ (lattice units)", floor=PLOT_FLOOR)),
@@ -1321,12 +1366,14 @@ def build(D):
     A("# Three Kogut–Susskind encodings on the 2×L ladder: gate cost, decoder strength and noiseless SKQD")
     A("")
     script_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
-    A(f"Rendered by `scripts/m6_report.py` (sha256 `{script_sha}`) with the command `python scripts/m6_report.py --out results/report`. "
+    cmd = "python scripts/m6_report.py" + (" --with-m7" if D.with_m7 else "")
+    folders = "models,decoder,counts,verify,skqd" + (",compress" if D.with_m7 else "")
+    A(f"Rendered by `scripts/m6_report.py` (sha256 `{script_sha}`) with the command `{cmd} --out results/report`. "
       "Inputs, exactly: (1) the "
-      f"{len(D.srcs)} JSON files in `results/{{models,decoder,counts,verify,skqd}}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class "
+      f"{len(D.srcs)} JSON files in `results/{{{folders}}}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class "
       "`skqd.lattice.Ladder` (`Ladder(Lx).links`), a geometry fact that is cross-checked against the hop wire counts of the counts files; (3) the two constants of the package function "
       "`skqd.skqd.support_metrics` (the support tail and the false-positive weight threshold), read from the package source. Nothing else. "
-      "Every number below is read from those inputs or computed from numbers read from them. `python scripts/m6_report.py --check` re-renders this folder and compares it byte for byte.")
+      "Every number below is read from those inputs or computed from numbers read from them. `" + cmd + " --check` re-renders this folder and compares it byte for byte.")
     A("")
     A("## 1. What was asked")
     A("")
@@ -1342,7 +1389,7 @@ def build(D):
       "decoder statistics, qubit counts (T1) and transcoder costs (T4) of a solved register with one bit fewer per interior vertex would differ; the physics (energies) would not.")
     A("")
     A("Three questions: (a) what does one *coarse step* (a product-formula or Trotter step: the exponential $e^{-i\\theta H_\\gamma}$ of every term group $\\gamma$ applied once, with one angle $\\theta$) cost in gates (variants `general` = the vendored general plaquette circuit, "
-      "`compressed` = the vendored archive plaquette circuit); (b) how well does each code detect a single flipped bit (decoder strength, with and without "
+      "`compressed` = the vendored archive plaquette circuit" + (", `m7` = `compressed` with the hopping, LSH transcoder and LSH diagonal circuits of the compression loop where those are cheaper (T8)" if D.with_m7 else "") + "); (b) how well does each code detect a single flipped bit (decoder strength, with and without "
       "knowledge of the sector); (c) with ideal, noise-free sampling, how does the sample-based Krylov quantum diagonalisation (SKQD) energy approach the exact "
       f"ground-state energy as the number of shots grows. Lattices: {', '.join(lat(Lx) for Lx in D.lattices)}; parameter points: {pts}; "
       f"sectors: {', '.join(sector_label(t) for t in D.sectors)} (the matter-number sector $2B=\\sum_x(n_x-n_x^{{\\rm vac}})$ is stored as $2B$; "
@@ -1476,8 +1523,8 @@ def build(D):
       "*False positives* are sampled labels whose weight in the exact ground state is below "
       f"{sci_raw(support_constants()[1], 0)} each; the *exact support* is the smallest set of labels whose weight in $|\\Omega|^2$ is at least $1-{sci_raw(support_constants()[0], 0).strip('$')}$ "
       "(both constants are those of `skqd.skqd.support_metrics`, read from the package source), and *exact support size* is the number of labels in it. "
-      "**The SKQD energies here do not depend on whether the `general` or the `compressed` circuits are used**: the sampled states are the exact coarse-step states in the sector basis, "
-      "and both variants reproduce them to the verification error (section 3, first bullet), so SKQD does not distinguish the variants; it compares the encodings through their codes and decoders.")
+      "**The SKQD energies here do not depend on whether the " + ("`general`, the `compressed` or the `m7`" if D.with_m7 else "`general` or the `compressed`") + " circuits are used**: the sampled states are the exact coarse-step states in the sector basis, "
+      "and " + ("all three variants" if D.with_m7 else "both variants") + " reproduce them to the verification error (section 3, first bullet), so SKQD does not distinguish the variants; it compares the encodings through their codes and decoders.")
     A("")
     for line in protocol_text(D):
         A(line)
@@ -1531,6 +1578,11 @@ def build(D):
     for line in gap_context_text(D):
         A(line)
     A("")
+    if t8:
+        A("### T8. The compression loop and variant `m7`")
+        A("")
+        for line in t8[1]:
+            A(line)
     A("## 3. What it means")
     A("")
     for line in meaning(D, t4a, t4b, ck):
@@ -1718,7 +1770,7 @@ def problems(D, ck, eps):
              "are exactly zero can come out as tiny rounding noise elsewhere and shift the random stream; the sampled distribution is unchanged (audit 004 N3). Rendering this report "
              "from the committed JSON is unaffected.")
     L.append("- **Not run.** A control 'unit codec with class completion' that would show whether the `twelve` advantage in SKQD is the encoding or its overlap-rule decoder (see section 3).")
-    L.append("- **Not in this report.** Hopping-compression loop (M7) results; device noise, hardware runs, static charges; link spin beyond $j_{\\max}=\\frac12$. The smallest raw error of any record is "
+    L.append("- **Not in this report.** " + ("" if D.with_m7 else "Hopping-compression loop (M7) results; ") + "device noise, hardware runs, static charges; link spin beyond $j_{\\max}=\\frac12$. The smallest raw error of any record is "
              f"{sci_raw(min(r['error'] for r in D.records))} (negative values are rounding), so errors below {sci_raw(ERR_FLOOR, 0)} are printed as upper limits.")
     if ck["summary_agrees"] is not None:
         n, bad = ck["summary_agrees"]
@@ -1729,10 +1781,205 @@ def problems(D, ck, eps):
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# variant m7 and the compression loop (--with-m7)
+# --------------------------------------------------------------------------------------------------------------------
+M7_TASKS = ("twelve-hop", "spinnet-hop", "lsh-transcoder", "lsh-diag")      # names only; every number comes from results/compress/<task>.json
+KEY_NAMES = ("CX", "T(1e-6)", "depth", "wires")
+
+
+def check_m7_sources(D):
+    """With --with-m7 the m7 files must be a complete set and traceable: a counts and a verification file for every (encoding, lattice), the four loop
+    digests, and every circuit that names a loop entry names a VALID entry of that task's digest whose program sha256 is the recorded one."""
+    bad = []
+    for e in D.encs:
+        for Lx in D.lattices:
+            if ("m7", e, Lx) not in D.counts:
+                bad.append(f"counts/m7_{e}_2x{Lx}.json is missing")
+            if ("m7", e, Lx) not in D.verify:
+                bad.append(f"verify/m7_{e}_2x{Lx}.json is missing")
+    for t in M7_TASKS:
+        if t not in D.compress:
+            bad.append(f"compress/{t}.json is missing")
+    for (v, e, Lx), d in sorted(D.counts.items()):
+        if v != "m7":
+            continue
+        for rows, what in ((d["terms"], "term"), (d["steps"][0]["circuits"], "step circuit")):
+            for t in rows:
+                if t.get("m7_entry"):
+                    ent = next((x for x in D.compress.get(t["m7_task"], {}).get("entries", []) if x["id"] == t["m7_entry"]), None)
+                    if ent is None or ent["valid"] is not True or ent["program_sha256"] != t["m7_program_sha256"]:
+                        bad.append(f"counts/m7_{e}_2x{Lx}.json: {what} {t.get('term', t.get('kind'))} names {t['m7_task']}/{t['m7_entry']}, which is not a valid entry "
+                                   "with that program sha256 in the compress digest")
+    if bad:
+        raise ReportError("the m7 source files are incomplete or inconsistent (the report is refused):\n  " + "\n  ".join(bad))
+
+
+def key_str(k):
+    return "n/a" if k is None else " / ".join(str(x) for x in k)
+
+
+def trunc(txt, n=240):
+    txt = " ".join(str(txt).split())
+    return txt if len(txt) <= n else txt[: n - 1] + "…"
+
+
+def loop_improvements(entries):
+    """Valid entries in order of id that lower the running best key (lexicographic): [(entry, previous best key or None)]."""
+    out, best = [], None
+    for e in sorted(entries, key=lambda x: x["id"]):
+        if e["valid"] and e["key"] is not None and (best is None or e["key"] < best):
+            out.append((e, best))
+            best = e["key"]
+    return out
+
+
+def t8_loop(D):
+    """T8: (per-task table, per-round table, per-entry table) from the compress digests."""
+    tt = Table("T8_loop_tasks", "T8 compression loop, per task", [
+        ("task", None), ("encoding", None), ("entries", str), ("valid", str), ("invalid", str), ("rounds", str), ("families", None), ("stop reason", None),
+        ("proposer runs", None), ("seed CX", None), ("best CX", None), ("best key (CX / T(1e-6) / depth / wires)", None), ("best entry", None),
+        ("adopted by m7 (entry)", None), ("adopted key", None), ("adopted program sha256", None)])
+    tr = Table("T8_loop_rounds", "T8 compression loop, per round", [
+        ("task", None), ("round", str), ("entries", str), ("valid", str), ("invalid", str), ("best valid key of the round", None),
+        ("best valid key so far", None), ("best CX so far", None)])
+    te = Table("T8_loop_entries", "T8 compression loop, every archive entry", [
+        ("task", None), ("entry", None), ("round", str), ("family", None), ("parent", None), ("valid", None), ("reason", None), ("error", sci_raw),
+        ("CX", None), ("T(1e-6)", None), ("depth", None), ("wires", None), ("lattice rows", str), ("lattice cover", None), ("lattice max error", sci_raw),
+        ("program", None), ("program sha256", None), ("summary", None), ("discoveries", None), ("message", None)])
+    for t in M7_TASKS:
+        c = D.compress[t]
+        ents = c["entries"]
+        valid = [e for e in ents if e["valid"] and e["key"] is not None]
+        seed = next((e for e in ents if e["family"] == "seed" and e["key"] is not None), None)
+        best = min(valid, key=lambda e: (e["key"], e["id"])) if valid else None
+        lp = c["loop"]
+        fams = sorted({e["family"] for e in ents if e["family"] != "seed"})
+        ad = c["adopted"]
+        tt.add(t, c["encoding"], len(ents), len(valid), len(ents) - len(valid), max([e["round"] for e in ents] + [0]), ", ".join(fams) or "none",
+               (f"{lp['stop_reason']}: {lp['stop_reason_text']}" if lp else "not closed (no loop.json)"), (lp["proposer_runs"] if lp else None),
+               seed["key"][0] if seed else None, best["key"][0] if best else None, key_str(best["key"]) if best else None, best["id"] if best else None,
+               ad["id"] if ad else "none (seed or no entry)", key_str(ad["key"]) if ad else None, ad["program_sha256"] if ad else None)
+        run = None
+        for r in sorted({e["round"] for e in ents}):
+            er = [e for e in ents if e["round"] == r]
+            vr = [e for e in er if e["valid"] and e["key"] is not None]
+            bk = min((e["key"] for e in vr), default=None)
+            if bk is not None and (run is None or bk < run):
+                run = bk
+            tr.add(t, r, len(er), len(vr), len(er) - len(vr), key_str(bk), key_str(run), run[0] if run else None)
+        for e in sorted(ents, key=lambda x: x["id"]):
+            k = e["key"] or [None] * 4
+            te.add(t, e["id"], e["round"], e["family"], e["parent"], e["valid"], e["reason"], e["error"], *k, e["n_lattice_rows"], ", ".join(e["lattice_cover"]) or "none",
+                   e["lattice_max_error"], e["program"], e["program_sha256"], e["summary"], " || ".join(e["discoveries"]), e["message"])
+    return tt, tr, te
+
+
+def m7_numbers(D):
+    """Per (encoding, lattice): step CX of compressed and m7, T, terms adopted, entries used, fallbacks; verification of the m7 files."""
+    rows = []
+    for e in D.encs:
+        for Lx in D.lattices:
+            cm, c7 = D.counts[("compressed", e, Lx)], D.counts[("m7", e, Lx)]
+            s7, sc = c7["steps"][0], cm["steps"][0]
+            used = sorted({x for t in c7["terms"] for x in t.get("m7_all", [])})
+            rows.append(dict(e=e, Lx=Lx, cx_c=sc["logical_sum_of_circuits"]["cx"], cx_m=s7["logical_sum_of_circuits"]["cx"], T_c=sc["T_1e-6"], T_m=s7["T_1e-6"],
+                             adopted=c7["summary"]["n_terms_adopted"], n_terms=c7["summary"]["n_terms"], used=used, fallbacks=c7["summary"]["n_fallbacks"],
+                             wires_c=sc["wires"], wires_m=s7["wires"], anc_c=sc["ancillas"], anc_m=s7["ancillas"]))
+    return rows
+
+
+def m7_text(D, tot):
+    """What variant m7 buys and how it was verified: computed from the counts and verification files."""
+    L = []
+    rows = m7_numbers(D)
+    parts = []
+    for r in rows:
+        lab = enc_label(r["e"], nq(D, r["e"], r["Lx"]))
+        parts.append(f"{lab} {lat(r['Lx'])}: {r['cx_c']} to {r['cx_m']} CX ({100.0 * (r['cx_m'] - r['cx_c']) / r['cx_c']:+.1f} %), $T(10^{{-6}})$ {r['T_c']} to {r['T_m']}, "
+                     f"{r['adopted']} of {r['n_terms']} terms from the loop")
+    L.append("- **What variant `m7` buys** (step CX, compressed to `m7`; T4): " + "; ".join(parts) + ". "
+             f"The step is cheaper in {sum(1 for r in rows if r['cx_m'] < r['cx_c'])} of {len(rows)} rows; the wires of a step change from {min(r['wires_c'] for r in rows)}–{max(r['wires_c'] for r in rows)} "
+             f"(`compressed`) to {min(r['wires_m'] for r in rows)}–{max(r['wires_m'] for r in rows)} (`m7`), the ancillas from {min(r['anc_c'] for r in rows)}–{max(r['anc_c'] for r in rows)} to "
+             f"{min(r['anc_m'] for r in rows)}–{max(r['anc_m'] for r in rows)}.")
+    vs = [(d["summary"]["max_error"], k, d) for k, d in sorted(D.verify.items()) if k[0] == "m7"]
+    npass = sum(1 for _, _, d in vs if d["summary"]["status"] == "PASS")
+    nrows = sum(len(d["terms"]) for _, _, d in vs)
+    nadd = sum(t["n_columns"] - t["n_label_cover"] for _, _, d in vs for t in d["terms"])
+    nfb = sum(r["fallbacks"] for r in rows)
+    L.append(f"- **How `m7` was verified.** {npass} of {len(vs)} `m7` verification files report PASS; the largest error of any term or step is {sci_raw(max(v[0] for v in vs))} "
+             f"({max(vs, key=lambda x: x[0])[1][1]} {lat(max(vs, key=lambda x: x[0])[1][2])}), against {sci_raw(vs[0][2]['summary']['tol'], 0)}. Every term (diagonal, hopping, plaquette) is verified, "
+             f"not only the plaquettes: {nrows} term rows (both parameter points), on the pattern-complete cover (the diagonal on every code word of both sectors), with {nadd} columns added to the label covers. "
+             "The locked tests `tests/acceptance/m7/test_m7_variant.py` and `test_m7_variant_patterns.py` check the same circuits with the helpers of `tests/acceptance/conftest.py`, not with the code that produced these files.")
+    L.append(f"- **Fallbacks.** A loop program that falls back to the production circuit (`ctx.baseline()`) cannot be cheaper and is never adopted; the build detects the fallback and records it. "
+             f"Fallbacks recorded in the `m7` counts files: {nfb}.")
+    return L
+
+
+def loop_lines(D):
+    """The markdown lines of the section on the compression loop."""
+    L = []
+    A = L.append
+    A("A **compression loop** (METHODS §14, after Gu, Kemeny, Yelin, Lukin, arXiv:2610.22367) searched for cheaper circuits for the terms that carry most of the CX: a *proposer* (an agent) writes circuit programs; a deterministic "
+      "*evaluator* decides whether a program is exact (error $\\le10^{-10}$ on the local basis states at three angles, and, in the full mode that fills the archive, on the pattern-complete cover of every lattice term it is embedded in) "
+      "and scores it by the key (CX, $T(10^{-6})$, depth, wires), lexicographically; every program is archived with its evaluation (`compress/archive/<task>/entries/*.json`, summarised in `results/compress/<task>.json`). "
+      "Four tasks: `twelve-hop` (the 7-qubit hopping core of the 12-qubit encoding, three values of $\\eta$), `spinnet-hop` (the 21 spin-network hopping circuits of the three lattices), `lsh-transcoder` "
+      "(the corner and interior site maps of the LSH transcoder) and `lsh-diag` (the LSH diagonal term without the transcoder). The variant `m7` takes the best valid entry of each task for the circuits it is cheaper for; "
+      "the plaquette is that of `compressed`.")
+    A("")
+    tt, tr, te = t8_loop(D)
+    A("Per task (rounds, families, stop reasons from `loop.json`; keys are those of the evaluator, summed over the cases of the task for `spinnet-hop`, `lsh-transcoder`, `lsh-diag` and maximised over $\\eta$ for `twelve-hop`):")
+    A("")
+    A(tt.md())
+    A("")
+    A("Best valid key by round (every round of the archive; `tables/T8_loop_rounds.csv`):")
+    A("")
+    A(tr.md())
+    A("")
+    A("**What the improvements consist of.** For each task, the valid entries that lowered the running best key, in order, with the `SUMMARY` line of the program (the full `SUMMARY` and `DISCOVERY` lines of every entry are in `tables/T8_loop_entries.csv`):")
+    A("")
+    for t in M7_TASKS:
+        c = D.compress[t]
+        imp = loop_improvements(c["entries"])
+        A(f"- `{t}`: " + "; ".join(f"`{e['id']}` ({e['family']}, parent {e['parent']}): {key_str(e['key'])}" + ("" if prev is None else f" (from {prev[0]} CX)") for e, prev in imp) + ".")
+        for e, prev in imp:
+            if prev is not None:
+                A(f"  - `{e['id']}`: {trunc(e['summary'], 420)}")
+        ad = next((x for x in c["entries"] if c["adopted"] and x["id"] == c["adopted"]["id"]), None)
+        if ad and ad["discoveries"]:
+            A(f"  - DISCOVERY lines of the adopted entry `{ad['id']}`: " + " ".join(f"({i + 1}) {trunc(x.replace('DISCOVERY:', '').strip(), 520)}" for i, x in enumerate(ad["discoveries"])))
+    A("")
+    A("**What failed.** Archive entries that are not valid, by reason (an invalid entry is archived like a valid one; it is never adopted):")
+    A("")
+    for t in M7_TASKS:
+        c = D.compress[t]
+        inv = [e for e in c["entries"] if not e["valid"]]
+        if not inv:
+            A(f"- `{t}`: no invalid entry among {len(c['entries'])}.")
+            continue
+        by = {}
+        for e in inv:
+            by.setdefault(e["reason"], []).append(e)
+        A(f"- `{t}`: {len(inv)} of {len(c['entries'])} entries invalid: " + "; ".join(
+            f"{r}: " + ", ".join(f"`{e['id']}` ({trunc(e['message'], 120)})" for e in es) for r, es in sorted(by.items())) + ".")
+    A("")
+    A("**Stop reasons.** " + "; ".join(
+        f"`{t}`: " + (f"{D.compress[t]['loop']['stop_reason']} ({D.compress[t]['loop']['stop_reason_text']}), {D.compress[t]['loop']['proposer_runs']} proposer runs, "
+                      f"{D.compress[t]['loop']['rounds']} rounds" if D.compress[t]["loop"] else "loop not closed (no `loop.json`)") for t in M7_TASKS) + ".")
+    A("")
+    A("**Archive integrity and traceability.** "
+      + "; ".join(f"`{t}`: {len(D.compress[t]['archive_problems'])} integrity problems (program hashes, index), "
+                  f"{sum(1 for e in D.compress[t]['entries'] if e['valid'] and e['n_lattice_rows'] and e['lattice_cover'] == ['pattern'])} of "
+                  f"{sum(1 for e in D.compress[t]['entries'] if e['valid'])} valid entries have lattice records, all on the pattern cover" for t in M7_TASKS)
+      + ". Every circuit of the `m7` counts files that comes from the loop names its task, entry and the program's sha256, and the renderer checks that entry against the digest (it stops otherwise).")
+    A("")
+    return (tt, tr, te), L
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # driver
 # --------------------------------------------------------------------------------------------------------------------
-def render(results_dir, out_dir) -> list[str]:
-    D = load(pathlib.Path(results_dir))
+def render(results_dir, out_dir, with_m7: bool = False) -> list[str]:
+    D = load(pathlib.Path(results_dir), with_m7)
     md, csvs, figs = build(D)
     out = pathlib.Path(out_dir)
     (out / "tables").mkdir(parents=True, exist_ok=True)
@@ -1753,13 +2000,13 @@ def tree(path: pathlib.Path):
     return {str(p.relative_to(path)): p.read_bytes() for p in sorted(path.rglob("*")) if p.is_file()}
 
 
-def check(results_dir, out_dir) -> int:
+def check(results_dir, out_dir, with_m7: bool = False) -> int:
     out_dir = pathlib.Path(out_dir)
     if not out_dir.is_dir():
         print(f"CHECK FAIL: {out_dir} does not exist")
         return 1
     with tempfile.TemporaryDirectory(prefix="m6_check_") as tmp:
-        render(results_dir, tmp)
+        render(results_dir, tmp, with_m7)
         a, b = tree(pathlib.Path(tmp)), tree(out_dir)
     diff = [f"only in the fresh render: {k}" for k in sorted(set(a) - set(b))] + [f"only in {out_dir}: {k}" for k in sorted(set(b) - set(a))]
     diff += [f"differs: {k}" for k in sorted(set(a) & set(b)) if a[k] != b[k]]
@@ -1775,13 +2022,15 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=None, help="output folder (default results/report with --check)")
     ap.add_argument("--results", default=str(STUDY / "results"), help="folder with models/ decoder/ counts/ verify/ skqd/")
     ap.add_argument("--check", action="store_true", help="re-render into a temporary folder and compare byte for byte with --out")
+    ap.add_argument("--with-m7", action="store_true", help="add variant m7 (T3, T4, T6, stacked-CX figure) and the compression-loop section T8; "
+                    "without the flag the m7 and compress result files are ignored")
     o = ap.parse_args(argv)
     try:
         if o.check:
-            return check(o.results, o.out or STUDY / "results" / "report")
+            return check(o.results, o.out or STUDY / "results" / "report", o.with_m7)
         if not o.out:
             ap.error("--out DIR is required")
-        files = render(o.results, o.out)
+        files = render(o.results, o.out, o.with_m7)
     except ReportError as e:
         print(f"REPORT ERROR: {e}", file=sys.stderr)
         return 2

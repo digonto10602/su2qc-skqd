@@ -14,5 +14,8 @@ CZ_SEEDS = (7, 8, 9)                       # transpiler seeds of gate S2
 TOL_EXACT = 1e-10
 VARIANTS = ("general", "compressed", "m7")
 ARCHIVE = {"twelve": "r05-F4-005", "spinnet": "r02-F1-002"}   # su2qc-encoding archive entries of variant "compressed"
+# variant "m7" (step 7.6): {task id: archive entry id} pins the entry of a loop task; a task that is absent (or None) uses `fenc.compress.archive.best(task)`
+# at build time (the valid entry with the smallest key, ties by id).  The only place where the choice of the m7 entries can be changed.
+M7_PIN: dict = {}
 TOL_W = 1e-6                               # plan section 7, T2
 TOL_DT = 1e-8
