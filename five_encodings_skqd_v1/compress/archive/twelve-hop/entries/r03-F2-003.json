@@ -1,0 +1,233 @@
+{
+ "task": "twelve-hop",
+ "mode": "full",
+ "program": "compress/programs/twelve-hop/F2/003-open-gray-mux.py",
+ "program_sha256": "c53982986346fa4aa509dc8522e14ff93b1474ec4f05d81f83ba2890a44528c7",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 3.5231103363988855e-14,
+ "cases": [
+  {
+   "key": "eta=i",
+   "error": 2.331412867044809e-14,
+   "cx": 99,
+   "n_rot": 16,
+   "t_fixed": 88,
+   "t_eps": 1112,
+   "depth": 176,
+   "qubits": 9
+  },
+  {
+   "key": "eta=+1",
+   "error": 8.775336870035833e-15,
+   "cx": 99,
+   "n_rot": 16,
+   "t_fixed": 88,
+   "t_eps": 1112,
+   "depth": 176,
+   "qubits": 9
+  },
+  {
+   "key": "eta=-1",
+   "error": 3.5231103363988855e-14,
+   "cx": 99,
+   "n_rot": 16,
+   "t_fixed": 88,
+   "t_eps": 1112,
+   "depth": 176,
+   "qubits": 9
+  }
+ ],
+ "lattice": [
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 8.972628385773585e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 50,
+   "error": 8.972628385773587e-15
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop0",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.7752205556416382e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop2",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.331412867044809e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 2.2875203885152352e-14
+  },
+  {
+   "case": "eta=i",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop5",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 217,
+   "n_label_cover": 152,
+   "error": 1.8013137727990944e-14
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 8.775332997426924e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop1",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 8.775336870035833e-15
+  },
+  {
+   "case": "eta=+1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop6",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 36,
+   "n_label_cover": 36,
+   "error": 8.775336870035833e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 2,
+   "term": "hop3",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 30,
+   "n_label_cover": 30,
+   "error": 8.897894221824691e-15
+  },
+  {
+   "case": "eta=-1",
+   "encoding": "twelve",
+   "Lx": 3,
+   "term": "hop4",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 166,
+   "n_label_cover": 166,
+   "error": 3.5231103363988855e-14
+  }
+ ],
+ "metrics": {
+  "cx": 99,
+  "t_eps": 1112,
+  "t_fixed": 88,
+  "n_rot": 16,
+  "depth": 176,
+  "qubits": 9
+ },
+ "key": [
+  99,
+  1112,
+  176,
+  9
+ ],
+ "summary": "tau-block spin1 datapath (7-CX tau, F4's all-rccx 5-Toffoli weak frame) with open-ended Gray-code multiplexers (closing CX of both 3-control muxes dropped; the stray CZ(mp,qj) / CZ(qj,m) is absorbed by free Z gates at intermediate frame times) and the strong flag A3 = A2 and Y0 replaced by two in-mux rccx(Y0,A2 -> m) plus one CZ(Y0,qj): 9 wires, 102 -> 99 CX",
+ "family": "F2",
+ "parent": "002",
+ "discoveries": [
+  "DISCOVERY: twelve-hop: a Gray-code uniformly controlled Rz can drop its closing CX when the stray CZ(c_last, target) left at the frame boundary lies in the GF(2) span of the classical frame's wire-time functions on the 80 codes; this saves exactly 1 CX per mux (both ends cannot be opened: no Gray Hamiltonian path joins two weight-1 parities), and the stray must commute with the CH between frame and mux (weak mux: c_last = mp works, A2 does not; strong mux: c_last = qj works, x0/A3 do not).",
+  "DISCOVERY: twelve-hop: inside the strong Rx(2 theta) mux the A3 control (2 CX) can be replaced by two rccx(Y0, A2 -> m) (6 CX); their relative phases leave (-1)^{Y0 qj}, not absorbable by free Z but fixed by one CZ(Y0,qj) that commutes with the whole mux, so the A3 flag (2 x 3 CX) and its wire disappear: net -1 CX and -1 wire."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 2.193190813064575,
+ "id": "r03-F2-003",
+ "round": 3,
+ "provenance": {
+  "git_commit": "56a62e65",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/twelve-hop/F2/003-open-gray-mux.py": "c53982986346fa4aa509dc8522e14ff93b1474ec4f05d81f83ba2890a44528c7"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task twelve-hop --add compress/programs/twelve-hop/F2/003-open-gray-mux.py --round 3",
+  "parameters": {
+   "task": "twelve-hop",
+   "mode": "full",
+   "round": 3
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T06:33:01Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
