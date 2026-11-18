@@ -1,0 +1,145 @@
+{
+ "task": "lsh-diag",
+ "mode": "full",
+ "program": "compress/programs/lsh-diag/F1/001-codeword-linear.py",
+ "program_sha256": "60fb1671e786039941f37b532f8c419f2d9ac24d03221c499f9d53a3dfbf9131",
+ "valid": true,
+ "reason": "ok",
+ "message": "",
+ "error": 5.6159839109739496e-14,
+ "cases": [
+  {
+   "key": "2x2",
+   "error": 1.9125847361967775e-14,
+   "cx": 2,
+   "n_rot": 7,
+   "t_fixed": 0,
+   "t_eps": 436,
+   "depth": 3,
+   "qubits": 12
+  },
+  {
+   "key": "2x3",
+   "error": 3.334848291959635e-14,
+   "cx": 0,
+   "n_rot": 12,
+   "t_fixed": 0,
+   "t_eps": 752,
+   "depth": 1,
+   "qubits": 24
+  },
+  {
+   "key": "2x4",
+   "error": 5.6159839109739496e-14,
+   "cx": 0,
+   "n_rot": 18,
+   "t_fixed": 0,
+   "t_eps": 1122,
+   "depth": 1,
+   "qubits": 36
+  }
+ ],
+ "lattice": [
+  {
+   "case": "2x2",
+   "encoding": "lsh",
+   "Lx": 2,
+   "term": "diag",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 58,
+   "n_label_cover": 58,
+   "error": 3.844723333240107e-15
+  },
+  {
+   "case": "2x3",
+   "encoding": "lsh",
+   "Lx": 3,
+   "term": "diag",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 1103,
+   "n_label_cover": 1103,
+   "error": 7.520890379115717e-15
+  },
+  {
+   "case": "2x4",
+   "encoding": "lsh",
+   "Lx": 4,
+   "term": "diag",
+   "theta": 0.37,
+   "cover": "pattern",
+   "n_columns": 21777,
+   "n_label_cover": 21777,
+   "error": 1.8031129374386218e-14
+  }
+ ],
+ "metrics": {
+  "cx": 2,
+  "t_eps": 2310,
+  "t_fixed": 0,
+  "n_rot": 37,
+  "depth": 3,
+  "qubits": 36
+ },
+ "key": [
+  2,
+  2310,
+  3,
+  36
+ ],
+ "summary": "LSH diagonal as a phase polynomial on the code words: M (staggered occupation) and E (link Casimir from the site flux bits) built from the layout, each reduced to affine-in-the-bits plus the fewest per-site parity terms valid for both (2x2: one cx-rz-cx, 2x3/2x4: none), one rz per wire of a minimal-support representation of m M + g^2/2 E",
+ "family": "F1",
+ "parent": "000",
+ "discoveries": [
+  "DISCOVERY: On the code words of 2B = 0, 2 the electric term E = (3/8) sum over site ends of the end flux is affine in the LSH bits at 2x3 and 2x4 (0 CX); at 2x2 it needs exactly one parity n_i XOR n_o of one site (2 CX); the mass term is affine everywhere. The skeleton follows from M and E separately, so it is valid for every (g^2, m).",
+  "DISCOVERY: The code words satisfy d = 1 / 3 / 6 linear relations among the bits (2x2 / 2x3 / 2x4: Gauss-law identities of the loop and quark bits); using them as don't-care freedom cuts the rotations to the minimal support (generic (g^2, m): 14 at 2x3, 20 at 2x4; at g^2/m = 16/3 a further 2 coefficients cancel)."
+ ],
+ "build_timeout_s": 75.0,
+ "n_build_jobs": 9,
+ "wall_s": 9.18344783782959,
+ "id": "r01-F1-001",
+ "round": 1,
+ "provenance": {
+  "git_commit": "634102d4",
+  "git_dirty_study": true,
+  "git_dirty_package_src": false,
+  "git_dirty_data": false,
+  "package_commit": "1c95aafe",
+  "package_path": "/home/digimonk/Projects/su2qc-skqd/src",
+  "vendor": "su2qc-encoding-0eb4b72",
+  "sha256": {
+   "data/references.json": "c2137b99bdd118968f843e02480ee89df6358aea48a0db94e2d60da4a67f303f",
+   "five_encodings_skqd_v1/compress/programs/lsh-diag/F1/001-codeword-linear.py": "60fb1671e786039941f37b532f8c419f2d9ac24d03221c499f9d53a3dfbf9131"
+  },
+  "eigensolver": "sectors with dim <= 4000 (2x2, 2x3): the package's dense numpy eigh (deterministic for a fixed BLAS thread count); larger sectors (2x4): fenc.ks.reference calls scipy eigsh (ARPACK) itself with a FIXED start vector v0 = default_rng(20261116).standard_normal(dim) and tol 1e-12 (E_0 and 6 lowest levels: which=SA; E_max: which=LA), bit-identical across processes at a FIXED BLAS thread count (OMP/OPENBLAS/MKL_NUM_THREADS=1 in every reproducible run; other thread counts change the last bits, audit 003 O2). The package route (skqd.exact.sector_reference, rng=None, an unseeded start vector) differs from it by <= 3e-15 relative in dt; the package is not edited",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "threadpoolctl": [
+    {
+     "library": "openblas",
+     "user_api": "blas",
+     "num_threads": 1
+    }
+   ]
+  },
+  "command": "python -m fenc.compress.archive --task lsh-diag --add compress/programs/lsh-diag/F1/001-codeword-linear.py --round 1",
+  "parameters": {
+   "task": "lsh-diag",
+   "mode": "full",
+   "round": 1
+  },
+  "seeds": null,
+  "hostname": "omnicommander",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-18T15:51:10Z",
+  "provenance_errors": []
+ },
+ "error_finite": true,
+ "nonfinite_fields": []
+}
