@@ -60,11 +60,24 @@ def test_committed_seed_keys_are_the_counts_keys():
 
 
 def test_committed_seed_programs_are_read_only_and_identical():
+    """Changed by the planner (plan prompts/005 section 3.4, audit 006 N9; the name is kept so that old reports still point at it).
+    Before: `not st_mode & S_IWUSR` on the four seed programs.  Git stores only the executable bit (`git ls-files -s` shows 100644 for all 48
+    archived programs), so that assertion tested the working copy it ran in, not the committed files: it failed on every fresh clone and would
+    have passed on an edited seed whose mode was reset.  Now: the content guarantee itself, for EVERY archived program of the four tasks (the
+    bytes have the sha256 recorded in the entry and in the index), plus the identity of the four seeds.  The read-only mode is a local barrier
+    against accidental edits; it is tested where a test controls the mode (`test_add_writes_entry_and_index_and_locks_the_program` below,
+    tests/acceptance/m8/test_m8_archive_lock.py) and restored on a clone by `python -m fenc.compress.archive --task T --lock`."""
     shas = set()
     for t in TASKS:
         p = STUDY / "compress" / "programs" / t / "seed" / "000-general.py"
         shas.add(hashlib.sha256(p.read_bytes()).hexdigest())
-        assert not p.stat().st_mode & stat.S_IWUSR
+        index = {r["id"]: r for r in _strict(STUDY / "compress" / "archive" / t / "index.json")}
+        files = sorted((STUDY / "compress" / "archive" / t / "entries").glob("*.json"))
+        assert files and sorted(index) == [f.stem for f in files]
+        for f in files:
+            e = _strict(f)
+            got = hashlib.sha256((STUDY / e["program"]).read_bytes()).hexdigest()
+            assert got == e["program_sha256"] == index[e["id"]]["program_sha256"], f"{t}/{e['id']}: archived program changed"
     assert len(shas) == 1
 
 

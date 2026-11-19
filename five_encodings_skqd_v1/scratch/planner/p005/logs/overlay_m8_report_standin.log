@@ -1,0 +1,22 @@
+bringing up nodes...
+bringing up nodes...
+
+..F....                                                                  [100%]
+=================================== FAILURES ===================================
+__ test_M8_P1_the_committed_report_is_a_fresh_render_of_the_committed_results __
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+    def test_M8_P1_the_committed_report_is_a_fresh_render_of_the_committed_results():
+        env = {k: v for k, v in os.environ.items() if k not in ("FENC_SRC",)}
+        p = subprocess.run([sys.executable, str(STUDY / "scripts" / "m6_report.py"), "--with-m7", "--check", "--results", str(RESULTS), "--out", str(REPORT)],
+                           capture_output=True, text=True, env=env, cwd=str(STUDY))
+>       assert p.returncode == 0 and "CHECK PASS" in p.stdout, (p.stdout + p.stderr)[-1500:]
+E       AssertionError: REPORT ERROR: missing source folder /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/planner/p005/results/models
+E         
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['/home/digimonk/miniforge3/envs/coding/bin/python', '/home/digimonk/Projects/su2qc-skqd/five_en...missing source folder /home/digimonk/Projects/su2qc-skqd/five_encodings_skqd_v1/scratch/planner/p005/results/models\n').returncode
+
+../../tests/acceptance/m8/test_m8_report.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m8/test_m8_report.py::test_M8_P1_the_committed_report_is_a_fresh_render_of_the_committed_results
+1 failed, 6 passed in 0.64s

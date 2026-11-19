@@ -1,0 +1,21 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 72%]
+.F..........................                                             [100%]
+=================================== FAILURES ===================================
+____________ test_M8_G0_result_files_are_clean_and_from_one_commit _____________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+    def test_M8_G0_result_files_are_clean_and_from_one_commit():
+        docs = [_angles(*f) for f in FILES] + [_load("rerank", f"{t}.json") for t in TASKS]
+        commits = set()
+        for d in docs:
+            p = d["provenance"]
+>           assert p["git_dirty_study"] is False and p["git_dirty_package_src"] is False and p["provenance_errors"] == []
+E           assert (True is False)
+
+../../tests/acceptance/m8/test_m8_results.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/acceptance/m8/test_m8_results.py::test_M8_G0_result_files_are_clean_and_from_one_commit
+1 failed, 99 passed in 9.73s
