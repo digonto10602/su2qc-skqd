@@ -42,7 +42,7 @@ def test_angles_file_has_the_contract_keys_and_passes(run):
         d = _load(out, "angles", f"{v}_twelve_2x2.json")
         assert set(d) == {"provenance", "encoding", "Lx", "variant", "eps_T", "protocol", "points", "rows", "stats", "sources", "summary"}
         assert d["summary"]["status"] == "PASS" and set(d["summary"]["checks"]) == {
-            "cx_constant_over_points", "n_rot_constant_over_points", "sources_constant_over_points", "step_is_sum_of_circuits", "provenance"}
+            "cx_constant_over_points", "n_rot_constant_over_points", "sources_constant_over_points", "step_is_sum_of_circuits", "provenance", "clean_tree"}
         assert [p["id"] for p in d["points"]] == [r["point"] for r in d["rows"]] == ["gen:0.37", "gen:-0.91", "prod:g2=4:2B=0:k=1"]
         assert set(d["rows"][0]) == {"point", "step", "circuits", "terms"} and set(d["rows"][0]["step"]) == {"cx", "n_rot", "t_fixed", "T", "n_circuits"}
         assert set(d["stats"]["step"]) == {"cx", "T_min", "T_max", "T_sum", "n_points", "T_mean", "T_mean_production", "T_counting_point"}
@@ -146,3 +146,15 @@ def test_a_production_merge_stops_at_a_part_from_another_commit(script, run, tmp
     assert script.main(["--what", "rerank", "--task", "lsh-transcoder", "--out", str(tmp_path)]) == 2
     err = capsys.readouterr().err                           # refused for the commit, or for the dirty tree this test may run in
     assert not (tmp_path / "rerank").exists() and err.startswith("error: part ") and ("deadbee" in err or "dirty tree" in err)
+
+
+def test_an_angles_file_made_on_a_dirty_tree_is_not_a_pass(script):
+    """The same condition as `parts_from_one_clean_commit` of the rerank merge: a production angles file needs a clean tree (a dry run may be dirty)."""
+    import argparse
+
+    base = {"git_commit": "abc1234", "provenance_errors": [], "git_dirty_study": True, "git_dirty_package_src": False, "parameters": {}}
+    d = script.run_angles("twelve", 2, "general", argparse.Namespace(dry_run=False), base)          # all 21 points, about 12 s
+    assert d["summary"]["checks"]["clean_tree"] is False and d["summary"]["status"] == "FAIL"
+    assert all(ok for k, ok in d["summary"]["checks"].items() if k != "clean_tree")                 # nothing else failed: the tree is the only cause
+    dry = script.run_angles("twelve", 2, "general", argparse.Namespace(dry_run=True), base)
+    assert dry["summary"]["checks"]["clean_tree"] is True and dry["summary"]["status"] == "PASS"

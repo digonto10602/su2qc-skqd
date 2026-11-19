@@ -549,6 +549,84 @@ def add_m7(root, loop=True):
                                                                                                         "rounds": 2, "families": ["F1", "F2"]} if loop else None),
                                          "archive_problems": [], "best": {"id": "r02-F1-002"}, "adopted": {"id": "r02-F1-002", "key": [50, 4900, 30, 9], "program": "p.py", "program_sha256": SHA[t], "family": "F1"},
                                          "entries": ents, "summary": {"status": "PASS"}})
+    add_m8(root)
+
+
+# ------------------------------------------------------------------------------------------------ step 8.5: angles and rerank (synthetic)
+M8_POINTS = [{"id": "gen:0.37", "origin": "generic", "theta": 0.37, "g2": 4.0, "m": 0.75, "twoB": None, "k": None},
+             {"id": "gen:-0.91", "origin": "generic", "theta": -0.91, "g2": 2.0, "m": 0.375, "twoB": None, "k": None},
+             {"id": "prod:g2=4:2B=0:k=1", "origin": "production", "theta": 0.25, "g2": 4.0, "m": 0.75, "twoB": 0, "k": 1}]
+COUNTING = "prod:g2=4:2B=0:k=1"
+
+
+def _term_name(x):
+    return x["kind"] if x["kind"].startswith("transcoder") or x["kind"] == "diag" else f"{x['kind']}{x['index']}"
+
+
+def _label(variant, kind):
+    if variant == "general":
+        return ("uncompressed", [], "variant general")
+    if variant == "compressed":
+        return ("archive", ["archive:twelve/r05-F4-005"], None) if kind == "plaq" else ("uncompressed", [], "no compressed circuit for this term")
+    return ("loop", ["loop:twelve-hop/r02-F1-002"], None) if kind == "hop" else ("uncompressed", [], "no compressed circuit for this term")
+
+
+def _arow(variant, name, kind, index, cx, T, fallback=False):
+    src, parts, why = _label(variant, kind)
+    return {"term": name, "kind": kind, "index": index, "cx": cx, "n_rot": 3, "t_fixed": 2, "T": T, "source": src, "parts": parts, "why": why, "fallback": fallback}
+
+
+def add_m8(root, status="PASS"):
+    root = pathlib.Path(root)
+    for v in ("general", "compressed", "m7"):
+        for enc in ENCS:
+            c = json.loads((root / "counts" / f"{v}_{enc}_2x{LX}.json").read_text())
+            circ = c["steps"][0]["circuits"]
+            rows = []
+            for i, pt in enumerate(M8_POINTS):
+                bump = 0 if pt["id"] == COUNTING else 7 * (i + 1)
+                cs = [_arow(v, _term_name(x), x["kind"], x["index"], x["logical"]["cx"], x["T_1e-6"] + bump) for x in circ]
+                ts = [_arow(v, t["term"], t["kind"], t["index"], t["logical"]["cx"], t["T_1e-6"] + bump) for t in c["terms"]]
+                rows.append({"point": pt["id"], "step": {"cx": sum(x["cx"] for x in cs), "n_rot": sum(x["n_rot"] for x in cs), "t_fixed": sum(x["t_fixed"] for x in cs),
+                                                          "T": sum(x["T"] for x in cs), "n_circuits": len(cs)}, "circuits": cs, "terms": ts})
+            Ts = [r["step"]["T"] for r in rows]
+            cnt = next(r for r in rows if r["point"] == COUNTING)
+            src = lambda xs: [{k: x[k] for k in ("term", "source", "parts", "why", "fallback", "cx")} for x in xs]
+            tstats = [{"term": x["term"], "cx": x["cx"], "T_min": min(r["terms"][j]["T"] for r in rows), "T_max": max(r["terms"][j]["T"] for r in rows),
+                       "T_sum": sum(r["terms"][j]["T"] for r in rows), "T_mean": sum(r["terms"][j]["T"] for r in rows) / len(rows)} for j, x in enumerate(cnt["terms"])]
+            circs = src(cnt["circuits"])
+            put(root, f"angles/{v}_{enc}_2x{LX}.json", {
+                "provenance": prov(parameters={"encoding": enc, "Lx": LX, "variant": v}), "encoding": enc, "Lx": LX, "variant": v, "eps_T": 1e-6,
+                "protocol": ("one fresh interpreter per point" if v == "m7" else "all points in one process"), "points": M8_POINTS, "rows": rows,
+                "stats": {"step": {"cx": cnt["step"]["cx"], "T_min": min(Ts), "T_max": max(Ts), "T_sum": sum(Ts), "n_points": len(Ts), "T_mean": sum(Ts) / len(Ts),
+                                   "T_mean_production": float(cnt["step"]["T"]), "T_counting_point": cnt["step"]["T"]}, "terms": tstats},
+                "sources": {"terms": src(cnt["terms"]), "circuits": circs, "constant_over_points": True, "n_circuits": len(circs),
+                            "n_uncompressed_circuits": sum(1 for x in circs if x["source"] == "uncompressed"), "cx_step": sum(x["cx"] for x in circs),
+                            "cx_uncompressed": sum(x["cx"] for x in circs if x["source"] == "uncompressed"), "n_fallbacks": 0},
+                "summary": {"checks": {"cx_constant_over_points": True, "n_rot_constant_over_points": True, "a_check_the_renderer_does_not_know": True}, "status": status}})
+    for t in M7_TASKS:
+        comp = json.loads((root / "compress" / f"{t}.json").read_text())
+        pids = [p["id"] for p in M8_POINTS]
+        ents, stats = [], {}
+        for e in comp["entries"]:
+            seed = e["family"] == "seed"
+            key = e["key"] or [0, 0, 0, 0]
+            Tp = {pid: key[1] + 3 * j + (0 if e["id"] != "r01-F1-001" else -2 * j) for j, pid in enumerate(pids)}
+            n = len(pids)
+            ents.append({"id": e["id"], "round": e["round"], "family": e["family"], "program": e["program"], "program_sha256": e["program_sha256"], "key_single": key,
+                         "rows": [], "reproduces_archive": True, "cx": key[0], "depth": key[2], "qubits": key[3], "T_sum": sum(Tp.values()), "n_points": n,
+                         "T_mean": sum(Tp.values()) / n, "T_min": min(Tp.values()), "T_max": max(Tp.values()), "T_by_point": Tp,
+                         "key_multi": [key[0], sum(Tp.values()), key[2], key[3]], "baseline_builds": n if seed else 0, "baseline_same_builds": n if seed else 0, "n_builds": n,
+                         "cases": [{"case": "c", "cx": key[0], "depth": key[2], "qubits": key[3], "T_sum": sum(Tp.values()), "T_min": min(Tp.values()), "T_max": max(Tp.values()),
+                                    "n_points": n, "baseline_builds": n if seed else 0, "baseline_same_builds": n if seed else 0}]})
+        single = sorted((e["id"] for e in ents), key=lambda i: ([x for x in ents if x["id"] == i][0]["key_single"], i))
+        multi = sorted((e["id"] for e in ents), key=lambda i: ([x for x in ents if x["id"] == i][0]["key_multi"], i))
+        ad = comp["adopted"]["id"]
+        put(root, f"rerank/{t}.json", {
+            "provenance": prov(parameters={"task": t}), "task": t, "encoding": comp["encoding"], "aggregate": "sum", "eps_T": 1e-6, "points": pids, "n_points": len(pids),
+            "entries": ents, "ranking_single": single, "ranking_multi": multi, "best_single": single[0], "best_multi": multi[0], "adopted": ad,
+            "adopted_rank_multi": multi.index(ad) + 1, "adopted_is_best_multi": multi[0] == ad, "adopted_dominated_by": [],
+            "summary": {"checks": {"every_entry_reproduces_its_archived_cases": True, "cx_is_the_same_at_every_point": True}, "status": status}})
 
 
 def test_m7_files_are_ignored_without_the_flag(script, results, tmp_path):
@@ -621,3 +699,156 @@ def test_t8_says_so_when_a_point_is_off_the_line(script, results, tmp_path):
     script.render(results, tmp_path / "y", with_m7=True)
     md = (tmp_path / "y" / "five_encodings_report.md").read_text()
     assert "Points off the package line" in md and "$m=0.3$" in md and "all lie on the package line" not in md
+
+
+# ------------------------------------------------------------------------------------------------ step 8.5: T9, T10, T11 and the decisions
+@pytest.fixture
+def m8_render(script, results, tmp_path):
+    add_m7(results)
+    out = tmp_path / "m8"
+    script.render(results, out, with_m7=True)
+    return results, out, (out / "five_encodings_report.md").read_text()
+
+
+def _rows(out, name):
+    import csv
+    with open(out / "tables" / f"{name}.csv", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def test_with_m7_renders_t9_t10_t11_the_decisions_and_checks(script, m8_render):
+    results, out, md = m8_render
+    for pat in ("### T9. ", "### T10. ", "### T11. ", "## 5. Owner decisions and open notes", "## 6. Provenance"):
+        assert pat in md, pat
+    assert "results/angles" in md and "results/rerank" in md
+    for t in ("T9_angles_steps", "T9_angles_pairs", "T9_angles_points", "T9_angles_terms", "T10_sources", "T10_step_sources", "T11_rerank", "T11_baseline"):
+        assert (out / "tables" / f"{t}.csv").is_file(), t
+    assert script.check(results, out, with_m7=True) == 0
+    steps = _rows(out, "T9_angles_steps")
+    assert len(steps) == 9 and {r["points"] for r in steps} == {"3"}
+    d = json.loads((results / "angles" / "m7_twelve_2x2.json").read_text())
+    r = next(x for x in steps if (x["variant"], x["encoding"]) == ("m7", "twelve"))
+    assert int(r["T min"]) == d["stats"]["step"]["T_min"] and float(r["T mean"]) == d["stats"]["step"]["T_mean"] and int(r["T at the counting angle"]) == d["stats"]["step"]["T_counting_point"]
+    assert len(_rows(out, "T9_angles_pairs")) == 6 and len(_rows(out, "T9_angles_points")) == 9 * 3      # one lattice, three encodings
+    assert len(_rows(out, "T10_step_sources")) == 6 and len(_rows(out, "T11_rerank")) == 16
+    sec = md.split("## 5. Owner decisions and open notes")[1].split("## 6. Provenance")[0]
+    for k in [f"Q{i}" for i in range(4, 13)] + [f"N{i}" for i in range(1, 11)]:
+        assert f"| {k} |" in sec, k
+    assert "2026-11-19" in sec and "prompts/005" in sec and "reports/audits/006" in sec
+    assert "angles/m7_lsh_2x2.json" in (out / "tables" / "provenance.csv").read_text() and "rerank/spinnet-hop.json" in (out / "tables" / "provenance.csv").read_text()
+
+
+def test_t10_labels_follow_the_files_and_t11_names_the_best_entries(m8_render):
+    results, out, md = m8_render
+    rows = _rows(out, "T10_sources")
+    assert {r["variant"] for r in rows} == {"compressed", "m7"}
+    plaq = [r for r in rows if r["variant"] == "compressed" and r["term"] == "plaq0"]
+    assert plaq and all(r["source"] == "archive" and r["parts"] == "archive:twelve/r05-F4-005" and r["why"] == "" and r["fallback"] == "false" for r in plaq)
+    hop = [r for r in rows if r["variant"] == "compressed" and r["term"] == "hop0"]
+    assert hop and all(r["source"] == "uncompressed" and r["why"] == "no compressed circuit for this term" for r in hop)
+    t11 = md.split("### T11.")[1]
+    for t in ("twelve-hop", "spinnet-hop", "lsh-transcoder", "lsh-diag"):
+        d = json.loads((results / "rerank" / f"{t}.json").read_text())
+        assert d["best_multi"] in t11 and d["best_single"] in t11 and t in t11
+    base = _rows(out, "T11_baseline")
+    assert {r["builds that called ctx.baseline"] for r in base if r["entry"] == "r00-seed-000"} == {"3"}          # the seed is the positive control
+    assert {r["builds that called ctx.baseline"] for r in base if r["entry"] == "r02-F1-002"} == {"0"}
+
+
+def test_t_statements_of_section_3_use_the_mean_and_the_number_of_points(m8_render):
+    _, _, md = m8_render
+    s3 = md.split("## 3. What it means")[1].split("## 4. Problems")[0]
+    assert "mean over the 3 angle points" in s3 and "fewest of the three encodings at" in s3 and "fewer $T$ at" in s3 and "at the counting angle" in s3
+
+
+def test_default_render_ignores_angles_and_rerank(script, results, tmp_path):
+    script.render(results, tmp_path / "a")
+    add_m7(results)
+    script.render(results, tmp_path / "b")
+    assert read_tree(tmp_path / "a") == read_tree(tmp_path / "b")
+
+
+@pytest.mark.parametrize("what", ["missing_angles", "failed_angles", "other_points", "counting_point", "missing_rerank", "failed_rerank", "adopted", "entries"])
+def test_with_m8_refusals(script, results, tmp_path, what):
+    add_m7(results)
+    ang, rr = results / "angles", results / "rerank"
+
+    def edit(f, fn):
+        d = json.loads(f.read_text())
+        fn(d)
+        f.write_text(json.dumps(d))
+
+    if what == "missing_angles":
+        (ang / "m7_lsh_2x2.json").unlink()
+        match = "angles/m7_lsh_2x2.json is missing"
+    elif what == "failed_angles":
+        edit(ang / "general_lsh_2x2.json", lambda d: d["summary"].update(status="FAIL"))
+        match = "summary.status FAIL"
+    elif what == "other_points":
+        edit(ang / "m7_lsh_2x2.json", lambda d: (d["points"].reverse(), d["rows"].reverse()))
+        match = "points|rows do not follow"
+    elif what == "counting_point":
+        edit(ang / "m7_lsh_2x2.json", lambda d: d["rows"][2]["step"].update(T=d["rows"][2]["step"]["T"] + 1))
+        match = "counting point"
+    elif what == "missing_rerank":
+        (rr / "lsh-diag.json").unlink()
+        match = "rerank/lsh-diag.json is missing"
+    elif what == "failed_rerank":
+        edit(rr / "lsh-diag.json", lambda d: d["summary"]["checks"].update(archive_consistent=False))
+        match = "failed checks"
+    elif what == "adopted":
+        edit(rr / "twelve-hop.json", lambda d: d.update(adopted="r01-F1-001"))
+        match = "adopts"
+    else:
+        edit(rr / "twelve-hop.json", lambda d: d["entries"].pop())
+        match = "exactly the entries"
+    with pytest.raises(script.ReportError, match=match):
+        script.render(results, tmp_path / "x", with_m7=True)
+
+
+def test_with_m8_dirty_angles_file_is_refused(script, results, tmp_path):
+    add_m7(results)
+    f = results / "rerank" / "lsh-diag.json"
+    d = json.loads(f.read_text())
+    d["provenance"]["git_dirty_study"] = True
+    f.write_text(json.dumps(d))
+    with pytest.raises(script.ReportError, match="rerank/lsh-diag.json: git_dirty_study"):
+        script.render(results, tmp_path / "x", with_m7=True)
+
+
+def test_with_m7_needs_the_two_new_folders(script, results, tmp_path):
+    add_m7(results)
+    import shutil
+    shutil.rmtree(results / "angles")
+    with pytest.raises(script.ReportError, match="missing source folder"):
+        script.render(results, tmp_path / "x", with_m7=True)
+
+
+def test_protocol_is_stated_per_variant_from_the_files(script, m8_render, results, tmp_path):
+    _, out, md = m8_render
+    t9 = md.split("### T9.")[1].split("### T10.")[0]
+    assert "`general`: all points in one process; `compressed`: all points in one process; `m7`: one fresh interpreter per point" in t9
+    n2 = next(ln for ln in md.splitlines() if ln.startswith("| N2 |"))
+    assert "`m7`: one fresh interpreter per point" in n2 and "`general`: all points in one process" in n2
+    f = results / "angles" / "m7_lsh_2x2.json"
+    d = json.loads(f.read_text())
+    d["protocol"] = "something else"
+    f.write_text(json.dumps(d))
+    d2 = json.loads((results / "angles" / "m7_spinnet_2x2.json").read_text())
+    with pytest.raises(script.ReportError, match="different protocol texts"):
+        script.render(results, tmp_path / "x", with_m7=True)
+
+
+def test_decision_rows_q6_q8_q9_and_latex_in_the_new_prose(m8_render):
+    _, out, md = m8_render
+    row = lambda k: next(ln for ln in md.splitlines() if ln.startswith(f"| {k} |"))
+    q6 = row("Q6")
+    assert "32 runs recorded in `loop.json` (8/8/8/8" in q6 and "16 of them left an archived program (12, counted from the archive digests) or an ideation file (one per task, 4)" in q6
+    assert "the other 16 left neither" in q6
+    q8 = row("Q8")
+    assert "21 files of that plan (6 general and compressed files and 1 `twelve_r05_F2_005` files)" in q8 and "this report reads 9 verification files (6 and 3 of variant `m7`)" in q8
+    assert "no hook" not in row("Q9") and "logged in `notes/STATUS.md`" in row("Q9")
+    assert "key′" not in md and "$\\text{key}'$" in md
+    assert "worker process* is a new Python interpreter" in md and "*audit guard* is the evaluator's check" in md
+    assert "| encoding | lattice | variant | CX | $T_{\\min}$ | $\\bar T$ |" in md
+    assert "every $T(10^{-6})$ in this bullet is at the counting angle" in md or "Against the package's own spin-network synthesis" not in md

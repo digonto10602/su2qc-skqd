@@ -137,7 +137,8 @@ def csv_val(v):
 
 
 class Table:
-    """name, title, columns (header, formatter), rows of raw values; renders to CSV (raw) and markdown (formatted)."""
+    """name, title, columns (header, formatter[, markdown header]), rows of raw values; renders to CSV (raw, ASCII header) and markdown (formatted; the
+    optional third element replaces the header, e.g. with LaTeX)."""
 
     def __init__(self, name, title, columns):
         self.name, self.title, self.columns, self.rows = name, title, columns, []
@@ -157,7 +158,7 @@ class Table:
     def md(self, md_rows=None, cols=None):
         rows = self.rows if md_rows is None else md_rows
         idx = list(range(len(self.columns))) if cols is None else list(cols)
-        head = "| " + " | ".join(self.columns[i][0] for i in idx) + " |"
+        head = "| " + " | ".join((self.columns[i][2] if len(self.columns[i]) > 2 else self.columns[i][0]) for i in idx) + " |"
         sep = "|" + "|".join("---" for _ in idx) + "|"
         out = [head, sep]
         for r in rows:
@@ -179,7 +180,7 @@ class Data:
 def load(results_dir: pathlib.Path, with_m7: bool = False) -> Data:
     results_dir = pathlib.Path(results_dir)
     srcs = []
-    for sub in SOURCE_DIRS + (("compress",) if with_m7 else ()):
+    for sub in SOURCE_DIRS + (("compress",) + M8_DIRS if with_m7 else ()):
         d = results_dir / sub
         if not d.is_dir():
             raise ReportError(f"missing source folder {d}")
@@ -213,7 +214,7 @@ def load(results_dir: pathlib.Path, with_m7: bool = False) -> Data:
     D.refs = None
     D.with_m7 = bool(with_m7)
     D.variants = VARIANTS_M7 if with_m7 else VARIANTS
-    D.compress = {}
+    D.compress, D.angles, D.rerank = {}, {}, {}
     D.counts, D.verify, D.r05, D.decoder, D.skqd_files = {}, {}, {}, {}, []
     D.table_variants = D.skqd_summary = None
     for s in srcs:
@@ -240,6 +241,10 @@ def load(results_dir: pathlib.Path, with_m7: bool = False) -> Data:
                 D.skqd_summary = d
         elif sub == "compress":
             D.compress[d["task"]] = d
+        elif sub == "angles":
+            D.angles[(d["variant"], d["encoding"], int(d["Lx"]))] = d
+        elif sub == "rerank":
+            D.rerank[d["task"]] = d
     if D.refs is None or not D.counts or not D.decoder or not D.skqd_files:
         raise ReportError("incomplete sources: need models/ks_references, counts, decoder and skqd job files")
     D.lattices = sorted({k[2] for k in D.counts})
@@ -257,6 +262,7 @@ def load(results_dir: pathlib.Path, with_m7: bool = False) -> Data:
     check_pattern_cover(D)
     if with_m7:
         check_m7_sources(D)
+        check_m8_sources(D)
     D.cells = {}
     for r in sorted(D.records, key=lambda r: (r["name"], r["Lx"], -r["g2"], r["twoB"], r["shots"], r["seed"])):
         D.cells.setdefault((r["name"], r["Lx"], r["g2"], r["twoB"], r["shots"]), []).append(r)
@@ -1183,7 +1189,18 @@ def meaning(D, tot, shares_t, ck):
         for v in D.variants:
             cand = [(rows[(enc_label(e, nq(D, e, Lx)), lat(Lx), v)][4], rows[(enc_label(e, nq(D, e, Lx)), lat(Lx), v)][5], enc_label(e, nq(D, e, Lx))) for e in D.encs]
             cx_best, t_best = min(cand), min(cand, key=lambda x: (x[1], x[0]))
-            if cx_best[2] == t_best[2]:
+            if D.with_m7:
+                # T statements are made with the mean over the angle points and the number of points at which they hold (owner decision Q10, T9)
+                tm = {e: _mean_int(_step_T(D, v, e, Lx)) for e in D.encs}
+                best_e = min(D.encs, key=lambda e: (tm[e], e))
+                npt = len(_step_T(D, v, best_e, Lx))
+                wins = sum(1 for i in range(npt) if all(_step_T(D, v, best_e, Lx)[i] < _step_T(D, v, o, Lx)[i] for o in D.encs if o != best_e))
+                lab = enc_label(best_e, nq(D, best_e, Lx))
+                at_cx = next(c for c in cand if c[2] == lab)
+                lines.append(f"{v}: fewest CX {cx_best[2]} ({cx_best[0]} CX), fewest $T(10^{{-6}})$ {lab} (mean over the {npt} angle points {tm[best_e]:.0f}, "
+                             f"against " + ", ".join(f"{enc_label(o, nq(D, o, Lx))} {tm[o]:.0f}" for o in D.encs if o != best_e) + f"; fewest of the three encodings at {wins} of {npt} points; "
+                             f"at the counting angle {at_cx[1]}, {at_cx[0]} CX)")
+            elif cx_best[2] == t_best[2]:
                 lines.append(f"{v}: {cx_best[2]} has both the fewest CX and the fewest $T(10^{{-6}})$ ({cx_best[0]} CX, $T(10^{{-6}})={cx_best[1]}$)")
             else:
                 lines.append(f"{v}: fewest CX {cx_best[2]} ({cx_best[0]} CX, $T(10^{{-6}})={cx_best[1]}$), fewest $T(10^{{-6}})$ {t_best[2]} "
@@ -1195,29 +1212,43 @@ def meaning(D, tot, shares_t, ck):
         for Lx in D.lattices:
             lab = enc_label(e, nq(D, e, Lx))
             g, c = rows[(lab, lat(Lx), "general")], rows[(lab, lat(Lx), "compressed")]
+            gT, cT = g[5], c[5]
+            if D.with_m7:       # T: mean over the angle points (T9), not the one counting angle (owner decision Q10)
+                gT, cT = _mean_int(_step_T(D, "general", e, Lx)), _mean_int(_step_T(D, "compressed", e, Lx))
             down += c[4] < g[4]
-            tup += c[5] > g[5]
-            tdown += c[5] < g[5]
-            tup_rot += (c[5] > g[5]) and (c[6] > g[6])
-            dcx.append((100.0 * (c[4] - g[4]) / g[4], lab, Lx, g[4], c[4], g[5], c[5]))
+            tup += cT > gT
+            tdown += cT < gT
+            tup_rot += (cT > gT) and (c[6] > g[6])
+            dcx.append((100.0 * (c[4] - g[4]) / g[4], lab, Lx, g[4], c[4], gT, cT))
     n = len(D.encs) * len(D.lattices)
+    tlab = "$T(10^{-6})$" if not D.with_m7 else "mean $T(10^{-6})$ over the angle points"
+    fmt = (lambda x: f"{x}") if not D.with_m7 else (lambda x: f"{x:.0f}")
+    pts_txt = ""
+    if D.with_m7:
+        pr = [r for r in pair_rows(D) if (r[2], r[3]) == ("general", "compressed")]
+        ev = sum(1 for r in pr if r[8] == r[4])
+        wo = sum(1 for r in pr if r[9] == r[4])
+        pts_txt = (f" (the compressed variant needs fewer $T$ at every one of the angle points in {ev} rows, more $T$ at every point in {wo} rows and the order depends on the angle in "
+                   f"{len(pr) - ev - wo} rows: T9)")
     L.append(f"- **What the compressed plaquette buys.** The compressed variant has fewer CX per step than the general one in {down} of {n} (encoding, lattice) rows "
-             f"(largest change: {min(dcx)[1]} {lat(min(dcx)[2])}, {min(dcx)[3]} to {min(dcx)[4]} CX, {min(dcx)[0]:.1f} %, with $T(10^{{-6}})$ {min(dcx)[5]} to {min(dcx)[6]}; "
-             f"smallest change: {max(dcx)[1]} {lat(max(dcx)[2])}, {max(dcx)[3]} to {max(dcx)[4]} CX, {max(dcx)[0]:.1f} %, with $T(10^{{-6}})$ {max(dcx)[5]} to {max(dcx)[6]}); "
-             f"its $T(10^{{-6}})$ is lower in {tdown} rows and higher in {tup} rows (in {tup_rot} of those {tup} rows the number of rotations to synthesise is also higher). "
-             "CX and $T$ therefore do not rank the circuits the same way, which is why every CX number of T3, T4 and T6 is shown with the $T(10^{-6})$ of the same row.")
+             f"(largest change: {min(dcx)[1]} {lat(min(dcx)[2])}, {min(dcx)[3]} to {min(dcx)[4]} CX, {min(dcx)[0]:.1f} %, with {tlab} {fmt(min(dcx)[5])} to {fmt(min(dcx)[6])}; "
+             f"smallest change: {max(dcx)[1]} {lat(max(dcx)[2])}, {max(dcx)[3]} to {max(dcx)[4]} CX, {max(dcx)[0]:.1f} %, with {tlab} {fmt(max(dcx)[5])} to {fmt(max(dcx)[6])}); "
+             f"its {tlab} is lower in {tdown} rows and higher in {tup} rows{pts_txt} (in {tup_rot} of those {tup} rows the number of rotations to synthesise is also higher). "
+             "CX and $T$ therefore do not rank the circuits the same way, which is why every CX number of T3, T4 and T6 is shown with the $T(10^{-6})$ of the same row"
+             + ("" if not D.with_m7 else " (T3, T4 and T6 count $T$ at the counting angle only; T9 counts it at every angle point)") + ".")
     if D.with_m7:
         L += m7_text(D, tot)
     hs = [(r[6], r[0], r[1], r[2], r[5], r[3], r[7], r[4]) for r in shares_t.rows]       # hop CX share, label, lattice, variant, hop CX, step CX, hop T, step T
     lo, hi = min(hs), max(hs)
-    L.append(f"- **Where the CX are.** The hopping terms carry {pct(lo[0])} ({lo[1]}, {lo[2]}, {lo[3]}: {lo[4]} of {lo[5]} CX, hop $T(10^{{-6}})$ {lo[6]} of {lo[7]}) to "
-             f"{pct(hi[0])} ({hi[1]}, {hi[2]}, {hi[3]}: {hi[4]} of {hi[5]} CX, hop $T(10^{{-6}})$ {hi[6]} of {hi[7]}) of a step's CX (T4), "
+    tc_lab = "$T(10^{-6})$" if not D.with_m7 else "$T(10^{-6})$ at the counting angle"
+    L.append(f"- **Where the CX are.** The hopping terms carry {pct(lo[0])} ({lo[1]}, {lo[2]}, {lo[3]}: {lo[4]} of {lo[5]} CX, hop {tc_lab} {lo[6]} of {lo[7]}) to "
+             f"{pct(hi[0])} ({hi[1]}, {hi[2]}, {hi[3]}: {hi[4]} of {hi[5]} CX, hop {tc_lab} {hi[6]} of {hi[7]}) of a step's CX (T4), "
              "so the plaquette circuit, which is what the archive circuits replace, is the smaller part of the step.")
     if D.table_variants is not None:
         ps = [(r["Lx"], package_cx_lowered(r["package_synthesis"]), r["general"]["cx"], r["general"]["T_1e-6"], r["compressed"]["cx"], r["compressed"]["T_1e-6"])
               for r in D.table_variants["rows"] if r["encoding"] == "spinnet" and r.get("package_synthesis")]
         if ps:
-            L.append("- **Against the package's own spin-network synthesis** (T5): " + "; ".join(
+            L.append("- **Against the package's own spin-network synthesis** (T5" + ("; every $T(10^{-6})$ in this bullet is at the counting angle" if D.with_m7 else "") + "): " + "; ".join(
                 f"{lat(a)}: package {b} CX (cp lowered), general {c} CX ($T(10^{{-6}})={t1}$), compressed {d} CX ($T(10^{{-6}})={t2}$)" for a, b, c, t1, d, t2 in sorted(ps)) +
                 ". Package minus general CX: " + "; ".join(f"{lat(a)}: {b - c:+d}" for a, b, c, t1, d, t2 in sorted(ps)) +
                 ". " + package_text(D))
@@ -1345,6 +1376,10 @@ def build(D):
     t8 = loop_lines(D) if D.with_m7 else None
     if t8:
         all_tables += list(t8[0][0:3])
+        t9s, t9p, t9q, t9t = t9_tables(D)
+        t10t, t10s = t10_tables(D)
+        t11r, t11b = t11_tables(D)
+        all_tables += [t9s, t9p, t9q, t9t, t10t, t10s, t11r, t11b]
     csvs = {tb.name: tb.csv_text() for tb in all_tables}
 
     figs = {
@@ -1369,7 +1404,7 @@ def build(D):
     A("")
     script_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
     cmd = "python scripts/m6_report.py" + (" --with-m7" if D.with_m7 else "")
-    folders = "models,decoder,counts,verify,skqd" + (",compress" if D.with_m7 else "")
+    folders = "models,decoder,counts,verify,skqd" + (",compress,angles,rerank" if D.with_m7 else "")
     A(f"Rendered by `scripts/m6_report.py` (sha256 `{script_sha}`) with the command `{cmd} --out results/report`. "
       "Inputs, exactly: (1) the "
       f"{len(D.srcs)} JSON files in `results/{{{folders}}}`, listed with their sha256 and git commits in the last section; (2) the link directions of the package class "
@@ -1588,6 +1623,18 @@ def build(D):
         A("")
         for line in t8[1]:
             A(line)
+        A("### T9. $T(10^{-6})$ at several rotation angles")
+        A("")
+        for line in t9_lines(D, t9s, t9p):
+            A(line)
+        A("### T10. Where every circuit of a step comes from")
+        A("")
+        for line in t10_lines(D, t10t, t10s):
+            A(line)
+        A("### T11. The loop archive under the multi-angle key, and the baseline record")
+        A("")
+        for line in t11_lines(D, t11r, t11b):
+            A(line)
     A("## 3. What it means")
     A("")
     for line in meaning(D, t4a, t4b, ck):
@@ -1598,7 +1645,12 @@ def build(D):
     for line in problems(D, ck, eps):
         A(line)
     A("")
-    A("## 5. Provenance")
+    if D.with_m7:
+        A("## 5. Owner decisions and open notes")
+        A("")
+        for line in decisions_lines(D):
+            A(line)
+    A(("## 6. Provenance" if D.with_m7 else "## 5. Provenance"))
     A("")
     A(f"{len(D.srcs)} source files; git commits of the study at which they were produced: {', '.join('`' + c + '`' for c in commits)}; package commit(s): "
       f"{', '.join('`' + str(c) + '`' for c in pk)}. All {len(D.srcs)} files have `git_dirty_study: false` and an empty `provenance_errors` "
@@ -1774,6 +1826,8 @@ def problems(D, ck, eps):
     L.append("- **`twelve` reproducibility.** The `twelve` SKQD records are bit-for-bit reproducible only on the recorded machine and BLAS build with one BLAS thread: string weights that "
              "are exactly zero can come out as tiny rounding noise elsewhere and shift the random stream; the sampled distribution is unchanged (audit 004 N3). Rendering this report "
              "from the committed JSON is unaffected.")
+    if D.with_m7:
+        L += problems_m8(D)
     L.append("- **Not run.** A control 'unit codec with class completion' that would show whether the `twelve` advantage in SKQD is the encoding or its overlap-rule decoder (see section 3).")
     L.append("- **Not in this report.** " + ("" if D.with_m7 else "Hopping-compression loop (M7) results; ") + "device noise, hardware runs, static charges; link spin beyond $j_{\\max}=\\frac12$. The smallest raw error of any record is "
              f"{sci_raw(min(r['error'] for r in D.records))} (negative values are rounding), so errors below {sci_raw(ERR_FLOOR, 0)} are printed as upper limits.")
@@ -1903,9 +1957,15 @@ def m7_text(D, tot):
     parts = []
     for r in rows:
         lab = enc_label(r["e"], nq(D, r["e"], r["Lx"]))
-        parts.append(f"{lab} {lat(r['Lx'])}: {r['cx_c']} to {r['cx_m']} CX ({100.0 * (r['cx_m'] - r['cx_c']) / r['cx_c']:+.1f} %), $T(10^{{-6}})$ {r['T_c']} to {r['T_m']}, "
+        if D.with_m7:
+            tc, tm_ = _step_T(D, "compressed", r["e"], r["Lx"]), _step_T(D, "m7", r["e"], r["Lx"])
+            tpart = (f"mean $T(10^{{-6}})$ over the {len(tc)} angle points {_mean_int(tc):.0f} to {_mean_int(tm_):.0f} (fewer $T$ at {sum(y < x for x, y in zip(tc, tm_))} of {len(tc)} points; "
+                     f"at the counting angle {r['T_c']} to {r['T_m']})")
+        else:
+            tpart = f"$T(10^{{-6}})$ {r['T_c']} to {r['T_m']}"
+        parts.append(f"{lab} {lat(r['Lx'])}: {r['cx_c']} to {r['cx_m']} CX ({100.0 * (r['cx_m'] - r['cx_c']) / r['cx_c']:+.1f} %), {tpart}, "
                      f"{r['adopted']} of {r['n_terms']} terms from the loop")
-    L.append("- **What variant `m7` buys** (step CX, compressed to `m7`; T4): " + "; ".join(parts) + ". "
+    L.append("- **What variant `m7` buys** (step CX, compressed to `m7`; T4" + ("; $T$ from T9" if D.with_m7 else "") + "): " + "; ".join(parts) + ". "
              f"The step is cheaper in {sum(1 for r in rows if r['cx_m'] < r['cx_c'])} of {len(rows)} rows; the wires of a step change from {min(r['wires_c'] for r in rows)}–{max(r['wires_c'] for r in rows)} "
              f"(`compressed`) to {min(r['wires_m'] for r in rows)}–{max(r['wires_m'] for r in rows)} (`m7`), the ancillas from {min(r['anc_c'] for r in rows)}–{max(r['anc_c'] for r in rows)} to "
              f"{min(r['anc_m'] for r in rows)}–{max(r['anc_m'] for r in rows)}.")
@@ -1919,7 +1979,7 @@ def m7_text(D, tot):
              f"not only the plaquettes: {nrows} term rows (both parameter points), on the pattern-complete cover (the diagonal on every code word of both sectors), with {nadd} columns added to the label covers. "
              "The locked tests `tests/acceptance/m7/test_m7_variant.py` and `test_m7_variant_patterns.py` check the same circuits with the helpers of `tests/acceptance/conftest.py`, not with the code that produced these files.")
     L.append(f"- **Fallbacks.** A loop program that falls back to the production circuit (`ctx.baseline()`) cannot be cheaper and is never adopted; the build detects the fallback and records it. "
-             f"Fallbacks recorded in the `m7` counts files: {nfb}.")
+             f"Fallbacks recorded in the `m7` counts files: {nfb}. Which circuits of a step are uncompressed in the first place, and whether any of the 48 archived programs calls `ctx.baseline()`, is in T10 and T11.")
     return L
 
 
@@ -1984,11 +2044,15 @@ def angle_lines(D):
           f"differs from $m$ the two rotation angles of the diagonal do not coincide; the points of this report are: {desc}. See `reports/tests/057` and `reports/tests/060` for the size of the effect.")
     A("")
     ad = D.compress["spinnet-hop"]["adopted"]
-    A("**Angle and build-order dependence of the loop's $T$ (statements from the tester reports, not recomputed here).** "
+    A("**Angle and build-order dependence of the loop's $T$.** *Computed in this report (owner decision of 2026-11-19 on Q10):* "
+      f"T9 counts every step and term at {len(D.angles[a_keys(D)[0]]['points'])} angle points (minimum, mean, maximum of $T$), "
+      "T11 re-scores all archive entries under the multi-angle key (the sum of $T$ over the points) and says, for each task, which entry is best under each key and whether any entry dominates the adopted one; "
+      "the counts at each point of an `m7` step are made by a fresh interpreter, and an `lsh-diag` archive entry is rebuilt with one fresh worker per build, so that the build-order dependence below does not enter them. "
+      "*Quoted from the tester reports, not recomputed here:* "
       "(i) `spinnet-hop`: the $T$ gains of the round-4 entries were tuned to the scoring angle, and their ranking by $T$ was reversed at most of the other angles tested (`reports/tests/055`), so the order of the round-4 entries by $T$ is an artefact of that angle. "
       f"The adopted round-5 entry `{ad['id']}` has lower $T$ than the round-4 entries at every angle tested (`reports/tests/055` and `reports/tests/056`); its choice over the other round-5 entries is also fixed by depth, which does not depend on the angle. "
       f"(ii) `lsh-diag`: at points other than the scoring point ($\\theta={thetas[0]:g}$, {point_label(*dpts[thetas[0]])}; the dependence also occurs at the scoring angle with the other coupling point of the study) its $T$ depends on the order in which circuits were built in the same process (`reports/tests/060`, `reports/tests/061`); `scripts/m7_counts.py` builds in a fixed order and the committed counts were identical over several histories, "
-      "so the committed numbers are reproducible with that script, but they are not a property of the circuit alone. Exactness and CX are not affected in either case. Whether $T$ should be counted at several angles in a future loop is an open question for the owner (audit 006, Q10).")
+      "so the committed numbers are reproducible with that script, but they are not a property of the circuit alone. Exactness and CX are not affected in either case. The owner decided on 2026-11-19 that $T$ is counted at several angles (Q10): the answer for this study is T9 and T11.")
     A("")
     return L
 
@@ -2076,6 +2140,503 @@ def loop_lines(D):
       + ". Every circuit of the `m7` counts files that comes from the loop names its task, entry and the program's sha256, and the renderer checks that entry against the digest (it stops otherwise).")
     A("")
     return (tt, tr, te), L
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# M8 (--with-m7): T at several rotation angles (T9), where every circuit comes from (T10), the archive under the multi-angle key (T11),
+# the owner decisions and audit notes (plan prompts/005 section 3.5)
+# --------------------------------------------------------------------------------------------------------------------
+M8_DIRS = ("angles", "rerank")
+KEY_POINT_ID = "gen:0.37"
+PAIRS = (("general", "compressed"), ("compressed", "m7"))
+KIND_ORDER = ("diag", "hop", "plaq", "transcoder")
+
+
+def protocols(D):
+    """{variant: protocol text} read from the angles files of that variant (every file of a variant must carry the same text)."""
+    out = {}
+    for v in D.variants:
+        texts = sorted({D.angles[k]["protocol"] for k in a_keys(D) if k[0] == v})
+        if len(texts) != 1:
+            raise ReportError(f"angles/{v}_*.json: the files carry {len(texts)} different protocol texts: {texts}")
+        out[v] = texts[0]
+    return out
+
+
+def protocol_sentence(D):
+    return "; ".join(f"`{v}`: {t}" for v, t in protocols(D).items())
+
+
+def a_keys(D):
+    """The (variant, encoding, Lx) of the angles files in report order: lattice, encoding, variant."""
+    return [(v, e, Lx) for Lx in D.lattices for e in D.encs for v in D.variants]
+
+
+def check_m8_sources(D):
+    """With --with-m7 the angles and rerank files must be a complete, passing set that agrees with the counts files and the compress digests."""
+    bad = []
+    for v, e, Lx in a_keys(D):
+        d = D.angles.get((v, e, Lx))
+        if d is None:
+            bad.append(f"angles/{v}_{e}_2x{Lx}.json is missing")
+            continue
+        s = d["summary"]
+        if s["status"] != "PASS" or not all(s["checks"].values()):
+            bad.append(f"angles/{v}_{e}_2x{Lx}.json: summary.status {s['status']}, failed checks {sorted(k for k, ok in s['checks'].items() if not ok)}")
+        ids = [p["id"] for p in d["points"]]
+        if ids != [r["point"] for r in d["rows"]] or len(set(ids)) != len(ids) or KEY_POINT_ID not in ids or ids[0] != KEY_POINT_ID:
+            bad.append(f"angles/{v}_{e}_2x{Lx}.json: the rows do not follow the list of points")
+        ref = D.angles.get(("general", e, Lx))
+        if ref is not None and ids != [p["id"] for p in ref["points"]]:
+            bad.append(f"angles/{v}_{e}_2x{Lx}.json: the points differ from those of the variant general (the three variants of an encoding and lattice must share one list)")
+        c = D.counts.get((v, e, Lx))
+        cp = next((r for r in d["rows"] if r["point"] == "prod:g2=4:2B=0:k=1"), None)
+        if c is not None and cp is not None:
+            step = c["steps"][0]
+            if (cp["step"]["cx"], cp["step"]["T"]) != (step["logical_sum_of_circuits"]["cx"], step["T_1e-6"]):
+                bad.append(f"angles/{v}_{e}_2x{Lx}.json: the counting point (CX {cp['step']['cx']}, T {cp['step']['T']}) differs from counts/{v}_{e}_2x{Lx}.json "
+                           f"(CX {step['logical_sum_of_circuits']['cx']}, T {step['T_1e-6']})")
+        if d["eps_T"] != D.eps_T:
+            bad.append(f"angles/{v}_{e}_2x{Lx}.json: eps_T {d['eps_T']} differs from the counts files")
+    for t in M7_TASKS:
+        d = D.rerank.get(t)
+        if d is None:
+            bad.append(f"rerank/{t}.json is missing")
+            continue
+        s = d["summary"]
+        if s["status"] != "PASS" or not all(s["checks"].values()):
+            bad.append(f"rerank/{t}.json: summary.status {s['status']}, failed checks {sorted(k for k, ok in s['checks'].items() if not ok)}")
+        comp = D.compress.get(t)
+        want = comp["adopted"]["id"] if comp and comp["adopted"] else None
+        if d["adopted"] != want:
+            bad.append(f"rerank/{t}.json adopts {d['adopted']}, compress/{t}.json adopts {want}")
+        if comp is not None and [x["id"] for x in d["entries"]] != sorted(x["id"] for x in comp["entries"]):
+            bad.append(f"rerank/{t}.json does not hold exactly the entries of compress/{t}.json")
+    if bad:
+        raise ReportError("the angles / rerank source files are incomplete or inconsistent (the report is refused):\n  " + "\n  ".join(bad))
+
+
+def _mean_int(vs):
+    return sum(vs) / len(vs)
+
+
+def fix1(v):
+    return "n/a" if v is None else f"{v:.1f}"
+
+
+def fix2(v):
+    return "n/a" if v is None else f"{v:.2f}"
+
+
+def _step_T(D, v, e, Lx):
+    return [r["step"]["T"] for r in D.angles[(v, e, Lx)]["rows"]]
+
+
+def pair_rows(D):
+    """The rows of `T9_angles_pairs` (encoding, lattice, from, to, points, T mean from, T mean to, change, fewer, more, equal)."""
+    return t9_tables(D)[1].rows
+
+
+def t9_tables(D):
+    ts = Table("T9_angles_steps", "T9 step T(1e-6) at the angle points", [
+        ("encoding", None), ("lattice", None), ("variant", None), ("points", str), ("CX", str), ("T min", str, "$T_{\\min}$"), ("T mean", fix1, "$\\bar T$"),
+        ("T max", str, "$T_{\\max}$"), ("T mean (production angles)", fix1, "$\\bar T$ (production angles)"), ("T at the counting angle", str, "$T$ at the counting angle"),
+        ("(max - min) / mean", pct, "$(T_{\\max}-T_{\\min})/\\bar T$")])
+    for v, e, Lx in a_keys(D):
+        s = D.angles[(v, e, Lx)]["stats"]["step"]
+        ts.add(e, lat(Lx), v, s["n_points"], s["cx"], s["T_min"], s["T_mean"], s["T_max"], s["T_mean_production"], s["T_counting_point"],
+               (s["T_max"] - s["T_min"]) / s["T_mean"])
+    tp = Table("T9_angles_pairs", "T9 variant comparison at every angle point", [
+        ("encoding", None), ("lattice", None), ("from", None), ("to", None), ("points", str), ("T mean (from)", fix1, "$\\bar T$ (from)"),
+        ("T mean (to)", fix1, "$\\bar T$ (to)"), ("T mean change", pct, "change of $\\bar T$"), ("points with fewer T", str, "points with fewer $T$"),
+        ("points with more T", str, "points with more $T$"), ("points with equal T", str, "points with equal $T$")])
+    for Lx in D.lattices:
+        for e in D.encs:
+            for a, b in PAIRS:
+                ta, tb = _step_T(D, a, e, Lx), _step_T(D, b, e, Lx)
+                tp.add(e, lat(Lx), a, b, len(ta), _mean_int(ta), _mean_int(tb), (_mean_int(tb) - _mean_int(ta)) / _mean_int(ta),
+                       sum(y < x for x, y in zip(ta, tb)), sum(y > x for x, y in zip(ta, tb)), sum(y == x for x, y in zip(ta, tb)))
+    tq = Table("T9_angles_points", "T9 every step at every angle point", [
+        ("encoding", None), ("lattice", None), ("variant", None), ("point", None), ("origin", None), ("theta", None), ("g2", None), ("m", None), ("CX", str), ("T", str)])
+    for v, e, Lx in a_keys(D):
+        d = D.angles[(v, e, Lx)]
+        for p, r in zip(d["points"], d["rows"]):
+            tq.add(e, lat(Lx), v, p["id"], p["origin"], p["theta"], p["g2"], p["m"], r["step"]["cx"], r["step"]["T"])
+    tt = Table("T9_angles_terms", "T9 every term: T over the angle points", [
+        ("encoding", None), ("lattice", None), ("variant", None), ("term", None), ("CX", str), ("T min", str), ("T mean", fix1), ("T max", str)])
+    for v, e, Lx in a_keys(D):
+        for x in D.angles[(v, e, Lx)]["stats"]["terms"]:
+            tt.add(e, lat(Lx), v, x["term"], x["cx"], x["T_min"], x["T_mean"], x["T_max"])
+    return ts, tp, tq, tt
+
+
+def _kind(term):
+    return "transcoder" if term.startswith("transcoder") else term.rstrip("0123456789")
+
+
+def t10_tables(D):
+    t = Table("T10_sources", "T10 source of every circuit", [
+        ("encoding", None), ("lattice", None), ("variant", None), ("scope", None), ("term", None), ("source", None), ("parts", None), ("why", None),
+        ("fallback", None), ("CX", str)])
+    ts = Table("T10_step_sources", "T10 uncompressed circuits per step", [
+        ("encoding", None), ("lattice", None), ("variant", None), ("circuits", str), ("uncompressed circuits", str), ("CX", str),
+        ("CX in uncompressed circuits", str), ("share of CX in uncompressed circuits", pct), ("fallbacks to ctx.baseline", str)])
+    for v, e, Lx in a_keys(D):
+        if v == "general":
+            continue
+        src = D.angles[(v, e, Lx)]["sources"]
+        for scope, key in (("term", "terms"), ("step", "circuits")):
+            for x in src[key]:
+                t.add(e, lat(Lx), v, scope, x["term"], x["source"], "; ".join(x["parts"]), x["why"], x["fallback"], x["cx"])
+        ts.add(e, lat(Lx), v, src["n_circuits"], src["n_uncompressed_circuits"], src["cx_step"], src["cx_uncompressed"],
+               src["cx_uncompressed"] / src["cx_step"] if src["cx_step"] else None, src["n_fallbacks"])
+    return t, ts
+
+
+def _dominates(b, a):
+    """Plan 005 section 3.2: b is nowhere worse than a (CX, depth, wires, T at every point) and somewhere better."""
+    pts = list(a["T_by_point"])
+    le = b["cx"] <= a["cx"] and b["depth"] <= a["depth"] and b["qubits"] <= a["qubits"] and all(b["T_by_point"][p] <= a["T_by_point"][p] for p in pts)
+    lt = b["cx"] < a["cx"] or b["depth"] < a["depth"] or b["qubits"] < a["qubits"] or any(b["T_by_point"][p] < a["T_by_point"][p] for p in pts)
+    return le and lt
+
+
+def t11_tables(D):
+    t = Table("T11_rerank", "T11 every archive entry under the multi-angle key", [
+        ("task", None), ("entry", None), ("round", str), ("family", None), ("CX", str), ("T(1e-6) at 0.37", str, "$T(10^{-6})$ at 0.37"), ("T sum", str, "$\\Sigma_T$"), ("points", str),
+        ("T mean", fix1, "$\\bar T$"), ("T min", str, "$T_{\\min}$"), ("T max", str, "$T_{\\max}$"), ("depth", str), ("wires", str), ("rank (key at 0.37)", str), ("rank (multi-angle key)", str), ("adopted by m7", yes_no),
+        ("builds", str), ("builds that called ctx.baseline", str), ("builds that returned the baseline circuit", str)])
+    tb = Table("T11_baseline", "T11 baseline record per entry and case", [
+        ("task", None), ("entry", None), ("case", None), ("builds", str), ("builds that called ctx.baseline", str), ("builds that returned the baseline circuit", str)])
+    for task in M7_TASKS:
+        d = D.rerank[task]
+        for e in d["entries"]:
+            t.add(task, e["id"], e["round"], e["family"], e["cx"], e["key_single"][1], e["T_sum"], e["n_points"], e["T_mean"], e["T_min"], e["T_max"], e["depth"],
+                  e["qubits"], d["ranking_single"].index(e["id"]) + 1, d["ranking_multi"].index(e["id"]) + 1, e["id"] == d["adopted"], e["n_builds"],
+                  e["baseline_builds"], e["baseline_same_builds"])
+            for c in e["cases"]:
+                tb.add(task, e["id"], c["case"], c["n_points"], c["baseline_builds"], c["baseline_same_builds"])
+    return t, tb
+
+
+def _enc_names(D):
+    return ", ".join(f"`{e}`" for e in D.encs)
+
+
+def t9_lines(D, ts, tp):
+    """T9 prose and markdown tables, every number computed from results/angles/*.json."""
+    L = []
+    A = L.append
+    any_d = D.angles[a_keys(D)[0]]
+    n_pts = sorted({len(d["points"]) for d in D.angles.values()})
+    gen = [p for p in any_d["points"] if p["origin"] == "generic"]
+    gen_pts = sorted({(p["g2"], p["m"]) for p in gen})
+    prod_by_lat = {}
+    for Lx in D.lattices:
+        ps = [p for p in D.angles[("general", D.encs[0], Lx)]["points"] if p["origin"] == "production"]
+        prod_by_lat[Lx] = ps
+    n_prod = {len(v) for v in prod_by_lat.values()}
+    g2s = sorted({p["g2"] for v in prod_by_lat.values() for p in v}, reverse=True)
+    twoBs = sorted({p["twoB"] for v in prod_by_lat.values() for p in v})
+    ks_ = sorted({p["k"] for v in prod_by_lat.values() for p in v})
+    cx_ok = sum(1 for d in D.angles.values() if d["summary"]["checks"]["cx_constant_over_points"])
+    sp = [(r[10], r[2], r[0], r[1]) for r in ts.rows]
+    lo, hi = min(sp), max(sp)
+    pcounting = "prod:g2=4:2B=0:k=1"
+    A("The gridsynth $T$ count of a rotation depends on its angle (Ross–Selinger, arXiv:1403.2975), and the hopping circuits repeat the same angles on every link, so the $T(10^{-6})$ of a step "
+      "is not one number: it moves with the angle at which the step is built. The $T$ of T3, T4 and T6 is counted at one angle per lattice (the *counting angle*, "
+      f"point `{pcounting}`: $\\theta=\\Delta t$ of the $B=0$ sector at the first coupling), and the $T$ in the keys of the compression loop at $\\theta={any_d['points'][0]['theta']:g}$ (T8). "
+      "On the decision of the owner of 2026-11-19 (question Q10) every step and every term is counted here at several angles: "
+      "**all T statements about variants and encodings in this report are made with the mean over the angle points and the number of points at which they hold.** "
+      f"Source: the {len(D.angles)} files `results/angles/<variant>_<encoding>_2x<L>.json`, written by `scripts/m8_angles.py` (counted with `fenc.angles`, `eps` = {sci_raw(D.eps_T, 0)} per rotation).")
+    A("")
+    A(f"**The angle points** ({', '.join(str(n) for n in n_pts)} per lattice; `fenc.angles.points`, stored in every file `results/angles/*.json`). "
+      f"*Generic* ({len(gen)}): $\\theta\\in\\{{{', '.join(f'{p['theta']:g}' for p in gen)}\\}}$ at "
+      + " and ".join(f"({point_label(g, m)})" for g, m in gen_pts) +
+      " (the first three are the angles at which the evaluator proved every archived program exact; all five are the angles of the tester reports `reports/tests/055` and `056`). "
+      f"*Production* ({', '.join(str(n) for n in sorted(n_prod))}): $\\theta=k\\,\\Delta t$ with $g^2\\in\\{{{', '.join(f'{g:g}' for g in g2s)}\\}}$, $2B\\in\\{{{', '.join(str(b) for b in twoBs)}\\}}$, "
+      f"$k=1,\\dots,{max(ks_)}$ ($\\Delta t=\\pi/W$ of the sector; $m=\\tfrac3{{16}}g^2$): the angles of the circuits $S(k\\Delta t)$ that the study samples. Range of the production angles: "
+      + "; ".join(f"{lat(Lx)}: {min(p['theta'] for p in ps):.4f}–{max(p['theta'] for p in ps):.4f}" for Lx, ps in prod_by_lat.items())
+      + ". All points lie on the package line $m=\\tfrac{3}{16}g^2$ (checked in the closing section, note N1). "
+      f"Protocol (read from the files, per variant): {protocol_sentence(D)}. Random angles and a denser grid were not used: the question is whether one angle is representative, and {n_pts[0]} points answer it.")
+    A("")
+    A(f"**What the counts show.** CX and the number of rotations of every step, every circuit of a step and every term are the same at every angle point (check `cx_constant_over_points` in {cx_ok} of {len(D.angles)} files); "
+      f"only the $T$ changes. Over the {n_pts[0]} points the $T(10^{{-6}})$ of a step moves, as $(T_{{\\max}}-T_{{\\min}})/\\bar T$, by {pct(lo[0])} (`{lo[2]}` {lo[3]}, variant `{lo[1]}`) at least and {pct(hi[0])} "
+      f"(`{hi[2]}` {hi[3]}, variant `{hi[1]}`) at most (T9 `T9_angles_steps`; the column 'T at the counting angle' is the value of T4). A $T$ difference between two encodings or variants smaller than this spread therefore says nothing "
+      "unless it holds at every point; the comparison table says at how many points it does.")
+    A("")
+    A("Steps (CX, and $T(10^{-6})$ over the angle points; `tables/T9_angles_steps.csv`):")
+    A("")
+    A(ts.md(cols=[0, 1, 2, 4, 5, 6, 7, 8, 9, 10]))
+    A("")
+    A("Variant comparison, point by point (`tables/T9_angles_pairs.csv`; 'fewer' = the variant on the right needs fewer $T$ than the one on the left at that angle point):")
+    A("")
+    A(tp.md(cols=[0, 1, 2, 3, 5, 6, 7, 8, 9, 10]))
+    A("")
+    for a, b in PAIRS:
+        rows = [r for r in tp.rows if (r[2], r[3]) == (a, b)]
+        lower = [r for r in rows if r[6] < r[5]]
+        every = [r for r in rows if r[8] == r[4]]
+        worse_all = [r for r in rows if r[9] == r[4]]
+        mixed = [r for r in rows if r not in every and r not in worse_all]
+        A(f"- `{a}` → `{b}`: the mean $T$ over the points is lower in {len(lower)} of {len(rows)} (encoding, lattice) rows; the variant on the right needs fewer $T$ at every one of the points in {len(every)} rows, "
+          f"more $T$ at every point in {len(worse_all)} rows, and the order depends on the angle in {len(mixed)} rows"
+          + (": " + ", ".join(f"{r[0]} {r[1]} (fewer at {r[8]}, equal at {r[10]}, more at {r[9]} of {r[4]} points)" for r in mixed) if mixed else "") + ".")
+    A("")
+    A("Every term at every point is in `tables/T9_angles_terms.csv` (CX, minimum, mean, maximum of $T$) and every step at every point in `tables/T9_angles_points.csv`.")
+    A("")
+    return L
+
+
+def _kind_summary(D, v, e):
+    """For T10: which circuits of the step of (variant v, encoding e) are uncompressed, by kind, over the lattices."""
+    by = {}
+    why = {}
+    for Lx in D.lattices:
+        src = D.angles[(v, e, Lx)]["sources"]
+        for x in src["circuits"]:
+            k = _kind(x["term"])
+            n_all, n_un = by.get(k, (0, 0))
+            by[k] = (n_all + 1, n_un + (x["source"] == "uncompressed"))
+            if x["source"] == "uncompressed":
+                why.setdefault(x["why"], set()).add(k)
+    return by, why
+
+
+def t10_lines(D, tt, ts):
+    L = []
+    A = L.append
+    A("Variant `compressed` replaces the plaquette only (plan 003, step 4.5); variant `m7` replaces, in addition, the circuits for which a loop program of T8 has fewer CX. "
+      "A circuit is labelled **uncompressed** when it equals the circuit of variant `general` gate for gate (same data qubits and wires, same gate names and wires in order, parameters equal to $10^{-12}$); "
+      "the label is decided by comparing the two circuits, never from a record the circuit carries. Otherwise the circuit is `archive` (the plaquette circuit of the su2qc-encoding archive), `loop` "
+      "(a program of the compression loop) or `loop+archive`, with the entry named in `parts`. The reason of an uncompressed circuit is one of: "
+      "`no compressed circuit for this term` (no archive circuit and no loop task covers it), `loop program not cheaper`, `loop program called ctx.baseline()` (a *fallback*: the program returned the production circuit). "
+      "The labels are the same at every angle point of T9 (checked). Every circuit and every term is listed in `tables/T10_sources.csv`.")
+    A("")
+    A(ts.md(cols=[0, 1, 2, 3, 4, 5, 6, 7, 8]))
+    A("")
+    for v in ("compressed", "m7"):
+        parts = []
+        for e in D.encs:
+            by, why = _kind_summary(D, v, e)
+            kinds = [k for k in KIND_ORDER if k in by] + sorted(k for k in by if k not in KIND_ORDER)
+            unc = [(k, by[k][1], by[k][0]) for k in kinds if by[k][1]]
+            comp = [(k, by[k][0] - by[k][1], by[k][0]) for k in kinds if by[k][0] > by[k][1]]
+            reasons = "; ".join(f"{w}" for w in sorted(why)) if why else "none"
+            parts.append(f"`{e}`: uncompressed " + (", ".join(f"{k} ({u} of {n} circuits at the three lattices)" for k, u, n in unc) if unc else "nothing")
+                         + f" (reason: {reasons}); not uncompressed " + (", ".join(f"{k} ({u} of {n})" for k, u, n in comp) if comp else "nothing"))
+        A(f"- **`{v}`** (circuits of the step, summed over {', '.join(lat(Lx) for Lx in D.lattices)}): " + ". ".join(parts) + ".")
+    A("")
+    rows = {v: [r for r in ts.rows if r[2] == v] for v in ("compressed", "m7")}
+    A("**What this means.** In `compressed` the uncompressed circuits carry "
+      f"{pct(min(r[7] for r in rows['compressed']))}–{pct(max(r[7] for r in rows['compressed']))} of the CX of a step (the diagonal and every hopping circuit are the general ones); in `m7` "
+      f"{pct(min(r[7] for r in rows['m7']))}–{pct(max(r[7] for r in rows['m7']))}. Fallbacks to `ctx.baseline()` in the circuits of these steps: "
+      f"{sum(r[8] for r in rows['compressed']) + sum(r[8] for r in rows['m7'])} (all {len(rows['compressed']) + len(rows['m7'])} rows). "
+      "The same question for the 48 archived loop programs, which were scored by an evaluator that records no trace of a call of `ctx.baseline()`, is answered under T11.")
+    A("")
+    return L
+
+
+def t11_lines(D, t11, base):
+    L = []
+    A = L.append
+    A(f"Source: the {len(D.rerank)} files `results/rerank/<task>.json`, written by `scripts/m8_angles.py` (`fenc.compress.rerank`). "
+      "The compression loop ranked circuit programs by the key (CX, $T(10^{-6})$ at $\\theta=0.37$, depth, wires). Here every one of the "
+      f"{sum(len(D.rerank[t]['entries']) for t in M7_TASKS)} archive entries is rebuilt at the angle points of T9 (points per case: "
+      + ", ".join(f"`{t}` {D.rerank[t]['n_points']}" for t in M7_TASKS) + "; `spinnet-hop` and `lsh-diag` use the points of the lattice of the case, `lsh-transcoder` has no rotation and uses the generic points, "
+      "`twelve-hop` has one circuit per $\\eta$ for all lattices and uses the generic points and the production points of every lattice) in a fresh worker process under the evaluator's audit guard, with every call of `ctx.baseline` counted (METHODS §14). "
+      "A *worker process* is a new Python interpreter started only to build one program (or, for `lsh-diag`, one build), so that nothing built earlier in the same interpreter can change the circuit; "
+      "the *audit guard* is the evaluator's check, installed in that process, that forbids a program to write files, start other processes or open network connections. "
+      "The **multi-angle key** $\\text{key}'$ replaces the one-angle $T$ by its sum over the points: $\\text{key}'=(\\text{CX},\\Sigma_T,\\text{depth},\\text{wires})$, with $\\Sigma_T$ aggregated over the cases as the task's key is "
+      "(sum over the cases; maximum over $\\eta$ for `twelve-hop`). CX is the first element and does not depend on the point (checked for every entry). "
+      "Entry B *dominates* entry A iff CX, depth and wires of B are not larger, $T$ of B is not larger at any point, and at least one is smaller: only a dominance says that B is cheaper at every angle; "
+      "a smaller $\\Sigma_T$ without dominance means that the order depends on the angle. The adopted entries are not changed by the re-ranking (the selection rule was fixed before the loop ran; "
+      "`M7_PIN` stays empty); a dominating entry would be a case for the owner (stop condition of `prompts/005`).")
+    A("")
+    for task in M7_TASKS:
+        d = D.rerank[task]
+        ent = {e["id"]: e for e in d["entries"]}
+        ad = ent.get(d["adopted"])
+        moved = [e for e in d["entries"] if e["id"] != d["adopted"] and d["ranking_single"].index(e["id"]) != d["ranking_multi"].index(e["id"])]
+        txt = (f"- **`{task}`** ({len(d['entries'])} entries, {d['n_points']} points per case): best entry under the key at 0.37: `{d['best_single']}`; best under $\\text{{key}}'$: `{d['best_multi']}`; "
+               + (f"adopted by `m7`: `{d['adopted']}`, rank {d['adopted_rank_multi']} under $\\text{{key}}'$ (rank {d['ranking_single'].index(d['adopted']) + 1} under the key at 0.37); entries that dominate it: "
+                  + (", ".join(f"`{i}`" for i in d["adopted_dominated_by"]) if d["adopted_dominated_by"] else "none") + ". "
+                  if ad else "no entry adopted (the seed is the production circuit). "))
+        if ad and d["best_multi"] != d["adopted"]:
+            b = ent[d["best_multi"]]
+            lo_ = sum(b["T_by_point"][p] < ad["T_by_point"][p] for p in ad["T_by_point"])
+            hi_ = sum(b["T_by_point"][p] > ad["T_by_point"][p] for p in ad["T_by_point"])
+            eq_ = len(ad["T_by_point"]) - lo_ - hi_
+            txt += (f"`{b['id']}` has $\\Sigma_T$ {b['T_sum']} against {ad['T_sum']} for `{ad['id']}` (difference {ad['T_sum'] - b['T_sum']}, {pct((ad['T_sum'] - b['T_sum']) / ad['T_sum'], 4)} of the sum; "
+                    f"the scatter of one entry's own $T$ over the points is {pct((ad['T_max'] - ad['T_min']) / ad['T_mean'])}), with CX {b['cx']} against {ad['cx']}, depth {b['depth']} against {ad['depth']}, "
+                    f"fewer $T$ at {lo_}, equal at {eq_} and more at {hi_} of {len(ad['T_by_point'])} points: no dominance. ")
+        if moved:
+            ref = ad if ad else ent[d["best_single"]]
+            pic = []
+            for e in moved:
+                lo_ = sum(e["T_by_point"][p] < ref["T_by_point"][p] for p in ref["T_by_point"])
+                hi_ = sum(e["T_by_point"][p] > ref["T_by_point"][p] for p in ref["T_by_point"])
+                pic.append(f"`{e['id']}` (rank {d['ranking_single'].index(e['id']) + 1} → {d['ranking_multi'].index(e['id']) + 1}; against `{ref['id']}` lower $T$ at {lo_}, equal at "
+                           f"{len(ref['T_by_point']) - lo_ - hi_}, higher at {hi_} of {len(ref['T_by_point'])} points)")
+            txt += f"{len(moved)} other entries change rank: " + "; ".join(pic) + "."
+        else:
+            txt += "No other entry changes rank."
+        A(txt)
+    A("")
+    A(t11.md(cols=[0, 1, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15]))
+    A("")
+    A("**The baseline record** (does an archived program call `ctx.baseline()`, i.e. does it fall back to the production circuit, and does it deliver that circuit?). "
+      "A build *called* `ctx.baseline()` if the wrapped function was called in the worker; it *returned the baseline circuit* if the delivered circuit equals the production circuit of the case gate for gate "
+      "(decided by the parent process by comparing the circuits). `ctx.baseline()` is the production circuit of the case, so a program that returns it is valid and not cheaper. "
+      "The seed programs re-emit it by design and are the positive control of the record.")
+    A("")
+    for task in M7_TASKS:
+        d = D.rerank[task]
+        seed = [e for e in d["entries"] if e["family"] == "seed"]
+        called = [e for e in d["entries"] if e["family"] != "seed" and e["baseline_builds"]]
+        same = [e for e in d["entries"] if e["family"] != "seed" and e["baseline_same_builds"]]
+        ad = next((e for e in d["entries"] if e["id"] == d["adopted"]), None)
+        A(f"- `{task}`: seed {', '.join(f'`{e['id']}`: {e['baseline_builds']} of {e['n_builds']} builds called, {e['baseline_same_builds']} returned the baseline circuit' for e in seed)}; "
+          f"the other {len(d['entries']) - len(seed)} entries: {len(called)} with a build that called `ctx.baseline()`"
+          + (" (" + ", ".join(f"`{e['id']}` {e['baseline_builds']} of {e['n_builds']}" for e in called) + ")" if called else "")
+          + f", {len(same)} with a build that returned the baseline circuit"
+          + (" (" + ", ".join(f"`{e['id']}` {e['baseline_same_builds']} of {e['n_builds']}" for e in same) + ")" if same else "")
+          + (f"; the adopted entry `{ad['id']}`: {ad['baseline_builds']} of {ad['n_builds']} builds called `ctx.baseline()`." if ad else "."))
+    A("")
+    A("**Limit of the record.** `baseline_calls` is counted inside the worker process, wrapped around `ctx.baseline`: it is an audit aid, not a security boundary (a program written to hide a call could reach the unwrapped "
+      "function). `same_as_baseline` is computed by the parent and cannot be forged. The 48 programs were written before this record existed and the frozen evaluator that scored them records nothing of the kind "
+      "(rule for a future evaluator: METHODS §14). Every entry reproduces, at $\\theta=0.37$, the CX, $T$, depth and wires that the frozen evaluator stored in its archive entry "
+      f"({sum(1 for t in M7_TASKS for e in D.rerank[t]['entries'] if e['reproduces_archive'])} of {sum(len(D.rerank[t]['entries']) for t in M7_TASKS)} entries; computed from the rerank files).")
+    A("")
+    return L
+
+
+# ---- owner decisions and audit notes ------------------------------------------------------------------------------------
+def m8_summary(D):
+    """The computed numbers behind the rows of the closing section."""
+    S = {}
+    S["n_pts"] = sorted({len(d["points"]) for d in D.angles.values()})
+    S["n_prod"] = sorted({sum(1 for p in d["points"] if p["origin"] == "production") for d in D.angles.values()})
+    _, _, _, mass_default = evaluator_constants()
+    pts = [p for d in D.angles.values() for p in d["points"]]
+    S["on_line"] = sum(1 for p in pts if abs(p["m"] - mass_default(p["g2"])) <= 1e-12 * abs(p["m"]))
+    S["n_point_rows"] = len(pts)
+    half = math.pi / 2
+    S["min_dist"] = min(abs(p["theta"] / half - round(p["theta"] / half)) for p in pts)
+    S["cx_const"] = sum(1 for d in D.angles.values() if d["summary"]["checks"]["cx_constant_over_points"])
+    S["cx_const_rerank"] = sum(1 for d in D.rerank.values() if d["summary"]["checks"]["cx_is_the_same_at_every_point"])
+    S["n_files"] = len(D.angles)
+    ents = [(t, e) for t in M7_TASKS for e in D.rerank[t]["entries"]]
+    S["n_entries"] = len(ents)
+    S["reproduce"] = sum(1 for _, e in ents if e["reproduces_archive"])
+    S["called"] = sum(1 for _, e in ents if e["baseline_builds"])
+    S["same"] = sum(1 for _, e in ents if e["baseline_same_builds"])
+    S["called_nonseed"] = sum(1 for _, e in ents if e["baseline_builds"] and e["family"] != "seed")
+    S["same_nonseed"] = sum(1 for _, e in ents if e["baseline_same_builds"] and e["family"] != "seed")
+    S["n_nonseed"] = sum(1 for _, e in ents if e["family"] != "seed")
+    S["seeds_all_baseline"] = sum(1 for _, e in ents if e["family"] == "seed" and e["baseline_builds"] == e["baseline_same_builds"] == e["n_builds"])
+    S["n_seed"] = sum(1 for _, e in ents if e["family"] == "seed")
+    S["fallbacks"] = sum(d["sources"]["n_fallbacks"] for d in D.angles.values())
+    S["adopted_best_multi"] = sum(1 for t in M7_TASKS if D.rerank[t]["adopted"] and D.rerank[t]["adopted_is_best_multi"])
+    S["n_adopted"] = sum(1 for t in M7_TASKS if D.rerank[t]["adopted"])
+    S["dominated"] = {t: D.rerank[t]["adopted_dominated_by"] for t in M7_TASKS if D.rerank[t]["adopted_dominated_by"]}
+    pins = {}
+    for (v, e, Lx), c in D.counts.items():
+        if v == "m7":
+            pins.update(c["provenance"]["parameters"].get("m7_pins") or {})
+    S["pins"] = pins
+    sp = D.rerank["spinnet-hop"]
+    S["sp"] = sp
+    S["sp_adopted"] = next((e for e in sp["entries"] if e["id"] == sp["adopted"]), None)
+    S["sp_best"] = next(e for e in sp["entries"] if e["id"] == sp["best_multi"])
+    S["runs"] = {t: (D.compress[t]["loop"]["proposer_runs"] if D.compress[t]["loop"] else None) for t in M7_TASKS}
+    S["n_verify"] = len(D.verify)
+    S["protocol"] = protocol_sentence(D)
+    return S
+
+
+def decisions_lines(D):
+    S = m8_summary(D)
+    sp, ad, bm = S["sp"], S["sp_adopted"], S["sp_best"]
+    runs = S["runs"]
+    q = []
+    q.append(("Q4", "M7 cost key: CX first, $T(10^{-6})$ alongside",
+              "Default kept: key (CX, $T(10^{-6})$, depth, wires), CX first (`prompts/003`). From 2026-11-19 $T$ is also reported at several angles (Q10) and the archive is re-ranked under $\\text{key}'$",
+              "T8, T9, T11"))
+    q.append(("Q5", "Shot grid extended by $3\\cdot10^4$ and $10^5$ shots per circuit",
+              f"Default kept: the grid is {', '.join(str(n) for n in D.shots)} shots per circuit", "T7, T7a"))
+    n_arch = {t: sum(1 for e in D.compress[t]["entries"] if e["family"] != "seed") for t in M7_TASKS}
+    tot_runs, tot_arch = sum(r or 0 for r in runs.values()), sum(n_arch.values())
+    q.append(("Q6", "Compression loop: at most 52 proposer runs, LSH tasks kept",
+              f"Default kept: {tot_runs} runs recorded in `loop.json` (" + "/".join(str(runs[t]) for t in M7_TASKS) + " for " + ", ".join(f"`{t}`" for t in M7_TASKS) + "). "
+              f"{tot_arch + len(M7_TASKS)} of them left an archived program ({tot_arch}, counted from the archive digests) or an ideation file (one per task, {len(M7_TASKS)}); "
+              + (f"the other one: the `spinnet-hop` round-5 slot of family F2 was counted but not run (`notes/STATUS.md`)" if tot_runs - tot_arch - len(M7_TASKS) == 1
+                 else f"the other {tot_runs - tot_arch - len(M7_TASKS)} left neither (see `notes/STATUS.md`)"), "T8"))
+    q.append(("Q7", "Where the report is written", "Default kept: `results/report/five_encodings_report.md`", "this file"))
+    n_m7v = sum(1 for k in D.verify if k[0] == "m7")
+    n_gcv = len(D.verify) - n_m7v
+    q.append(("Q8", "Regenerate the 21 verification files on pattern-complete covers and re-render the report",
+              f"Default kept (plan 004, step 7.0c): the 21 files of that plan ({n_gcv} general and compressed files and {len(D.r05)} `twelve_r05_F2_005` files) were regenerated; "
+              f"this report reads {len(D.verify)} verification files ({n_gcv} and {n_m7v} of variant `m7`), all on the pattern-complete cover (checked by the renderer, which stops otherwise)",
+              "sections 3 and 4"))
+    q.append(("Q9", "Confinement of the proposer", "Default kept: the coordinator's confinement check after every proposer run, logged in `notes/STATUS.md`", "`notes/STATUS.md` (ledger and log), T8"))
+    q.append(("Q10", "Count $T$ at several rotation angles",
+              "Decided by the owner on 2026-11-19: count at several rotation angles. "
+              f"{S['n_pts'][0]} angle points per lattice ({S['n_prod'][0]} production angles); every step and term is reported with the minimum, mean and maximum of $T$ over the points; the archive is re-scored under $\\text{{key}}'$ (sum of $T$ over the points). "
+              + ("Adopted entries unchanged, `M7_PIN` empty" if not S["pins"] else f"Pins set: {S['pins']}")
+              + f"; the adopted entry is the best under $\\text{{key}}'$ in {S['adopted_best_multi']} of {S['n_adopted']} tasks and is dominated in "
+              + (f"{len(S['dominated'])} (" + ", ".join(sorted(S['dominated'])) + ")" if S["dominated"] else "none") + " (`prompts/005` §3.2)", "T9, T11"))
+    if ad is None:
+        q11 = "No adopted `spinnet-hop` entry. "
+    elif bm["id"] == ad["id"]:
+        q11 = f"The best entry under $\\text{{key}}'$ is the adopted one, `{ad['id']}` ($\\Sigma_T$ {ad['T_sum']}). "
+    else:
+        q11 = (f"Best under $\\text{{key}}'$: `{bm['id']}` ($\\Sigma_T$ {bm['T_sum']}); adopted: `{ad['id']}` ($\\Sigma_T$ {ad['T_sum']}); adopted entry dominated by: "
+               + (", ".join(sp["adopted_dominated_by"]) or "none") + ". ")
+    q.append(("Q11", "Planner item (`prompts/005` §10): the best `spinnet-hop` entry under $\\text{key}'$ against the adopted entry",
+              q11 + "Default: keep the adopted entry and report the other in T11; the alternative is a pin with `M7_PIN` (re-runs step 7.6 and the `m7` tests)", "T11"))
+    q.append(("Q12", "Planner item (`prompts/005` §10): angle points off the line $m=\\tfrac3{16}g^2$",
+              "Default: none added (the study has no off-line point); the figure of about 15 % more $T$ for `lsh-diag` at generic couplings stays a quoted number (testers 057 and 060), not recomputed", "T8, note N1"))
+    n = []
+    n.append(("N1", "The `lsh-diag` $T$ holds on the line $m=\\tfrac3{16}g^2$",
+              f"Every angle point is on the line ({S['on_line']} of {S['n_point_rows']} points of the angles files checked against `skqd.exact.mass_default`); about 15 % more $T$ at generic couplings is quoted from testers 057 and 060, not recomputed",
+              "T8, T9"))
+    n.append(("N2", "Angle-tuned $T$ and build-history dependence",
+              f"Resolved by Q10: $T$ at {S['n_pts'][0]} angle points (T9, T11); protocol per variant: {S['protocol']}; archive entries of `lsh-diag` one fresh worker per build", "T8, T9, T11"))
+    n.append(("N3", "The adopted `spinnet-hop` program contains `return ctx.baseline()` in an exception handler",
+              (f"T11: the adopted entry `{ad['id']}` called `ctx.baseline()` in {ad['baseline_builds']} of {ad['n_builds']} builds and returned the baseline circuit in {ad['baseline_same_builds']}" if ad else "no adopted entry"), "T11"))
+    n.append(("N4", "Skeleton reorder at special angles",
+              f"METHODS §14 wording (identical at generic $\\theta$; at multiples of $\\pi/2$ commuting two-qubit gates may be reordered). The smallest distance of any angle point from a multiple of $\\pi/2$ is {S['min_dist']:.3f}$\\cdot\\pi/2$ (rule: more than 0.01$\\cdot\\pi/2$); "
+              f"CX identical at every point in {S['cx_const']} of {S['n_files']} angles files and {S['cx_const_rerank']} of {len(D.rerank)} rerank files", "T9, T11"))
+    n.append(("N5", "Silent fallback to the production circuit at evaluator level",
+              f"Owner decision of 2026-11-19: say which circuits are uncompressed. T10 (steps: {S['fallbacks']} fallbacks to `ctx.baseline()` in the circuits of the steps) and T11 (archive entries: {S['called_nonseed']} of {S['n_nonseed']} non-seed entries have a build that called it, "
+              f"{S['same_nonseed']} delivered it; the {S['seeds_all_baseline']} of {S['n_seed']} seeds are the positive control); rule for a future evaluator in METHODS §14", "T10, T11"))
+    n.append(("N6", "Provenance flag on archive entries",
+              f"Every archive entry reproduces its archived cases at $\\theta=0.37$ in a clean tree ({S['reproduce']} of {S['n_entries']}); rule for a future loop (a dirty flag scoped to `src` and `vendor`) in METHODS §14", "T11"))
+    n.append(("N7", "LSH-transcoder corner don't-care map", "No change: the two corner inputs occur in no code word of any sector (audit 006, A3)", "T8"))
+    n.append(("N8", "`m7` caches and missing-entry behaviour",
+              f"No code change: no pin is set ({'none' if not S['pins'] else S['pins']}, from the `m7` counts files) and every task has an adopted entry ({S['n_adopted']} of {len(M7_TASKS)}); the limitation is stated", "T8"))
+    n.append(("N9", "Unit test asserting a file mode that git cannot store",
+              f"Fixed by the planner (`prompts/005` §3.4): the test now asserts the sha256 of all {S['n_entries']} archived programs; `python -m fenc.compress.archive --task T --lock` restores the read-only modes after a clone", "T11 (archive integrity)"))
+    n.append(("N10", "Process deviations", "Recorded in `notes/STATUS.md` (ledger and log); none changes a number or a validity verdict; the families run per round are listed in T8", "T8"))
+    L = []
+    A = L.append
+    A("Owner questions Q4–Q10 (`prompts/003`, `prompts/004`, `prompts/005`) and the notes N1–N10 of the audit of milestone 7 (`reports/audits/006-m7-milestone-audit.md`), with what was decided or done "
+      "and where it shows. Q11 and Q12 are the two items that the planner added in `prompts/005` §10. Numbers in the decision column are computed from the result files.")
+    A("")
+    A("| # | Question or note | Decision or resolution | Where |")
+    A("|---|---|---|---|")
+    for r in q + n:
+        A("| " + " | ".join(c.replace("|", "/") for c in r) + " |")
+    A("")
+    return L
+
+
+def problems_m8(D):
+    S = m8_summary(D)
+    return [f"- **$T$ at several angles: limits.** All {S['n_point_rows'] // S['n_files']} angle points of a lattice lie on the package line $m=\\tfrac3{{16}}g^2$ (the study has no off-line point; the generic-coupling excess of the `lsh-diag` $T$ is quoted, not recomputed). "
+            "The 2x4 production angles come from a seeded ARPACK run and are reproducible bit for bit only at one BLAS thread (METHODS §11). The record of calls of `ctx.baseline()` is an audit aid, not a security boundary, "
+            "and the 48 programs were written before it existed (T11)."]
 
 
 # --------------------------------------------------------------------------------------------------------------------

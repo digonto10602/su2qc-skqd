@@ -102,6 +102,8 @@ def run_angles(enc, Lx, variant, opts, prov):
         "sources_constant_over_points": const,
         "step_is_sum_of_circuits": all(r["step"] == {**{k: sum(x[k] for x in r["circuits"]) for k in SUMS}, "n_circuits": len(r["circuits"])} for r in rows),
         "provenance": not prov["provenance_errors"],
+        # a production file is made on a clean tree (the same condition as `parts_from_one_clean_commit` of the rerank merge); a dry run may be dirty
+        "clean_tree": opts.dry_run or (prov["git_dirty_study"] is False and prov["git_dirty_package_src"] is False),
     }
     doc = {"provenance": derive(prov, parameters={"encoding": enc, "Lx": Lx, "variant": variant, "eps_T": angles.EPS_T, "n_points": len(pts),
                                                   "isolated": isolated, "m7_pins": dict(params.M7_PIN), "dry_run": opts.dry_run}),
