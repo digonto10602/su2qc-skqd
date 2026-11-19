@@ -6,6 +6,10 @@
       read-only, and never edited again (a change needs a new NNN).
   python -m fenc.compress.archive --task T --check [--root DIR]
       integrity: every entry's program exists with the recorded sha256, index.json lists exactly the entries (exit 0 iff consistent).
+  python -m fenc.compress.archive --task T --lock [--root DIR]
+      plan 005 section 3.4: removes the write bits of every archived program (git stores only the executable bit, so a fresh clone has the
+      programs writable; the guarantee is the sha256, the mode a local barrier against accidental edits).  Refuses (exit 2, nothing changed)
+      unless `--check` would pass.  `--check` additionally prints the number of writable archived programs (the exit code is unchanged).
   python -m fenc.compress.archive --task T --close --reason a|b|c --runs N [--root DIR]
       step 7.5: writes compress/archive/<T>/loop.json {stop_reason, proposer_runs, rounds, families}.
 
@@ -177,6 +181,37 @@ def check(task_id: str, root=None) -> list:
     return problems
 
 
+_WRITE_BITS = stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH
+
+
+def _archived_programs(task_id: str, root=None) -> list:
+    """Absolute paths of the program files named by the entries of `task_id` (ValueError for an unknown task)."""
+    if task_id not in T.TASKS:
+        T.get(task_id)
+    root = _root(root)
+    return [root / e["program"] for e in entries(task_id, root)]
+
+
+def writable(task_id: str, root=None) -> list:
+    """The archived programs of `task_id` that have a write bit (user, group or other), as paths relative to the study folder, sorted."""
+    root = _root(root)
+    return sorted(str(p.relative_to(root)) for p in _archived_programs(task_id, root) if p.is_file() and p.stat().st_mode & _WRITE_BITS)
+
+
+def lock(task_id: str, root=None) -> list:
+    """Remove the write bits of every archived program of `task_id`; returns the paths changed (relative, sorted).  ArchiveError, with nothing
+    changed, unless `check(task_id, root) == []`: a changed program is never sealed.  Idempotent."""
+    root = _root(root)
+    problems = check(task_id, root)
+    if problems:
+        raise ArchiveError(f"archive of {task_id} is not consistent, nothing was made read-only: " + "; ".join(problems))
+    done = writable(task_id, root)
+    for rel in done:
+        p = root / rel
+        p.chmod(p.stat().st_mode & ~_WRITE_BITS)
+    return done
+
+
 def _sha(path) -> str:
     import hashlib
 
@@ -201,6 +236,7 @@ def main(argv=None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--add", type=pathlib.Path, metavar="PROGRAM")
     g.add_argument("--check", action="store_true")
+    g.add_argument("--lock", action="store_true")
     g.add_argument("--close", action="store_true")
     ap.add_argument("--round", type=int)
     ap.add_argument("--reason", choices=sorted(STOP_REASONS))
@@ -221,7 +257,12 @@ def main(argv=None) -> int:
         if a.check:
             problems = check(a.task, a.root)
             print("\n".join(problems) if problems else f"archive of {a.task}: consistent ({len(entries(a.task, a.root))} entries)")
+            print(f"archive of {a.task}: {len(writable(a.task, a.root))} archived program(s) writable")
             return 1 if problems else 0
+        if a.lock:
+            done = lock(a.task, a.root)
+            print(f"archive of {a.task}: {len(done)} program(s) made read-only")
+            return 0
         if a.reason is None or a.runs is None:
             print("error: --close needs --reason and --runs", file=sys.stderr)
             return 2
