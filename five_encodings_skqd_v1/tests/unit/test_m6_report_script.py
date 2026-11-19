@@ -610,7 +610,7 @@ def add_m8(root, status="PASS"):
         ents, stats = [], {}
         for e in comp["entries"]:
             seed = e["family"] == "seed"
-            key = e["key"] or [0, 0, 0, 0]
+            key = e["key"] or [10 ** 6, 10 ** 6, 10 ** 6, 10 ** 6]          # an invalid entry is never the best
             Tp = {pid: key[1] + 3 * j + (0 if e["id"] != "r01-F1-001" else -2 * j) for j, pid in enumerate(pids)}
             n = len(pids)
             ents.append({"id": e["id"], "round": e["round"], "family": e["family"], "program": e["program"], "program_sha256": e["program_sha256"], "key_single": key,
@@ -844,7 +844,7 @@ def test_decision_rows_q6_q8_q9_and_latex_in_the_new_prose(m8_render):
     row = lambda k: next(ln for ln in md.splitlines() if ln.startswith(f"| {k} |"))
     q6 = row("Q6")
     assert "32 runs recorded in `loop.json` (8/8/8/8" in q6 and "16 of them left an archived program (12, counted from the archive digests) or an ideation file (one per task, 4)" in q6
-    assert "the other 16 left neither" in q6
+    assert "16 residual runs (see `notes/STATUS.md`)" in q6
     q8 = row("Q8")
     assert "21 files of that plan (6 general and compressed files and 1 `twelve_r05_F2_005` files)" in q8 and "this report reads 9 verification files (6 and 3 of variant `m7`)" in q8
     assert "no hook" not in row("Q9") and "logged in `notes/STATUS.md`" in row("Q9")
@@ -852,3 +852,59 @@ def test_decision_rows_q6_q8_q9_and_latex_in_the_new_prose(m8_render):
     assert "worker process* is a new Python interpreter" in md and "*audit guard* is the evaluator's check" in md
     assert "| encoding | lattice | variant | CX | $T_{\\min}$ | $\\bar T$ |" in md
     assert "every $T(10^{-6})$ in this bullet is at the counting angle" in md or "Against the package's own spin-network synthesis" not in md
+
+
+def test_audit_007_wording_t_share_direct_answer_quotes_and_definitions(m8_render):
+    results, out, md = m8_render
+    # N-A: the T share of the uncompressed circuits, computed from the rows of the angles files
+    rows = _rows(out, "T10_step_sources")
+    assert {"share of T in uncompressed circuits (counting angle)", "share of T in uncompressed circuits (mean over the points)",
+            "T in uncompressed circuits (counting angle)"} <= set(rows[0])
+    d = json.loads((results / "angles" / "m7_twelve_2x2.json").read_text())
+    shares = [sum(x["T"] for x in r["circuits"] if x["source"] == "uncompressed") / r["step"]["T"] for r in d["rows"]]
+    r = next(x for x in rows if (x["variant"], x["encoding"]) == ("m7", "twelve"))
+    assert float(r["share of T in uncompressed circuits (mean over the points)"]) == pytest.approx(sum(shares) / len(shares), rel=1e-12)
+    assert float(r["share of T in uncompressed circuits (counting angle)"]) == pytest.approx(shares[2], rel=1e-12)       # the counting point is the third of the fixture's points
+    assert "**The uncompressed part of `m7` is small in CX and not small in $T$.**" in md and "of its $T(10^{-6})$ (mean over the angle points" in md
+    # N-E (i): the direct answer, positive wording
+    assert "**Direct answer: which circuits of a step are uncompressed.** Fallbacks to `ctx.baseline()` in the steps: 0" in md
+    assert "`compressed`: `twelve` the diagonal and every hop circuit" in md and "`m7`: `twelve` the diagonal" in md and "not uncompressed" not in md
+    # N-C: computed 48 (here 16 entries), the quoted range, no typed "about 15 %"
+    assert "the 16 programs were written before" in md and "any of the 16 archived programs" in md and "48" not in md.split("## 5. Owner decisions")[1].split("| N9")[0].replace("1048", "")
+    assert "+14 % to +16 %" in md and "about 15 %" not in md
+    # N-B: the N2 row says convention and quotes the size of the effect
+    n2 = next(ln for ln in md.splitlines() if ln.startswith("| N2 |"))
+    assert "Build-history part: not removed" in n2 and "a convention" in n2 and "3 of 63 builds" in n2 and "up to 26" in n2 and "72" in n2 and "Resolved by Q10" not in n2
+    # N-D: the T8 sentence follows the files (adoption by the key at 0.37, depth, rank under the multi-angle key)
+    t8 = md.split("### T8.")[1].split("### T9.")[0]
+    assert "fixed by depth" not in t8 and "it was adopted as the best entry under the key at $\\theta=0.37$" in t8 and "under the multi-angle key of T11 it ranks" in t8
+    # N-E: couplings of the generic angles, definitions, no repeated entry
+    t9 = md.split("### T9.")[1].split("### T10.")[0]
+    assert "$\\theta\\in\\{-0.91\\}$ at ($g^2=2$, $m=0.375$)" in t9 and "`fenc.compress.tasks.diag_point`" in t9
+    assert "`PYTHONHASHSEED=0` fixes the seed of Python's string hashing" in t9 and "A *fresh interpreter* is a new Python process" in t9
+    assert md.index("fresh interpreter") == md.index("fresh interpreter (a new Python process that has built nothing before)")        # defined at its first use
+    assert "*seed program*" in t8
+    for ln in md.split("### T11.")[1].splitlines():
+        if "further entries change rank" in ln:
+            head, tail = ln.split("further entries change rank")
+            assert tail.count("`r") == len(set(__import__("re").findall(r"`(r\d\d-[A-Za-z0-9]+-\d+)`", tail.split(")")[0] + ")")))
+
+
+
+def _unformatted_braces(md):
+    """Python-style placeholders left in the text: {name}, {a.b}, {a[0]}, {f(x)}; not LaTeX (`\\text{key}`, `_{n}`, `^{2}`) and not lists of words with commas."""
+    import re
+    pat = re.compile(r"(?<![\\A-Za-z_^}])\{[A-Za-z_][A-Za-z_0-9]*(\[[^\]]*\]|\.[A-Za-z_]+|\([^)]*\))*\}")
+    return [m.group(0) for m in pat.finditer(md)]
+
+
+def test_no_unformatted_placeholders_and_the_evaluator_angles_are_named_exactly(script, m8_render):
+    _, _, md = m8_render
+    assert _unformatted_braces("... and {n_pts[0]} points answer it; {name}; {a.b}; {f(x)}") == ["{n_pts[0]}", "{name}", "{a.b}", "{f(x)}"]      # the check can fail
+    assert _unformatted_braces("$\\text{key}'$ $T_{\\min}$ $10^{-6}$ $x_{n}$ $\\tfrac{3}{16}$ `{models,decoder}`") == []
+    assert _unformatted_braces(md) == []
+    t9 = md.split("### T9.")[1].split("### T10.")[0]
+    thetas = script.evaluator_constants()[0]
+    named = [x.strip() for x in t9.split("the evaluator proved every archived program exact at ")[1].split(" `fenc.compress.tasks.THETAS`")[0].rstrip(", ").split(", ")]
+    assert named == [f"{t:g}" for t in thetas] and named[:3] == ["0.37", "-0.91", "1.7"]
+    assert "points answer it." in t9 and "the first three are" not in t9
