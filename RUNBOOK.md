@@ -331,6 +331,15 @@ Code that the CI may execute must run on **qiskit 1.4.3** (the laptop has 2.5.2;
 on Qiskit 2.x, which is why the CI is pinned back).  Any CUDA-Q result used alongside Qiskit results
 must first pass the L5 equivalence check.
 
+**Aer amplitude read-outs under cache blocking (owner, 2026-11-24).**  Never trust `save_amplitudes` or
+`save_amplitudes_squared` from an Aer run with cache blocking on (`blocking_enable=True`, or blocking that
+Aer switches on by itself when the state does not fit in GPU memory) unless the values pass an exact-state
+check or are read with the corrected-index-map procedure of `aer_readback_bug_v1/scripts/blocking_model.py`.
+Aer 0.15.1 and 0.17.2 look these values up through a qubit map that holds the inverse of the true
+chunk-swap layout, so they are wrong whenever that layout contains a cycle of three or more qubits.
+Measurement samples, `save_statevector`, `save_statevector_dict` and `save_expval` are not affected.
+Evidence and reproducer: `aer_readback_bug_v1/reports/001-aer-save-amplitudes-blocking.md`.
+
 ### Resources — enforced on Perlmutter, not changeable from the repo
 
 A CI job gets 1 or 2 A100s (shared QOS), 32 CPU threads per GPU, and the walltime of its allowlist
