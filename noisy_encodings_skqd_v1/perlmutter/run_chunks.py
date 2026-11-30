@@ -7,10 +7,16 @@
   A's output for the same (cell, device, cid, chunk, start, shots)).  Output tree: OUT/<cell>/<device>/<cid>/cNNN.npz
   + .json, the layout of A's results/campaign/samples/ (scripts/c_merge.py copies it there).
 * Resumable: a chunk whose .npz exists is skipped (A's own rule); re-running the same command continues.
-* N worker processes (spawn), 1 BLAS/OpenMP thread each.  Chunks are started longest-predicted first; a chunk is
-  started only if elapsed + its estimated time <= --deadline-s (estimate = predicted desktop seconds x the measured
-  Perlmutter/desktop rate once 3 chunks are done, x the part's slowdown_prior before that).  Chunks left out are
-  listed as not_started; the part is then incomplete and a re-run finishes it.
+* N worker processes (spawn), 1 BLAS/OpenMP thread each.  Chunks are started longest-predicted first (calibration
+  mode: shortest first, and only --ramp of them until 3 have finished and the rate is measured); a chunk is started
+  only if elapsed + predicted desktop seconds x rate x --safety <= --deadline-s (rate = measured Perlmutter/desktop
+  ratio once 3 chunks are done, the part's slowdown_prior before that).
+* Hard stop (--hard-stop-s, default deadline + half the slurm margin): in-flight chunks are abandoned and the workers
+  terminated before Slurm kills the job; also earlier, when the queue is empty and every in-flight chunk is
+  projected (at the measured rate) to end after the hard stop; also on SIGTERM / SIGINT.  Abandoned chunks leave no
+  .npz (written last, atomically) and are listed in the telemetry ('killed'); a re-run redoes them.
+* Logging: one flushed line per phase and per finished chunk (wall, predicted, rate, worker peak RSS).
+  Telemetry is written after the canary, every --telemetry-every-s (60 s), on a stop and at the end.
 * --solo-first runs the first pending chunk alone before the pool starts: its rate against the pooled rate gives the
   per-worker efficiency E(p) = rate_1 / rate_p (RUNBOOK "Measure before scaling"; p = workers on one node).
 * A part may carry a canary: a short chunk under tag 'canary' whose desktop output hashes (A's own code path,
@@ -47,6 +53,7 @@ import cpu_chunk as C  # noqa: E402
 # ------------------------------------------------------------------------------------------------ worker
 def _work(job):
     """job = dict(cell, device, cid, chunk, start, shots, tag, out).  Runs in a worker process."""
+    import resource
     t0 = time.time()
     try:
         meta = C.run_chunk(job["cell"], job["device"], job["cid"], job["chunk"], job["start"], job["shots"],
@@ -57,6 +64,7 @@ def _work(job):
     if meta is None:
         return {"job": job, "ok": True, "skipped": True, "wall_s": time.time() - t0, "pid": os.getpid()}
     return {"job": job, "ok": True, "skipped": False, "wall_s": time.time() - t0, "pid": os.getpid(),
+            "worker_maxrss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
             "shots": meta["shots"], "init_s": meta["timing_s"]["init"], "simulate_s": meta["timing_s"]["simulate"],
             "s_per_shot": meta["timing_s"]["per_shot"], "seed_simulator": meta["seed_simulator"],
             "seed_readout": meta["seed_readout"], "clean_state_fidelity": meta["clean_state_fidelity"],
@@ -168,11 +176,11 @@ def array_hashes(npz_path):
                 "sha256": hashlib.sha256(np.ascontiguousarray(z[k]).tobytes()).hexdigest()} for k in sorted(z.files)}
 
 
-def run_canary(canary, out, pool):
+def run_canary(canary, out, pool, timeout=None):
     job = {"cell": canary["cell"], "device": canary["device"], "cid": canary["cid"], "chunk": canary["chunk"],
            "start": canary["start"], "shots": canary["shots"], "tag": canary.get("tag", "canary"), "out": out}
     t0 = time.time()
-    res = pool.submit(_work, job).result()
+    res = pool.submit(_work, job).result(timeout=timeout)
     path = C.chunk_file(out, job["cell"], job["device"], job["cid"], job["chunk"], job["tag"])
     got = array_hashes(path) if os.path.exists(path) else {}
     exp = canary["expected_arrays"]
@@ -195,14 +203,11 @@ def physical_cores(cpus):
     return len(seen)
 
 
-def parse_deadline(v):
-    """'1234' -> 1234.0; 'slurm-600' -> remaining time of $SLURM_JOB_ID (squeue %L) minus 600 s."""
-    v = str(v)
-    if not v.startswith("slurm-"):
-        return float(v)
+def _slurm_left_s():
+    """Remaining walltime of $SLURM_JOB_ID in seconds (squeue %L: [D-]HH:MM:SS, MM:SS, ...)."""
     import subprocess
     left = subprocess.run(["squeue", "-h", "-j", os.environ["SLURM_JOB_ID"], "-o", "%L"], capture_output=True,
-                          text=True, check=True).stdout.strip()
+                          text=True, check=True, timeout=60).stdout.strip()
     days = 0
     if "-" in left:
         d, left = left.split("-", 1)
@@ -210,24 +215,81 @@ def parse_deadline(v):
     f = [int(x) for x in left.split(":")]
     while len(f) < 3:
         f.insert(0, 0)
-    return days * 86400 + f[0] * 3600 + f[1] * 60 + f[2] - float(v.split("-", 1)[1])
+    return days * 86400 + f[0] * 3600 + f[1] * 60 + f[2]
+
+
+def parse_deadline(v, left=None):
+    """'1234' -> 1234.0 s after the runner's start; 'slurm-M' -> the job's remaining Slurm time minus M s."""
+    v = str(v)
+    if not v.startswith("slurm-"):
+        return float(v)
+    left = _slurm_left_s() if left is None else left
+    return left - float(v.split("-", 1)[1])
+
+
+T0 = time.time()
+
+
+def log(msg):
+    print(f"[run_chunks {time.time() - T0:8.1f} s] {msg}", flush=True)
+
+
+class _Stop(Exception):
+    pass
+
+
+_SIGNAL = {"name": None}
+
+
+def _on_signal(signum, frame):
+    import signal as _s
+    _SIGNAL["name"] = _s.Signals(signum).name
+    raise _Stop(_SIGNAL["name"])
+
+
+def _kill_pool(pool):
+    """Terminate every worker process now (in-flight chunks are lost; their .npz is never written, so a re-run
+    redoes them) and shut the executor down without waiting."""
+    procs = list(getattr(pool, "_processes", {}).values())
+    for p in procs:
+        try:
+            p.terminate()
+        except Exception as exc:                      # recorded in the log, never silent
+            log(f"terminate pid {getattr(p, 'pid', '?')}: {exc!r}")
+    for p in procs:
+        p.join(5)
+    pool.shutdown(wait=False, cancel_futures=True)
+    return len(procs)
 
 
 # ------------------------------------------------------------------------------------------------ main
 def main(argv=None):
+    global T0
+    import signal
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=None,
                     help="default: physical cores in this process's affinity (128 on a Perlmutter CPU node)")
     ap.add_argument("--deadline-s", default=None,
-                    help="seconds, or 'slurm-M' = the job's remaining Slurm time minus M s; default: smallest budget_s")
+                    help="no chunk is STARTED unless predicted to end before this: seconds after the start, or "
+                         "'slurm-M' = remaining Slurm time minus M s; default: smallest budget_s of the parts")
+    ap.add_argument("--hard-stop-s", default=None,
+                    help="in-flight chunks are abandoned and the pool terminated at this time (same syntax); "
+                         "default: deadline + half the margin to the walltime (slurm-M), else deadline + 300 s")
+    ap.add_argument("--calibration", action="store_true",
+                    help="shortest chunks first, ramp: start --ramp chunks, measure, then fill (implied by a part "
+                         "with \"calibration\": true)")
+    ap.add_argument("--ramp", type=int, default=8)
+    ap.add_argument("--safety", type=float, default=1.25, help="start check uses predicted x rate x safety")
     ap.add_argument("--telemetry", default=None)
+    ap.add_argument("--telemetry-every-s", type=float, default=60.0)
     ap.add_argument("--solo-first", action="store_true")
     ap.add_argument("--bundle-dir", default=None, help="write <part_id>.<run_label>.tar.gz of the chunks made now")
     ap.add_argument("--run-label", default=None)
     a = ap.parse_args(argv)
     T0 = time.time()
+    log(f"start pid {os.getpid()} host {platform.node()} python {platform.python_version()} parts {len(a.parts)}")
     phases = {}
     parts = load_parts(a.parts)
     affinity = sorted(os.sched_getaffinity(0))
@@ -235,106 +297,274 @@ def main(argv=None):
     workers = a.workers or n_phys
     caps = [int(p["max_workers"]) for p in parts if p.get("max_workers")]
     if caps and workers > min(caps):
-        print(f"run_chunks: workers {workers} -> {min(caps)} (part max_workers: memory cap)", flush=True)
+        log(f"workers {workers} -> {min(caps)} (part max_workers: memory cap)")
         workers = min(caps)
-    deadline = parse_deadline(a.deadline_s) if a.deadline_s is not None else min(float(p["budget_s"]) for p in parts)
+    left = None
+    if any(str(x).startswith("slurm-") for x in (a.deadline_s, a.hard_stop_s) if x is not None):
+        left = _slurm_left_s()
+    deadline = (parse_deadline(a.deadline_s, left) if a.deadline_s is not None
+                else min(float(p["budget_s"]) for p in parts))
+    if a.hard_stop_s is not None:
+        hard_stop = parse_deadline(a.hard_stop_s, left)
+    elif a.deadline_s is not None and str(a.deadline_s).startswith("slurm-"):
+        hard_stop = deadline + 0.5 * float(str(a.deadline_s).split("-", 1)[1])
+    else:
+        hard_stop = deadline + 300.0
+    hard_stop = max(hard_stop, deadline)
+    calib = a.calibration or any(p.get("calibration") for p in parts)
     solo_first = a.solo_first or any(p.get("solo_first") for p in parts)
     prior = max(float(p.get("slowdown_prior", 1.5)) for p in parts)
     label = a.run_label or os.environ.get("SLURM_JOB_ID") or time.strftime("%Y%m%dT%H%M%S")
+    log(f"workers {workers} (affinity {len(affinity)} cpus, {n_phys} physical); slurm time left "
+        f"{left if left is not None else 'n/a'} s; start-deadline {deadline:.0f} s, hard stop {hard_stop:.0f} s "
+        f"after start; calibration mode {calib}; slowdown prior {prior}; safety {a.safety}")
     mem = MemSampler(10.0)
     mem.start()
+    st = {"results": [], "failures": [], "not_started": [], "killed": [], "canaries": [], "solo": None,
+          "stop_reason": None, "bundles": [], "inflight": {}}
+    jobs, existing = [], []
 
-    # phase verify: code / spec / circuit-file hashes against every manifest
-    t = time.time()
-    for p in parts:
-        man = C.verify(p["cell"], p["device"])
-        if p.get("engine") and p["engine"] != C.engine_of(man):
-            raise RuntimeError(f"{p['part_id']}: part engine {p['engine']} != manifest engine {C.engine_of(man)}")
-    phases["verify_s"] = time.time() - t
+    def snapshot(final=False):
+        made = [r for r in st["results"] if not r.get("skipped")]
+        shots = sum(r["shots"] for r in made)
+        thread_s = sum(r["wall_s"] for r in made)
+        pred_s = sum(r["job"]["pred_desktop_s"] for r in made)
+        solo = st["solo"]
+        pooled = [r for r in made if solo is None or r is not solo]
+        rate_pool = (sum(r["wall_s"] for r in pooled) / sum(r["job"]["pred_desktop_s"] for r in pooled)
+                     if pooled else None)
+        rate_solo = solo["wall_s"] / solo["job"]["pred_desktop_s"] if solo and solo["ok"] else None
+        per_part = {}
+        for p in parts:
+            ids = [(cid, int(ch)) for cid, ch, _, _, _ in p["chunks"]]
+            have = [x for x in ids if os.path.exists(C.chunk_file(a.out, p["cell"], p["device"], x[0], x[1],
+                                                                   p.get("tag", "")))]
+            per_part[p["part_id"]] = {"file": p["_path"], "chunks": len(ids), "present": len(have),
+                                      "complete": len(have) == len(ids)}
+        now = time.time()
+        wall = now - T0
+        tel = {
+            "what": "perlmutter/run_chunks.py telemetry (RUNBOOK 'Engine and HPC policy': wall, phases, layout, "
+                    "s/shot, peak memory; GPU fields null because this is a CPU job); written every "
+                    f"{a.telemetry_every_s:.0f} s, after the canary and at the end",
+            "final": final, "stop_reason": st["stop_reason"],
+            "status_complete": final and all(v["complete"] for v in per_part.values()) and not st["failures"],
+            "parts": per_part, "wall_s": wall, "phases_s": dict(phases),
+            "deadline_s": deadline, "hard_stop_s": hard_stop, "slurm_left_at_start_s": left,
+            "calibration_mode": calib,
+            "layout": {"workers": workers, "threads_per_worker": 1, "affinity_cpus": len(affinity),
+                       "physical_cores": n_phys, "os_cpu_count": os.cpu_count(), "host": platform.node(),
+                       "slurm": _slurm(), "start_method": "spawn"},
+            "chunks": {"total": len(jobs), "already_present": len(existing), "run_now": len(made),
+                       "skipped_in_worker": sum(1 for r in st["results"] if r.get("skipped")),
+                       "failed": len(st["failures"]), "in_flight": len(st["inflight"]),
+                       "killed_at_stop": len(st["killed"]), "not_started_deadline": len(st["not_started"])},
+            "in_flight": [{"part_id": j["part_id"], "cid": j["cid"], "chunk": j["chunk"],
+                           "running_s": now - t_start, "pred_desktop_s": j["pred_desktop_s"]}
+                          for j, t_start in st["inflight"].values()],
+            "shots_run_now": shots, "thread_seconds": thread_s,
+            "simulate_seconds": sum(r["simulate_s"] for r in made),
+            "s_per_shot_thread": thread_s / shots if shots else None,
+            "s_per_shot_node": wall / shots if shots else None,
+            "predicted_desktop_thread_seconds_of_run_chunks": pred_s,
+            "rate_perlmutter_over_desktop_prediction": thread_s / pred_s if pred_s else None,
+            "slowdown_prior_used": prior,
+            "efficiency": {"rate_solo": rate_solo, "rate_pool": rate_pool,
+                           "E_p_estimate": (rate_solo / rate_pool) if (rate_solo and rate_pool) else None,
+                           "p": workers,
+                           "definition": "E(p) = T1 / (p Tp) for independent chunks = (solo seconds per predicted "
+                                         "unit) / (pooled seconds per predicted unit)"},
+            "memory": {"peak_rss_total_bytes": mem.peak_total, "peak_single_process_hwm_bytes": mem.peak_single_hwm,
+                       "min_mem_available_bytes": mem.min_mem_available, "samples": mem.samples, "every_s": 10,
+                       "max_worker_maxrss_bytes": max([r.get("worker_maxrss_bytes", 0) for r in made] or [0])},
+            "gpu": {"gpus": 0, "peak_gpu_memory": None, "mean_gpu_utilization": None, "reason": "CPU-only job"},
+            "canaries": st["canaries"], "bundles": st["bundles"],
+            "failures": [{"job": {k: v for k, v in r["job"].items() if k != "out"}, "error": r.get("error")}
+                         for r in st["failures"]],
+            "killed": [[j["part_id"], j["cid"], j["chunk"], round(run_s, 1)] for j, run_s in st["killed"]],
+            "not_started": [[j["part_id"], j["cid"], j["chunk"]] for j in st["not_started"]],
+            "per_chunk": [{"part_id": r["job"]["part_id"], "cid": r["job"]["cid"], "chunk": r["job"]["chunk"],
+                           "start": r["job"]["start"], "shots": r["shots"], "wall_s": r["wall_s"],
+                           "init_s": r["init_s"], "simulate_s": r["simulate_s"], "s_per_shot": r["s_per_shot"],
+                           "pred_desktop_s": r["job"]["pred_desktop_s"], "seed_simulator": r["seed_simulator"],
+                           "seed_readout": r["seed_readout"], "clean_state_fidelity": r["clean_state_fidelity"],
+                           "clean_state_max_abs_dpsi": r["clean_state_max_abs_dpsi"], "pid": r["pid"],
+                           "worker_maxrss_bytes": r.get("worker_maxrss_bytes")} for r in made],
+            "versions": _versions(), "code_sha256": C.code_hashes(),
+            "command": " ".join([sys.executable] + sys.argv),
+            "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        if solo:
+            tel["solo"] = {k: v for k, v in solo.items() if k != "job"} | {"cid": solo["job"]["cid"],
+                                                                             "chunk": solo["job"]["chunk"]}
+        return tel
 
-    jobs = []
-    for p in parts:
-        for cid, ch, st, n, pred in p["chunks"]:
-            jobs.append({"cell": p["cell"], "device": p["device"], "cid": cid, "chunk": int(ch), "start": int(st),
-                         "shots": int(n), "tag": p.get("tag", ""), "out": a.out, "pred_desktop_s": float(pred),
-                         "part_id": p["part_id"]})
-    existing = [j for j in jobs if os.path.exists(C.chunk_file(a.out, j["cell"], j["device"], j["cid"], j["chunk"],
-                                                               j["tag"]))]
-    pending = [j for j in jobs if j not in existing]
-    pending.sort(key=lambda j: -j["pred_desktop_s"])
-    results, failures, not_started = [], [], []
-    canaries = []
-    solo = None
-    ctx = mp.get_context("spawn")
-    with cf.ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+    def write_tel(final=False, why=""):
+        if not a.telemetry:
+            return None
+        tel = snapshot(final)
+        os.makedirs(os.path.dirname(os.path.abspath(a.telemetry)), exist_ok=True)
+        with open(a.telemetry + ".tmp", "w") as fh:
+            json.dump(tel, fh, indent=1)
+        os.replace(a.telemetry + ".tmp", a.telemetry)
+        log(f"telemetry written ({why}): {tel['chunks']}")
+        return tel
+
+    old_handlers = {s_: signal.signal(s_, _on_signal) for s_ in (signal.SIGTERM, signal.SIGINT)}
+    pool = None
+    try:
         t = time.time()
-        warm = [pool.submit(os.getpid) for _ in range(workers)]     # start every worker before timing anything
-        cf.wait(warm)
+        for p in parts:
+            man = C.verify(p["cell"], p["device"])
+            if p.get("engine") and p["engine"] != C.engine_of(man):
+                raise RuntimeError(f"{p['part_id']}: part engine {p['engine']} != manifest {C.engine_of(man)}")
+        phases["verify_s"] = time.time() - t
+        log(f"verify done in {phases['verify_s']:.1f} s (code, spec and export hashes)")
+        for p in parts:
+            for cid, ch, st_, n, pred in p["chunks"]:
+                jobs.append({"cell": p["cell"], "device": p["device"], "cid": cid, "chunk": int(ch),
+                             "start": int(st_), "shots": int(n), "tag": p.get("tag", ""), "out": a.out,
+                             "pred_desktop_s": float(pred), "part_id": p["part_id"]})
+        seen, uniq = set(), []
+        for j in jobs:                               # a chunk listed by two parts runs once
+            k = (j["cell"], j["device"], j["cid"], j["chunk"], j["tag"])
+            if k not in seen:
+                seen.add(k)
+                uniq.append(j)
+        jobs[:] = uniq
+        existing[:] = [j for j in jobs if os.path.exists(C.chunk_file(a.out, j["cell"], j["device"], j["cid"],
+                                                                        j["chunk"], j["tag"]))]
+        ex_keys = {id(j) for j in existing}
+        pending = [j for j in jobs if id(j) not in ex_keys]
+        pending.sort(key=lambda j: (j["pred_desktop_s"] if calib else -j["pred_desktop_s"]))
+        log(f"{len(jobs)} chunks listed, {len(existing)} already present, {len(pending)} to run "
+            f"({'shortest' if calib else 'longest'} first); predicted desktop thread-h "
+            f"{sum(j['pred_desktop_s'] for j in pending) / 3600:.1f}")
+        t = time.time()
+        pool = cf.ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn"))
+        warm = [pool.submit(os.getpid) for _ in range(workers)]
+        cf.wait(warm, timeout=max(1.0, hard_stop - (time.time() - T0)))
         phases["pool_start_s"] = time.time() - t
+        log(f"pool started in {phases['pool_start_s']:.1f} s ({len(getattr(pool, '_processes', {}))} processes)")
         t = time.time()
         for p in parts:
             if p.get("canary"):
-                canaries.append(run_canary(p["canary"], a.out, pool))
+                c = run_canary(p["canary"], a.out, pool, timeout=max(1.0, hard_stop - (time.time() - T0)))
+                st["canaries"].append(c)
+                log(f"canary {p['canary']['cid']} c{p['canary']['chunk']} {p['canary']['shots']} shots: "
+                    f"{c['wall_s']:.1f} s, arrays identical to the desktop: {c['all_identical']} {c['arrays_identical']}")
         phases["canary_s"] = time.time() - t
+        if st["canaries"]:
+            write_tel(False, "after canary")
         if solo_first and pending:
             t = time.time()
             j = pending.pop(0)
-            r = pool.submit(_work, j).result()
-            solo = r
-            (results if r["ok"] else failures).append(r)
+            r = pool.submit(_work, j).result(timeout=max(1.0, hard_stop - (time.time() - T0)))
+            st["solo"] = r
+            (st["results"] if r["ok"] else st["failures"]).append(r)
             phases["solo_s"] = time.time() - t
+            log(f"solo chunk {j['cid']} c{j['chunk']}: {r['wall_s']:.1f} s")
         t = time.time()
-        inflight = {}
-        done_pred = done_wall = 0.0
-        n_done = 0
+        done = {"pred": 0.0, "wall": 0.0, "n": 0}
 
         def rate():
-            return done_wall / done_pred if n_done >= 3 and done_pred > 0 else prior
+            return done["wall"] / done["pred"] if done["n"] >= 3 and done["pred"] > 0 else prior
 
         queue = list(pending)
-        while queue or inflight:
-            while queue and len(inflight) < workers:
+        ramp_open = not calib
+        last_tel = time.time()
+        while queue or st["inflight"]:
+            now_rel = time.time() - T0
+            limit = workers if ramp_open else min(workers, max(1, a.ramp))
+            while queue and len(st["inflight"]) < limit:
                 j = None
                 for i, cand in enumerate(queue):
-                    if (time.time() - T0) + cand["pred_desktop_s"] * rate() <= deadline:
+                    if now_rel + cand["pred_desktop_s"] * rate() * a.safety <= deadline:
                         j = queue.pop(i)
                         break
                 if j is None:
-                    not_started += queue
+                    st["not_started"] += queue
+                    log(f"start-deadline: {len(queue)} chunks not started (rate {rate():.2f}, "
+                        f"{deadline - now_rel:.0f} s to the start-deadline)")
                     queue = []
                     break
-                inflight[pool.submit(_work, j)] = j
-            if not inflight:
+                st["inflight"][pool.submit(_work, j)] = (j, time.time())
+            if not st["inflight"]:
                 break
-            fin, _ = cf.wait(list(inflight), return_when=cf.FIRST_COMPLETED)
+            fin, _ = cf.wait(list(st["inflight"]), timeout=5.0, return_when=cf.FIRST_COMPLETED)
             for f in fin:
-                j = inflight.pop(f)
-                r = f.result()
+                j, t_start = st["inflight"].pop(f)
+                try:
+                    r = f.result()
+                except Exception as exc:              # e.g. BrokenProcessPool: recorded, never swallowed
+                    r = {"job": j, "ok": False, "error": f"{type(exc).__name__}: {exc}", "wall_s": time.time() - t_start}
                 if r["ok"]:
-                    results.append(r)
+                    st["results"].append(r)
                     if not r.get("skipped"):
-                        done_pred += j["pred_desktop_s"]
-                        done_wall += r["wall_s"]
-                        n_done += 1
+                        done["pred"] += j["pred_desktop_s"]
+                        done["wall"] += r["wall_s"]
+                        done["n"] += 1
+                        log(f"done {j['cid']} c{j['chunk']:03d} {r['shots']} shots wall {r['wall_s']:.1f} s pred "
+                            f"{j['pred_desktop_s']:.1f} s rate {r['wall_s'] / j['pred_desktop_s']:.2f} (running "
+                            f"{rate():.2f}) worker peak RSS {r.get('worker_maxrss_bytes', 0) / 2**30:.2f} GB; "
+                            f"{done['n']} done, {len(st['inflight'])} running, {len(queue)} queued")
                 else:
-                    failures.append(r)
-                    print("CHUNK FAILED", j["cell"], j["device"], j["cid"], j["chunk"], r["error"], flush=True)
+                    st["failures"].append(r)
+                    log(f"CHUNK FAILED {j['cid']} c{j['chunk']}: {r.get('error')}")
+            if not ramp_open and (done["n"] >= 3 or (not st["inflight"] and queue)):
+                ramp_open = True
+                log(f"calibration ramp: measured rate {rate():.2f} after {done['n']} chunks; filling to {workers}")
+            now_rel = time.time() - T0
+            if st["inflight"] and now_rel >= hard_stop:
+                st["stop_reason"] = "hard stop reached"
+            elif st["inflight"] and not queue and done["n"] >= 3:
+                # every in-flight chunk is projected (at the measured rate) to end after the hard stop: stop now
+                if all((ts - T0) + jj["pred_desktop_s"] * rate() > hard_stop for jj, ts in st["inflight"].values()):
+                    st["stop_reason"] = "all in-flight chunks projected past the hard stop"
+            if st["stop_reason"]:
+                run_s = time.time()
+                st["killed"] = [(jj, run_s - ts) for jj, ts in st["inflight"].values()]
+                st["inflight"].clear()
+                st["not_started"] += queue
+                queue = []
+                n = _kill_pool(pool)
+                log(f"STOP ({st['stop_reason']}): terminated {n} workers, {len(st['killed'])} chunks abandoned")
+                break
+            if time.time() - last_tel >= a.telemetry_every_s:
+                write_tel(False, "periodic")
+                last_tel = time.time()
         phases["pool_s"] = time.time() - t
+    except _Stop as exc:
+        st["stop_reason"] = f"signal {exc}"
+        now = time.time()
+        st["killed"] = [(jj, now - ts) for jj, ts in st["inflight"].values()]
+        st["inflight"].clear()
+        log(f"STOP on {exc}: abandoning {len(st['killed'])} in-flight chunks")
+        if pool is not None:
+            _kill_pool(pool)
+    except cf.TimeoutError:
+        st["stop_reason"] = "hard stop reached during pool start / canary / solo"
+        log(f"STOP: {st['stop_reason']}")
+        if pool is not None:
+            _kill_pool(pool)
+    except Exception as exc:                          # recorded in the telemetry, then re-raised (never swallowed)
+        st["stop_reason"] = f"error {type(exc).__name__}: {exc}"
+        log(f"ERROR: {traceback.format_exc()}")
+        if pool is not None:
+            _kill_pool(pool)
+        mem.stop_ev.set()
+        write_tel(True, "error")
+        raise
+    finally:
+        for s_, h in old_handlers.items():
+            signal.signal(s_, h)
+        if pool is not None and st["stop_reason"] is None:
+            pool.shutdown(wait=True)
     mem.stop_ev.set()
     mem.sample()
-
-    made = [r for r in results if not r.get("skipped")]
-    shots = sum(r["shots"] for r in made)
-    thread_s = sum(r["wall_s"] for r in made)
-    sim_s = sum(r["simulate_s"] for r in made)
-    pred_s = sum(r["job"]["pred_desktop_s"] for r in made)
-    pooled = [r for r in made if solo is None or r is not solo]
-    rate_pool = (sum(r["wall_s"] for r in pooled) / sum(r["job"]["pred_desktop_s"] for r in pooled)
-                 if pooled else None)
-    rate_solo = solo["wall_s"] / solo["job"]["pred_desktop_s"] if solo and solo["ok"] else None
     t = time.time()
-    bundles = []
-    if a.bundle_dir:
+    made = [r for r in st["results"] if not r.get("skipped")]
+    if a.bundle_dir and made:
         os.makedirs(a.bundle_dir, exist_ok=True)
         by_part = {}
         for r in made:
@@ -347,71 +577,13 @@ def main(argv=None):
                     for ext in (".npz", ".json"):
                         tf.add(f[:-4] + ext, arcname=os.path.relpath(f[:-4] + ext, a.out))
             os.replace(bp + ".tmp", bp)
-            bundles.append({"part_id": pid, "path": bp, "chunks": len(js), "sha256": C.sha256_file(bp),
-                            "bytes": os.path.getsize(bp)})
+            st["bundles"].append({"part_id": pid, "path": bp, "chunks": len(js), "sha256": C.sha256_file(bp),
+                                  "bytes": os.path.getsize(bp)})
     phases["bundle_s"] = time.time() - t
-    per_part = {}
-    for p in parts:
-        ids = [(cid, int(ch)) for cid, ch, _, _, _ in p["chunks"]]
-        have = [x for x in ids if os.path.exists(C.chunk_file(a.out, p["cell"], p["device"], x[0], x[1],
-                                                               p.get("tag", "")))]
-        per_part[p["part_id"]] = {"file": p["_path"], "chunks": len(ids), "present_after_run": len(have),
-                                  "complete": len(have) == len(ids)}
-    wall = time.time() - T0
-    tel = {
-        "what": "perlmutter/run_chunks.py telemetry (RUNBOOK 'Engine and HPC policy': wall, phases, layout, s/shot, "
-                "peak memory; GPU fields null because this is a CPU job)",
-        "status_complete": all(v["complete"] for v in per_part.values()) and not failures,
-        "parts": per_part,
-        "wall_s": wall, "phases_s": phases, "deadline_s": deadline,
-        "layout": {"workers": workers, "threads_per_worker": 1, "affinity_cpus": len(affinity), "physical_cores": n_phys,
-                   "os_cpu_count": os.cpu_count(), "host": platform.node(), "slurm": _slurm(),
-                   "start_method": "spawn"},
-        "chunks": {"total": len(jobs), "already_present": len(existing), "run_now": len(made),
-                   "skipped_in_worker": sum(1 for r in results if r.get("skipped")),
-                   "failed": len(failures), "not_started_deadline": len(not_started)},
-        "shots_run_now": shots,
-        "thread_seconds": thread_s, "simulate_seconds": sim_s,
-        "s_per_shot_thread": thread_s / shots if shots else None,
-        "s_per_shot_node": wall / shots if shots else None,
-        "shots_per_node_hour": shots / (phases.get("pool_s", wall) / 3600) if shots else None,
-        "predicted_desktop_thread_seconds_of_run_chunks": pred_s,
-        "rate_perlmutter_over_desktop_prediction": thread_s / pred_s if pred_s else None,
-        "slowdown_prior_used": prior,
-        "efficiency": {"rate_solo": rate_solo, "rate_pool": rate_pool,
-                       "E_p_estimate": (rate_solo / rate_pool) if (rate_solo and rate_pool) else None,
-                       "p": workers,
-                       "definition": "E(p) = T1 / (p Tp) for independent chunks = (solo seconds per predicted unit) / "
-                                     "(pooled seconds per predicted unit); prediction normalises chunk sizes"},
-        "memory": {"peak_rss_total_bytes": mem.peak_total, "peak_single_process_hwm_bytes": mem.peak_single_hwm,
-                   "min_mem_available_bytes": mem.min_mem_available, "samples": mem.samples, "every_s": 10},
-        "gpu": {"gpus": 0, "peak_gpu_memory": None, "mean_gpu_utilization": None, "reason": "CPU-only job"},
-        "canaries": canaries,
-        "bundles": bundles,
-        "failures": [{"job": {k: v for k, v in r["job"].items() if k != "out"}, "error": r["error"]}
-                     for r in failures],
-        "not_started": [[j["part_id"], j["cid"], j["chunk"]] for j in not_started],
-        "per_chunk": [{"part_id": r["job"]["part_id"], "cid": r["job"]["cid"], "chunk": r["job"]["chunk"],
-                       "start": r["job"]["start"], "shots": r["shots"], "wall_s": r["wall_s"], "init_s": r["init_s"],
-                       "simulate_s": r["simulate_s"], "s_per_shot": r["s_per_shot"],
-                       "pred_desktop_s": r["job"]["pred_desktop_s"], "seed_simulator": r["seed_simulator"],
-                       "seed_readout": r["seed_readout"], "clean_state_fidelity": r["clean_state_fidelity"],
-                       "clean_state_max_abs_dpsi": r["clean_state_max_abs_dpsi"], "pid": r["pid"]} for r in made],
-        "versions": _versions(),
-        "code_sha256": C.code_hashes(),
-        "command": " ".join([sys.executable] + sys.argv),
-        "utc_end": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    }
-    if solo:
-        tel["solo"] = {k: v for k, v in solo.items() if k != "job"} | {"cid": solo["job"]["cid"],
-                                                                         "chunk": solo["job"]["chunk"]}
-    if a.telemetry:
-        os.makedirs(os.path.dirname(os.path.abspath(a.telemetry)), exist_ok=True)
-        with open(a.telemetry + ".tmp", "w") as fh:
-            json.dump(tel, fh, indent=1)
-        os.replace(a.telemetry + ".tmp", a.telemetry)
-    print(f"run_chunks: {len(made)} chunks run, {shots} shots, {len(existing)} present before, {len(failures)} failed, "
-          f"{len(not_started)} not started; wall {wall:.0f} s; complete={tel['status_complete']}", flush=True)
+    tel = write_tel(True, "final") or snapshot(True)
+    log(f"end: {len(made)} chunks run, {sum(r['shots'] for r in made)} shots, {len(existing)} present before, "
+        f"{len(st['failures'])} failed, {len(st['killed'])} abandoned, {len(st['not_started'])} not started; "
+        f"stop reason {st['stop_reason']}; complete={tel['status_complete']}")
     return tel
 
 
