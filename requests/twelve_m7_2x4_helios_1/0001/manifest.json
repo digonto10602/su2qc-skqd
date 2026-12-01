@@ -1,0 +1,111 @@
+{
+ "chunks": 3777,
+ "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+ "files": [
+  {
+   "bytes": 13046430,
+   "chunks": 3777,
+   "name": "twelve_helios_out.part001.tar.gz",
+   "sha256": "1fc0ce05142bc0ec5e1826b4468859bcd39c8ca3aa41ada81b959fbd9fe56498"
+  }
+ ],
+ "host": "login09",
+ "jobs": [
+  {
+   "exit_code": 0,
+   "jobid": "62324665",
+   "kind": "main",
+   "node_hours": 4.775555555555556,
+   "outcome": "ok",
+   "slurm_state": "COMPLETED"
+  },
+  {
+   "exit_code": 0,
+   "jobid": "62324666",
+   "kind": "main",
+   "node_hours": 3.0475,
+   "outcome": "ok",
+   "slurm_state": "COMPLETED"
+  },
+  {
+   "exit_code": 0,
+   "jobid": "62324668",
+   "kind": "main",
+   "node_hours": 3.438888888888889,
+   "outcome": "ok",
+   "slurm_state": "COMPLETED"
+  },
+  {
+   "exit_code": 0,
+   "jobid": "62324669",
+   "kind": "main",
+   "node_hours": 0.885,
+   "outcome": "ok",
+   "slurm_state": "COMPLETED"
+  }
+ ],
+ "out": "/pscratch/sd/d/digonto/noisy_cpu_out",
+ "parts": [
+  "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p01.json",
+  "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p02.json",
+  "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p03.json",
+  "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p04.json"
+ ],
+ "request": "twelve_m7_2x4_helios_1",
+ "request_spec": {
+  "adopt_jobs": [
+   {
+    "dependency": "",
+    "jobid": "62324665",
+    "kind": "main",
+    "parts_listed": "p01"
+   },
+   {
+    "dependency": "afterany:62324665",
+    "jobid": "62324666",
+    "kind": "main",
+    "parts_listed": "p01 p02"
+   },
+   {
+    "dependency": "afterany:62324666",
+    "jobid": "62324668",
+    "kind": "main",
+    "parts_listed": "p01 p02 p03"
+   },
+   {
+    "dependency": "afterany:62324668",
+    "jobid": "62324669",
+    "kind": "main",
+    "parts_listed": "p01 p02 p03 p04"
+   }
+  ],
+  "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+  "enabled": true,
+  "export_name": "twelve_helios_out",
+  "followup_mode": "reactive",
+  "id": "twelve_m7_2x4_helios_1",
+  "max_followups": 2,
+  "mode": "adopt",
+  "note": "Required parts of perlmutter/RUN_TWELVE_HELIOS.md, submitted by hand from /pscratch/sd/d/digonto/su2qc-skqd-noisy (detached at b055fbdb), OUT $SCRATCH/noisy_cpu_out. 3777 planned chunks (p00 is contained in p01).",
+  "out": "$SCRATCH/noisy_cpu_out",
+  "parts": [
+   "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p01.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p02.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p03.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p04.json"
+  ],
+  "runner": "noisy_encodings_skqd_v1/perlmutter/run_chunks.py",
+  "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/noisy_cpu.sbatch",
+  "walltime": "06:00:00"
+ },
+ "seq": 1,
+ "telemetry": [
+  "telemetry/62324665.json",
+  "telemetry/62324666.json",
+  "telemetry/62324668.json",
+  "telemetry/62324669.json"
+ ],
+ "utc": "2026-12-01T20:43:22Z",
+ "version": "skqd-auto 1",
+ "what": "skqd-auto export: the planned production chunk files of one request (tag '' only; canary and other tags never included), for scripts/c_merge.py on the desktop"
+}
