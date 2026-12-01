@@ -1,0 +1,74 @@
+{
+ "schema": "skqd-auto requests v1",
+ "what": "Requests read by the Perlmutter autopilot (perlmutter/auto/g_autopilot.py) from master every cycle. A request only ASKS: the limits in ~/skqd-auto/config on Perlmutter decide. Fields: id; enabled; mode adopt (jobs already submitted by hand, listed in adopt_jobs) or submit; commit (full sha, pinned; the autopilot runs it from its own worktree $SCRATCH/skqd-auto/wt/<sha12>); runner; sbatch (sha256 must be allowed in the config); parts (all of them listed in every job; finished chunks are skipped by the runner); out ($SCRATCH only); walltime (<= MAX_WALLTIME); max_followups (<= MAX_FOLLOWUPS); followup_mode reactive (after the job ended with chunks left) or presubmit (afternotok while it runs); depends_on (another request id: start only after it is complete/exported); export_name (tarball name on the perlmutter-results branch); resume_token (change it to clear a stopped state); accept_canary_mismatch.",
+ "requests": [
+  {
+   "id": "twelve_m7_2x4_helios_1",
+   "enabled": true,
+   "mode": "adopt",
+   "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+   "runner": "noisy_encodings_skqd_v1/perlmutter/run_chunks.py",
+   "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/noisy_cpu.sbatch",
+   "parts": [
+    "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p01.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p02.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p03.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__p04.json"
+   ],
+   "out": "$SCRATCH/noisy_cpu_out",
+   "walltime": "06:00:00",
+   "max_followups": 2,
+   "followup_mode": "reactive",
+   "adopt_jobs": [
+    {"jobid": "62324665", "kind": "main", "dependency": "", "parts_listed": "p01"},
+    {"jobid": "62324666", "kind": "main", "dependency": "afterany:62324665", "parts_listed": "p01 p02"},
+    {"jobid": "62324668", "kind": "main", "dependency": "afterany:62324666", "parts_listed": "p01 p02 p03"},
+    {"jobid": "62324669", "kind": "main", "dependency": "afterany:62324668", "parts_listed": "p01 p02 p03 p04"}
+   ],
+   "export_name": "twelve_helios_out",
+   "note": "Required parts of perlmutter/RUN_TWELVE_HELIOS.md, submitted by hand from /pscratch/sd/d/digonto/su2qc-skqd-noisy (detached at b055fbdb), OUT $SCRATCH/noisy_cpu_out. 3777 planned chunks (p00 is contained in p01)."
+  },
+  {
+   "id": "dupflux_2x4",
+   "enabled": true,
+   "mode": "adopt",
+   "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+   "runner": "noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py",
+   "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/dupflux_cpu.sbatch",
+   "parts": [
+    "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classA_v2_2x4__quantinuum_h2_2__p01.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classB_v2_2x4__quantinuum_h2_2__p01.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classB_v2_2x4__quantinuum_helios_1__p01.json"
+   ],
+   "out": "$SCRATCH/noisy_cpu_out_dupflux",
+   "walltime": "06:00:00",
+   "max_followups": 2,
+   "followup_mode": "reactive",
+   "adopt_jobs": [
+    {"jobid": "62335010", "kind": "main", "dependency": "afterany:62324669"},
+    {"jobid": "62335011", "kind": "followup_afternotok", "parent": "62335010", "dependency": "afternotok:62335010"}
+   ],
+   "export_name": "dupflux_2x4_out",
+   "note": "perlmutter/RUN_DUPFLUX_2X4.md steps 2-3, submitted by hand. 2380 planned chunks. If 62335010 exits 0, 62335011 can never start (DependencyNeverSatisfied) and the autopilot cancels it (CANCEL_DEAD_FOLLOWUPS)."
+  },
+  {
+   "id": "twelve_m7_2x4_helios_1_optional",
+   "enabled": false,
+   "mode": "submit",
+   "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+   "runner": "noisy_encodings_skqd_v1/perlmutter/run_chunks.py",
+   "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/noisy_cpu.sbatch",
+   "parts": [
+    "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__optional_p01.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/twelve_m7_2x4__quantinuum_helios_1__optional_p02.json"
+   ],
+   "out": "$SCRATCH/noisy_cpu_out",
+   "walltime": "06:00:00",
+   "max_followups": 2,
+   "followup_mode": "reactive",
+   "depends_on": "twelve_m7_2x4_helios_1",
+   "export_name": "twelve_helios_optional_out",
+   "note": "The N_sim padding of RUN_TWELVE_HELIOS.md step 2 (1542 chunks, 5.8 node-hours predicted). Disabled: it spends allocation only after the owner sets enabled to true and pushes to master."
+  }
+ ]
+}
