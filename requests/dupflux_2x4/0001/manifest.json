@@ -1,0 +1,78 @@
+{
+ "chunks": 2380,
+ "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+ "files": [
+  {
+   "bytes": 8158056,
+   "chunks": 2380,
+   "name": "dupflux_2x4_out.part001.tar.gz",
+   "sha256": "26a211b053c38f1b912926df58d739ad162ff59e680cd72cd9eb8f5400181f2f"
+  }
+ ],
+ "host": "login36",
+ "jobs": [
+  {
+   "exit_code": 0,
+   "jobid": "62335010",
+   "kind": "main",
+   "node_hours": 0.30527777777777776,
+   "outcome": "ok",
+   "slurm_state": "COMPLETED"
+  },
+  {
+   "exit_code": 0,
+   "jobid": "62335011",
+   "kind": "followup_afternotok",
+   "node_hours": 0.0,
+   "outcome": "cancelled",
+   "slurm_state": "CANCELLED"
+  }
+ ],
+ "out": "/pscratch/sd/d/digonto/noisy_cpu_out_dupflux",
+ "parts": [
+  "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classA_v2_2x4__quantinuum_h2_2__p01.json",
+  "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classB_v2_2x4__quantinuum_h2_2__p01.json",
+  "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classB_v2_2x4__quantinuum_helios_1__p01.json"
+ ],
+ "request": "dupflux_2x4",
+ "request_spec": {
+  "adopt_jobs": [
+   {
+    "dependency": "afterany:62324669",
+    "jobid": "62335010",
+    "kind": "main"
+   },
+   {
+    "dependency": "afternotok:62335010",
+    "jobid": "62335011",
+    "kind": "followup_afternotok",
+    "parent": "62335010"
+   }
+  ],
+  "commit": "b055fbdba545f04fa59949982020ae17958caa0f",
+  "enabled": true,
+  "export_name": "dupflux_2x4_out",
+  "followup_mode": "reactive",
+  "id": "dupflux_2x4",
+  "max_followups": 2,
+  "mode": "adopt",
+  "note": "perlmutter/RUN_DUPFLUX_2X4.md steps 2-3, submitted by hand. 2380 planned chunks. If 62335010 exits 0, 62335011 can never start (DependencyNeverSatisfied) and the autopilot cancels it (CANCEL_DEAD_FOLLOWUPS). 2026-12-02: all 2380 chunks done (62335010 exit 0); 62335011 was cancelled outside the autopilot, which stopped the request before export; resume_token set so the autopilot exports.",
+  "out": "$SCRATCH/noisy_cpu_out_dupflux",
+  "parts": [
+   "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classA_v2_2x4__quantinuum_h2_2__p01.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classB_v2_2x4__quantinuum_h2_2__p01.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/dupflux_classB_v2_2x4__quantinuum_helios_1__p01.json"
+  ],
+  "resume_token": "2026-12-02-export",
+  "runner": "noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py",
+  "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/dupflux_cpu.sbatch",
+  "walltime": "06:00:00"
+ },
+ "seq": 1,
+ "telemetry": [
+  "telemetry/62335010.json"
+ ],
+ "utc": "2026-12-02T16:13:09Z",
+ "version": "skqd-auto 1",
+ "what": "skqd-auto export: the planned production chunk files of one request (tag '' only; canary and other tags never included), for scripts/c_merge.py on the desktop"
+}
