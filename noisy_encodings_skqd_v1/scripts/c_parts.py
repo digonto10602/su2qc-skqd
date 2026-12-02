@@ -4,7 +4,7 @@
                                              [--fill 0.85] [--slowdown 1.5]
   python scripts/c_parts.py slots [--n-slots 12]      -> perlmutter/parts/slots.json (CI slot -> part files)
   python scripts/c_parts.py make-d CELL DEVICE [--workers 128] [--budget-s 20700] [--fill 0.8] [--slowdown 2.9]
-                                               [--refill] [--done FILE]
+                                               [--refill] [--no-cal] [--done FILE]
         --refill (after Perlmutter job 62320235): keep p00.json as it ran, put its chunks first in p01, re-pack the
         rest at the measured slowdown; --done FILE ('cid chunk' lines) leaves finished chunks out of the packing.
         block-engine cells (workstream D): chunks = D's job list results/d/queue/<CELL>__<DEVICE>.json (D's index,
@@ -174,6 +174,11 @@ def make_d(a):
             w = line.split()
             if w and not w[0].startswith("#"):
                 done.add((w[0], int(w[1])))
+    if done and not a.refill:
+        # --done without --refill (2026-12-02, twelve_m7_2x4 H2-2 moved from the desktop): chunks finished elsewhere
+        # (desktop D queue) are left out of every part, required and optional.
+        req = [c for c in req if (c[0], c[1]) not in done]
+        opt = [c for c in opt if (c[0], c[1]) not in done]
     if a.refill and os.path.exists(p00f):
         # p00 already ran on Perlmutter (job 62320235): its file is kept byte-identical, and its chunks go to the front
         # of p01 (finished ones are skipped by the runner because their files exist; --done drops them from the
@@ -205,7 +210,7 @@ def make_d(a):
     out = []
     cap = a.budget_s * a.fill / a.slowdown          # predicted desktop s per worker per job
     groups, i = [], 1
-    if a.refill:
+    if a.refill or a.no_cal:
         rest = first + req
     else:
         cal, rest = pack(req, a.workers, a.cal_budget_s * a.fill / a.slowdown)
@@ -226,7 +231,8 @@ def make_d(a):
                   "budget_s": budget, "qos": "debug" if calib else "regular",
                   "walltime": "00:30:00" if calib else "06:00:00",
                   "predicted_desktop_thread_s": sum(c[4] for c in pc), "shots": sum(c[3] for c in pc),
-                  "n_chunks": len(pc), "chunks": pc, "canary": can if calib else None,
+                  "n_chunks": len(pc), "chunks": pc,
+                  "canary": can if (calib or (a.no_cal and name == "p01")) else None,
                   "predicted_cpu_node_hours": sum(c[4] for c in pc) * a.slowdown / 3600 / a.workers})
         if calib:
             d["solo_first_note"] = ("off: a solo chunk takes about 15 min, half of the 30-min debug walltime; E(p) is "
@@ -244,7 +250,7 @@ def make_d(a):
                          "cpu_node_h": sum(c[4] for c in first + req) * a.slowdown / 3600 / a.workers,
                          "note": ("still to run: p00's chunks (all 133 unless --done lists the finished ones) + every "
                                   "other required chunk" if a.refill else "all required chunks")},
-            "refill": a.refill, "done_list": a.done, "n_done_excluded": len(done),
+            "refill": a.refill, "no_cal": a.no_cal, "done_list": a.done, "n_done_excluded": len(done),
             "fill_rule": f"per worker <= budget_s x fill / slowdown = {a.budget_s:.0f} x {a.fill} / {a.slowdown} "
                          f"= {cap:.0f} predicted desktop s per job",
             "optional": {"chunks": len(opt), "shots": sum(c[3] for c in opt),
@@ -337,6 +343,8 @@ def main():
     d.add_argument("--slowdown", type=float, default=2.9)         # p90 measured on Perlmutter, job 62320235
     d.add_argument("--refill", action="store_true",
                    help="keep the p00 that already ran; fold its chunks into p01; no new calibration part")
+    d.add_argument("--no-cal", action="store_true",
+                   help="no p00 calibration part (the slowdown is already measured for this engine on Perlmutter)")
     d.add_argument("--done", help="file of 'cid chunk' lines already finished on Perlmutter (left out of packing)")
     dc = sub.add_parser("make-d-cal")
     dc.add_argument("cell"); dc.add_argument("device")
