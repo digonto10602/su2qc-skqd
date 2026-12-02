@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2×3 Hamiltonian in Qubits</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f7a; --line:#d9d6cf;
+  --link:#9aa0aa; --flux:#d9480f; --odd:#3b4252; --quark:#1971c2; --accent:#0b7285; --jw:#7048e8;
+  --plaq:#fff4e6; --read:#c5f6fa; --idle:#f1f0ec;
+  --c1:#0b7285; --c2:#d9480f; --c3:#7048e8; --c4:#868e96;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+    --link:#5c636e; --flux:#ff8a4c; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --jw:#b197fc;
+    --plaq:#3a2a20; --read:#163b40; --idle:#262a31;
+    --c1:#66d9e8; --c2:#ff8a4c; --c3:#b197fc; --c4:#868e96;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+  --link:#5c636e; --flux:#ff8a4c; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --jw:#b197fc;
+  --plaq:#3a2a20; --read:#163b40; --idle:#262a31;
+  --c1:#66d9e8; --c2:#ff8a4c; --c3:#b197fc; --c4:#868e96;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,section,footer,nav{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+nav a{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+section{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0 0 4px;font-size:17px}
+.lede{color:var(--muted);margin:0 0 14px}
+.small,.cap{font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.grid2,.grid4{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:inherit}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border:0;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+.enc{border:1px solid var(--line);border-radius:10px;padding:12px}
+.enc .stat{font-size:14px;margin:6px 0 0}
+.enc .stat b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:6px 0}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--ink)}
+table.data{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;vertical-align:top}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+code{font-size:.88em}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.steps span{font-size:13px;border-radius:6px;padding:3px 7px;border:1px solid var(--line)}
+footer{margin:30px auto 40px;color:var(--muted);font-size:13px}
+.note{border-left:3px solid var(--accent);padding:4px 10px;margin:10px 0;font-size:15px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+</head>
+<body>
+<header>
+  <h1>The 2×3 Hamiltonian in four encodings</h1>
+  <p>The <a href="encodings_2x3.html" style="color:var(--accent)">previous page</a> showed how each encoding stores a <i>state</i>.
+  This one shows how each encoding carries the <i>problem</i>: every term of the staggered-quark Hamiltonian, which qubits it changes,
+  which qubits it only reads, and what its circuit costs.</p>
+</header>
+<nav><a href="index.html">← SKQD explainers</a><a href="encodings_2x3.html">States on 2×3</a><a href="#problem">The problem</a><a href="#step">One Krylov circuit</a><a href="#explorer">Term explorer</a><a href="#why">Why reads ≠ writes</a><a href="#cost">Cost</a><a href="dupflux_classA_2x3_circuits.html">Class A circuits on 2×3, term by term →</a></nav>
+
+<section id="problem"><div class="card">
+  <h2>1. Staggered quarks on the 2×3 ladder</h2>
+  <div class="grid2">
+    <div><svg id="probSvg" viewBox="0 0 520 300" role="img" aria-label="2x3 ladder with staggered sites, hopping phases and plaquettes"></svg></div>
+    <div>
+      <p style="margin-top:0">The Hamiltonian (<code>src/skqd/hamiltonian.py</code>) has four parts:</p>
+      $$H=\sum_{l}H^{\rm hop}_l+m\sum_x(-1)^{x_1+x_2}\,n_x+\frac{g^2}{2}\sum_l E_l^2-\frac{1}{2g^2}\sum_P\left(W_P+W_P^\dagger\right)$$
+      <p><b>Staggered fermions.</b> Each site carries one colour-doublet quark field, so a site holds $n_x\in\{0,1,2\}$ quarks.
+      The sign $(-1)^{x_1+x_2}$ makes the mass term reward filled <i>odd</i> sites and empty <i>even</i> sites.
+      The bare vacuum therefore has the odd sites (s1, s2, s5) doubly occupied: an odd site that is <i>emptied</i> is an antiquark pair.
+      Baryon number counts quarks relative to that vacuum, $B=\tfrac12\sum_x(n_x-n_x^{\rm vac})$.</p>
+      <p><b>Hopping</b> $H^{\rm hop}_l=-\tfrac{\eta_l}{2}\sum_{ij}\psi^\dagger_{x,i}U_{ij}(l)\psi_{y,j}+{\rm h.c.}$ moves one quark along link $l$ and changes the link's flux.
+      The staggered phase is $\eta_l=i$ on x-links and $(-1)^{x_1+x_2}$ (of the start site) on y-links (drawn on the links).</p>
+      <p><b>Electric</b> $E_l^2=j_l(j_l+1)$ with $j_l\in\{0,\tfrac12\}$ (truncation $j_{\max}=\tfrac12$). <b>Magnetic</b>: the plaquette loops P0 and P1.</p>
+      <p class="small" id="probNums"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="step"><div class="card">
+  <h2>2. One Krylov circuit = prepare + one coarse step</h2>
+  <p class="lede">Every circuit the hardware would run has the same shape. Only the angle $\theta=k\,\Delta t$ changes ($k=1..4$, and $k=5$ as a check).</p>
+  <div class="steps" id="stepStrip"></div>
+  <p class="small">The step is the product $e^{-i\theta H_{\rm diag}}\prod_l e^{-i\theta H^{\rm hop}_l}\prod_P e^{-i\theta H_P}$, applied in the order shown (first block acts first,
+  <code>fenc.terms.build_step</code>). Each block is one Hamiltonian term, so the four encodings can be compared term by term.
+  The circuit implements this product exactly; the product is not $e^{-i\theta H}$, and that difference is part of the method, not a gate error.
+  LSH adds a <b>transcoder</b> $T$ at the start and $T^\dagger$ at the end: it rewrites the LSH register into the spin-network layout, runs the spin-network term circuits there, and writes back.</p>
+</div></section>
+
+<section id="explorer"><div class="card">
+  <h2>3. Term explorer: where each term lives in each register</h2>
+  <p class="lede">Pick a term. The big diagram shows it on the lattice; the four small ones show the same lattice drawn with each encoding's qubits in place.</p>
+  <div class="controls"><div class="seg" id="termSeg"></div></div>
+  <div class="grid2">
+    <div><svg id="termSvg" viewBox="0 0 520 300" role="img" aria-label="selected term on the ladder"></svg></div>
+    <div id="termText" style="font-size:15px"></div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--flux)"></span>changed by the term (computed from the Hamiltonian)</span>
+    <span><span class="sw" style="background:var(--read)"></span>only read by the term's circuit (control)</span>
+    <span><span class="sw" style="background:var(--c3)"></span>acted on by the circuit (12-qubit code: strings are superpositions, so "changed" is not defined)</span>
+    <span><span class="sw" style="background:var(--idle)"></span>untouched</span>
+  </div>
+  <div class="grid4" id="encGrid"></div>
+  <p class="cap">"Changed" = the set of qubits that differ between the encodings of two basis states that the term connects, over all 1727 basis states
+  (<code>explain/data/make_terms_2x3.py</code>, from the term matrices of <code>skqd.hamiltonian</code> and the real codecs).
+  "Read" = wires of the study's m7 term circuit (<code>fenc.terms.build_step(..., variant='m7')</code>) that the term never changes.
+  CX counts are CX-equivalents from <code>fenc.counts.logical</code> (a Toffoli-like <code>rccx</code> counts 3).</p>
+</div></section>
+
+<section id="why"><div class="card">
+  <h2>4. Why a hop reads more qubits than it changes</h2>
+  <div class="grid2">
+    <div><svg id="whySvg" viewBox="0 0 520 300" role="img" aria-label="hop on link l0 with recoupling and Jordan-Wigner reads"></svg></div>
+    <div>
+      <p style="margin-top:0">Take the hop on $l_0$ (s0 → s2) in the spin network. It <b>changes</b> three qubits: the flux of $l_0$ and the vertex bits of s0 and s2.
+      Its circuit also <b>reads</b> four more link qubits, for two different reasons:</p>
+      <ol style="padding-left:20px">
+        <li><b>SU(2) recoupling.</b> The spin network has solved Gauss's law, so a state is labelled only by fluxes and vertex bits.
+        Moving a quark onto a site recouples its colour with the other link ends there, and the amplitude depends on their fluxes:
+        $l_1$ at s0, $l_3$ and $l_4$ at s2.</li>
+        <li><b>Jordan–Wigner sign.</b> Quarks are fermions, ordered by site index. A hop from s0 to s2 passes s1 and picks up $(-1)^{n_{1}}$
+        (the $s_{\rm JW}$ factor of <code>hamiltonian.py</code>). The spin network does not store $n_1$ directly, but Gauss's law fixes its parity:
+        $n_1$ is odd exactly when an odd number of flux lines end at s1. So the sign is read from $l_1$ and $l_2$.</li>
+      </ol>
+      <p>The <b>12-qubit code</b> keeps the full link (the $m$, $m'$ and $j$ qubits) and two colour-mode qubits per site. Its hop is local: it acts on
+      $l_0$'s three qubits, the modes of s0 and s2, and the modes of s1 (the Jordan–Wigner sign). It needs no recoupling, but its circuit is bigger: 84 CX against 46.
+      <b>Duplicated flux</b> and <b>LSH</b> change different qubits again (use the explorer), but the physics they must reproduce is the same 894 transitions.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="cost"><div class="card">
+  <h2>5. What one coarse step costs</h2>
+  <p class="lede">Two-qubit gates (CX-equivalent) per coarse step, split by term type. Fewer gates means a larger fraction of clean shots on hardware.</p>
+  <svg id="costSvg" viewBox="0 0 720 330" role="img" aria-label="stacked bars of two-qubit gates per step"></svg>
+  <div class="scroll"><table class="data" id="costTab"></table></div>
+  <p class="cap">Per-term split: <code>explain/data/terms_2x3.json</code> (m7 circuits at $\theta=\Delta t$, $B=0$, $g^2=4$).
+  Whole-circuit counts, clean fractions $f$ (published-spec Quantinuum models) and qubit/wire counts: <code>noisy_encodings_skqd_v1/reports/000-inventory-and-timing.md</code> §1 and §5.
+  Duplicated flux: frozen package family 2158, class A 871, class B 309–465 (mean 387.6) per circuit (<code>2x4_compression_using_ai_v1/reports/004</code> §3.4).
+  The duplicated-flux families were compressed as whole circuits, so there is no per-term split; class B is exact only on its own reference input,
+  which is the way SKQD uses it (prepare that reference, one step, sample).</p>
+</div></section>
+
+<footer>
+  Data: <code>explain/data/make_terms_2x3.py</code> → <code>explain/data/terms_2x3.json</code> (git commit inside; read-only use of <code>src/skqd</code>
+  and <code>five_encodings_skqd_v1/src/fenc</code>). Qubit 0 is the first qubit of each register. KaTeX from cdn.jsdelivr.net typesets the math.
+</footer>
+
+<script src="data/terms_2x3.js"></script>
+<script>
+const D=window.TERMS;
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const tx=(s,a,p)=>{const t=el("text",a,p);t.textContent=s;return t;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const H=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;};
+
+// ---- geometry (src/skqd/lattice.py: site = 2*x1 + x2) ----
+const LINKS=D.links.map(l=>[l[0],l[1],l[2]]);
+const NL=LINKS.length, NSITE=6;
+const ENDS=[...Array(NSITE)].map((_,s)=>LINKS.map((l,i)=>(l[0]===s||l[1]===s)?i:-1).filter(i=>i>=0));
+const NVAC=[0,2,2,0,0,2];
+const PAR=s=>((s>>1)+(s&1))%2; // (-1)^{x1+x2}: 0 even, 1 odd
+const POS=[[80,215],[80,75],[260,215],[260,75],[440,215],[440,75]];
+const ETA=LINKS.map(([a,b,d])=>d==="x"?"i":(PAR(a)?"−1":"+1"));
+const PLQ=D.plaquettes.map(p=>[p.b,p.r,p.t,p.l]);
+const PLQC=D.plaquettes.map(p=>[p.c00,p.c10,p.c11,p.c01]);
+const ENC_NAMES={dupflux:"Duplicated flux (package)",spinnet:"Spin network",lsh:"Loop–string–hadron (LSH)",twelve:"12-qubit"};
+const ENCS=["dupflux","spinnet","lsh","twelve"];
+
+// ---- qubit roles and positions per encoding ----
+const PKW=D.pkg_widths, PKO=D.pkg_offsets;
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+function layoutQ(enc){ // -> [{q, role, x, y}]
+  const out=[];
+  if(enc==="dupflux"){
+    for(let s=0;s<NSITE;s++){
+      ENDS[s].forEach((l,i)=>{const o=LINKS[l][0]===s?LINKS[l][1]:LINKS[l][0]; const [x,y]=lerp(POS[s],POS[o],0.3); out.push({q:PKO[s]+i,role:`s${s}: copy of l${l}`,x,y});});
+      out.push({q:PKO[s]+ENDS[s].length,role:`s${s}: vertex bit${ENDS[s].length===3?" (ι)":""}`,x:POS[s][0],y:POS[s][1]});
+    }
+  } else if(enc==="spinnet"){
+    const L=D.layouts.spinnet;
+    LINKS.forEach((lk,l)=>{const [x,y]=lerp(POS[lk[0]],POS[lk[1]],0.5); out.push({q:L.links[l],role:`l${l}: flux 2j`,x,y});});
+    for(let s=0;s<NSITE;s++) out.push({q:L.sites[s],role:`s${s}: vertex bit${ENDS[s].length===3?" (ι)":""}`,x:POS[s][0],y:POS[s][1]});
+  } else if(enc==="lsh"){
+    const L=D.layouts.lsh.sites;
+    for(let s=0;s<NSITE;s++){
+      const qs=L[s].qubits, top=POS[s][1]<150;
+      const mat=["n_l","n_i","n_o"];
+      mat.forEach((k,i)=>out.push({q:qs[k],role:`s${s} matter: ${k}`,x:POS[s][0]+(i-1)*21,y:POS[s][1]}));
+      if(L[s].kind==="interior"){
+        ["l12","l2v","lv1"].forEach((k,i)=>out.push({q:qs[k],role:`s${s} gluon: ℓ${k.slice(1)}`,x:POS[s][0]+(i-1)*21,y:POS[s][1]+(top?-24:24)}));
+      }
+    }
+  } else {
+    const L=D.layouts.twelve;
+    LINKS.forEach((lk,l)=>{
+      const [x,y]=lerp(POS[lk[0]],POS[lk[1]],0.5), vert=lk[2]==="y";
+      [["qmp","m′"],["qm","m"],["qj","j flag"]].forEach(([k,r],i)=>out.push({q:L.links[l][k],role:`l${l}: ${r}`,x:x+(vert?0:(i-1)*21),y:y+(vert?(i-1)*21:0)}));
+    });
+    for(let s=0;s<NSITE;s++) L.sites[s].modes.forEach((q,i)=>out.push({q,role:`s${s}: colour mode ${i}`,x:POS[s][0]+(i?11:-11),y:POS[s][1]}));
+  }
+  return out;
+}
+const QL={}; ENCS.forEach(e=>{QL[e]=layoutQ(e);});
+const ROLE={}; ENCS.forEach(e=>{ROLE[e]={}; QL[e].forEach(o=>{ROLE[e][o.q]=o.role;});});
+
+// ---- terms ----
+const TERMS=[{key:"diag",label:"Mass + electric"}]
+  .concat(LINKS.map((_,l)=>({key:`hop${l}`,label:`Hop l${l}`})))
+  .concat(PLQ.map((_,p)=>({key:`plaq${p}`,label:`Plaquette P${p}`})));
+function termData(key){
+  if(key==="diag") return null;
+  const kind=key.startsWith("hop")?"hop":"plaq", idx=+key.replace(/\D/g,"");
+  return D.terms.find(t=>t.kind===kind&&t.index===idx);
+}
+function stepRow(enc,key){
+  const kind=key==="diag"?"diag":key.startsWith("hop")?"hop":"plaq", idx=key==="diag"?0:+key.replace(/\D/g,"");
+  return (D.m7_step[enc]||[]).find(r=>r.kind===kind&&r.index===idx);
+}
+let cur="hop0";
+
+// ---- drawing helpers ----
+function baseLadder(svg,opt={}){
+  if(opt.plaqFill!==undefined){
+    const p=opt.plaqFill, c=PLQC[p];
+    el("polygon",{points:c.map(s=>POS[s].join(",")).join(" "),fill:css("--plaq"),stroke:"none"},svg);
+  }
+  LINKS.forEach(([a,b],l)=>{
+    const on=opt.hot&&opt.hot.includes(l);
+    el("line",{x1:POS[a][0],y1:POS[a][1],x2:POS[b][0],y2:POS[b][1],stroke:on?css("--flux"):css("--link"),"stroke-width":on?7:2.5,"stroke-linecap":"round"},svg);
+    if(opt.linkLabels){
+      const [mx,my]=lerp(POS[a],POS[b],0.5), horiz=POS[a][1]===POS[b][1];
+      tx(`l${l}`+(opt.eta?`  η=${ETA[l]}`:""),{x:mx+(horiz?0:10),y:my+(horiz?(my>150?22:-12):4),"text-anchor":horiz?"middle":"start","font-size":12,fill:on?css("--flux"):css("--muted")},svg);
+    }
+  });
+}
+function siteCircle(svg,s,r,opt={}){
+  const odd=PAR(s)===1;
+  el("circle",{cx:POS[s][0],cy:POS[s][1],r,fill:css("--panel"),stroke:opt.ring||css("--odd"),"stroke-width":opt.ring?3:(odd?4.5:1.8),"stroke-dasharray":opt.dash?"5 4":"none"},svg);
+}
+
+function drawProblem(){
+  const svg=document.getElementById("probSvg"); svg.replaceChildren();
+  PLQ.forEach((_,p)=>{const c=PLQC[p]; el("polygon",{points:c.map(s=>POS[s].join(",")).join(" "),fill:css("--plaq")},svg);
+    const cx=c.reduce((a,s)=>a+POS[s][0],0)/4, cy=c.reduce((a,s)=>a+POS[s][1],0)/4;
+    tx(`P${p}`,{x:cx,y:cy+5,"text-anchor":"middle","font-size":15,"font-weight":600,fill:css("--muted")},svg);});
+  baseLadder(svg,{linkLabels:true,eta:true});
+  for(let s=0;s<NSITE;s++){
+    siteCircle(svg,s,22);
+    const k=NVAC[s];
+    for(let i=0;i<k;i++) el("circle",{cx:POS[s][0]+(i?7:-7),cy:POS[s][1],r:6,fill:css("--quark")},svg);
+    const top=POS[s][1]<150;
+    tx(`s${s}`,{x:POS[s][0]+(POS[s][0]<150?-40:40),y:POS[s][1]+5,"text-anchor":"middle","font-size":14,"font-weight":600},svg);
+    tx(`${PAR(s)?"odd, mass −m·n":"even, mass +m·n"}`,{x:POS[s][0],y:POS[s][1]+(top?-34:42),"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+  }
+  tx("thick ring = odd site; dots = quarks in the bare vacuum (B = 0)",{x:260,y:292,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+  document.getElementById("probNums").textContent=
+    `Study point: g² = ${D.g2}, m = ${D.m_default}. ${D.n_basis} gauge-invariant basis states (677 with B = 0, 426 with B = 1). `+
+    `Δt = π / (E_max − E_0) of the B = 0 sector = ${D.dt_B0.toFixed(4)}. Mass-term values m·Σ(−1)^s n_s / m over the basis: ${D.diag.mass_values.join(", ")}.`;
+}
+
+function drawStrip(){
+  const box=document.getElementById("stepStrip"); box.replaceChildren();
+  const blocks=[["prepare |ref⟩","--c4"],["T (LSH only)","--c4"],["diag","--c1"]]
+    .concat(LINKS.map((_,l)=>[`hop l${l}`,"--c2"])).concat(PLQ.map((_,p)=>[`plaq P${p}`,"--c3"]))
+    .concat([["T† (LSH only)","--c4"],["measure","--c4"]]);
+  blocks.forEach(([t,c])=>{const s=H("span","",t); s.style.borderColor=css(c); s.style.color=css(c); box.appendChild(s);});
+}
+
+function drawTermLattice(){
+  const svg=document.getElementById("termSvg"); svg.replaceChildren();
+  let hot=[], ends=[], jw=[], pf;
+  if(cur.startsWith("hop")){const l=+cur.slice(3); hot=[l]; ends=[LINKS[l][0],LINKS[l][1]]; for(let z=Math.min(...ends)+1;z<Math.max(...ends);z++) jw.push(z);}
+  else if(cur.startsWith("plaq")){const p=+cur.slice(4); hot=PLQ[p]; pf=p;}
+  baseLadder(svg,{hot,linkLabels:true,eta:cur.startsWith("hop"),plaqFill:pf});
+  for(let s=0;s<NSITE;s++){
+    const ring=ends.includes(s)?css("--flux"):jw.includes(s)?css("--jw"):null;
+    siteCircle(svg,s,20,{ring,dash:jw.includes(s)});
+    tx(`s${s}`,{x:POS[s][0]+(POS[s][0]<150?-38:38),y:POS[s][1]+5,"text-anchor":"middle","font-size":14,"font-weight":600},svg);
+    if(cur==="diag") tx(PAR(s)?"−m·n":"+m·n",{x:POS[s][0],y:POS[s][1]+(POS[s][1]<150?-30:38),"text-anchor":"middle","font-size":12,fill:css("--c1")},svg);
+    if(jw.includes(s)) tx("JW sign (−1)^n",{x:POS[s][0],y:POS[s][1]+(POS[s][1]<150?-30:38),"text-anchor":"middle","font-size":12,fill:css("--jw")},svg);
+  }
+  if(cur==="diag") tx("every link: (g²/2)·j(j+1)    every site: m·(−1)^s·n",{x:260,y:292,"text-anchor":"middle","font-size":12,fill:css("--c1")},svg);
+  if(cur.startsWith("hop")) tx("orange = link and its two end sites; dashed purple = sites passed by the Jordan–Wigner string",{x:260,y:292,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+  if(cur.startsWith("plaq")) tx("the plaquette operator changes all four link fluxes at once",{x:260,y:292,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+}
+
+function statusOf(enc,q){
+  const t=termData(cur), row=stepRow(enc,cur);
+  const flips=t?new Set(t.support[enc]?t.support[enc].qubits:[]):new Set();
+  if(enc==="twelve"){ return row&&row.qubits.includes(q)&&!(cur==="diag")?"wire":(cur==="diag"&&row&&row.qubits.includes(q)?"wire":"idle"); }
+  if(flips.has(q)) return "flip";
+  if(enc==="spinnet"&&row&&cur!=="diag"&&row.qubits.includes(q)) return "read";
+  if(enc==="spinnet"&&cur==="diag") return "read";
+  return "idle";
+}
+const FILL={flip:"--flux",read:"--read",wire:"--c3",idle:"--idle"};
+
+function drawEnc(enc,box){
+  box.replaceChildren();
+  box.appendChild(H("h3","",`${ENC_NAMES[enc]} · ${D.nq[enc]} qubits`));
+  const svg=el("svg",{viewBox:"0 0 520 290",role:"img","aria-label":`${ENC_NAMES[enc]} register on the ladder`});
+  box.appendChild(svg);
+  let hot=[]; if(cur.startsWith("hop")) hot=[+cur.slice(3)]; else if(cur.startsWith("plaq")) hot=PLQ[+cur.slice(4)];
+  baseLadder(svg,{hot});
+  for(let s=0;s<NSITE;s++){ el("circle",{cx:POS[s][0],cy:POS[s][1],r:enc==="lsh"?36:enc==="twelve"?27:15,fill:"none",stroke:css("--line"),"stroke-width":1.2},svg);
+    tx(`s${s}`,{x:POS[s][0]+(POS[s][0]<150?-52:52),y:POS[s][1]+5,"text-anchor":"middle","font-size":13,fill:css("--muted")},svg); }
+  QL[enc].forEach(o=>{
+    const st=statusOf(enc,o.q);
+    const g=el("g",{},svg);
+    const t=el("title",{},g); t.textContent=`q${o.q} — ${o.role}`;
+    el("rect",{x:o.x-9.5,y:o.y-9.5,width:19,height:19,rx:4,fill:css(FILL[st]),stroke:st==="idle"?css("--muted"):css("--ink"),"stroke-width":st==="idle"?0.8:1.4},g);
+    tx(String(o.q),{x:o.x,y:o.y+4,"text-anchor":"middle","font-size":10,"font-weight":600,fill:st==="flip"||st==="wire"?css("--panel"):css("--ink")},g);
+  });
+  box.appendChild(H("div","stat",encText(enc)));
+}
+
+function fmtList(enc,qs){return qs.map(q=>`q${q} <span class="small">(${ROLE[enc][q]||"?"})</span>`).join(", ");}
+function encText(enc){
+  const t=termData(cur), row=stepRow(enc,cur);
+  const lines=[];
+  if(t&&enc!=="twelve"){
+    const s=t.support[enc]; const fp=Object.entries(s.flips_per_pair).map(([k,v])=>`${k} qubits: ${v}`).join("; ");
+    lines.push(`<b>Changes</b> ${s.qubits.length} qubits: ${fmtList(enc,s.qubits)}.`);
+    lines.push(`<span class="small">Per transition (${t.pairs} connected pairs): ${fp}.</span>`);
+  }
+  if(cur==="diag"){
+    if(enc==="dupflux") lines.push("Diagonal: $n_x$ and the fluxes are read from the flux copies and vertex bits; no separate circuit (see below).");
+    if(enc==="spinnet") lines.push("Diagonal: $n_x$ is not stored, it follows from the vertex bit and the flux count at the site, so the phase needs products of qubits.");
+    if(enc==="lsh") lines.push("Diagonal: $n_x=n_i+n_o$ is stored directly.");
+    if(enc==="twelve") lines.push("Diagonal: $n_x$ = sum of the two colour-mode qubits, $E^2$ from the $j$ flag; one phase gate per qubit.");
+  }
+  if(enc==="dupflux"){
+    lines.push(`<b>Circuit:</b> the compressed duplicated-flux families were optimised as whole circuits (class A 871, class B 309–465 two-qubit gates per circuit), so no per-term circuit exists to show.`);
+  } else if(row){
+    const ops=Object.entries(row.ops).map(([k,v])=>`${k}×${v}`).join(" ");
+    const det=row.m7_detail||{};
+    const before=det.cx_compressed!==undefined?` (${det.cx_compressed} before the compression loop, program ${det.entry})`:"";
+    if(enc==="lsh"&&cur!=="diag"){
+      lines.push(`<b>Circuit:</b> the spin-network circuit for this term (${row.cx} CX${before}), run on the transcoded wires between $T$ and $T^\\dagger$ (63 CX each, once per step).`);
+    } else {
+      const nd=row.qubits.length;
+      lines.push(`<b>Circuit:</b> ${row.cx} CX on ${cur==="diag"&&enc==="lsh"?"single qubits only":nd+" data qubits"}${row.n_anc?` + ${row.n_anc} ancilla${row.n_anc>1?"s":""}`:""}${before}.`);
+    }
+    lines.push(`<span class="small">Gates: ${ops}</span>`);
+  }
+  return lines.map(x=>`<p class="stat">${x}</p>`).join("");
+}
+
+function drawTermText(){
+  const box=document.getElementById("termText");
+  let h="";
+  if(cur==="diag"){
+    h=`<p style="margin-top:0"><b>Mass + electric</b> are diagonal: they only add a phase that depends on the state. All of them go into one circuit block.</p>
+       <p>Mass: $m\\sum_x(-1)^{x_1+x_2}n_x$. Electric: $\\tfrac{g^2}{2}\\sum_l j_l(j_l+1)$, i.e. $\\tfrac34\\cdot\\tfrac{g^2}{2}$ per occupied link.</p>
+       <p>How hard this is depends on whether the encoding <i>stores</i> $n_x$ or <i>derives</i> it from Gauss's law.</p>`;
+  } else if(cur.startsWith("hop")){
+    const l=+cur.slice(3), [a,b,d]=LINKS[l], t=termData(cur);
+    const jw=[]; for(let z=a+1;z<b;z++) jw.push(`s${z}`);
+    h=`<p style="margin-top:0"><b>Hop on l${l}</b> (s${a} → s${b}, ${d}-link, $\\eta=${ETA[l]==="i"?"i":ETA[l].replace("−","-")}$): a quark moves between s${a} and s${b} and the flux of l${l} changes by ½.
+       It connects ${t.pairs} pairs of basis states.</p>
+       <p>${jw.length?`Fermion ordering passes ${jw.join(", ")}: the term carries the sign $(-1)^{n}$ of ${jw.join(", ")}.`:"No site lies between the two ends in the fermion ordering, so there is no Jordan–Wigner sign."}</p>`;
+  } else {
+    const p=+cur.slice(4), t=termData(cur);
+    h=`<p style="margin-top:0"><b>Plaquette P${p}</b> (links ${PLQ[p].map(l=>"l"+l).join(", ")}): $W_P+W_P^\\dagger$ raises or lowers the flux on all four links at once,
+       and recouples the colour at the corner sites. It connects ${t.pairs} pairs of basis states.</p>
+       <p>${(()=>{const vs=t.support.spinnet.qubits.filter(q=>q>=7).map(q=>"s"+(q-7)); return vs.length?`In the spin network the vertex bit (intertwiner $\\iota$) of ${vs.join(" and ")} changes too; P${p}'s interior corners are ${PLQC[p].filter(s=>ENDS[s].length===3).map(s=>"s"+s).join(" and ")}.`:"";})()}</p>`;
+  }
+  box.innerHTML=h;
+}
+
+function drawWhy(){
+  const svg=document.getElementById("whySvg"); svg.replaceChildren();
+  const q=D.layouts.spinnet, row=stepRow("spinnet","hop0"), flips=new Set(termData("hop0").support.spinnet.qubits);
+  LINKS.forEach(([a,b],l)=>{
+    const lq=q.links[l], isF=flips.has(lq), isR=row.qubits.includes(lq)&&!isF;
+    const reason=[1,3,4].includes(l)?"recoupling":"";
+    const jw=[1,2].includes(l);
+    el("line",{x1:POS[a][0],y1:POS[a][1],x2:POS[b][0],y2:POS[b][1],stroke:isF?css("--flux"):isR?css("--accent"):css("--link"),"stroke-width":isF?8:isR?5:2.5,"stroke-linecap":"round","stroke-dasharray":isR&&!reason?"7 5":"none"},svg);
+    const [mx,my]=lerp(POS[a],POS[b],0.5), horiz=POS[a][1]===POS[b][1];
+    const tag=isF?"changed":isR?[reason,jw?"JW":""].filter(Boolean).join(" + "):"";
+    tx(`l${l}${tag?": "+tag:""}`,{x:mx+(horiz?0:10),y:my+(horiz?(my>150?24:-12):4),"text-anchor":horiz?"middle":"start","font-size":12,fill:isF?css("--flux"):isR?css("--accent"):css("--muted")},svg);
+  });
+  for(let s=0;s<NSITE;s++){
+    const ring=s===0||s===2?css("--flux"):s===1?css("--jw"):null;
+    siteCircle(svg,s,20,{ring,dash:s===1});
+    tx(`s${s}`,{x:POS[s][0]+(POS[s][0]<150?-38:38),y:POS[s][1]+5,"text-anchor":"middle","font-size":14,"font-weight":600},svg);
+  }
+  tx("vertex bits of s0 and s2 change too",{x:170,y:262,"text-anchor":"middle","font-size":12,fill:css("--flux")},svg);
+  tx("s1 is passed by the fermion ordering",{x:20,y:22,"text-anchor":"start","font-size":12,fill:css("--jw")},svg);
+  tx(`spin network, hop l0: ${row.cx} CX on ${row.qubits.length} data qubits + ${row.n_anc} ancilla`,{x:260,y:292,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+}
+
+// ---- cost ----
+const WHOLE={ // reports/000 §1 (2q gates per circuit) and §5 (f); report 004 §3.4
+  dupflux_frozen:{name:"Duplicated flux, frozen package",nq:20,wires:20,total:2158,f:null},
+  dupflux_A:{name:"Duplicated flux, class A (in the campaign)",nq:20,wires:20,total:871,f:[0.31,0.149]},
+  dupflux_B:{name:"Duplicated flux, class B",nq:20,wires:20,total:"309–465 (mean 388)",tnum:387.6,f:[0.532,0.362]},
+  spinnet:{name:"Spin network (m7)",nq:13,wires:20,total:511,f:[0.51,0.335]},
+  lsh:{name:"LSH (m7)",nq:24,wires:31,total:617,f:[0.435,0.259]},
+  twelve:{name:"12-qubit (m7)",nq:33,wires:37,total:"794 (step 786 + prep ≤ 8)",tnum:794,f:[0.336,0.17]}
+};
+function split(enc){
+  const r=D.m7_step[enc], s={diag:0,hop:0,plaq:0,T:0};
+  r.forEach(x=>{ if(x.kind==="diag")s.diag+=x.cx; else if(x.kind==="hop")s.hop+=x.cx; else if(x.kind==="plaq")s.plaq+=x.cx; else s.T+=x.cx; });
+  s.total=s.diag+s.hop+s.plaq+s.T; return s;
+}
+function drawCost(){
+  const svg=document.getElementById("costSvg"); svg.replaceChildren();
+  const rows=[["dupflux_frozen",null],["dupflux_A",null],["dupflux_B",null],["spinnet",split("spinnet")],["lsh",split("lsh")],["twelve",split("twelve")]];
+  const X0=250, W=440, MAXV=2200, sc=v=>v/MAXV*W, rowH=38, Y0=20;
+  const cats=[["diag","--c1","diagonal"],["hop","--c2","hops"],["plaq","--c3","plaquettes"],["T","--c4","LSH transcoder T, T†"]];
+  rows.forEach(([k,s],i)=>{
+    const y=Y0+i*rowH, w=WHOLE[k];
+    tx(w.name,{x:X0-8,y:y+15,"text-anchor":"end","font-size":12},svg);
+    if(s){ let x=X0; cats.forEach(([c,col])=>{ if(s[c]>0){ el("rect",{x,y:y+2,width:Math.max(0.5,sc(s[c])),height:20,fill:css(col)},svg); x+=sc(s[c]);} });
+      tx(String(s.total),{x:x+6,y:y+16,"font-size":12,"font-weight":600},svg);
+    } else { const v=w.tnum||w.total; el("rect",{x:X0,y:y+2,width:sc(v),height:20,fill:"none",stroke:css("--c4"),"stroke-width":1.5,"stroke-dasharray":"4 3"},svg);
+      tx(String(typeof w.total==="number"?w.total:w.total),{x:X0+sc(v)+6,y:y+16,"font-size":12,"font-weight":600},svg); }
+  });
+  const ya=Y0+rows.length*rowH+4;
+  el("line",{x1:X0,y1:ya,x2:X0+W,y2:ya,stroke:css("--line")},svg);
+  for(let v=0;v<=2000;v+=500){ el("line",{x1:X0+sc(v),y1:ya,x2:X0+sc(v),y2:ya+4,stroke:css("--muted")},svg); tx(String(v),{x:X0+sc(v),y:ya+16,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg); }
+  tx("two-qubit gates (CX-equivalent); dashed = whole circuit, not split by term",{x:X0+W/2,y:ya+32,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+  let lx=X0; cats.forEach(([c,col,lab])=>{ el("rect",{x:lx,y:ya+42,width:12,height:12,fill:css(col)},svg); tx(lab,{x:lx+16,y:ya+52,"font-size":11},svg); lx+=lab.length*6.2+34; });
+
+  const tab=document.getElementById("costTab");
+  const f=v=>v==null?"—":`${v[0]} / ${v[1]}`;
+  const th="<thead><tr><th>circuit family (2×3)</th><th>data qubits</th><th>wires (with ancillas)</th><th>diag</th><th>hops</th><th>plaquettes</th><th>transcoder</th><th>2q gates per circuit</th><th>clean fraction f, H2-2 / Helios-1</th></tr></thead>";
+  tab.innerHTML=th+"<tbody>"+rows.map(([k,s])=>{const w=WHOLE[k]; return `<tr><td>${w.name}</td><td>${w.nq}</td><td>${w.wires}</td><td>${s?s.diag:"—"}</td><td>${s?s.hop:"—"}</td><td>${s?s.plaq:"—"}</td><td>${s?s.T:"—"}</td><td>${w.total}</td><td>${f(w.f)}</td></tr>`;}).join("")+"</tbody>";
+}
+
+// ---- controls ----
+const seg=document.getElementById("termSeg");
+TERMS.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t.label;b.dataset.k=t.key;b.onclick=()=>{cur=t.key;renderTerm();};seg.appendChild(b);});
+const grid=document.getElementById("encGrid"); const boxes={};
+ENCS.forEach(e=>{const d=H("div","enc"); grid.appendChild(d); boxes[e]=d;});
+function typeset(node){ if(window.renderMathInElement) renderMathInElement(node,{delimiters:[{left:'$',right:'$',display:false}]}); }
+function renderTerm(){
+  seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));
+  drawTermLattice(); drawTermText(); ENCS.forEach(e=>drawEnc(e,boxes[e]));
+  typeset(document.getElementById("termText")); typeset(grid);
+}
+function renderAll(){ drawProblem(); drawStrip(); renderTerm(); drawWhy(); drawCost(); }
+renderAll();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderAll);
+</script>
+</body>
+</html>

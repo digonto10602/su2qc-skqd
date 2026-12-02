@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKQD Explainers</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f7a; --line:#d9d6cf;
+  --link:#9aa0aa; --even:#ffffff; --odd:#3b4252; --dq:#d9480f; --dq2:#f08c00;
+  --b1:#d9480f; --b0:#1971c2; --band:rgba(217,72,15,.10); --accent:#0b7285;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+    --link:#5c636e; --even:#1d2026; --odd:#c9ced6; --dq:#ff8a4c; --dq2:#ffc078;
+    --b1:#ff8a4c; --b0:#74c0fc; --band:rgba(255,138,76,.14); --accent:#66d9e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+  --link:#5c636e; --even:#1d2026; --odd:#c9ced6; --dq:#ff8a4c; --dq2:#ffc078;
+  --b1:#ff8a4c; --b0:#74c0fc; --band:rgba(255,138,76,.14); --accent:#66d9e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1040px;margin:0 auto;padding:28px 16px 8px}
+header h1{margin:0;font-size:26px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{max-width:1040px;margin:0 auto;padding:4px 16px 0;display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+section{max-width:1040px;margin:22px auto;padding:0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+h2{margin:0 0 6px;font-size:21px}
+.lede{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.controls label{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border:0;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+.btn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:inherit}
+.small{font-size:13px;color:var(--muted)}
+.cap{font-size:14px;color:var(--muted);margin-top:8px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.thumb{border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;background:var(--bg)}
+.thumb[aria-current="true"]{outline:2px solid var(--dq)}
+.thumb .t{font-size:12px;color:var(--muted);text-align:center}
+.notes{margin:14px 0 0;padding-left:18px}
+.notes li{margin:4px 0}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);vertical-align:1px}
+table.data{border-collapse:collapse;font-size:13px;margin-top:10px;width:100%}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+footer{max-width:1040px;margin:30px auto 40px;padding:0 16px;color:var(--muted);font-size:13px}
+code{font-size:.9em}
+.mut{fill:var(--muted)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.pg h3{margin:0 0 4px;font-size:16px}
+.pg h3 a{color:var(--accent);text-decoration:none}
+.pg p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.pg .sub{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}
+.pg .sub a{color:var(--accent)}
+.pg .grp{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>SKQD explainers</h1>
+  <p>Pictures of things in the su2qc-skqd project. Every number on this page is copied from a result file named under the figure.</p>
+</header>
+<nav><a href="#pages" style="font-weight:600">All pages</a><a href="#glance" style="font-weight:600">Results at a glance</a><a href="#diquark">B = 1 diquark cluster</a><a href="encodings.html">Four qubit encodings →</a><a href="encodings_2x3.html">Encodings on 2×3 →</a><a href="encodings_2x3_hamiltonian.html">2×3 Hamiltonian in each encoding →</a><a href="dupflux_classA_2x3_circuits.html">Class A circuits on 2×3, term by term →</a><a href="skqd_tests_2x3_justification.html">Why each test is justified (2×3) →</a><a href="skqd_tests_2x3_results.html">Test results (2×3) →</a><a href="skqd_tests_2x3_results_v2.html">Test results (2×3), v2 with equal-shots comparison →</a></nav>
+
+<!-- ============================================================ PAGE DIRECTORY -->
+<section id="pages"><div class="card">
+  <h2>All pages in this set</h2>
+  <p class="lede">Read top to bottom: the encodings first, then the circuits, then why each test is run and what came out. Each card links to the page and its main sections.</p>
+  <div class="pages">
+    <div class="pg"><div class="grp">Encodings</div><h3><a href="encodings.html">Four qubit encodings</a></h3>
+      <p>How duplicated flux, spin network, LSH and the 12-qubit code write one lattice state as bits.</p>
+      <div class="sub"><a href="encodings.html#states">states</a><a href="encodings.html#dup">dupflux</a><a href="encodings.html#spin">spin network</a><a href="encodings.html#lsh">LSH</a><a href="encodings.html#twelve">12-qubit</a><a href="encodings.html#compare">comparison</a></div></div>
+    <div class="pg"><div class="grp">Encodings</div><h3><a href="encodings_2x3.html">Encodings on 2×3</a></h3>
+      <p>The same four encodings on the 2×3 ladder used in the study.</p>
+      <div class="sub"><a href="encodings_2x3.html#states">states</a><a href="encodings_2x3.html#iota">ι labels</a><a href="encodings_2x3.html#dup">dupflux</a><a href="encodings_2x3.html#spin">spin network</a><a href="encodings_2x3.html#lsh">LSH</a><a href="encodings_2x3.html#twelve">12-qubit</a><a href="encodings_2x3.html#compare">comparison</a></div></div>
+    <div class="pg"><div class="grp">Encodings</div><h3><a href="encodings_2x3_hamiltonian.html">2×3 Hamiltonian in each encoding</a></h3>
+      <p>Each Hamiltonian term on 2×3: which qubits it reads and flips in each encoding, and what it costs.</p>
+      <div class="sub"><a href="encodings_2x3_hamiltonian.html#problem">the problem</a><a href="encodings_2x3_hamiltonian.html#step">one Krylov circuit</a><a href="encodings_2x3_hamiltonian.html#explorer">term explorer</a><a href="encodings_2x3_hamiltonian.html#why">reads ≠ writes</a><a href="encodings_2x3_hamiltonian.html#cost">cost</a></div></div>
+    <div class="pg"><div class="grp">Circuits</div><h3><a href="dupflux_classA_2x3_circuits.html">Class A circuits on 2×3, term by term</a></h3>
+      <p>The most compressed operator-exact dupflux circuit: every term's gates, the full circuit, how it is measured.</p>
+      <div class="sub"><a href="dupflux_classA_2x3_circuits.html#overview">overview</a><a href="dupflux_classA_2x3_circuits.html#register">qubit register</a><a href="dupflux_classA_2x3_circuits.html#terms">terms</a><a href="dupflux_classA_2x3_circuits.html#full">full circuit</a><a href="dupflux_classA_2x3_circuits.html#measure">measurement</a><a href="dupflux_classA_2x3_circuits.html#shots">shots</a></div></div>
+    <div class="pg"><div class="grp">Tests</div><h3><a href="skqd_tests_2x3_justification.html">Why each test is justified (2×3)</a></h3>
+      <p>For tests A1–A9 and B1–B14: what each checks, why it applies to our ladder, and what to expect.</p>
+      <div class="sub"><a href="skqd_tests_2x3_justification.html#setting">setting</a><a href="skqd_tests_2x3_justification.html#facts">key facts</a><a href="skqd_tests_2x3_justification.html#summary">summary</a><a href="skqd_tests_2x3_justification.html#partA">A tests</a><a href="skqd_tests_2x3_justification.html#partB">B tests</a><a href="skqd_tests_2x3_justification.html#verdicts">verdicts</a><a href="skqd_tests_2x3_justification.html#papers">papers</a></div></div>
+    <div class="pg"><div class="grp">Tests · current</div><h3><a href="skqd_tests_2x3_results_v2.html">Test results (2×3), v2</a></h3>
+      <p>All results with plots, plus the equal-shots comparison, class B hardware costs and the coarse- vs Trotter-step note.</p>
+      <div class="sub"><a href="skqd_tests_2x3_results_v2.html#equal">equal shots</a><a href="skqd_tests_2x3_results_v2.html#glance">same vs own-plan shots</a><a href="skqd_tests_2x3_results_v2.html#costB">class B cost</a><a href="skqd_tests_2x3_results_v2.html#coarse-vs-trotter">coarse vs Trotter</a><a href="skqd_tests_2x3_results_v2.html#dash">dashboard</a><a href="skqd_tests_2x3_results_v2.html#partA">A tests</a><a href="skqd_tests_2x3_results_v2.html#partB">B tests</a><a href="skqd_tests_2x3_results_v2.html#B1">B1 no-diag gates</a></div></div>
+    <div class="pg"><div class="grp">Tests · superseded</div><h3><a href="skqd_tests_2x3_results.html">Test results (2×3), v1</a></h3>
+      <p>The original results page, kept unchanged; v2 contains everything here.</p></div>
+    <div class="pg"><div class="grp">This page</div><h3><a href="#diquark">B = 1 diquark cluster</a></h3>
+      <p>Where the baryon sits on the ladder and how the B = 1 gap changes with length and coupling.</p></div>
+  </div>
+</div></section>
+
+<!-- ============================================================ RESULTS AT A GLANCE -->
+<section id="glance"><div class="card">
+  <h2>Results at a glance: noiseless vs H2-2 vs Helios-1</h2>
+  <p class="lede">2×3 ladder, dupflux class A circuits, SKQD energy error E<sub>R</sub> − E<sub>0</sub> (lattice energy units). Two comparisons: all three runs with the <b>same</b> shots, and the noisy runs with their <b>own</b> (larger) real-device plans. Details: <a href="skqd_tests_2x3_results_v2.html#equal">v2, equal shots</a>.</p>
+  <div id="shotsCompare"></div>
+</div></section>
+
+<!-- ============================================================ -->
+<section id="diquark">
+<div class="card">
+  <h2>The <i>B</i> = 1 diquark cluster</h2>
+  <p class="lede">With one extra baryon (for SU(2) a colour-singlet pair of quarks, a <b>diquark</b>) the ladder has one
+  low-energy state per place the diquark can sit. Those <i>L<sub>x</sub></i> states form a tight cluster, and the
+  lowest two get closer as the ladder grows.</p>
+
+  <div class="controls">
+    <label>Ladder</label>
+    <div class="seg" id="lxSeg"></div>
+    <button class="btn" id="playBtn" type="button">Move the diquark ▶</button>
+  </div>
+  <div class="controls">
+    <label for="gSlider">Coupling <i>g</i>²</label>
+    <input type="range" id="gSlider" min="0" max="8" step="1" value="5" style="width:260px">
+    <b id="gVal">4.0</b>
+    <span id="gWarn" class="tag" style="display:none;border-color:var(--b1);color:var(--b1)">j<sub>max</sub> = ½ truncation poor here</span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <svg id="ladder" viewBox="0 0 620 250" role="img" aria-label="Ladder with the diquark on one even site"></svg>
+      <div class="cap">
+        <b>Staggered quarks.</b> Sites alternate between <i>even</i> (hollow: empty in the Dirac sea) and <i>odd</i>
+        (filled: two quarks in the Dirac sea), following <code>(x1 + x2) mod 2</code> in <code>src/skqd/lattice.py:51</code>.
+        The vacuum (<i>B</i> = 0) has every even site empty. Adding two quarks to one even site makes
+        <i>B</i> = ½ Σ(<i>n<sub>x</sub></i> − <i>n</i><sup>vac</sup><sub><i>x</i></sub>) = 1: the diquark (orange).
+        There is one even site per column, so <b><i>L<sub>x</sub></i> places</b>.
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div>
+      <svg id="levels" viewBox="0 0 420 380" role="img" aria-label="Lowest B=1 energy levels"></svg>
+      <div class="cap">
+        <b>Lowest <i>B</i> = 1 levels</b>, measured from the ground energy <i>E</i><sub>0</sub>. Left: full scale,
+        showing the cluster of <i>L<sub>x</sub></i> levels (shaded) and the big jump to the next level. Right: the
+        cluster zoomed in. <i>g</i>² = 4, <i>m</i> = 0.75, lattice units.
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:22px;font-size:18px">How the gap behaves as the ladder grows</h2>
+  <svg id="gaps" viewBox="0 0 760 300" role="img" aria-label="E1 minus E0 versus Lx for B=0 and B=1"></svg>
+  <div class="cap">
+    Gap <i>E</i><sub>1</sub> − <i>E</i><sub>0</sub> on a log scale. <span style="color:var(--b0)">●</span> <i>B</i> = 0 stays
+    near 2.72: the vacuum has nothing mobile, so its ground state is well isolated (Kato–Temple interval usable).
+    <span style="color:var(--b1)">●</span> <i>B</i> = 1 falls by a factor 2–4 per added column: the two lowest diquark
+    states become nearly degenerate, so only the Weinstein interval (which bounds the cluster) is safe there.
+  </div>
+
+  <table class="data" id="gapTable"></table>
+
+  <h2 id="why" style="margin-top:26px;font-size:18px">Why the <i>B</i> = 1 gap shrinks as the ladder gets longer</h2>
+  <p class="lede" style="margin-bottom:10px">Short answer: the two lowest <i>B</i> = 1 states are the diquark sitting at the
+  <b>left end</b> and at the <b>right end</b> of the ladder, shared equally between them. The gap
+  <i>E</i><sub>1</sub> − <i>E</i><sub>0</sub> is how strongly those two end states talk to each other — and they can only
+  talk by the diquark tunnelling through every rung in between. A longer ladder means a longer tunnel, so the gap falls
+  roughly exponentially, much faster than the levels of a simple band would. Use the ladder buttons and the
+  <i>g</i>² slider above; these pictures follow them.</p>
+
+  <div class="grid">
+    <div>
+      <svg id="where" viewBox="0 0 620 380" role="img" aria-label="Baryon number on each rung for the lowest B=1 states"></svg>
+      <div class="cap">
+        <b>Measured: where the baryon sits.</b> One row per state of the <i>B</i> = 1 cluster. Each bar is the
+        baryon number on one rung (column) of the ladder, <i>b</i>(<i>x</i><sub>1</sub>) =
+        ⟨Σ<sub><i>x</i>2</sub>(<i>n</i> − <i>n</i><sup>vac</sup>)/2⟩, which adds up to 1 along each row. The two
+        lowest states (dark orange) put ≈ ½ on <b>each end rung</b> and almost nothing inside; the higher cluster states
+        put the baryon on the inner rungs. Computed from the exact eigenvectors by
+        <code>explain/data/compute_b1_location.py</code> (residuals ≤ <span id="locRes">…</span>).
+      </div>
+    </div>
+    <div>
+      <svg id="tunnel" viewBox="0 0 420 380" role="img" aria-label="Two end states coupled through the ladder"></svg>
+      <div class="cap">
+        <b>The picture behind it.</b> |left⟩ and |right⟩ (diquark at one end) have the same energy by the ladder's
+        mirror symmetry. Mixing them gives two states, each with half the baryon at each end — exactly what the
+        left panel shows — split by twice the tunnelling amplitude. The diquark gets from one end to the other only
+        through the inner rungs, each costing about Δ more energy (Δ = lowest inner-rung state − <i>E</i><sub>0</sub>),
+        so each extra rung multiplies the amplitude by a factor well below 1.
+      </div>
+    </div>
+  </div>
+
+  <svg id="decay" viewBox="0 0 760 300" role="img" aria-label="B=1 gap versus ladder length compared with a uniform band" style="margin-top:12px"></svg>
+  <div class="cap" id="decayCap"></div>
+
+  <ul class="notes">
+    <li><b>Measured</b> (<code>explain/data/b1_location.json</code>, 2×2–2×5, every <i>g</i>² on the slider): in
+      <i>E</i><sub>0</sub> and <i>E</i><sub>1</sub> each end rung carries between <span id="endMin">…</span> and
+      <span id="endMax">…</span> of the baryon, over every ladder from 2×3 up and every coupling; the inner rungs carry
+      the rest. 2×6 is not computed here (sector dimension 3.85 million);
+      its gap comes from the level data only.</li>
+    <li><b>Measured</b> (level data): at the selected <i>g</i>² the lowest inner-rung state sits Δ =
+      <span id="deltaRange">…</span> above <i>E</i><sub>0</sub> for 2×3 to 2×6, and the whole cluster is
+      <span id="widthRange">…</span> wide — neither changes much with length. It is only the <i>lowest pair</i> that squeezes.</li>
+    <li><span class="tag">not computed</span> The densities cannot show the relative sign, so "<i>E</i><sub>0</sub> ≈
+      (|left⟩ + |right⟩)/√2, <i>E</i><sub>1</sub> ≈ (|left⟩ − |right⟩)/√2" is the standard two-state reading, not
+      something measured here.</li>
+    <li><span class="tag">my reading, not checked</span> Why the ends are cheaper: a diquark fills an even site that,
+      in the vacuum, quarks from the neighbouring odd sites hop into and back out of (this lowers the vacuum energy).
+      An end site has 2 neighbours instead of 3, so filling it blocks fewer of these fluctuations and costs less.</li>
+    <li>The trend is not universal: at <i>g</i>² = 1 the 2×2 gap (0.036) is smaller than the 2×3 gap (0.057). At
+      2×2 both rungs are ends, so there is no tunnel at all — the two end states are directly linked, which is a
+      different situation from Lx ≥ 3.</li>
+  </ul>
+
+  <h2 style="margin-top:22px;font-size:18px">How the gaps change with the coupling</h2>
+  <svg id="vsg" viewBox="0 0 780 300" role="img" aria-label="E1 minus E0 versus g squared for each ladder"></svg>
+  <div class="cap">
+    One line per ladder (thicker = the ladder selected above; the dashed line marks the selected <i>g</i>²).
+    Large <i>g</i>² is strong coupling: the electric energy <i>g</i>²/2·<i>j</i>(<i>j</i>+1) dominates, moving the diquark
+    costs more, so its effective hop weakens and the <i>B</i> = 1 cluster squeezes together while the <i>B</i> = 0 gap grows.
+    Smaller <i>g</i>² lets the plaquette term 1/(2<i>g</i>²) and the hopping mix states more. At <i>g</i>² ≤ 2 the
+    one-spin-per-link truncation (<i>j</i> ≤ ½) used throughout the project is a poor model: at 2×2, <i>m</i> = 0.75,
+    raising it to <i>j</i> ≤ 1 shifts <i>E</i><sub>0</sub> by −0.22 (<i>B</i> = 0) and −0.16 (<i>B</i> = 1) at <i>g</i>² = 1,
+    against −0.002 and −0.001 at <i>g</i>² = 4 (<code>explain/data/spectra_vs_g2.json</code>, <code>truncation_note</code>).
+  </div>
+
+  <ul class="notes">
+    <li><b>What is established</b> (paper <code>paper/v4/sections/background.tex:125-128</code>, report
+      <code>reports/E3_exact_references.md</code> §1.5): the lowest <i>B</i> = 1 levels form a cluster of <i>L<sub>x</sub></i>
+      states, one for each even site the diquark can occupy. The level data confirm this on every ladder: exactly
+      <i>L<sub>x</sub></i> levels sit within about 0.16 of <i>E</i><sub>0</sub>, and the next level is about 2 higher.</li>
+    <li><b>Why the levels split at all:</b> the diquark is not stuck. <i>H</i> can move it to another even site through
+      intermediate states that cost electric energy, so at strong coupling (<i>g</i>² = 4) its effective hop is weak and
+      the <i>L<sub>x</sub></i> "diquark here" states mix only slightly — a narrow band instead of one level.</li>
+    <li><b>Checked</b> (2026-11-24): the lowest two levels come as a close pair because the diquark prefers the two
+      ends of the open ladder, and the left-end and right-end states mix through the whole ladder — see
+      <a href="#why">Why the <i>B</i> = 1 gap shrinks</a> above for the measured rung-by-rung baryon number.</li>
+  </ul>
+</div>
+</section>
+
+<footer>
+  Sources: 2×2–2×4 levels — <code>validation/E3.json</code> (<code>data.references["2xL|g2=4.0|2B=…"].energies</code>);
+  2×5, 2×6 levels — <code>ladder_2x5_2x6_v1/results/m1/exact_2x{5,6}_2B={0,2}.json</code> (<code>energies</code>, Lanczos residuals ≤ 6.3×10⁻¹²).
+  g² scan (all ladders, g² = 1–8, m = 0.75) — <code>explain/data/spectra_vs_g2.json</code>, built by
+  <code>explain/data/compute_spectra_vs_g2.py</code> (reproduces the g² = 4 references to ≤ 10⁻¹³; regenerate the page data with
+  <code>python explain/build_data.py</code>). <code>2B = 2</code> means <i>B</i> = 1. The page is static: no network, no tracking.
+</footer>
+
+<script src="data/equal_shots_2x3.js"></script>
+<script src="data/shots_compare.js"></script>
+<script>renderShotsCompare('shotsCompare');</script>
+<script src="data/spectra.js"></script>
+<script src="data/b1_location.js"></script>
+<script>
+// ---------- data: g² scan from explain/data/spectra.js (generated); fallback = the g²=4 values below ----------
+const DATA = {
+  2:{b1:[-1.8615880345350209,-1.8197452519625035,0.2082290791433256],             b0:[-3.6407665507263425,-0.9622447993441413]},
+  3:{b1:[-3.8260844431241456,-3.8017280054555798,-3.668656059869515,-1.6528838824817784], b0:[-5.602600457881777,-2.8886026799822857]},
+  4:{b1:[-5.780162900895545,-5.774128360740513,-5.654087558910641,-5.6280645215107965,-3.608279379953336], b0:[-7.565214073937262,-4.843598554092805]},
+  5:{b1:[-7.741259061242683,-7.73861356486689,-7.633620544147468,-7.595184872319275,-7.592846656150338,-5.5681813310778505], b0:[-9.52777966101867,-6.803906050486253]},
+  6:{b1:[-9.702945804621066,-9.702116880201864,-9.606337338069187,-9.570163481481107,-9.557318639057184,-9.552865611504961,-7.530223507779819], b0:[-11.490348272963534,-8.765912957558163]},
+};
+const G2=["1.0","1.5","2.0","2.5","3.0","4.0","5.0","6.0","8.0"]; let gi=5;
+// levels(L,"b0"|"b1") at the selected g²; null when not computed yet
+function levels(L,key,g){
+  g=g||G2[gi];
+  const s=window.SPECTRA&&window.SPECTRA.data&&window.SPECTRA.data[`2x${L}`];
+  const v=s&&s[key==="b1"?"B1":"B0"]&&s[key==="b1"?"B1":"B0"][g];
+  if(v) return v;
+  return g==="4.0"?DATA[L][key]:null;
+}
+const gap=(L,key,g)=>{const v=levels(L,key,g);return v&&v.length>1?v[1]-v[0]:null;};
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const txt=(s,attrs,parent)=>{const t=el("text",attrs,parent);t.textContent=s;return t;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let Lx=4, pos=0, timer=null;
+const evenSites=L=>Array.from({length:L},(_,x1)=>({x1,x2:x1%2===0?0:1})); // (x1+x2)%2==0
+
+// ---------- ladder ----------
+function drawLadder(svg,L,p,opts={}){
+  svg.replaceChildren();
+  const W=opts.w||620,H=opts.h||250,pad=opts.pad||78,small=!!opts.small;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const dx=(W-2*pad)/Math.max(L-1,1), y0=H-(small?28:70), y1=small?22:60;
+  const X=x1=>pad+x1*dx, Y=x2=>x2?y1:y0, r=small?7:15;
+  for(let x1=0;x1<L-1;x1++){ // plaquettes
+    el("rect",{x:X(x1)+r,y:y1+r,width:dx-2*r,height:y0-y1-2*r,fill:css("--bg"),rx:4},svg);
+  }
+  for(let x1=0;x1<L;x1++){
+    el("line",{x1:X(x1),y1:Y(0),x2:X(x1),y2:Y(1),stroke:css("--link"),"stroke-width":small?2:3},svg);
+    if(x1<L-1) for(const x2 of [0,1]) el("line",{x1:X(x1),y1:Y(x2),x2:X(x1+1),y2:Y(x2),stroke:css("--link"),"stroke-width":small?2:3},svg);
+  }
+  const ev=evenSites(L);
+  for(let x1=0;x1<L;x1++) for(const x2 of [0,1]){
+    const even=(x1+x2)%2===0, cx=X(x1), cy=Y(x2);
+    el("circle",{cx,cy,r,fill:even?css("--even"):css("--odd"),stroke:css("--odd"),"stroke-width":small?1.5:2},svg);
+    const isDq=even&&ev[p]&&ev[p].x1===x1&&ev[p].x2===x2;
+    if(isDq){
+      el("circle",{cx,cy,r:r+ (small?3:6),fill:"none",stroke:css("--dq"),"stroke-width":small?2:3},svg);
+      el("circle",{cx:cx-r*0.38,cy,r:r*0.32,fill:css("--dq")},svg);
+      el("circle",{cx:cx+r*0.38,cy,r:r*0.32,fill:css("--dq2")},svg);
+    }
+    if(!small && even && !isDq) txt("even",{x:cx,y:cy+(x2? -24:34),"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+  }
+  if(!small){
+    txt("x₂ = 1",{x:4,y:y1+4,"font-size":12,fill:css("--muted")},svg);
+    txt("x₂ = 0",{x:4,y:y0+4,"font-size":12,fill:css("--muted")},svg);
+    txt(`2×${L} ladder · ${L-1} plaquette${L>2?"s":""} · diquark on even site ${p+1} of ${L}`,{x:W/2,y:H-12,"text-anchor":"middle","font-size":14},svg);
+  }
+}
+
+function drawThumbs(){
+  const box=document.getElementById("thumbs"); box.replaceChildren();
+  evenSites(Lx).forEach((_,i)=>{
+    const d=document.createElement("div"); d.className="thumb"; d.setAttribute("aria-current",i===pos);
+    const s=document.createElementNS(NS,"svg"); d.appendChild(s);
+    drawLadder(s,Lx,i,{w:300,h:80,pad:18,small:true});
+    const t=document.createElement("div"); t.className="t"; t.textContent=`|diquark at even site ${i+1}⟩`; d.appendChild(t);
+    d.onclick=()=>{pos=i;stop();render();};
+    box.appendChild(d);
+  });
+}
+
+// ---------- levels ----------
+function drawLevels(){
+  const svg=document.getElementById("levels"); svg.replaceChildren();
+  const lv=levels(Lx,"b1");
+  if(!lv){txt(`2×${Lx} at g² = ${G2[gi]}: still being computed`,{x:210,y:190,"text-anchor":"middle","font-size":14,fill:css("--muted")},svg);return;}
+  const E0=lv[0], rel=lv.map(e=>e-E0);
+  const cl=rel.slice(0,Lx), next=rel[Lx];
+  // left: full scale
+  const top=30,bot=340, axL=50, maxE=Math.ceil((next+0.2)*2)/2;
+  const yF=e=>bot-(e/maxE)*(bot-top);
+  el("line",{x1:axL,y1:top,x2:axL,y2:bot,stroke:css("--line")},svg);
+  for(let v=0;v<=maxE+1e-9;v+=0.5){
+    el("line",{x1:axL-4,y1:yF(v),x2:axL,y2:yF(v),stroke:css("--muted")},svg);
+    txt(v.toFixed(1),{x:axL-8,y:yF(v)+4,"text-anchor":"end","font-size":11,fill:css("--muted")},svg);
+  }
+  txt("E − E₀",{x:axL-36,y:top-12,"font-size":12,fill:css("--muted")},svg);
+  el("rect",{x:axL+10,y:yF(cl[cl.length-1])-6,width:120,height:yF(0)-yF(cl[cl.length-1])+12,fill:css("--band"),rx:4},svg);
+  cl.forEach(e=>el("line",{x1:axL+18,x2:axL+122,y1:yF(e),y2:yF(e),stroke:css("--b1"),"stroke-width":2},svg));
+  el("line",{x1:axL+18,x2:axL+122,y1:yF(next),y2:yF(next),stroke:css("--muted"),"stroke-width":2,"stroke-dasharray":"5 4"},svg);
+  txt(`lowest ${Lx} levels`,{x:axL+70,y:yF(0)+22,"text-anchor":"middle","font-size":12,fill:css("--b1")},svg);
+  txt(`next level +${next.toFixed(2)}`,{x:axL+70,y:yF(next)-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+  // zoom connector
+  const zx=250, zmax=Math.max(0.18,cl[cl.length-1]*1.08);
+  const yZ=e=>bot-(e/zmax)*(bot-top);
+  el("path",{d:`M${axL+122},${yF(cl[cl.length-1])-6} L${zx},${top} M${axL+122},${yF(0)+6} L${zx},${bot}`,stroke:css("--line"),fill:"none","stroke-dasharray":"3 3"},svg);
+  el("rect",{x:zx,y:top,width:160,height:bot-top,fill:"none",stroke:css("--line"),rx:6},svg);
+  const zstep=zmax>0.6?0.2:zmax>0.3?0.1:0.05;
+  for(let v=0;v<=zmax+1e-9;v+=zstep){
+    txt(v.toFixed(2),{x:zx+156,y:yZ(v)+4,"text-anchor":"end","font-size":10,fill:css("--muted")},svg);
+  }
+  cl.forEach((e,i)=>{
+    el("line",{x1:zx+10,x2:zx+110,y1:yZ(e),y2:yZ(e),stroke:css("--b1"),"stroke-width":2},svg);
+    txt(`E${["₀","₁","₂","₃","₄","₅","₆"][i]}`,{x:zx+116+(i===1?14:0),y:yZ(e)+4,"font-size":11,fill:css("--b1")},svg);
+  });
+  const g=cl[1];
+  txt(`E₁−E₀ = ${g<0.01?g.toExponential(2):g.toFixed(4)}`,{x:zx+80,y:top+18,"text-anchor":"middle","font-size":12},svg);
+  txt("zoom",{x:zx+80,y:bot+18,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+}
+
+// ---------- gap chart ----------
+function drawGaps(){
+  const svg=document.getElementById("gaps"); svg.replaceChildren();
+  const L=[2,3,4,5,6], x0=80,x1=650,yT=34,yB=250;
+  const X=l=>x0+(l-2)/(4)*(x1-x0);
+  const lo=-5,hi=1; const Y=v=>yB-(Math.log10(v)-lo)/(hi-lo)*(yB-yT);
+  txt(`g² = ${G2[gi]}`,{x:x1,y:yT-18,"text-anchor":"end","font-size":13,"font-weight":600},svg);
+  for(let p=lo;p<=hi;p++){
+    el("line",{x1:x0,x2:x1,y1:Y(10**p),y2:Y(10**p),stroke:css("--line")},svg);
+    txt(`10${p<0?"⁻":""}${String(Math.abs(p)).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("")}`,{x:x0-10,y:Y(10**p)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},svg);
+  }
+  L.forEach(l=>txt(`2×${l}`,{x:X(l),y:yB+22,"text-anchor":"middle","font-size":12,fill:l===Lx?css("--ink"):css("--muted"),"font-weight":l===Lx?700:400},svg));
+  txt("E₁ − E₀",{x:x0-70,y:yT-18,"font-size":12,fill:css("--muted")},svg);
+  for(const [key,col,lab] of [["b0","--b0","B = 0"],["b1","--b1","B = 1"]]){
+    const Lok=L.filter(l=>gap(l,key)!==null);
+    if(!Lok.length) continue;
+    const pts=Lok.map(l=>[X(l),Y(gap(l,key))]);
+    el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:css(col),"stroke-width":2.5},svg);
+    pts.forEach((p,i)=>{
+      const v=gap(Lok[i],key);
+      el("circle",{cx:p[0],cy:p[1],r:Lok[i]===Lx?6:4,fill:css(col)},svg);
+      txt(v<0.01?v.toExponential(2):v.toFixed(v<1?4:3),{x:p[0]+8,y:p[1]+(key==="b0"?-10:18),"font-size":11,fill:css(col)},svg);
+    });
+    txt(lab,{x:x1+40,y:pts[pts.length-1][1]+4,"font-size":13,fill:css(col),"font-weight":600},svg);
+  }
+}
+
+function drawTable(){
+  const t=document.getElementById("gapTable");
+  const rows=[2,3,4,5,6].map(l=>{
+    const b1=levels(l,"b1"), b0=levels(l,"b0");
+    if(!b1||!b0) return `<tr><td>2×${l}</td><td>${l}</td><td colspan="5">still being computed at g² = ${G2[gi]}</td></tr>`;
+    const g1=b1[1]-b1[0], g0=b0[1]-b0[0], w=b1[l-1]-b1[0], nxt=b1[l]-b1[0];
+    return `<tr><td>2×${l}</td><td>${l}</td><td>${b0[0].toFixed(4)}</td><td>${b1[0].toFixed(4)}</td><td>${g1.toExponential(3)}</td><td>${w.toFixed(4)}</td><td>${nxt.toFixed(3)}</td><td>${g0.toFixed(4)}</td></tr>`;
+  });
+  t.innerHTML=`<thead><tr><th>ladder (g² = ${G2[gi]})</th><th>L<sub>x</sub></th><th>B=0: E₀</th><th>B=1: E₀</th><th>B=1: E₁−E₀</th><th>B=1: width of lowest L<sub>x</sub></th><th>B=1: level L<sub>x</sub>+1 − E₀</th><th>B=0: E₁−E₀</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+}
+
+// ---------- gap versus g² (one line per ladder) ----------
+function drawVsG(){
+  const svg=document.getElementById("vsg"); svg.replaceChildren();
+  const panels=[["b0","B = 0",0,-0.4,0.7],["b1","B = 1",390,-5,0]];
+  const gx=g=>+g, gmin=1, gmax=8;
+  for(const [key,lab,ox,lo,hi] of panels){
+    const x0=ox+60,x1=ox+360,yT=34,yB=250;
+    const X=g=>x0+(gx(g)-gmin)/(gmax-gmin)*(x1-x0);
+    const Y=v=>yB-(Math.log10(v)-lo)/(hi-lo)*(yB-yT);
+    txt(`${lab}: E₁ − E₀ vs g²`,{x:(x0+x1)/2,y:16,"text-anchor":"middle","font-size":13,"font-weight":600,fill:css(key==="b1"?"--b1":"--b0")},svg);
+    el("rect",{x:x0,y:yT,width:X("2.0")-x0,height:yB-yT,fill:css("--band")},svg);
+    if(key==="b0"){ for(const v of [0.5,1,2,3,4,5]) if(Math.log10(v)>=lo&&Math.log10(v)<=hi){
+      el("line",{x1:x0,x2:x1,y1:Y(v),y2:Y(v),stroke:css("--line")},svg);
+      txt(String(v),{x:x0-6,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:css("--muted")},svg);} }
+    else for(let p=lo;p<=hi;p++){
+      el("line",{x1:x0,x2:x1,y1:Y(10**p),y2:Y(10**p),stroke:css("--line")},svg);
+      txt(`1e${p}`,{x:x0-6,y:Y(10**p)+4,"text-anchor":"end","font-size":11,fill:css("--muted")},svg);
+    }
+    for(const g of ["1.0","2.0","4.0","6.0","8.0"]) txt(String(+g),{x:X(g),y:yB+18,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+    txt("g²",{x:x1,y:yB+34,"text-anchor":"end","font-size":12,fill:css("--muted")},svg);
+    el("line",{x1:X(G2[gi]),x2:X(G2[gi]),y1:yT,y2:yB,stroke:css("--accent"),"stroke-dasharray":"4 3"},svg);
+    [2,3,4,5,6].forEach((l,li)=>{
+      const pts=G2.map(g=>[g,gap(l,key,g)]).filter(p=>p[1]!==null&&p[1]>0);
+      if(!pts.length) return;
+      const op=0.35+0.13*li;
+      el("polyline",{points:pts.map(([g,v])=>`${X(g)},${Y(v)}`).join(" "),fill:"none",stroke:css(key==="b1"?"--b1":"--b0"),"stroke-width":l===Lx?3:1.6,opacity:op},svg);
+      const [gl,vl]=pts[pts.length-1];
+      txt(`2×${l}`,{x:X(gl)+4,y:Y(vl)+4+(key==="b0"?(li-2)*10:0),"font-size":10,fill:css("--muted")},svg);
+    });
+  }
+  txt("shaded: g² ≤ 2, where the j_max = ½ truncation is poor",{x:390,y:292,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+}
+
+// ---------- why the B=1 gap shrinks ----------
+const loc=(L,g)=>{const d=window.B1LOC&&window.B1LOC.data&&window.B1LOC.data[`2x${L}`];return d&&d[g||G2[gi]]||null;};
+const fmt=v=>v<0.01?v.toExponential(2):v.toFixed(v<0.1?4:3);
+function drawWhere(){
+  const svg=document.getElementById("where"); svg.replaceChildren();
+  const d=loc(Lx);
+  if(!d){txt(Lx===6?"2×6: not computed (3.85 million states) — pick 2×2 to 2×5":`2×${Lx} at g² = ${G2[gi]}: still being computed`,
+    {x:310,y:190,"text-anchor":"middle","font-size":14,fill:css("--muted")},svg);return;}
+  const rows=d.slice(0,Lx), E0=rows[0][0], top=34, rowH=Math.min(78,(370-top)/Lx), xL=170, xR=600, cw=(xR-xL)/Lx;
+  for(let c=0;c<Lx;c++){
+    const cx=xL+cw*(c+0.5);
+    txt(`rung ${c+1}`,{x:cx,y:16,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+    if(c===0||c===Lx-1) txt("end",{x:cx,y:29,"text-anchor":"middle","font-size":11,fill:css("--dq"),"font-weight":600},svg);
+  }
+  rows.forEach(([E,b],r)=>{
+    const y0=top+r*rowH, base=y0+rowH-8, hmax=rowH-24, low=r<2;
+    txt(r===0?"E₀":`E${"₀₁₂₃₄₅₆"[r]}`,{x:8,y:base-hmax/2,"font-size":14,"font-weight":700,fill:low?css("--dq"):css("--ink")},svg);
+    txt(r===0?"ground":`+${fmt(E-E0)}`,{x:44,y:base-hmax/2,"font-size":12,fill:css("--muted")},svg);
+    if(r>=2&&r===2) txt("inner rungs",{x:44,y:base-hmax/2+15,"font-size":10,fill:css("--muted")},svg);
+    el("line",{x1:xL,x2:xR,y1:base,y2:base,stroke:css("--line")},svg);
+    b.forEach((v,c)=>{
+      const x=xL+cw*c+cw*0.18, w=cw*0.64, h=Math.max(0,v)*2*hmax;   // bar full height at b = 0.5
+      el("rect",{x,y:base-hmax,width:w,height:hmax,fill:"none",stroke:css("--line"),"stroke-dasharray":"2 3"},svg);
+      el("rect",{x,y:base-Math.min(h,hmax),width:w,height:Math.min(h,hmax),fill:css(low?"--dq":"--dq2"),opacity:low?0.95:0.7},svg);
+      if(v>=0.03) txt(v.toFixed(2),{x:x+w/2,y:base-Math.min(h,hmax)-3,"text-anchor":"middle","font-size":10,fill:css("--ink")},svg);
+    });
+  });
+  txt("bar height: baryon number on the rung (dashed box = ½)",{x:(xL+xR)/2,y:376,"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+}
+function drawTunnel(){
+  const svg=document.getElementById("tunnel"); svg.replaceChildren();
+  const lv=levels(Lx,"b1");
+  const nIn=Lx-2, xA=50, xB=370, yLow=170, yHigh=80;
+  const pos=[xA]; for(let i=0;i<nIn;i++) pos.push(xA+(xB-xA)*(i+1)/(nIn+1)); pos.push(xB);
+  txt(`2×${Lx}: diquark positions along the ladder`,{x:210,y:20,"text-anchor":"middle","font-size":13,"font-weight":600},svg);
+  pos.forEach((x,i)=>{
+    const end=i===0||i===pos.length-1, y=end?yLow:yHigh;
+    el("rect",{x:x-22,y:y-14,width:44,height:28,rx:6,fill:end?css("--dq"):"none",stroke:css(end?"--dq":"--dq2"),"stroke-width":2},svg);
+    txt(end?(i===0?"left":"right"):`rung ${i+1}`,{x,y:y+4,"text-anchor":"middle","font-size":11,fill:end?css("--panel"):css("--ink"),"font-weight":end?700:400},svg);
+    if(i<pos.length-1){
+      const x2=pos[i+1], yb=(i+1===pos.length-1)?yLow:yHigh;
+      el("path",{d:`M${x+22},${y} C${(x+x2)/2},${Math.min(y,yb)-26} ${(x+x2)/2},${Math.min(y,yb)-26} ${x2-22},${yb}`,fill:"none",stroke:css("--muted"),"stroke-width":1.4,"marker-end":"url(#arr)"},svg);
+    }
+  });
+  const defs=el("defs",{},svg), m=el("marker",{id:"arr",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"},defs);
+  el("path",{d:"M0,0 L8,4 L0,8 z",fill:css("--muted")},m);
+  if(nIn>0&&lv){
+    const D=lv[2]-lv[0];
+    txt(`inner rungs cost Δ ≈ ${D.toFixed(3)} more`,{x:210,y:yHigh+38,"text-anchor":"middle","font-size":12,fill:css("--accent")},svg);
+    txt("than the ends",{x:210,y:yHigh+53,"text-anchor":"middle","font-size":12,fill:css("--accent")},svg);
+    txt(`${nIn} inner rung${nIn>1?"s":""} to tunnel through`,{x:210,y:yHigh-36,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+  } else txt("2×2: no inner rung — the two ends are neighbours",{x:210,y:yHigh-10,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+  // resulting pair
+  const y1=255;
+  txt("mixing the two equal-energy end states gives",{x:210,y:y1-22,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+  el("line",{x1:110,x2:310,y1:y1+40,y2:y1+40,stroke:css("--dq"),"stroke-width":3},svg);
+  el("line",{x1:110,x2:310,y1:y1+8,y2:y1+8,stroke:css("--dq"),"stroke-width":3,opacity:0.6},svg);
+  txt("E₀ ≈ (|left⟩ + |right⟩)/√2",{x:210,y:y1+60,"text-anchor":"middle","font-size":13},svg);
+  txt("E₁ ≈ (|left⟩ − |right⟩)/√2",{x:210,y:y1+2,"text-anchor":"middle","font-size":13},svg);
+  if(lv){ el("line",{x1:330,x2:330,y1:y1+8,y2:y1+40,stroke:css("--accent"),"stroke-width":1.5},svg);
+    txt(`gap ${fmt(lv[1]-lv[0])}`,{x:336,y:y1+28,"font-size":12,fill:css("--accent")},svg); }
+  txt("gap = 2 × (end-to-end tunnelling amplitude)",{x:210,y:y1+88,"text-anchor":"middle","font-size":12,fill:css("--muted")},svg);
+}
+function bandGap(L,g){ // gap if the lowest L levels were a uniform tight-binding band of the measured width
+  const lv=levels(L,"b1",g); if(!lv||lv.length<L) return null;
+  const W=lv[L-1]-lv[0], th=Math.PI/(L+1);
+  return W*(Math.cos(th)-Math.cos(2*th))/(Math.cos(th)-Math.cos(L*th));
+}
+function drawDecay(){
+  const svg=document.getElementById("decay"); svg.replaceChildren();
+  const L=[2,3,4,5,6], x0=90,x1=600,yT=30,yB=250, lo=-5, hi=0;
+  const X=l=>x0+(l-2)/4*(x1-x0), Y=v=>yB-(Math.log10(v)-lo)/(hi-lo)*(yB-yT);
+  for(let p=lo;p<=hi;p++){ el("line",{x1:x0,x2:x1,y1:Y(10**p),y2:Y(10**p),stroke:css("--line")},svg);
+    txt(`1e${p}`,{x:x0-8,y:Y(10**p)+4,"text-anchor":"end","font-size":11,fill:css("--muted")},svg); }
+  L.forEach(l=>txt(`2×${l}`,{x:X(l),y:yB+20,"text-anchor":"middle","font-size":12,fill:l===Lx?css("--ink"):css("--muted"),"font-weight":l===Lx?700:400},svg));
+  txt(`B = 1: E₁ − E₀ at g² = ${G2[gi]} (log scale)`,{x:x0,y:16,"font-size":13,"font-weight":600},svg);
+  const meas=L.map(l=>[l,gap(l,"b1")]).filter(p=>p[1]!==null&&p[1]>0), band=L.map(l=>[l,bandGap(l)]).filter(p=>p[1]!==null&&p[1]>0);
+  el("polyline",{points:band.map(([l,v])=>`${X(l)},${Y(v)}`).join(" "),fill:"none",stroke:css("--muted"),"stroke-width":2,"stroke-dasharray":"6 4"},svg);
+  band.forEach(([l,v])=>el("circle",{cx:X(l),cy:Y(v),r:3,fill:css("--muted")},svg));
+  el("polyline",{points:meas.map(([l,v])=>`${X(l)},${Y(v)}`).join(" "),fill:"none",stroke:css("--b1"),"stroke-width":2.5},svg);
+  meas.forEach(([l,v])=>{el("circle",{cx:X(l),cy:Y(v),r:l===Lx?6:4,fill:css("--b1")},svg);
+    txt(fmt(v),{x:X(l)+8,y:Y(v)+16,"font-size":11,fill:css("--b1")},svg);});
+  const lx=615;
+  el("line",{x1:lx,x2:lx+24,y1:60,y2:60,stroke:css("--b1"),"stroke-width":2.5},svg);
+  txt("measured gap",{x:lx+30,y:64,"font-size":12,fill:css("--b1")},svg);
+  el("line",{x1:lx,x2:lx+24,y1:84,y2:84,stroke:css("--muted"),"stroke-width":2,"stroke-dasharray":"6 4"},svg);
+  txt("uniform band,",{x:lx+30,y:88,"font-size":12,fill:css("--muted")},svg);
+  txt("same width",{x:lx+30,y:102,"font-size":12,fill:css("--muted")},svg);
+  const cap=document.getElementById("decayCap"), g3=gap(3,"b1"), g6=gap(6,"b1"), b3=bandGap(3), b6=bandGap(6);
+  cap.innerHTML=(g3&&g6&&b3&&b6)?
+    `<b>Measured gap against a "band" picture.</b> The dashed line is what the gap would be if the lowest
+     <i>L<sub>x</sub></i> levels were spread evenly like a simple particle hopping along an open chain (a
+     tight-binding band, gap ∝ cos(π/(L<sub>x</sub>+1)) − cos(2π/(L<sub>x</sub>+1))), using each ladder's measured
+     cluster width. From 2×3 to 2×6 at <i>g</i>² = ${G2[gi]} the measured gap falls by ×${(g3/g6).toFixed(1)}
+     (about ×${Math.pow(g3/g6,1/3).toFixed(1)} per added rung), the band would fall by only ×${(b3/b6).toFixed(1)}.
+     The measured fall is roughly a straight line on this log scale (exponential in length, with an even/odd wobble),
+     which is what end-to-end tunnelling gives. Level data: <code>explain/data/spectra_vs_g2.json</code>.`
+    : `Level data for 2×3–2×6 at g² = ${G2[gi]} not available yet.`;
+  // fill the measured ranges in the notes
+  const D=[3,4,5,6].map(l=>levels(l,"b1")).filter(Boolean);
+  const dl=D.map(v=>v[2]-v[0]), wl=[3,4,5,6].map(l=>{const v=levels(l,"b1");return v?v[l-1]-v[0]:null;}).filter(v=>v!==null);
+  if(dl.length){document.getElementById("deltaRange").textContent=`${Math.min(...dl).toFixed(3)}–${Math.max(...dl).toFixed(3)}`;
+    document.getElementById("widthRange").textContent=`${Math.min(...wl).toFixed(3)}–${Math.max(...wl).toFixed(3)}`;}
+}
+(function fillLoc(){
+  const B=window.B1LOC; if(!B) return;
+  let mn=1,mx=0;
+  for(const L in B.data){ const n=+L.split("x")[1]; if(n<3) continue;
+    for(const g in B.data[L]) for(const a of [0,1]){ const b=B.data[L][g][a][1]; for(const v of [b[0],b[n-1]]){mn=Math.min(mn,v);mx=Math.max(mx,v);} } }
+  document.getElementById("endMin").textContent=mn.toFixed(2);
+  document.getElementById("endMax").textContent=mx.toFixed(2);
+  document.getElementById("locRes").textContent=B.max_residual.toExponential(1);
+})();
+
+function render(){
+  document.querySelectorAll("#lxSeg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===Lx));
+  document.getElementById("gVal").textContent=G2[gi];
+  document.getElementById("gWarn").style.display=(+G2[gi]<=2)?"inline-block":"none";
+  drawLadder(document.getElementById("ladder"),Lx,pos);
+  drawThumbs(); drawLevels(); drawGaps(); drawTable(); drawWhere(); drawTunnel(); drawDecay(); drawVsG();
+}
+document.getElementById("gSlider").addEventListener("input",e=>{gi=+e.target.value;render();});
+function stop(){ if(timer){clearInterval(timer);timer=null;document.getElementById("playBtn").textContent="Move the diquark ▶";} }
+document.getElementById("playBtn").onclick=()=>{
+  if(timer){stop();return;}
+  document.getElementById("playBtn").textContent="Stop ■";
+  timer=setInterval(()=>{pos=(pos+1)%Lx;render();},900);
+};
+const seg=document.getElementById("lxSeg");
+[2,3,4,5,6].forEach(l=>{const b=document.createElement("button");b.type="button";b.dataset.l=l;b.textContent=`2×${l}`;b.onclick=()=>{Lx=l;pos=Math.min(pos,l-1);render();};seg.appendChild(b);});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

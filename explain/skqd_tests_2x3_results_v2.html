@@ -1,0 +1,1620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKQD test results 2×3 (v2: with the equal-shots comparison)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f7a; --line:#d9d6cf;
+  --link:#9aa0aa; --even:#ffffff; --odd:#3b4252; --quark:#1971c2; --accent:#0b7285; --flux:#d9480f;
+  --g1:#fff0e6; --g2:#e7f5ff; --g3:#ebfbee; --g4:#f3f0ff; --bad:#c92a2a; --good:#2b8a3e; --warn:#b35c00;
+  --bar1:#0b7285; --bar2:#9aa0aa;
+  /* chart tokens: categorical slots validated with the dataviz validator (all pairs, light + dark) */
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#ee7fac; --s5:#f2a600;
+  --grid:#ece9e3; --axis:#c2c2c2; --dneg:#2370cd; --dpos:#dc3c3d; --dmid:#efefef; --neutral:#9aa0aa;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+    --link:#5c636e; --even:#1d2026; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --flux:#ff8a4c;
+    --g1:#3a2a20; --g2:#1f3040; --g3:#1f3324; --g4:#2c2640; --bad:#ff8787; --good:#8ce99a; --warn:#ffc078;
+    --bar1:#66d9e8; --bar2:#5c636e;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#e24d8b; --s5:#d28e05;
+    --grid:#2a2e35; --axis:#474747; --dneg:#519ced; --dpos:#eb6263; --dmid:#383838; --neutral:#6f7682;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+  --link:#5c636e; --even:#1d2026; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --flux:#ff8a4c;
+  --g1:#3a2a20; --g2:#1f3040; --g3:#1f3324; --g4:#2c2640; --bad:#ff8787; --good:#8ce99a; --warn:#ffc078;
+  --bar1:#66d9e8; --bar2:#5c636e;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#e24d8b; --s5:#d28e05;
+  --grid:#2a2e35; --axis:#474747; --dneg:#519ced; --dpos:#eb6263; --dmid:#383838; --neutral:#6f7682;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,section,footer,nav{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+nav a{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+section{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card + .card{margin-top:14px}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0 0 8px;font-size:18px;line-height:1.35}
+.lede{color:var(--muted);margin:0 0 14px}
+.small,.cap{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+code{font-size:.86em;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;max-width:640px;margin:6px auto}
+.dscroll{overflow-x:auto;max-width:100%}
+@media (max-width:600px){.dscroll>svg{min-width:600px}#fA5a .scroll svg,#fA5b .scroll svg{min-width:640px}}
+.katex svg{max-width:none!important;min-width:0!important;margin:0!important;height:inherit!important}
+.halo{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+svg text{fill:var(--ink);font-family:inherit}
+.tid{display:inline-block;min-width:34px;font:700 15px/22px ui-monospace,monospace;color:var(--panel);background:var(--accent);border-radius:6px;text-align:center;margin-right:6px;padding:0 5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:500;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 2px 0 0;vertical-align:2px;white-space:nowrap}
+.t-ok{background:var(--g3)} .t-no{background:var(--g1)} .t-mine{border-style:dashed;color:var(--muted)}
+.why{font-size:13px;font-weight:500;white-space:nowrap;margin-left:4px}
+.mine{font-size:12px;border:1px dashed var(--muted);border-radius:4px;padding:0 4px;color:var(--muted);white-space:nowrap}
+dl.six{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:10px 0 0}
+dl.six dt{font-weight:600;font-size:14px;color:var(--muted);padding-top:2px}
+dl.six dd{margin:0;min-width:0}
+dl.six dd p{margin:0 0 6px}
+@media (max-width:760px){dl.six{grid-template-columns:1fr;gap:2px}dl.six dt{margin-top:10px}}
+table.data{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+table.data th{color:var(--muted);font-weight:600}
+table.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;max-width:100%;position:relative}
+.scroll table{min-width:760px}
+.facts{margin:8px 0 0;padding-left:20px}
+.facts li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid2 > *{min-width:0}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.gl dt{font-weight:600;margin-top:8px}
+.gl dd{margin:0 0 0 16px}
+footer{margin:30px auto 40px;color:var(--muted);font-size:13px}
+.katex{font-size:1.02em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;position:relative}
+/* diagrams (same classes as the justification page) */
+.bx{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.bxa{fill:var(--g2);stroke:var(--line);stroke-width:1.5}
+.bxg{fill:var(--g3);stroke:var(--line);stroke-width:1.5}
+.bxo{fill:var(--g1);stroke:var(--line);stroke-width:1.5}
+.bxp{fill:var(--g4);stroke:var(--line);stroke-width:1.5}
+.arr{stroke:var(--muted);stroke-width:1.6;fill:none}
+.ahead{fill:var(--muted)}
+.mut{fill:var(--muted)!important}
+.lk{stroke:var(--link);stroke-width:4;fill:none}
+.ev{fill:var(--even);stroke:var(--ink);stroke-width:2}
+.od{fill:var(--odd);stroke:var(--ink);stroke-width:2}
+.on-od{fill:var(--bg)!important}
+/* charts */
+.fig{margin:10px 0 16px;min-width:0}
+.fig .scroll svg{width:100%;max-width:660px;min-width:380px;margin:2px 0}
+.fig.narrow .scroll svg{max-width:600px}
+.fig h4{margin:0 0 2px;font-size:14.5px;font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink);margin:4px 0 2px}
+.lg span{display:inline-flex;align-items:center;white-space:nowrap}
+.lg svg{display:inline-block;width:24px;height:14px;margin:0 5px 0 0;min-width:0}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:2px}
+.src{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.src code{font-size:11.5px}
+.fig details{font-size:13px;margin-top:4px}
+.fig details summary{cursor:pointer;color:var(--accent)}
+.fig details table{min-width:0;font-size:12.5px}
+.grid{stroke:var(--grid);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1}
+.tick{fill:var(--muted)!important;font-size:11.5px}
+.atitle{fill:var(--muted)!important;font-size:12.5px}
+.tl{font-size:11.5px}
+.ref{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+.shade{fill:var(--muted);opacity:.10}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:150px;flex:1 1 150px;background:var(--bg)}
+.tile .l{font-size:12.5px;color:var(--muted)}
+.tile .v{font-size:19px;font-weight:600}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 6px;white-space:nowrap;border:1px solid currentColor}
+.st-good{color:var(--good)} .st-info{color:var(--accent)} .st-warn{color:var(--warn)} .st-bad{color:var(--bad)}
+.note{border-left:4px solid var(--warn);padding:6px 10px;background:var(--bg);border-radius:0 8px 8px 0;margin-top:8px;font-size:15px}
+#err{display:none;position:fixed;bottom:0;left:0;right:0;background:#c92a2a;color:#fff;padding:8px;font:13px monospace;z-index:9;white-space:pre-wrap}
+@media (max-width:560px){.card{padding:14px}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+</head>
+<body>
+<div id="err"></div>
+<script>window.onerror=function(m,s,l,c){var e=document.getElementById('err');e.style.display='block';e.textContent+='JS error: '+m+' (line '+l+')\n';};</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker>
+</defs></svg>
+
+<header>
+  <h1>What the SKQD tests found on the 2×3 ladder <span class="tag t-mine">v2</span></h1>
+  <p>Companion to <a href="skqd_tests_2x3_justification.html">“Why each SKQD test makes sense on the 2×3 ladder”</a>. That page explains <i>why</i> each test exists.
+  This page shows, for every test A1–A9 and B1–B14, <i>what was actually done</i> and <i>what came out</i>, with the class A compressed circuits, noiseless and with
+  two simulated trapped-ion device noise models. Source: <a href="../noisy_encodings_skqd_v1/reports/009-skqd-tests-2x3-class-a.md"><code>noisy_encodings_skqd_v1/reports/009-skqd-tests-2x3-class-a.md</code></a>.</p>
+  <p><b>v2</b> = the v1 page, unchanged below, plus one new section at the top, <a href="#equal">“SKQD at equal shots”</a>, that compares noiseless, H2-2 and Helios-1 at the same number of shots. The original page is still available as <a href="skqd_tests_2x3_results.html">v1</a>.</p>
+</header>
+<nav>
+  <a href="index.html">← SKQD explainers</a><a href="skqd_tests_2x3_justification.html">Why each test is justified (2×3) →</a>
+  <a href="#equal" style="border-color:var(--accent);font-weight:600">Equal shots (new in v2)</a><a href="#costB" style="border-color:var(--accent);font-weight:600">Class B hardware cost</a><a href="skqd_tests_2x3_results.html">v1 (original)</a><a href="#read">How to read</a><a href="#dash">Summary dashboard</a><a href="#partA">A: physics</a><a href="#partB">B: method</a>
+  <a href="#noticed">Things I noticed</a><a href="#glossary">Glossary</a>
+</nav>
+
+<!-- ============================================================ EQUAL SHOTS (new in v2) -->
+<section id="equal"><div class="card" style="border:2px solid var(--accent)">
+  <h2>SKQD at equal shots: noiseless vs H2-2 vs Helios-1 <span class="tag t-mine">new in v2</span></h2>
+  <p class="lede">The fair version of test A1. Same circuits, same number of shots per circuit for all three machines, on the 2×3 ladder, class A compressed circuits, sectors $B=0$ and $B=1$.</p>
+
+  <h3 style="margin-top:12px">Why this section exists</h3>
+  <p style="margin-top:0">In test A1 below the noisy runs end with a <i>smaller</i> energy error $E_R-E_0$ than the noiseless run. That looks as if noise helps. It is bookkeeping, not physics:
+  the noisy shot plan of each circuit is the noiseless plan divided by the clean fraction $f$ (the share of shots in which nothing went wrong). H2-2 therefore got
+  <span data-e="E.own_plan_totals.quantinuum_h2_2['B=0']" data-ef="int"></span> shots at $B=0$ and Helios-1 <span data-e="E.own_plan_totals.quantinuum_helios_1['B=0']" data-ef="int"></span>,
+  against <span data-e="E.plan['B=0'].total" data-ef="int"></span> for the noiseless run. Here every device gets the noiseless plan's shot count, circuit by circuit, and then a whole scan of shot budgets.</p>
+
+  <div class="note" id="eqVerdict"></div>
+
+  <h3 style="margin-top:16px">Words used in this section</h3>
+  <div class="grid2">
+  <dl class="gl" style="margin:0">
+    <dt>Shot, total shots</dt><dd>One run of one circuit gives one 20-bit string. “Total shots” counts every run of all 32 ($B=0$) or 12 ($B=1$) circuits with $k\le4$, accepted or not.</dd>
+    <dt>Accepted shot</dt><dd>A shot whose string passes the Gauss-law check, i.e. decodes to a valid state of the sector (the “postselection” of the pipeline). Rejected shots are discarded.</dd>
+    <dt>Kept state, subspace $\mathcal B$</dt><dd>A distinct state that was seen in at least one accepted shot. $\mathcal B$ is the set of kept states plus the reference states; $E_R$ is the lowest energy of $H$ restricted to $\mathcal B$, so $E_R\ge E_0$ always.</dd>
+    <dt>Fault-free shot</dt><dd>A shot in which the device model injected no error. The simulator knows which shots these are; a real machine does not. Used only for the control table below.</dd>
+  </dl>
+  <dl class="gl" style="margin:0">
+    <dt>Budget multiplier $m$</dt><dd>Every circuit gets $n_c=\mathrm{round}(m\,N_c)$ shots, where $N_c$ is the noiseless plan of that circuit. $m=1$ is the equal-shot point; the total is then <span data-e="E.plan['B=0'].total" data-ef="int"></span> ($B=0$) or <span data-e="E.plan['B=1'].total" data-ef="int"></span> ($B=1$).</dd>
+    <dt>Subsample, mean ± sd</dt><dd>Each device has a stored pool of shots per circuit. A subsample puts the pool of every circuit in a random order and takes the first $n_c$ shots (so: <b>without replacement</b>). I repeat this <span data-e="E.meta.R" data-ef="int"></span> times with fixed seeds. “mean ± sd” is the mean and standard deviation of $E_R-E_0$ over the subsamples: the spread of <i>one</i> run, not the uncertainty of the mean.</dd>
+    <dt>Weinstein interval</dt><dd>$[E_R-r_H,\,E_R]$ with residual $r_H=\lVert(H-E_R)\psi_R\rVert$. It is built without knowing $E_0$ and contains $E_0$ if the level nearest $E_R$ is the ground state; its width is $r_H$.</dd>
+    <dt>Pool</dt><dd>Noiseless: the Aer samples of report 009 (<span data-e="Math.floor(Math.min(E.pool_stats.noiseless['B=0'].min_pool_over_plan,E.pool_stats.noiseless['B=1'].min_pool_over_plan))" data-ef="int"></span>× the plan or more per circuit). Noisy: workstream E's fresh samples (H2-2 at least <span data-e="Math.min(E.pool_stats.quantinuum_h2_2['B=0'].min_pool_over_plan,E.pool_stats.quantinuum_h2_2['B=1'].min_pool_over_plan)" data-ef="p2"></span>× the plan, Helios-1 at least <span data-e="Math.min(E.pool_stats.quantinuum_helios_1['B=0'].min_pool_over_plan,E.pool_stats.quantinuum_helios_1['B=1'].min_pool_over_plan)" data-ef="p2"></span>×, per circuit).</dd>
+  </dl>
+  </div>
+
+  <h3 id="glance" style="margin-top:16px">At a glance: same shots vs each device's own plan</h3>
+  <p class="small" style="margin-top:0">One table for both comparisons. “Same shots” is the fair test: noiseless, H2-2 and Helios-1 with the identical number of shots per circuit. “Own plan” is what report 009's A1 row compared: each noisy device with its larger real-device plan. The last column divides each error by the noiseless error of the same sector.</p>
+  <div id="shotsCompare"></div>
+
+  <h3 style="margin-top:16px">1. The equal-shot comparison ($m=1$)</h3>
+  <p class="small" style="margin-top:0">Same total shots for every device. Ratio = mean error of the device divided by the mean error of the noiseless run. “Separation” = (device mean − noiseless mean) divided by the two spreads added in quadrature: a rough yardstick, not a p-value (the subsamples of one pool are not independent runs).</p>
+  <div class="scroll"><table class="data" id="eqHead"></table></div>
+  <p class="small">The “device's own plan” rows reproduce report 009's A1 setting (shots = $N_c/f$) on the new samples; the last column is the A1 value of report 009 (October samples) for comparison.</p>
+  <div class="scroll"><table class="data" id="eqOwn"></table></div>
+
+  <h3 style="margin-top:16px">2. Shot scan: error against total shots</h3>
+  <p class="small" style="margin-top:0">Budget split over the circuits in proportion to the noiseless plan, multipliers $m=0.1\ldots20$ (noiseless) and as far as each noisy pool reaches. Error bars: mean ± sd over the subsamples.
+  <b>Open symbols</b> mean that some circuit uses more than half of its pool, so the subsamples overlap heavily and the drawn sd is too small. Diamonds on dashed lines: the device's own $N_c/f$ plan.</p>
+  <div class="grid2"><figure class="fig" id="fEqA"></figure><figure class="fig" id="fEqB"></figure></div>
+
+  <h3 style="margin-top:12px">3. How many distinct states the shots find</h3>
+  <div class="grid2"><figure class="fig" id="fEqC"></figure><figure class="fig" id="fEqD"></figure></div>
+  <p class="small">The dashed line is the full size of the sector ($B=0$: <span data-e="E.exact.dim['B=0']" data-ef="int"></span> states, $B=1$: <span data-e="E.exact.dim['B=1']" data-ef="int"></span>).</p>
+
+  <h3 style="margin-top:12px">4. Error against subspace size</h3>
+  <p class="small" style="margin-top:0">The same data as section 2, but with the number of kept states on the horizontal axis. If the three curves fall on top of each other, the machines differ only in how fast the shots find new states, not in how useful a found state is.</p>
+  <div class="grid2"><figure class="fig" id="fEqE"></figure><figure class="fig" id="fEqF"></figure></div>
+
+  <h3 style="margin-top:12px">5. Second panel: equal <i>accepted</i> shots</h3>
+  <p class="small" style="margin-top:0"><span class="tag t-no">different question</span> Here each circuit gets $n_c$ <b>accepted</b> shots (about half of the noisy shots are rejected, so a noisy device needs about twice the raw shots; the numbers table lists the raw shots used). This is the comparison of the information in each kept shot, not of the machine time. The noiseless curve is the same as in section 2 because every noiseless shot is accepted.</p>
+  <div class="grid2"><figure class="fig" id="fEqG"></figure><figure class="fig" id="fEqH"></figure></div>
+
+  <h3 style="margin-top:12px">6. Where the noisy states come from: controls at $m=1$</h3>
+  <p class="small" style="margin-top:0">If noise-made (“garbage”) strings that happen to pass the Gauss-law check were what lowers $E_R$, then removing them should raise $E_R$ again. Three versions of $\mathcal B$ per subsample: all accepted shots; only the fault-free shots (simulator-only knowledge);
+  and all accepted shots <i>except</i> states that are implausible for the circuit that produced them, meaning their exact noiseless output probability for that circuit is below <span data-e="E.meta.implausible_probability_threshold" data-ef="sci1"></span> (the ideal circuit would essentially never output them; my own cut, chosen before looking at the result). Removal of the implausible states keeps the reference states.</p>
+  <div class="scroll"><table class="data" id="eqCtl"></table></div>
+
+  <h3 style="margin-top:16px">What this means</h3>
+  <ul class="facts" id="eqMeans"></ul>
+
+  <h3 style="margin-top:12px">Caveats</h3>
+  <ul class="facts" id="eqCaveats"></ul>
+
+  <h3 style="margin-top:12px">Provenance of every number in this section</h3>
+  <div class="small" id="eqProv"></div>
+</div></section>
+
+<!-- ============================================================ CLASS B COST (new in v2) -->
+<section id="costB"><div class="card" style="border:2px solid var(--accent)">
+  <h2>What running the class B circuits would cost <span class="tag t-mine">new in v2</span></h2>
+  <p class="lede">Duplicated-flux encoding, class B compressed circuits, 2×3 and 2×4 ladders, on Quantinuum (H2-2, Helios-1) and IonQ (Forte). USD, both sectors ($B=0$ and $B=1$) added, only the SKQD plan circuits ($k\le4$; the $k=5$ check circuits are not included).</p>
+  <ul style="margin-top:6px">
+    <li><b>Noiseless plan</b>: the shots SKQD needs if every shot were error-free. A lower bound only; no device gives it.</li>
+    <li><b>Real-device plan</b>: the noiseless shots of each circuit divided by its clean fraction $f$ (the chance that a shot has no error at all under the published-spec noise model of that device), rounded up to 100. This is the plan you would actually buy.</li>
+    <li><b>Largest $1/f$</b>: how many times more shots the device needs than the noiseless plan, worst circuit, per sector. A device counts as usable when $1/f\le1000$ (the rule of report 003).</li>
+    <li><b>HQC</b>: Quantinuum's billing unit; the USD range comes from the assumed price of 10.29 to 12.5 USD per HQC. HQC per shot is the same on H2-2 and Helios-1, so the two differ only through the shots they need.</li>
+    <li><b>IonQ routes</b>: Amazon Braket charges per task and per shot; Azure charges per gate per shot (debiasing on, the default). IonQ direct is <i>assumed</i> to equal Azure (IonQ publishes no rate).</li>
+  </ul>
+  <div class="scroll"><table class="data" id="costBT"></table></div>
+  <div class="note" id="costBRead"></div>
+
+  <h3 style="margin-top:16px">How the number of shots of each circuit is chosen</h3>
+  <p style="margin-top:0">Two steps. Step 1 fixes the <b>noiseless plan</b> $N_c$ of every circuit $c$ (the same for every device and encoding). Step 2 turns it into the <b>real-device plan</b> $N_c'$ of one device by dividing by that circuit's clean fraction on that device. The costs above are these shots times the provider's price.</p>
+
+  <h4>Step 1: noiseless plan $N_c$ (rule D3′-R with noiseless arguments, “paper-v5 rule”)</h4>
+  <p style="margin-top:0">Inputs: $p_c(x)$, the exact output probability of basis state $x$ from circuit $c$ (one reference, one Krylov power $k$); $S_{99}$ and $S_{99.9}$, the smallest sets of basis states that carry 99 % and 99.9 % of the exact ground state's weight. The rule asks that every important state is expected to be seen often enough:</p>
+  <ol>
+    <li><b>Linear programme</b> (solved with <code>scipy.optimize.linprog</code>, HiGHS):
+      $$\min \sum_c N_c\quad\text{subject to}\quad \lambda(x)=\sum_c N_c\,p_c(x)\;\ge\;\lambda^*\ \ \text{for every } x\in S_{99},\qquad N_c\ge 267 .$$
+      $\lambda(x)$ is the expected number of times state $x$ is drawn over the whole plan. $\lambda^*$ = 6.2958 is the smallest Poisson mean for which a state is seen at least 3 times with 95 % probability ($P(\text{Poisson}(\lambda^*)\ge3)=0.95$, manual Step 4.4; <code>src/skqd/skqd.py: poisson_lambda_star</code>). Circuits that sit at the floor keep exactly 267 shots; the others are rounded up to a multiple of 100.</li>
+    <li><b>Recall top-up for the $k=4$ circuits</b>: all $k=4$ circuits get the same smallest extra (a multiple of 100) such that at least 90 % of $S_{99.9}$ is seen at least once with probability at least 95 %. A state is seen with probability $1-e^{-\lambda(x)}$, and the count of seen states is computed exactly (Poisson-binomial distribution).</li>
+    <li><b>Re-size of record</b>: the 2×3 $B=1$ plan is doubled (a floor circuit goes to $\lceil 2\times267/100\rceil\times100$ = 600, others to $\lceil 2N_c\rceil$); every other sector keeps factor 1. This is the plan the noiseless campaign actually ran (<code>scripts/gate_CV.py: resized_shots</code>).</li>
+  </ol>
+  <p>Code: <code>scripts/h0_support_plan.py: d3r_plan</code> called with $f=1$, margin 1, readout factor 1, floor 267, rounding 100 (<code>paper/v5_noiseless/scripts/check_shot_rule.py</code>); it reproduces the plan of record exactly in every sector (<code>noisy_encodings_skqd_v1/results/plan/shot_rule_fenc.json</code>). The class B circuits use the same $N_c$ as class A, because both are exact on the reference they start from and so have the same $p_c(x)$.</p>
+
+  <h4>Step 2: real-device plan $N_c'$</h4>
+  $$N_c' \;=\; \left\lceil \frac{N_c}{f_c}\cdot\frac{1}{100}\right\rceil\times 100,\qquad f_c \;=\; f_{\text{gate}}\cdot\bigl(1-\bar\varepsilon_{\text{ro}}\bigr)^{n_{\text{meas}}} .$$
+  <p style="margin-top:0">$f_c$ is the <b>clean fraction</b> of circuit $c$ on the device: the probability that a shot has no error at all. $f_{\text{gate}}$ is the product of the no-error probabilities of every gate and every idle / memory period of the compiled circuit under the device's published-spec noise model; $\bar\varepsilon_{\text{ro}}$ is the mean readout error ($\tfrac12(p_{1\to0}+p_{0\to1})$) and $n_{\text{meas}}$ the number of measured qubits (<code>2x4_compression_using_ai_v1/noise/src/noise_models.py: analytic_f</code>; Quantinuum and IonQ circuits compiled at level 0 with single-qubit gates merged). Dividing by $f_c$ keeps the expected number of <i>error-free</i> shots equal to the noiseless plan. Code: <code>noisy_encodings_skqd_v1/scripts/a_shot_plan.py</code> (class B rows: workstream E, <code>results/plan/shot_plan_e.json</code>).</p>
+  <p>Worked example, 2×3, $B=0$, reference 25, $k=1$: $N_c$ = 267 (floor); on H2-2 $f_c$ = 0.591, so $N_c'=\lceil 267/0.591/100\rceil\times100$ = 500; on IonQ Forte $f_c$ = 0.00438, so $N_c'$ = 61,000.</p>
+  <div id="costBPer"></div>
+
+  <div class="src" id="costBSrc"></div>
+</div></section>
+
+<!-- ============================================================ HOW TO READ -->
+<section id="read"><div class="card">
+  <h2>How to read this page</h2>
+  <p style="margin-top:0">One card per test, in the order of the test list <code>tests/skqd_tests_2x3_2x4.md</code>. Each card answers four questions:
+  <b>what the test does</b>, <b>what we found</b> (numbers and a chart), <b>what it means for us</b>, and the <b>caveats</b> report 009 attaches to it.
+  The link “why this test →” jumps to the matching card on the justification page.</p>
+
+  <h3 style="margin-top:14px">One SKQD run, as a picture</h3>
+  <div class="dscroll"><svg viewBox="0 0 760 210" role="img" aria-label="SKQD pipeline: prepare a reference basis state, apply one coarse time step, measure, decode, collect a subspace, diagonalize, certify" style="max-width:860px">
+    <rect class="bx" x="6" y="40" width="104" height="66" rx="8"/><text x="58" y="66" text-anchor="middle" font-size="13">prepare</text><text x="58" y="86" text-anchor="middle" font-size="13">|b₀⟩</text><text x="58" y="122" text-anchor="middle" font-size="11" class="mut">a reference</text><text x="58" y="136" text-anchor="middle" font-size="11" class="mut">basis state</text>
+    <rect class="bxa" x="130" y="40" width="130" height="66" rx="8"/><text x="195" y="64" text-anchor="middle" font-size="13">one coarse step</text><text x="195" y="86" text-anchor="middle" font-size="12">∏ e^(−iθH_γ), θ = kΔt</text><text x="195" y="122" text-anchor="middle" font-size="11" class="mut">k = 1..4, Δt = π/W_B</text><text x="195" y="136" text-anchor="middle" font-size="11" class="mut">class A circuit</text>
+    <rect class="bx" x="280" y="40" width="100" height="66" rx="8"/><text x="330" y="66" text-anchor="middle" font-size="13">measure</text><text x="330" y="86" text-anchor="middle" font-size="12">20 bits / shot</text><text x="330" y="122" text-anchor="middle" font-size="11" class="mut">repeat: “shots”</text>
+    <rect class="bxo" x="400" y="40" width="104" height="66" rx="8"/><text x="452" y="66" text-anchor="middle" font-size="13">decode</text><text x="452" y="86" text-anchor="middle" font-size="12">Gauss-law check</text><text x="452" y="122" text-anchor="middle" font-size="11" class="mut">invalid → rejected</text>
+    <rect class="bxg" x="524" y="40" width="104" height="66" rx="8"/><text x="576" y="66" text-anchor="middle" font-size="13">subspace 𝓑</text><text x="576" y="86" text-anchor="middle" font-size="12">refs + every state</text><text x="576" y="122" text-anchor="middle" font-size="11" class="mut">seen at least once</text>
+    <rect class="bxp" x="648" y="40" width="106" height="66" rx="8"/><text x="701" y="66" text-anchor="middle" font-size="13">diagonalize H</text><text x="701" y="86" text-anchor="middle" font-size="12">in 𝓑 → E_R, ψ_R</text><text x="701" y="122" text-anchor="middle" font-size="11" class="mut">+ residual r_H</text><text x="701" y="136" text-anchor="middle" font-size="11" class="mut">→ certificate</text>
+    <path class="arr" marker-end="url(#ah)" d="M110 73 H128 M260 73 H278 M380 73 H398 M504 73 H522 M628 73 H646"/>
+    <path class="arr" d="M330 150 V172 H452" stroke-dasharray="4 3"/>
+    <text x="330" y="190" text-anchor="middle" font-size="11.5" class="mut">noisy runs only: device faults corrupt some shots;</text>
+    <text x="330" y="204" text-anchor="middle" font-size="11.5" class="mut">most fail the Gauss-law check and are rejected, a few decode to valid states</text>
+    <text x="380" y="22" text-anchor="middle" font-size="12" class="mut">one circuit per (reference, k): 8 references × 4 at B = 0, 3 references × 4 at B = 1</text>
+  </svg></div>
+
+  <h3 id="coarse-vs-trotter" style="margin-top:14px">Coarse step vs Trotter step <span class="tag t-mine">new in v2</span></h3>
+  <p style="margin-top:0">The Hamiltonian is split into term groups $H=\sum_\gamma H_\gamma$: the diagonal block (mass + electric), the seven hops and the two plaquettes. Each Krylov state should be $e^{-ik\Delta t H}|b_0\rangle$. That exponential cannot be built directly, so it is approximated by a product of the group exponentials $e^{-i\theta H_\gamma}$. There are two ways to do this.</p>
+  <div class="grid2">
+    <div>
+      <p style="margin:0"><b>Trotter steps</b>, the textbook method: apply one small step of angle $\Delta t$, $k$ times.</p>
+      $$|\psi_k^{\text{Trotter}}\rangle=\Bigl(\prod_\gamma e^{-i\Delta t\,H_\gamma}\Bigr)^{k}|b_0\rangle$$
+      <ul style="margin-top:0">
+        <li>The circuit is $k$ copies of the step, so its depth and gate count grow in proportion to $k$.</li>
+        <li>The approximation error per step is of order $\Delta t^2$ (from the terms not commuting), so it gets closer to $e^{-ik\Delta t H}$ as $\Delta t$ shrinks.</li>
+        <li>Code: <code>src/skqd/krylov.py: trotter_states</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <p style="margin:0"><b>Coarse step</b>, what all our circuits do: apply the product <i>once</i>, with the full angle $\theta=k\Delta t$ in every factor.</p>
+      $$|\psi_k^{\text{coarse}}\rangle=\prod_\gamma e^{-ik\Delta t\,H_\gamma}\,|b_0\rangle$$
+      <ul style="margin-top:0">
+        <li>The circuit has the same gates for every $k$; only the rotation angles change. That is why every class A circuit has 871 two-qubit gates for $k=1$ to $4$.</li>
+        <li>It is a cruder approximation of $e^{-ik\Delta t H}$ (error of order $(k\Delta t)^2$), but SKQD does not need the exact time-evolved state. It only needs states that spread weight over the basis states the ground state uses. The final energy always comes from diagonalizing the exact $H$ in the sampled subspace, so $E_R\ge E_0$ holds either way.</li>
+        <li>Code: <code>src/skqd/krylov.py: coarse_states</code>; used by <code>f_common.coarse_state</code> for the exact noiseless curves.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:6px">The two agree for $k=1$; they differ from $k=2$ on. Two places on this page depend on the difference. In B1, dropping the diagonal block changes nothing in a coarse step: that block acts first, on a basis state, and only adds a phase. In a multi-step Trotter circuit it would matter, because from the second step on it acts on a superposition. In B9, the coarse circuit's depth does not grow with $k$, so the usual “deeper Krylov states cost more noise” penalty is absent.</p>
+
+  <div class="grid2" style="margin-top:8px">
+  <dl class="gl" style="margin:0">
+    <dt>$E_0$ (exact ground energy)</dt><dd>Lowest eigenvalue of the Hamiltonian in the sector, from dense exact diagonalization (the sector matrices are only <span data-v="T.exact.dim['B=0']" data-f="int"></span> and <span data-v="T.exact.dim['B=1']" data-f="int"></span> states wide). Every test compares with it.</dd>
+    <dt>$E_R$ (Ritz energy)</dt><dd>Lowest eigenvalue of $H$ restricted to the sampled subspace $\mathcal B$. Always $E_R\ge E_0$, with or without noise, so $E_R-E_0\ge 0$ is the error. Its eigenvector is $\psi_R$.</dd>
+    <dt>Sector $B$</dt><dd>Baryon number. $B=0$ is the vacuum sector, $B=1$ holds one baryon (in SU(2) a pair of quarks, a “diquark”).</dd>
+    <dt>Certified interval</dt><dd>An interval computed <i>without</i> knowing $E_0$ that must contain it. Weinstein: $[E_R-r_H,\,E_R]$ with residual $r_H=\lVert(H-E_R)\psi_R\rVert$; valid if the level nearest $E_R$ is the ground state. Kato–Temple: $[E_R-r_H^2/(E_1-E_R),\,E_R]$, here with the exact $E_1$ (a simulator-only statement).</dd>
+    <dt>Class A</dt><dd>The most compressed circuit family (871 two-qubit gates per circuit), exact as an operator on every valid input, so its noiseless output equals the exact product formula to $10^{-14}$ (report 009 §2).</dd>
+  </dl>
+  <dl class="gl" style="margin:0">
+    <dt>noiseless</dt><dd>Class A circuits simulated without noise (stored samples, order kept), <span data-v="R('A1','nl',0).shots" data-f="int"></span> / <span data-v="R('A1','nl',1).shots" data-f="int"></span> shots at $B=0$ / $B=1$.</dd>
+    <dt>H2-2, Helios-1</dt><dd>Noise models of two Quantinuum trapped-ion machines built from their <b>published</b> error rates. These are <b>simulations</b> with device noise, not hardware runs. Their shot plans are sized as (needed clean shots)/$f$, so they use more shots than the noiseless plan.</dd>
+    <dt>Shot, accepted</dt><dd>A shot is one run of one circuit giving one 20-bit string. “Accepted” = it decodes to a valid state of the right sector.</dd>
+    <dt>Clean fraction $f$</dt><dd>Probability that a shot has no fault in the device model.</dd>
+    <dt>Bootstrap range</dt><dd>Resample the shots of every circuit with replacement (<span data-v="T.exact.params.NBOOT" data-f="int"></span> times) and recompute; the 2.5–97.5 % range is drawn as a <b>bar offset to the right</b> of the point. Resampling loses rare states, so this range sits <b>above</b> the point value for $E_R-E_0$: it shows the spread, it is <b>not</b> a centred error bar.</dd>
+    <dt>mean ± sd</dt><dd>For tests rerun with fresh random seeds (usually 20): mean and standard deviation over seeds, drawn as a centred whisker. “single draw” = one fixed sample set, no spread available.</dd>
+  </dl>
+  </div>
+  <p class="small" style="margin-top:10px"><b>Colours in every chart:</b>
+    <span class="lg" style="display:inline-flex;vertical-align:middle">
+    <span><svg viewBox="0 0 24 14"><circle cx="12" cy="7" r="4.5" style="fill:var(--s1)"/></svg>noiseless</span>
+    <span><svg viewBox="0 0 24 14"><circle cx="12" cy="7" r="4.5" style="fill:var(--s2)"/></svg>H2-2</span>
+    <span><svg viewBox="0 0 24 14"><circle cx="12" cy="7" r="4.5" style="fill:var(--s3)"/></svg>Helios-1</span>
+    <span><svg viewBox="0 0 24 14"><line x1="1" x2="23" y1="7" y2="7" class="ref"/></svg>exact</span></span>.
+    Charts that compare methods rather than data sets say what their colours mean in their own legend. Every chart has a “numbers” table under it and names its source file.
+    Energies are in the lattice units of the package Hamiltonian, at $g^2$ = <span data-v="T.exact.params.g2" data-f="raw"></span> and $m$ = <span data-v="T.exact.params.m" data-f="raw"></span>.
+    The label <span class="mine">my reading</span> marks my own interpretation; <span class="tag t-mine">my construction</span> marks a test procedure report 009 had to invent.</p>
+</div></section>
+
+<!-- ============================================================ DASHBOARD -->
+<section id="dash"><div class="card">
+  <h2>Summary dashboard</h2>
+  <p class="lede">One row per test. “done” columns say whether the noiseless and the noisy (H2-2, Helios-1 models) versions were run. Verdicts are those of report 009 §3.</p>
+  <div class="scroll"><table class="data" id="dashT"></table></div>
+  <p class="small">Status labels: <span class="st st-good">✓ agrees</span> the result matches exact physics or the method works as intended;
+  <span class="st st-info">◆ finding</span> a method property was measured (neither pass nor fail);
+  <span class="st st-warn">! limited</span> works only partly or needs circuits that do not exist;
+  <span class="st st-bad">✗ does not help</span> the tested idea makes things worse or brings nothing here.</p>
+</div></section>
+
+<!-- ============================================================ PART A -->
+<section id="partA">
+<div class="card"><h2>A. Physics observables</h2>
+<p class="lede" style="margin:0">Everything here is computed from $E_R$, $\psi_R$ or $\mathcal B$ of the six runs (noiseless, H2-2, Helios-1; $B=0$ and $B=1$) at the standard shot plans,
+except A8. Source of every number: <code>results/f/physics.json</code> (command <code>python scripts/f_physics.py</code>) unless the chart says otherwise.</p></div>
+
+<article class="card" id="A1">
+  <h3><span class="tid">A1</span>Ground-state energy with certified error bars <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A1">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Take every accepted shot of the $k\le4$ circuits at the plan shot counts, build $\mathcal B$, diagonalize, and report $E_R-E_0$ together with
+      the Weinstein and Kato–Temple intervals, which must contain $E_0$.</dd>
+    <dt>What we found</dt>
+    <dd><p>$E_R-E_0$ at $B=0$ / $B=1$: noiseless <span data-v="R('A1','nl',0).err" data-f="s3"></span> / <span data-v="R('A1','nl',1).err" data-f="s3"></span>;
+      H2-2 <span data-v="R('A1','h2',0).err" data-f="s3"></span> / <span data-v="R('A1','h2',1).err" data-f="s3"></span>;
+      Helios-1 <span data-v="R('A1','he',0).err" data-f="s3"></span> / <span data-v="R('A1','he',1).err" data-f="s3"></span>.
+      $E_0$ is inside the Weinstein interval in <span data-v="T.A1.rows.filter(r=>r.inside).length+' of '+T.A1.rows.length" data-f="raw"></span> runs.
+      Exact: $E_0=$ <span data-v="T.exact.E0['B=0']" data-f="f6"></span> ($B=0$), <span data-v="T.exact.E0['B=1']" data-f="f6"></span> ($B=1$).</p>
+      <figure class="fig" id="fA1a"></figure>
+      <div class="grid2"><figure class="fig" id="fA1b"></figure><figure class="fig" id="fA1c"></figure></div>
+    </dd>
+    <dt>What it means for us</dt>
+    <dd>The pipeline gives a variational energy accurate to about $10^{-3}$ or better and an interval that always contains the truth. The noisy runs land <i>closer</i>
+      to $E_0$ than the noiseless one because their plans use <span data-v="R('A1','h2',0).shots/R('A1','nl',0).shots" data-f="x1"></span>–<span data-v="R('A1','he',1).shots/R('A1','nl',1).shots" data-f="x1"></span>
+      more shots and about half of them are accepted (accepted fraction H2-2 $B=0$: <span data-v="R('A1','h2',0).accepted/R('A1','h2',0).shots" data-f="pct0"></span>), not because noise helps.
+      <br><span class="small"><b>New in v2:</b> the fair comparison at equal shots is in the section <a href="#equal">SKQD at equal shots: noiseless vs H2-2 vs Helios-1</a>; at the plan's shot count the three agree within about one spread.</span></dd>
+    <dt>Caveats</dt>
+    <dd>The Weinstein intervals are wide (width = $r_H$, between <span data-v="Math.min(...T.A1.rows.map(r=>r.r_H))" data-f="s2"></span> and <span data-v="Math.max(...T.A1.rows.map(r=>r.r_H))" data-f="s2"></span>) compared with the error itself. At $B=1$ the Kato–Temple interval is even wider, because the gap $E_1-E_0=$
+      <span data-v="T.exact.gap['B=1']" data-f="s4"></span> is small. Kato–Temple uses the exact $E_1$, which hardware would not have. Noise adds a few in-sector states
+      the ideal circuit never produces (<span data-v="Math.min(...T.A1.rows.filter(r=>r.ds!=='noiseless').map(r=>r.false_pos))" data-f="int"></span>–<span data-v="Math.max(...T.A1.rows.filter(r=>r.ds!=='noiseless').map(r=>r.false_pos))" data-f="int"></span> per run);
+      they cannot raise $E_R$. The noisy samples are the pre-existing October samples, not workstream E's new ones (report 009 §2).</dd>
+  </dl>
+</article>
+
+<article class="card" id="A2">
+  <h3><span class="tid">A2</span>Staggered occupation <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A2">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Evaluates $\langle\mathcal O\rangle=\sum_x(-1)^{x_1+x_2}\langle n_x\rangle$ (the package's mass operator) in $\psi_R$ and subtracts the exact ground-state value.</dd>
+    <dt>What we found</dt>
+    <dd><p>$\Delta\langle\mathcal O\rangle$ is negative in all six runs, between <span data-v="Math.min(...T.A2.rows.map(r=>r.d))" data-f="s3"></span> and
+      <span data-v="Math.max(...T.A2.rows.map(r=>r.d))" data-f="s3"></span>. Exact: <span data-v="R('A2','nl',0).exact" data-f="f5"></span> ($B=0$),
+      <span data-v="R('A2','nl',1).exact" data-f="f5"></span> ($B=1$).</p>
+      <figure class="fig narrow" id="fA2"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>The bias is systematic, not noise: the truncated subspace under-weights configurations with extra quark–antiquark pairs (report 009 §4), and it shrinks as $|\mathcal B|$ grows
+      (Helios-1 has the largest subspace and the smallest bias).</dd>
+    <dt>Caveats</dt>
+    <dd>Single sample set per run; the bootstrap range is a spread indicator only.</dd>
+  </dl>
+</article>
+
+<article class="card" id="A3">
+  <h3><span class="tid">A3</span>Energy split into Hamiltonian parts <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A3">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Splits $E_R=\langle H_{\rm mass}\rangle+\langle H_{\rm el}\rangle+\langle H_{\rm hop}\rangle+\langle H_{\rm plaq}\rangle$ in $\psi_R$ and compares each part with the exact ground state.</dd>
+    <dt>What we found</dt>
+    <dd><p>The hopping part has the largest error (noiseless <span data-v="R('A3','nl',0).parts.hop.d" data-f="s2"></span> / <span data-v="R('A3','nl',1).parts.hop.d" data-f="s2"></span>),
+      positive; mass and electric errors are negative. The sum (last group) is several times smaller than the hopping error.</p>
+      <div class="grid2"><figure class="fig" id="fA3a"></figure><figure class="fig" id="fA3b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>The subspace misses configurations reached by hopping; their absence makes the kinetic energy too high and the mass/electric energy too low, and these errors partly cancel in $E_R$.
+      So $E_R-E_0$ alone flatters the state quality <span class="mine">my reading</span>.</dd>
+    <dt>Caveats</dt>
+    <dd>Bootstrap ranges are drawn on each bar (offset line); same single-sample-set caveat as A2.</dd>
+  </dl>
+</article>
+
+<article class="card" id="A4">
+  <h3><span class="tid">A4</span>Baryon profile per rung at $B=1$ <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A4">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Computes $b(x_1)=\sum_b|\psi_b|^2\sum_{x_2}\tfrac12\big(n_{x_1,x_2}-n^{\rm vac}_{x_1,x_2}\big)$, the baryon number on each rung $x_1=0,1,2$ of the ladder, in $\psi_R$.</dd>
+    <dt>What we found</dt>
+    <dd><p>Exact profile <span data-v="T.A4.exact" data-f="v4"></span> (the test list's claim is confirmed). The middle rung is reproduced to better than $10^{-3}$ in every run;
+      the two end rungs come out slightly unequal: $b(0)-b(2)=$ <span data-v="T.A4.rows[0].rung[0]-T.A4.rows[0].rung[2]" data-f="s2"></span> (noiseless),
+      <span data-v="T.A4.rows[1].rung[0]-T.A4.rows[1].rung[2]" data-f="s2"></span> (H2-2), <span data-v="T.A4.rows[2].rung[0]-T.A4.rows[2].rung[2]" data-f="s2"></span> (Helios-1).</p>
+      <figure class="fig" id="fA4a"></figure>
+      <div class="grid2"><figure class="fig" id="fA4b"></figure><figure class="fig" id="fA4c"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>The physics claim — the extra baryon sits on the two end rungs, almost never in the middle — is reproduced by every data set. The left/right asymmetry is the signature of a small
+      admixture of the first excited state, the tunnelling partner only <span data-v="T.exact.gap['B=1']" data-f="s3"></span> above $E_0$ with opposite reflection parity (report 009 §4); it shrinks as $\mathcal B$ grows.</dd>
+    <dt>Caveats</dt>
+    <dd>Because $E_1$ has almost the same profile (<span data-v="T.A4.exact_E1" data-f="v3"></span>), A4 cannot tell $E_0$ from $E_1$; only the asymmetry hints at mixing. The bootstrap stores ranges for $b(0)$ and $b(1)$ only, so $b(2)$ has none.</dd>
+  </dl>
+</article>
+
+<article class="card" id="A5">
+  <h3><span class="tid">A5</span>Two-point density correlations <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A5">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Computes the connected $6\times6$ matrix $C_{xy}=\langle n_xn_y\rangle-\langle n_x\rangle\langle n_y\rangle$ over the six sites in $\psi_R$ and compares it entry by entry with the exact matrix.</dd>
+    <dt>What we found</dt>
+    <dd><p>Largest entry error $\max|\Delta C|$, $B=0$ / $B=1$: noiseless <span data-v="T.A5.m['B=0'].noiseless.maxabs" data-f="s2"></span> / <span data-v="T.A5.m['B=1'].noiseless.maxabs" data-f="s2"></span>,
+      H2-2 <span data-v="T.A5.m['B=0'].quantinuum_h2_2.maxabs" data-f="s2"></span> / <span data-v="T.A5.m['B=1'].quantinuum_h2_2.maxabs" data-f="s2"></span>,
+      Helios-1 <span data-v="T.A5.m['B=0'].quantinuum_helios_1.maxabs" data-f="s2"></span> / <span data-v="T.A5.m['B=1'].quantinuum_helios_1.maxabs" data-f="s2"></span>,
+      against exact entries up to <span data-v="Math.max(...T.A5.m['B=1'].exact.flat().map(Math.abs))" data-f="s2"></span>.</p>
+      <figure class="fig" id="fA5a"></figure><figure class="fig" id="fA5b"></figure><figure class="fig narrow" id="fA5c"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>The correlation structure (strong anticorrelation between the two end rungs at $B=1$, which is the baryon being at one end <i>or</i> the other) is reproduced;
+      the largest error is a factor 10<sup><span data-v="Math.min(...['B=0','B=1'].flatMap(s=>['noiseless','quantinuum_h2_2','quantinuum_helios_1'].map(d=>Math.log10(Math.max(...T.A5.m[s].exact.flat().map(Math.abs))/T.A5.m[s][d].maxabs))))" data-f="f1"></span></sup> to 10<sup><span data-v="Math.max(...['B=0','B=1'].flatMap(s=>['noiseless','quantinuum_h2_2','quantinuum_helios_1'].map(d=>Math.log10(Math.max(...T.A5.m[s].exact.flat().map(Math.abs))/T.A5.m[s][d].maxabs))))" data-f="f1"></span></sup> below the largest exact entry of its sector. At $B=1$ the errors are larger and concentrated on the end-rung sites, the same $E_1$ admixture as in A4 <span class="mine">my reading</span>.</dd>
+    <dt>Caveats</dt>
+    <dd>Error maps use their own colour scale (one per sector), much finer than the exact maps; compare the colour bars.</dd>
+  </dl>
+</article>
+
+<article class="card" id="A6">
+  <h3><span class="tid">A6</span>First excited state and the $B=1$ tunnelling splitting <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A6">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Takes the <i>second</i> Ritz value $E_{R,1}$ of the same subspace (an upper bound on $E_1$ by Cauchy interlacing) and compares the splitting $E_{R,1}-E_R$ with the exact $E_1-E_0$.</dd>
+    <dt>What we found</dt>
+    <dd><p>Splitting: noiseless <span data-v="R('A6','nl',1).split" data-f="s4"></span>, H2-2 <span data-v="R('A6','h2',1).split" data-f="s4"></span>, Helios-1 <span data-v="R('A6','he',1).split" data-f="s4"></span>,
+      exact <span data-v="T.exact.gap['B=1']" data-f="s5"></span>; deviations <span data-v="Math.abs(R('A6','nl',1).split/T.exact.gap['B=1']-1)" data-f="pct1"></span>,
+      <span data-v="Math.abs(R('A6','h2',1).split/T.exact.gap['B=1']-1)" data-f="pct1"></span>, <span data-v="Math.abs(R('A6','he',1).split/T.exact.gap['B=1']-1)" data-f="pct1"></span>.</p>
+      <div class="grid2"><figure class="fig" id="fA6a"></figure><figure class="fig" id="fA6b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>The tiny tunnelling splitting of the baryon between the two ends is measured to the percent level shown above, with no extra circuits. It cannot be <i>certified</i>: the residual of the second
+      Ritz vector, $r_{H,1}=$ <span data-v="R('A6','nl',1).r_H1" data-f="s2"></span> / <span data-v="R('A6','h2',1).r_H1" data-f="s2"></span> / <span data-v="R('A6','he',1).r_H1" data-f="s2"></span>, is larger than the gap,
+      so a Weinstein interval cannot say which level it brackets.</dd>
+    <dt>Caveats</dt>
+    <dd>At $B=0$ the excited level is not targeted by the references: $E_{R,1}-E_1=$ <span data-v="R('A6','nl',0).E_R1_minus_E1" data-f="s2"></span> (noiseless) against an exact gap of <span data-v="T.exact.gap['B=0']" data-f="s4"></span>.</dd>
+  </dl>
+</article>
+
+<article class="card" id="A7">
+  <h3><span class="tid">A7</span>Baryon mass $M_B=E_0(B{=}1)-E_0(B{=}0)$ <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A7">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Subtracts the two Ritz energies, $E_R(1)-E_R(0)$, and combines the two sectors' certified intervals into an interval for $M_B$ (interval arithmetic).</dd>
+    <dt>What we found</dt>
+    <dd><p>$M_B$: noiseless <span data-v="T.A7.rows[0].MB" data-f="f6"></span>, H2-2 <span data-v="T.A7.rows[1].MB" data-f="f6"></span>, Helios-1 <span data-v="T.A7.rows[2].MB" data-f="f6"></span>;
+      exact <span data-v="T.A7.exact" data-f="f6"></span>. Error at most <span data-v="Math.max(...T.A7.rows.map(r=>r.d))" data-f="s2"></span>; every certified interval contains the exact value.</p>
+      <div class="grid2"><figure class="fig" id="fA7a"></figure><figure class="fig" id="fA7b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>The headline physics number of the study is reproduced to within <span data-v="Math.max(...T.A7.rows.map(r=>r.d))" data-f="s2"></span> by every data set, and the errors of the two sectors partly cancel because both are biased upward. The certified
+      intervals have half-widths of <span data-v="Math.min(...T.A7.rows.map(r=>(r.wein[1]-r.wein[0])/2))" data-f="s2"></span>–<span data-v="Math.max(...T.A7.rows.map(r=>(r.wein[1]-r.wein[0])/2))" data-f="s2"></span> (Weinstein in both sectors), so as a <i>certified</i> number $M_B$ is known far less precisely than its point value.</dd>
+    <dt>Caveats</dt>
+    <dd>The bootstrap pairs independent $B=0$ and $B=1$ resamples by index. The tighter “Weinstein $B=1$ + Kato–Temple $B=0$” interval uses the exact $E_1$ at $B=0$ (simulator only).</dd>
+  </dl>
+</article>
+
+<article class="card" id="A8">
+  <h3><span class="tid">A8</span>Static charges and the static potential <span class="tag t-ok">exact: done</span><span class="tag t-no">class A: not applicable</span><span class="tag t-no">noisy: not possible</span><a class="why" href="skqd_tests_2x3_justification.html#A8">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Puts two fixed external colour charges at distance $r$ and computes the energy cost $V(r)=E_0(r)-E_0$; then checks whether the class A circuits can be used in these charged sectors at all.</dd>
+    <dt>What we found</dt>
+    <dd><div class="tiles">
+        <div class="tile"><div class="l">$V(1)$, charges on sites <span data-v="T.A8.r1.sites.join(', ')" data-f="raw"></span></div><div class="v" data-v="T.A8.V1" data-f="f6"></div><div class="l">E3 gate: <span data-v="T.A8.V1_E3" data-f="f6"></span></div></div>
+        <div class="tile"><div class="l">$V(2)$, charges on sites <span data-v="T.A8.r2.sites.join(', ')" data-f="raw"></span></div><div class="v" data-v="T.A8.V2" data-f="f6"></div><div class="l">E3 gate: <span data-v="T.A8.V2_E3" data-f="f6"></span></div></div>
+        <div class="tile"><div class="l">$r=1$ register</div><div class="v"><span data-v="T.A8.r1.qubits" data-f="int"></span> qubits</div><div class="l">class A acts on <span data-v="T.A8.r1.classA_qubits" data-f="int"></span>: not applicable</div></div>
+        <div class="tile"><div class="l">$r=2$, class A fidelity</div><div class="v"><span data-v="Math.min(...T.A8.r2.rows.map(r=>r.fid))" data-f="f3"></span>–<span data-v="Math.max(...T.A8.r2.rows.map(r=>r.fid))" data-f="f3"></span></div><div class="l">exact would be 1</div></div>
+      </div>
+      <figure class="fig narrow" id="fA8"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>The exact potential is confirmed, but the class A circuits are <b>not</b> exact in charged sectors: at $r=1$ the charge sits on an interior site whose code needs 5 qubits, and at
+      $r=2$ the same 20 qubits mean something different at the charged corners. A8 needs new circuits; no noisy run was possible.</dd>
+    <dt>Caveats</dt>
+    <dd>For orientation only, noiseless SKQD with the static model's own exact product formula (not class A) gives $E_R-E_0=$
+      <span data-v="T.A8.r1.skqd.E_R_minus_E0_mean" data-f="s2"></span> ± <span data-v="T.A8.r1.skqd.E_R_minus_E0_sd" data-f="s2"></span> ($r=1$) and
+      <span data-v="T.A8.r2.skqd.E_R_minus_E0_mean" data-f="s2"></span> ± <span data-v="T.A8.r2.skqd.E_R_minus_E0_sd" data-f="s2"></span> ($r=2$)
+      at <span data-v="T.A8.r1.skqd.shots_per_circuit" data-f="int"></span> shots per circuit, much worse than the vacuum sector: the string references are a poorer start.</dd>
+  </dl>
+</article>
+
+<article class="card" id="A9">
+  <h3><span class="tid">A9</span>Re-diagonalizing at other $g^2$ and $m$ <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#A9">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Keeps the subspace $\mathcal B$ sampled at $g^2=4$ and diagonalizes $H(g^2,m)$ in it for other couplings, with no new circuits. Compares with the exact $E_0(g^2)$.</dd>
+    <dt>What we found</dt>
+    <dd><p>At $g^2\ge3$ the error stays at or below <span data-v="Math.max(...T.A9.g2.filter(r=>r.g2>=3).map(r=>r.err))" data-f="s2"></span> (all runs); at $g^2=1$ it grows to <span data-v="T.A9.g2.find(r=>r.ds=='noiseless'&&r.B=='B=0'&&r.g2==1).err" data-f="s2"></span> (noiseless, $B=0$)
+      and the recall of the important states drops to <span data-v="T.A9.g2.find(r=>r.ds=='noiseless'&&r.B=='B=0'&&r.g2==1).recall" data-f="f2"></span>,
+      because the ground state spreads: $|S_{99.9}|$ grows from <span data-v="T.A9.S999_exact['4.0']['B=0']" data-f="int"></span> at $g^2=4$ to <span data-v="T.A9.S999_exact['1.0']['B=0']" data-f="int"></span> at $g^2=1$.</p>
+      <div class="grid2"><figure class="fig" id="fA9a"></figure><figure class="fig" id="fA9b"></figure></div>
+      <div class="grid2"><figure class="fig" id="fA9c"></figure><figure class="fig" id="fA9d"></figure></div>
+      <div class="grid2"><figure class="fig" id="fA9e"></figure><figure class="fig" id="fA9f"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>One sampling at $g^2=4$ serves the whole range $g^2\ge3$ (and above), a free scan. Toward strong hopping (small $g^2$) a new sampling is needed. The noisy subspaces transfer better only because they are larger.</dd>
+    <dt>Caveats</dt>
+    <dd>At fixed angle the one-step samples do not depend on $m$ at all (the diagonal layer acts first on a basis state, see B1), so a real $m$ scan would differ from this one only through $\Delta t=\pi/W_B(m)$.</dd>
+  </dl>
+</article>
+</section>
+
+<!-- ============================================================ PART B -->
+<section id="partB">
+<div class="card"><h2>B. Method tests</h2>
+<p class="lede" style="margin:0">Tests of the algorithm: what it needs (references, Krylov depth, time step, shots), how it handles noise, and how it compares with alternatives.
+Where class A circuits do not exist (other angles, $k\ge6$, other $g^2$) the noiseless version used the exact coarse-step product formula, which class A reproduces exactly where it exists.
+Sources: <code>results/f/methods_b*.json</code> (<code>python scripts/f_methods.py</code>) unless stated.</p></div>
+
+<article class="card" id="B1">
+  <h3><span class="tid">B1</span>Dropping the diagonal layer <span class="tag t-ok">noiseless: done</span><span class="tag t-no">noisy: identical by construction</span><a class="why" href="skqd_tests_2x3_justification.html#B1">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Removes the diagonal group (mass + electric) from every coarse step and compares outcome probabilities and SKQD results with the full step, using the same seeds.
+      <div class="dscroll"><svg viewBox="0 0 640 112" role="img" aria-label="One coarse step: the diagonal block acts first on a basis state and only multiplies it by a phase" style="max-width:640px">
+        <rect class="bx" x="6" y="30" width="70" height="50" rx="8"/><text x="41" y="60" text-anchor="middle" font-size="14">|b₀⟩</text>
+        <rect class="bxo" x="96" y="30" width="130" height="50" rx="8" stroke-dasharray="5 4"/><text x="161" y="52" text-anchor="middle" font-size="13">diag (dropped)</text><text x="161" y="70" text-anchor="middle" font-size="11" class="mut">e^(−iφ)|b₀⟩: a phase</text>
+        <rect class="bxa" x="246" y="30" width="140" height="50" rx="8"/><text x="316" y="60" text-anchor="middle" font-size="13">hop0 … hop6</text>
+        <rect class="bxa" x="406" y="30" width="120" height="50" rx="8"/><text x="466" y="60" text-anchor="middle" font-size="13">plaq0, plaq1</text>
+        <rect class="bx" x="546" y="30" width="88" height="50" rx="8"/><text x="590" y="60" text-anchor="middle" font-size="13">measure</text>
+        <path class="arr" marker-end="url(#ah)" d="M76 55 H94 M226 55 H244 M386 55 H404 M526 55 H544"/>
+        <text x="320" y="16" text-anchor="middle" font-size="12" class="mut">one coarse step, first block acts first</text>
+        <text x="320" y="104" text-anchor="middle" font-size="12" class="mut">a global phase cannot change any measured probability</text>
+      </svg></div></dd>
+    <dt>What we found</dt>
+    <dd><div class="tiles">
+        <div class="tile"><div class="l">largest change of any outcome probability, $B=0$</div><div class="v" data-v="T.B1.rows[0].maxdp" data-f="s2"></div></div>
+        <div class="tile"><div class="l">same, $B=1$</div><div class="v" data-v="T.B1.rows[1].maxdp" data-f="s2"></div></div>
+        <div class="tile"><div class="l">for comparison: multi-step Trotter, $k\le4$</div><div class="v" data-v="T.B1.multistep" data-f="s3"></div><div class="l">exact-number file</div></div>
+      </div>
+      <figure class="fig narrow" id="fB1"></figure>
+      <h4 style="margin-top:12px">How the circuits change without the diagonal block <span class="tag t-mine">new in v2</span></h4>
+      <p style="margin-top:0" class="small">The diagonal block is the second segment of every class A circuit: 37 gates (16 CX, 19 phase, 2 controlled-phase) right after the X gates that prepare the reference. The no-diag circuit removes exactly those 37 gates and keeps everything else, for all 44 plan circuits ($k\le4$, both sectors). The numbers below are per circuit. Native counts and the clean fraction $f$ use the campaign compile for trapped-ion machines (<code>noise_models.native_circuit</code>, <code>analytic_f</code>). The real-device shots use $N_c'=\lceil N_c/f_c/100\rceil\times100$ (see <a href="#costB">cost section</a>).</p>
+      <div class="scroll"><table class="data" id="b1ndT"></table></div>
+      <div class="note" id="b1ndRead"></div>
+      <div class="src" id="b1ndSrc"></div></dd>
+    <dt>What it means for us</dt>
+    <dd>For our one-step circuits started from a basis state, the diagonal layer does nothing measurable: a circuit without it gives exactly the same samples. Only multi-step Trotter circuits would feel it.</dd>
+    <dt>Caveats</dt>
+    <dd>No noisy run: it would need a new circuit whose noiseless output is already known to be identical; under noise only the gate count (and so $f$) would change. That change is quantified in the table above, from the published-spec noise models, not from a sampled run.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B2">
+  <h3><span class="tid">B2</span>Choice of reference state <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done (new runs)</span><span class="tag t-mine">poor reference: my construction</span><a class="why" href="skqd_tests_2x3_justification.html#B2">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Spends the same total shots on the $k=1..4$ circuits of <i>one</i> reference instead of all of them, for a good reference (largest overlap $|\gamma_0|^2$ with the ground state) and a deliberately poor one:
+      the flux-free basis state with the largest diagonal energy (for $B=0$ the “anti-vacuum” $n=$<span data-v="'['+R('B2',null,0).poor_n.join(',')+']'" data-f="raw"></span>).</dd>
+    <dt>What we found</dt>
+    <dd><p>Overlaps: best $B=0$ reference <span data-v="R('B2',null,0).single_g0" data-f="s3"></span>, poor <span data-v="R('B2',null,0).poor_g0" data-f="s2"></span>.
+      From the poor reference the error is <span data-v="R('B2',null,0).poor.mean" data-f="s3"></span> energy units noiselessly and
+      <span data-v="T.B2.noisy[0].poor.E_R_minus_E0" data-f="s3"></span> / <span data-v="T.B2.noisy[2].poor.E_R_minus_E0" data-f="s3"></span> on H2-2 / Helios-1 at $B=0$ — the run fails.</p>
+      <div class="grid2"><figure class="fig" id="fB2a"></figure><figure class="fig" id="fB2b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>At $B=0$ four coarse steps from the anti-vacuum do not reach the vacuum region, unlike the Schwinger-model result of arXiv:2510.26951. At $B=1$ even the best single reference
+      (diquark at one end) fails to about the size of the gap: the baryon does not reach the other end within $k\le4$, so only half of the tunnelling doublet is found
+      (recall <span data-v="R('B2',null,1).single_recall.mean" data-f="f2"></span>). Using all references, as the plan does, is essential.</dd>
+    <dt>Caveats</dt>
+    <dd>Noisy points are single draws at the shots of the first reference's noisy plan; noiseless points are 20-seed means at the noiseless plan total. The noiseless poor-reference spread at $B=1$ is
+      huge (sd larger than the mean; whisker clipped at the axis). See also “Things I noticed” on the H2-2 $B=1$ shot count.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B3">
+  <h3><span class="tid">B3</span>Krylov-dimension scan <span class="tag t-ok">noiseless: done ($d\le10$)</span><span class="tag t-ok">noisy: done ($d\le6$)</span><a class="why" href="skqd_tests_2x3_justification.html#B3">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>$d$ = number of Krylov states per reference including the reference itself, i.e. circuits $k=1..d-1$ for every reference, with a <b>fixed number of shots per circuit</b>; so each step in $d$ adds circuits and shots.
+      <div class="dscroll"><svg viewBox="0 0 640 128" role="img" aria-label="Krylov dimension d: each larger d adds one more circuit k = d-1 per reference" style="max-width:640px">
+        <g font-size="12">
+        <rect class="bxg" x="10" y="20" width="90" height="34" rx="6"/><text x="55" y="42" text-anchor="middle">k = 0 (ref)</text>
+        <rect class="bxa" x="110" y="20" width="70" height="34" rx="6"/><text x="145" y="42" text-anchor="middle">k = 1</text>
+        <rect class="bxa" x="190" y="20" width="70" height="34" rx="6"/><text x="225" y="42" text-anchor="middle">k = 2</text>
+        <rect class="bxa" x="270" y="20" width="70" height="34" rx="6"/><text x="305" y="42" text-anchor="middle">k = 3</text>
+        <rect class="bxa" x="350" y="20" width="70" height="34" rx="6"/><text x="385" y="42" text-anchor="middle">k = 4</text>
+        <rect class="bxo" x="430" y="20" width="70" height="34" rx="6"/><text x="465" y="42" text-anchor="middle">k = 5</text>
+        <rect class="bx" x="510" y="20" width="120" height="34" rx="6" stroke-dasharray="5 4"/><text x="570" y="42" text-anchor="middle">k = 6 … 9</text>
+        </g>
+        <g font-size="11" class="mut">
+        <path class="arr" d="M10 66 H100"/><text x="55" y="80" text-anchor="middle" class="mut">d = 1</text>
+        <path class="arr" d="M10 92 H420"/><text x="215" y="106" text-anchor="middle" class="mut">d = 5: the plan (circuits k ≤ 4)</text>
+        <path class="arr" d="M10 114 H500"/><text x="465" y="126" text-anchor="middle" class="mut">d = 6 (k = 5 add-on exists)</text>
+        <text x="570" y="80" text-anchor="middle" class="mut">no class A circuits:</text><text x="570" y="94" text-anchor="middle" class="mut">noiseless formula only</text>
+        </g>
+      </svg></div></dd>
+    <dt>What we found</dt>
+    <dd><p>At $B=0$, going from $d=5$ to $d=6$ cuts the error by <span data-v="T.B3.curves['B=0'].noiseless.pts[4].mean/T.B3.curves['B=0'].noiseless.pts[5].mean" data-f="x1"></span> noiselessly,
+      <span data-v="T.B3.curves['B=0'].quantinuum_h2_2.pts[4].v/T.B3.curves['B=0'].quantinuum_h2_2.pts[5].v" data-f="x1"></span> (H2-2) and
+      <span data-v="T.B3.curves['B=0'].quantinuum_helios_1.pts[4].v/T.B3.curves['B=0'].quantinuum_helios_1.pts[5].v" data-f="x1"></span> (Helios-1).
+      Beyond $d\approx6$ the noiseless curve flattens near $10^{-4}$ as $\mathcal B$ approaches the whole sector (<span data-v="T.B3.curves['B=0'].noiseless.pts[9].size" data-f="int0"></span> of <span data-v="T.exact.dim['B=0']" data-f="int"></span> states at $d=10$).</p>
+      <div class="grid2"><figure class="fig" id="fB3a"></figure><figure class="fig" id="fB3b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>The plan's $d=5$ sits on the steep part of the curve; running the existing $k=5$ add-on circuits would roughly halve the error or better. The noisy curves fall at the same rate as the noiseless one
+      (no depth penalty, see B9); they sit lower only because their per-circuit shot counts are larger
+      (<span data-v="T.B3.curves['B=0'].quantinuum_h2_2.N" data-f="int"></span> and <span data-v="T.B3.curves['B=0'].quantinuum_helios_1.N" data-f="int"></span> against <span data-v="T.B3.curves['B=0'].noiseless.N" data-f="int"></span> at $B=0$).</dd>
+    <dt>Caveats</dt>
+    <dd>Noisy curves are single draws (first $N$ shots of the stored samples), noiseless are 20-seed means ± sd. At large $d$ the sd is comparable to the mean (lower whiskers clipped).</dd>
+  </dl>
+</article>
+
+<article class="card" id="B4">
+  <h3><span class="tid">B4</span>Time-step scan <span class="tag t-ok">noiseless: done</span><span class="tag t-no">noisy: not run (needs circuits at other angles)</span><a class="why" href="skqd_tests_2x3_justification.html#B4">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Repeats the noiseless SKQD run at the plan shots with $\Delta t$ from a quarter to three times the standard $\pi/W_B$ ($W_B$ = spectral width of the sector), 20 seeds each.</dd>
+    <dt>What we found</dt>
+    <dd><p>The error keeps falling past $\pi/W_B$: best near $2\,\pi/W_B$ at $B=0$ (<span data-v="T.B4.scan['B=0'].find(p=>p.x==2).mean" data-f="s2"></span> against
+      <span data-v="T.B4.scan['B=0'].find(p=>p.x==1).mean" data-f="s2"></span> at the standard step) and near $1.25$–$1.5\,\pi/W_B$ at $B=1$.</p>
+      <figure class="fig narrow" id="fB4"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>At fixed shots a longer step spreads the samples over more states and lowers $E_R$, until the subspace fills with states of little ground-state weight. $\pi/W_B$ is the theory's anti-aliasing choice, not the sampling optimum — a cheap improvement to keep in mind if circuits are rebuilt.</dd>
+    <dt>Caveats</dt>
+    <dd>Class A circuits exist only at $\Delta t=\pi/W_B$, so this is the exact product formula, noiseless; the noisy version needs new circuits.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B5">
+  <h3><span class="tid">B5</span>How sparse is the exact ground state? <span class="tag t-ok">exact: done</span><a class="why" href="skqd_tests_2x3_justification.html#B5">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Sorts the exact ground-state weights $|\langle b|\Omega\rangle|^2$ from largest to smallest and asks how many states are needed to hold 99 % and 99.9 % of the weight,
+      plus the Shannon entropy $S=-\sum_bp_b\ln p_b$ and $N_{\rm eff}=e^S$ (arXiv:2605.02494). Then diagonalizes $H$ in the $n$ largest-weight states (“ideal ordering”).</dd>
+    <dt>What we found</dt>
+    <dd><div class="tiles">
+        <div class="tile"><div class="l">$B=0$: $N_{\rm eff}$ · $|S_{99}|$ · $|S_{99.9}|$</div><div class="v"><span data-v="T.B5.sec['B=0'].Neff" data-f="f2"></span> · <span data-v="T.B5.sec['B=0'].S99" data-f="int"></span> · <span data-v="T.B5.sec['B=0'].S999" data-f="int"></span></div><div class="l">of <span data-v="T.B5.sec['B=0'].dim" data-f="int"></span> states; vacuum weight <span data-v="T.B5.sec['B=0'].top[0]" data-f="f3"></span></div></div>
+        <div class="tile"><div class="l">$B=1$: $N_{\rm eff}$ · $|S_{99}|$ · $|S_{99.9}|$</div><div class="v"><span data-v="T.B5.sec['B=1'].Neff" data-f="f2"></span> · <span data-v="T.B5.sec['B=1'].S99" data-f="int"></span> · <span data-v="T.B5.sec['B=1'].S999" data-f="int"></span></div><div class="l">of <span data-v="T.B5.sec['B=1'].dim" data-f="int"></span> states; two end diquarks <span data-v="T.B5.sec['B=1'].top[0]" data-f="f3"></span> each</div></div>
+      </div>
+      <div class="grid2"><figure class="fig" id="fB5a"></figure><figure class="fig" id="fB5b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>The ground state is sparse, but reaching $10^{-3}$ accuracy with the ideal ordering needs between <span data-v="(o=>o[o.findIndex(([n,v])=>v<1e-3)-1][0])(T.B5.sec['B=0'].ordered)" data-f="int"></span> and <span data-v="T.B5.sec['B=0'].ordered.find(([n,v])=>v<1e-3)[0]" data-f="int"></span> states at $B=0$, tens of times $N_{\rm eff}$: the paper's estimate “number of samples $\gtrsim N_{\rm eff}$” is only a necessary condition.
+      SKQD's noiseless subspace is within about a factor 2 of the ideal ordering at the same size (blue points on the right chart).</dd>
+    <dt>Caveats</dt>
+    <dd>Exact-only test: no circuits, no noise. The cumulative weight is stored only at 10 values of $n$, so the left curve is drawn through those points.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B6">
+  <h3><span class="tid">B6</span>Sampling the exact ground state instead <span class="tag t-ok">exact sampling: done</span><a class="why" href="skqd_tests_2x3_justification.html#B6">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Draws the same number of shots directly from the exact ground-state distribution $|\langle b|\Omega\rangle|^2$ (what a perfect ground-state preparation would give), builds $\mathcal B$ from them, and compares with SKQD. 20 seeds per point.</dd>
+    <dt>What we found</dt>
+    <dd><p>At the noiseless plan total, ground-state sampling gives <span data-v="T.B6.sec['B=0'].gs[1].mean" data-f="s3"></span> ($B=0$) against SKQD's <span data-v="T.B6.sec['B=0'].skqd_seeds.mean" data-f="s3"></span> (20-seed mean):
+      <span data-v="T.B6.sec['B=0'].gs[1].mean/T.B6.sec['B=0'].skqd_seeds.mean" data-f="x0"></span> worse. Even with 4× the shots it stays behind.</p>
+      <div class="grid2"><figure class="fig" id="fB6a"></figure><figure class="fig" id="fB6b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>“Ideal sampling” is <b>not</b> an upper bound on SKQD here: the ground-state distribution is dominated by one or two states, so its shots keep hitting them, while the time-evolved Krylov states spread probability over the tail that $\psi_R$ needs.</dd>
+    <dt>Caveats</dt>
+    <dd>SKQD here is the 20-seed rerun of the plan (from B1); the stored-sample A1 point is in the numbers table.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B7">
+  <h3><span class="tid">B7</span>Distinct states versus shots <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><a class="why" href="skqd_tests_2x3_justification.html#B7">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Counts how many <i>different</i> valid states have been seen after $N$ shots, for the class A circuits (noiseless: equal shots per $k\le4$ circuit; noisy: prefixes of the plan), and for ground-state sampling (5 seeds).</dd>
+    <dt>What we found</dt>
+    <dd><p>At about $2\times10^5$ shots the noiseless circuits have produced <span data-v="T.B7.sec['B=0'].noiseless.at(-1)[1]" data-f="int"></span> of <span data-v="T.B7.sec['B=0'].dim" data-f="int"></span> states ($B=0$),
+      ground-state sampling only <span data-v="T.B7.sec['B=0'].gs.at(-1)[1]" data-f="int0"></span>.</p>
+      <div class="grid2"><figure class="fig" id="fB7a"></figure><figure class="fig" id="fB7b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>At the largest shot count SKQD has seen <span data-v="T.B7.sec['B=0'].noiseless.at(-1)[1]/T.B7.sec['B=0'].gs.at(-1)[1]" data-f="x1"></span> ($B=0$) and <span data-v="T.B7.sec['B=1'].noiseless.at(-1)[1]/T.B7.sec['B=1'].gs.at(-1)[1]" data-f="x1"></span> ($B=1$) as many states as ground-state sampling, which is why it wins in B6. Noisy runs reach about as many distinct accepted states per shot as noiseless ones: half the shots are rejected, but faults add some in-sector states.
+      The curves have not saturated at the plan sizes, so more shots still add states.</dd>
+    <dt>Caveats</dt>
+    <dd>Noisy curves are prefixes of one fixed sample set (single draw).</dd>
+  </dl>
+</article>
+
+<article class="card" id="B8">
+  <h3><span class="tid">B8</span>The theoretical shot bound against our plan <span class="tag t-ok">exact inputs: done</span><a class="why" href="skqd_tests_2x3_justification.html#B8">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Evaluates Theorem 1 of arXiv:2501.09702: the number of samples $M$ per Krylov state that guarantees finding the $L$ most important states with probability $1-\eta$,
+      $M>d^2\log(L/\eta)\,/\,\big(|\gamma_0|^2(\beta_L-2\sqrt{\tilde\epsilon})\big)$, using our exact inputs ($|\gamma_0|^2$, gaps, $\beta_L$ = the $L$-th largest weight, $\eta=$<span data-v="T.B8.eta" data-f="raw"></span>). The bound exists only where $\beta_L>2\sqrt{\tilde\epsilon}$, which needs large $d$.</dd>
+    <dt>What we found</dt>
+    <dd><p>At $B=0$ a finite bound first appears at $d=$<span data-v="T.B8.sec['B=0'].bound.S99.dmin" data-f="int"></span> ($L=|S_{99}|$) or $d=$<span data-v="T.B8.sec['B=0'].bound.S999.dmin" data-f="int"></span> ($L=|S_{99.9}|$); its smallest value is
+      <span data-v="T.B8.sec['B=0'].bound.S99.min.M" data-f="s2"></span> samples per state at $d=$<span data-v="T.B8.sec['B=0'].bound.S99.min.d" data-f="int"></span>.
+      At $B=1$ (gap <span data-v="T.B8.sec['B=1'].dE1" data-f="s3"></span>) no finite bound exists for any $d$ below 5000 (the scan range in <code>scripts/f_methods.py</code>).</p>
+      <figure class="fig narrow" id="fB8"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>The theorem's worst-case guarantee is vacuous for these parameters: it says nothing about a plan with $d=5$ and a few hundred to a few thousand shots per circuit, which reaches recall 0.99–1.00 in practice.</dd>
+    <dt>Caveats</dt>
+    <dd>The theorem is for exact time evolution from one reference; our circuits are single coarse steps from several references. Report 009 notes that Eq. 5 was read from the paper's HTML through a fetch tool.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B9">
+  <h3><span class="tid">B9</span>Best Krylov depth under noise <span class="tag t-ok">noisy: done</span><span class="tag t-mine">identification of $A$: my construction</span><a class="why" href="skqd_tests_2x3_justification.html#B9">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>arXiv:2609.05957 assumes the $k$-th Krylov state costs $k$ evolution steps, so its clean weight falls like $\lambda^k$ and there is an optimal depth $d^*$ (its Eq. 9).
+      The test fits $\lambda$ from how the fraction of good shots changes with $k$ in our circuits, and evaluates $d^*$.</dd>
+    <dt>What we found</dt>
+    <dd><p>Fitted $\lambda$: <span data-v="T.B9.rows.map(r=>F(r.lam,'f3')).join(', ')" data-f="raw"></span> (H2-2 $B=0$, Helios-1 $B=0$, H2-2 $B=1$, Helios-1 $B=1$); every 95 % interval contains 1.
+      The analytic clean fraction barely moves: $\lambda=$ <span data-v="T.B9.rows[0].lam_an" data-f="f5"></span> per unit of $k$ (H2-2, $B=0$).</p>
+      <div class="grid2"><figure class="fig" id="fB9a"></figure><figure class="fig" id="fB9b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>Our circuits are one coarse step for every $k$, so their depth does not grow with $k$ and there is no measurable depth penalty. Eq. 9 then has no finite optimum (with the point value
+      $\lambda=$<span data-v="T.B9.rows[0].lam" data-f="f3"></span> it formally gives $d^*\approx$<span data-v="T.B9.rows[0].dstar.d_star" data-f="int0"></span>). Even the counterfactual of repeated steps gives
+      $d^*\approx$<span data-v="T.B9.rows[0].dstar_cf.d_star" data-f="int0"></span> at $B=0$ and <span data-v="T.B9.rows[2].dstar_cf.d_star" data-f="int0"></span> at $B=1$, dominated by the tiny $\beta_0$, so Eq. 9 is not informative at 2×3 either way.</dd>
+    <dt>Caveats</dt>
+    <dd>$A$ in Eq. 9 is not defined in the paper; report 009 identifies it with the prefactor of B8 (my construction there). The measured quantity is the per-circuit <code>f_hit</code> stored in <code>noisy_skqd.json</code>; its 95 % interval comes from a linear fit of $\ln f_{\rm hit}$ against $k$.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B10">
+  <h3><span class="tid">B10</span>Repairing rejected shots <span class="tag t-no">noiseless: nothing to repair</span><span class="tag t-ok">noisy: done</span><span class="tag t-mine">repair rule: my construction</span><a class="why" href="skqd_tests_2x3_justification.html#B10">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>A rejected 20-bit string is repaired if <b>exactly one</b> of its 20 single-bit flips is a valid codeword of the target sector; otherwise it stays rejected. The repaired states join $\mathcal B$.
+      <div class="dscroll"><svg viewBox="0 0 640 150" role="img" aria-label="Repair: a rejected string with one flipped bit is mapped to its unique valid neighbour at Hamming distance 1" style="max-width:640px">
+        <rect class="bxo" x="10" y="44" width="150" height="56" rx="8"/><text x="85" y="68" text-anchor="middle" font-size="13">rejected shot</text><text x="85" y="88" text-anchor="middle" font-size="11" class="mut">fails the Gauss-law check</text>
+        <rect class="bx" x="200" y="44" width="150" height="56" rx="8"/><text x="275" y="68" text-anchor="middle" font-size="13">try all 20</text><text x="275" y="88" text-anchor="middle" font-size="11" class="mut">single-bit flips</text>
+        <rect class="bxg" x="400" y="6" width="230" height="40" rx="8"/><text x="515" y="31" text-anchor="middle" font-size="12">exactly one valid → repaired</text>
+        <rect class="bx" x="400" y="56" width="230" height="40" rx="8"/><text x="515" y="81" text-anchor="middle" font-size="12">two or more valid → ambiguous</text>
+        <rect class="bx" x="400" y="106" width="230" height="40" rx="8"/><text x="515" y="131" text-anchor="middle" font-size="12">none valid → no neighbour</text>
+        <path class="arr" marker-end="url(#ah)" d="M160 72 H198 M350 72 C375 72 375 26 398 26 M350 76 H398 M350 80 C375 80 375 126 398 126"/>
+      </svg></div></dd>
+    <dt>What we found</dt>
+    <dd><p>About a quarter of the rejected shots are repaired (<span data-v="T.B10.rows.map(r=>F(r.counts.repaired/r.counts.rejected,'pct0')).join(', ')" data-f="raw"></span>), and
+      <span data-v="Math.min(...T.B10.rows.map(r=>r.inside['nf>0'].fraction))" data-f="pct1"></span>–<span data-v="Math.max(...T.B10.rows.map(r=>r.inside['nf>0'].fraction))" data-f="pct1"></span> of the repaired faulty shots land on states the ideal circuit can produce.
+      $E_R-E_0$ falls by <span data-v="Math.min(...T.B10.rows.map(r=>r.rej.E_R_minus_E0/r.rep.E_R_minus_E0))" data-f="x1"></span>–<span data-v="Math.max(...T.B10.rows.map(r=>r.rej.E_R_minus_E0/r.rep.E_R_minus_E0))" data-f="x1"></span> at the same shots.</p>
+      <figure class="fig" id="fB10a"></figure><figure class="fig narrow" id="fB10b"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>Repair recovers part of what the rejected half of the shots would have given, for free (it is classical post-processing). Since repair can only enlarge $\mathcal B$, a wrong repair costs classical work but never breaks the variational bound $E_R\ge E_0$.</dd>
+    <dt>Caveats</dt>
+    <dd>“Inside the ideal support” is a weak quality test, because the ideal coarse output covers most of the sector. This is not the matching + neural decoder of PoS(LATTICE2025)126, which was not reproduced.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B11">
+  <h3><span class="tid">B11</span>Does compression pay off in shots? <span class="tag t-ok">noisy: done (reused + equal-shot)</span><a class="why" href="skqd_tests_2x3_justification.html#B11">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Compares three circuit families for the same coarse steps — frozen (uncompressed), class A, class B — by their clean fraction $f$ on each device model (shots needed scale as $1/f$),
+      and by $E_R-E_0$ when every family gets the same number of shots.</dd>
+    <dt>What we found</dt>
+    <dd><p>Relative to class A, the frozen family needs <span data-v="T.B11.fam.quantinuum_h2_2.frozen.factor" data-f="x1"></span> (H2-2) and <span data-v="T.B11.fam.quantinuum_helios_1.frozen.factor" data-f="x1"></span> (Helios-1) the shots;
+      class B needs <span data-v="T.B11.fam.quantinuum_h2_2.classB.factor" data-f="x2"></span> and <span data-v="T.B11.fam.quantinuum_helios_1.classB.factor" data-f="x2"></span>.
+      At equal shots the energy differences are much smaller than these factors.</p>
+      <figure class="fig narrow" id="fB11a"></figure>
+      <div class="grid2"><figure class="fig" id="fB11b"></figure><figure class="fig" id="fB11c"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>By the paper's criterion (Eq. 12, with zero infidelity because A and B are exact) any gate reduction pays, and the shot saving is large. The energy at equal shots is less sensitive because
+      faulty shots that still decode into the sector add states to $\mathcal B$ (B7). The certificate width does depend on the family (Weinstein widths in the numbers table).
+      <br><span class="small"><b>New in v2:</b> the equal-shot energy comparison of noiseless against H2-2 and Helios-1, with a shot scan, is in the section <a href="#equal">SKQD at equal shots</a>.</span></dd>
+    <dt>Caveats</dt>
+    <dd>Single draws, no seed spread; differences of 10–20 % between families are within the shot-to-shot spread seen in B2/B3. No frozen Helios-1 samples exist (only its analytic $f$).</dd>
+  </dl>
+</article>
+
+<article class="card" id="B12">
+  <h3><span class="tid">B12</span>Dropping rarely seen strings (Laplace-corrected filter) <span class="tag t-ok">noiseless: done</span><span class="tag t-ok">noisy: done</span><span class="tag t-mine">confidence level: my reading</span><a class="why" href="skqd_tests_2x3_justification.html#B12">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>arXiv:2510.26951 Eq. 17 estimates each string's probability as $\bar p_i=(s_i+1)/(n_{\rm shots}+2^N)$ and discards strings “statistically consistent with zero”. The test keeps a string only if the
+      lower end of its 95 % normal interval is above zero (my reading of the unstated confidence level), per circuit, with the literal $2^N=2^{20}$ and with $2^N$ replaced by the sector size (my variant).
+      <div class="dscroll"><svg viewBox="0 0 640 150" role="img" aria-label="Schematic: strings sorted by count; those whose confidence interval reaches zero are cut, which removes the rare tail" style="max-width:640px">
+        <line x1="40" y1="120" x2="620" y2="120" class="axis"/>
+        <g style="fill:var(--neutral)">
+          <rect x="50" y="24" width="14" height="96"/><rect x="70" y="60" width="14" height="60"/><rect x="90" y="78" width="14" height="42"/><rect x="110" y="88" width="14" height="32"/>
+          <rect x="130" y="96" width="14" height="24"/><rect x="150" y="100" width="14" height="20"/>
+        </g>
+        <g style="fill:var(--s4)">
+          <rect x="190" y="106" width="14" height="14"/><rect x="210" y="110" width="14" height="10"/><rect x="230" y="112" width="14" height="8"/><rect x="250" y="114" width="14" height="6"/>
+          <rect x="270" y="116" width="14" height="4"/><rect x="290" y="116" width="14" height="4"/><rect x="310" y="117" width="14" height="3"/><rect x="330" y="117" width="14" height="3"/>
+          <rect x="350" y="118" width="14" height="2"/><rect x="370" y="118" width="14" height="2"/><rect x="390" y="118" width="14" height="2"/><rect x="410" y="118" width="14" height="2"/>
+        </g>
+        <line x1="176" y1="14" x2="176" y2="128" class="ref"/>
+        <text x="176" y="142" text-anchor="middle" font-size="11" class="mut">cut</text>
+        <text x="100" y="14" text-anchor="middle" font-size="12">kept</text>
+        <text x="330" y="80" text-anchor="middle" font-size="12">removed: rare strings, but in SKQD</text>
+        <text x="330" y="96" text-anchor="middle" font-size="12">each one can only lower E_R</text>
+        <text x="520" y="110" text-anchor="middle" font-size="11" class="mut">schematic, not data</text>
+      </svg></div></dd>
+    <dt>What we found</dt>
+    <dd><p>With the literal $2^{20}$ almost nothing survives (<span data-v="Math.min(...T.B12.rows.map(r=>r['literal_2^20'].kept))" data-f="int"></span>–<span data-v="Math.max(...T.B12.rows.map(r=>r['literal_2^20'].kept))" data-f="int"></span> strings), $\mathcal B$ falls back to the references and the error jumps to
+      <span data-v="R('B12','nl',0)['literal_2^20'].E_R_minus_E0" data-f="s3"></span> ($B=0$). My sector-size variant keeps more but is still worse than no filter in all six runs.</p>
+      <div class="grid2"><figure class="fig" id="fB12a"></figure><figure class="fig" id="fB12b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>Harmful for SKQD on this model: every extra in-sector state can only lower $E_R$, the filter removes exactly the rare tail states that matter, and the Gauss-law decoder already removes the garbage the filter was meant for.</dd>
+    <dt>Caveats</dt>
+    <dd>The confidence level is not given in the paper; another choice would change how much is cut, not the direction of the effect <span class="mine">my reading</span>.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B13">
+  <h3><span class="tid">B13</span>SKQD versus KQD at a fixed shot budget <span class="tag t-ok">noiseless + shot-noise model: done</span><span class="tag t-mine">KQD noise model and threshold: my construction</span><a class="why" href="skqd_tests_2x3_justification.html#B13">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>KQD (Krylov quantum diagonalization) estimates the overlap and Hamiltonian matrices between the $d$ Krylov states and solves a generalized eigenproblem. The test gives it the same total shots as the noiseless SKQD plan,
+      shared over every real number it must estimate, with Gaussian shot noise $1/\sqrt M$ ($M$ shots each, arXiv:2501.09702 Supp. V), 200 seeds; overlap eigenvalues below $3/\sqrt M$ are dropped.
+      <div class="dscroll"><svg viewBox="0 0 640 170" role="img" aria-label="SKQD measures bit strings and keeps the states; KQD estimates matrix elements between Krylov states" style="max-width:640px">
+        <text x="160" y="16" text-anchor="middle" font-size="13" font-weight="600">SKQD</text><text x="480" y="16" text-anchor="middle" font-size="13" font-weight="600">KQD</text>
+        <rect class="bxa" x="40" y="28" width="240" height="36" rx="8"/><text x="160" y="51" text-anchor="middle" font-size="12">measure each Krylov state in the basis</text>
+        <rect class="bxg" x="40" y="78" width="240" height="36" rx="8"/><text x="160" y="101" text-anchor="middle" font-size="12">keep every state seen (≈ 200 states)</text>
+        <rect class="bxp" x="40" y="128" width="240" height="36" rx="8"/><text x="160" y="151" text-anchor="middle" font-size="12">exact H in that subspace → E_R ≥ E₀</text>
+        <rect class="bxa" x="360" y="28" width="240" height="36" rx="8"/><text x="480" y="51" text-anchor="middle" font-size="12">estimate ⟨ψ_i|ψ_j⟩, ⟨ψ_i|H|ψ_j⟩ (noisy)</text>
+        <rect class="bxo" x="360" y="78" width="240" height="36" rx="8"/><text x="480" y="101" text-anchor="middle" font-size="12">d × d matrices (d = 5 … 40)</text>
+        <rect class="bxp" x="360" y="128" width="240" height="36" rx="8"/><text x="480" y="151" text-anchor="middle" font-size="12">generalized eigenproblem → can fall below E₀</text>
+        <path class="arr" marker-end="url(#ah)" d="M160 64 V76 M160 114 V126 M480 64 V76 M480 114 V126"/>
+      </svg></div></dd>
+    <dt>What we found</dt>
+    <dd><p>With shot noise, KQD errors are <span data-v="Math.min(...T.B13.rows.map(r=>r.kqd.mean))" data-f="s2"></span>–<span data-v="Math.max(...T.B13.rows.map(r=>r.kqd.mean))" data-f="s2"></span> energy units, and up to
+      <span data-v="Math.max(...T.B13.rows.map(r=>r.below))" data-f="pct1"></span> of seeds land below $E_0$ (not variational). Even noiseless, KQD in the span of these few states is worse than SKQD.</p>
+      <figure class="fig narrow" id="fB13"></figure></dd>
+    <dt>What it means for us</dt>
+    <dd>At this budget SKQD's error is <span data-v="Math.min(...T.B13.rows.map(r=>r.kqd.mean/r.skqd.mean))" data-f="x0"></span>–<span data-v="Math.max(...T.B13.rows.map(r=>r.kqd.mean/r.skqd.mean))" data-f="x0"></span> smaller than noisy KQD's, confirming the paper's qualitative claim on our model: sampling a few hundred states beats estimating a few dozen matrix elements.</dd>
+    <dt>Caveats</dt>
+    <dd>The noise model is optimistic for $H$, whose elements would really need a Pauli or term decomposition. Simulation only; no KQD circuits exist. See “Things I noticed” for the $B=1$ single-reference SKQD number.</dd>
+  </dl>
+</article>
+
+<article class="card" id="B14">
+  <h3><span class="tid">B14</span>Learning observables across $g^2$ with a neural network <span class="tag t-ok">noiseless: done</span><span class="tag t-no">noisy: not run</span><span class="tag t-mine">model: my construction</span><a class="why" href="skqd_tests_2x3_justification.html#B14">why this test →</a></h3>
+  <dl class="six">
+    <dt>What the test does</dt>
+    <dd>Runs noiseless SKQD ($B=0$) at 10 values of $g^2$, trains a small neural network (two hidden layers of 16) on six of them (<span data-v="T.B14.train.join(', ')" data-f="raw"></span>) and predicts $E_R$ and $\langle\mathcal O\rangle$ at the four held-out values
+      (<span data-v="T.B14.test.join(', ')" data-f="raw"></span>). Compares with a cubic spline through the same six points and with running SKQD directly at the held-out $g^2$.</dd>
+    <dt>What we found</dt>
+    <dd><p>Largest held-out energy error: network <span data-v="T.B14.models.E_R.max_nn" data-f="s2"></span>, spline <span data-v="T.B14.models.E_R.max_spline" data-f="s2"></span>,
+      direct SKQD <span data-v="T.B14.models.E_R.max_skqd" data-f="s2"></span>; for $\langle\mathcal O\rangle$: <span data-v="T.B14.models.stagg_R.max_nn" data-f="s2"></span>, <span data-v="T.B14.models.stagg_R.max_spline" data-f="s2"></span>,
+      <span data-v="T.B14.models.stagg_R.max_skqd" data-f="s2"></span>. All worst cases are at $g^2=1.5$.</p>
+      <div class="grid2"><figure class="fig" id="fB14a"></figure><figure class="fig" id="fB14b"></figure></div></dd>
+    <dt>What it means for us</dt>
+    <dd>Interpolating one smooth parameter curve does not need a neural network, and the learned curve is less accurate than running SKQD at the new point.</dd>
+    <dt>Caveats</dt>
+    <dd>Not the method of arXiv:2606.15983 (57–115 qubits, measurement data). A meaningful version needs many parameters or larger lattices. Product formula (class A exists only at $g^2=4$), single seed per $g^2$.</dd>
+  </dl>
+</article>
+</section>
+
+<!-- ============================================================ NOTICED -->
+<section id="noticed"><div class="card">
+  <h2>Things I noticed while plotting</h2>
+  <p class="lede">Small inconsistencies between report 009's text and its JSON files, or between files. None changes a verdict. Values are read from the files, as everywhere on this page.</p>
+  <ul class="facts" id="noticedList"></ul>
+</div></section>
+
+<!-- ============================================================ GLOSSARY -->
+<section id="glossary"><div class="card">
+  <h2>Glossary</h2>
+  <div class="grid2">
+  <dl class="gl">
+    <dt>SKQD</dt><dd>Sample-based Krylov quantum diagonalization: run time-evolution circuits, keep the measured basis states, diagonalize $H$ in their span on a classical computer.</dd>
+    <dt>KQD</dt><dd>Krylov quantum diagonalization: estimate overlaps and matrix elements between Krylov states on the device and solve a generalized eigenproblem.</dd>
+    <dt>Krylov state, dimension $d$</dt><dd>A state reached by time evolution from a reference; $d$ counts them per reference, including the reference.</dd>
+    <dt>Coarse step</dt><dd>One product of term exponentials with the full angle $\theta=k\Delta t$ (repository term), instead of many small Trotter steps; same circuit for every $k$, only the angles change (<a href="#coarse-vs-trotter">details</a>).</dd>
+    <dt>Trotter step</dt><dd>One product of term exponentials with a small angle $\Delta t$; repeating it $k$ times approximates $e^{-ik\Delta t H}$, and the circuit grows with $k$ (<a href="#coarse-vs-trotter">details</a>).</dd>
+    <dt>Reference, overlap $|\gamma_0|^2$</dt><dd>The basis state a circuit starts from; its weight in the exact ground state.</dd>
+    <dt>Decoder, codeword, Gauss's law</dt><dd>A codeword is a bit string encoding a physical (gauge-invariant) state; the decoder maps strings to states or rejects them.</dd>
+    <dt>Ritz value / vector</dt><dd>Eigenvalue / eigenvector of $H$ restricted to the subspace; the lowest is $E_R\ge E_0$.</dd>
+    <dt>Residual $r_H$</dt><dd>$\lVert(H-E_R)\psi_R\rVert$ with $H$ on the full sector.</dd>
+  </dl>
+  <dl class="gl">
+    <dt>Weinstein / Kato–Temple</dt><dd>Two certified intervals for $E_0$ from $E_R$ and $r_H$ (see “How to read”).</dd>
+    <dt>$S_{99}$, $S_{99.9}$, recall</dt><dd>Smallest sets of basis states holding 99 % / 99.9 % of the ground-state weight; recall = fraction of $S_{99.9}$ found in $\mathcal B$.</dd>
+    <dt>$N_{\rm eff}$</dt><dd>$e^S$ with $S$ the Shannon entropy of the ground-state weights: an effective number of important states.</dd>
+    <dt>Clean fraction $f$, survival $\lambda$</dt><dd>$f$: probability that a shot has no fault. $\lambda$: survival per evolution step in arXiv:2609.05957.</dd>
+    <dt>Bootstrap</dt><dd>Resampling the measured shots with replacement to see how much a result moves.</dd>
+    <dt>Class A / class B / frozen</dt><dd>Circuit families: A operator-exact (871 two-qubit gates), B exact only on its own reference (fewer gates), frozen = the earlier uncompressed family.</dd>
+    <dt>Static charge, $V(r)$</dt><dd>A fixed external colour charge; $V(r)$ is the energy cost of two of them at distance $r$.</dd>
+  </dl>
+  </div>
+</div></section>
+
+<footer id="foot"></footer>
+
+<script src="data/tests_results_2x3.js"></script>
+<script src="data/equal_shots_2x3.js"></script>
+<script src="data/costs_classB.js"></script>
+<script src="data/b1_nodiag_2x3.js"></script>
+<script src="data/shots_compare.js"></script>
+<script>renderShotsCompare('shotsCompare');</script>
+<script>
+(function(){
+  const D=window.B1ND, R=D.rows, n=x=>Math.round(x).toLocaleString('en-US');
+  const rng=(lab,k)=>{const v=R.map(r=>r[lab][k]);const a=Math.min(...v),b=Math.max(...v);return a===b?n(a):n(a)+'–'+n(b);};
+  const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+  const fm=x=>x>=0.01?x.toFixed(4):x.toExponential(3);
+  const DV={quantinuum_h2_2:'H2-2',quantinuum_helios_1:'Helios-1',ionq_forte:'IonQ Forte'};
+  let h='<tr><th>quantity (per circuit)</th><th>with diag</th><th>without diag</th><th>change</th></tr>';
+  [['n_2q','two-qubit gates (logical)'],['n_1q','one-qubit gates (logical)'],['depth_2q','two-qubit depth (layers)'],
+   ['native_zz','native two-qubit ZZ gates (trapped ion)'],['native_1q','native one-qubit operations (PhasedX + Rz)']].forEach(([k,l])=>{
+    const ch=mean(R.map(r=>r.without_diag[k]-r.with_diag[k]));
+    h+=`<tr><td>${l}</td><td class="num">${rng('with_diag',k)}</td><td class="num">${rng('without_diag',k)}</td><td class="num">${ch>0?'+':''}${Number.isInteger(ch)?ch:ch.toFixed(1)}</td></tr>`;});
+  Object.keys(DV).forEach(d=>{const a=mean(R.map(r=>r.with_diag.f[d])),b=mean(R.map(r=>r.without_diag.f[d]));
+    h+=`<tr><td>clean fraction f, ${DV[d]} (mean over circuits)</td><td class="num">${fm(a)}</td><td class="num">${fm(b)}</td><td class="num">×${(b/a).toFixed(3)}</td></tr>`;});
+  Object.keys(DV).forEach(d=>{const a=D.N_noisy_totals.with_diag[d],b=D.N_noisy_totals.without_diag[d];
+    h+=`<tr><td>real-device shots, ${DV[d]} (all 44 circuits)</td><td class="num">${n(a)}</td><td class="num">${n(b)}</td><td class="num">${((b/a-1)*100).toFixed(1)} %</td></tr>`;});
+  document.getElementById('b1ndT').innerHTML=h;
+  const red=d=>((1-D.N_noisy_totals.without_diag[d]/D.N_noisy_totals.with_diag[d])*100).toFixed(1);
+  document.getElementById('b1ndRead').innerHTML=`<b>Reading it.</b> Dropping the diagonal block saves 18 of 871 two-qubit gates (about 2 %) and 5 of 611 two-qubit layers. The two-qubit depth barely moves because hop3 and hop5 already start in the same layers as the diagonal block. The clean fraction rises by about 2 % on H2-2, 4 % on Helios-1 and 22 % on IonQ Forte, whose larger per-gate error amplifies each saved gate. So the real-device plan shrinks by ${red('quantinuum_h2_2')} %, ${red('quantinuum_helios_1')} % and ${red('ionq_forte')} %. Checked: in every circuit the prepare + diagonal gates map the start state to the reference basis state times a phase (largest deviation of the probability from 1: ${D.max_abs_dprob_all.toExponential(1)}). The rest of the circuit is identical, so the measured outcomes are exactly the same; this is a free saving for one-step circuits.`;
+  document.getElementById('b1ndSrc').innerHTML=`Source: <a href="data/b1_nodiag_2x3.json"><code>explain/data/b1_nodiag_2x3.json</code></a>, made by <code>${D.script}</code> (commit <code>${D.git_commit}</code> + untracked files; family <code>${D.family}</code>; N_c from <code>noisy_encodings_skqd_v1/results/plan/shot_plan_e.json</code>; with-diag totals equal the plan of record).`;
+})();
+</script>
+<script>
+(function(){
+  const C=window.COSTB, esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'), n=x=>Math.round(x).toLocaleString('en-US');
+  const usd=a=>Math.round(a[0])===Math.round(a[1])?n(a[0]):n(a[0])+' – '+n(a[1]);
+  const fi=o=>Object.entries(o).map(([s,v])=>`${v>=1000?n(v):v.toFixed(1)} (${s.replace('=',' = ')})`).join('<br>');
+  let h='<tr><th>lattice</th><th>device</th><th>route</th><th>noiseless plan: shots</th><th>noiseless plan: USD</th><th>real-device plan: shots</th><th>real-device plan: USD</th><th>largest 1/f</th><th>usable?</th></tr>';
+  C.rows.forEach((r,i)=>{const first=i===0||C.rows[i-1].lattice!==r.lattice;
+    h+=`<tr${first&&i?' style="border-top:2px solid var(--line)"':''}><td>${first?r.lattice:''}</td><td>${r.provider} ${r.device}</td><td>${r.route}</td>
+    <td class="num">${n(r.shots_a)}</td><td class="num">${usd(r.usd_a)}</td><td class="num">${n(r.shots_b)}</td>
+    <td class="num"${r.usable_b?' style="font-weight:600"':''}>${usd(r.usd_b)}</td><td class="num">${fi(r.inv_f)}</td>
+    <td>${r.usable_b?'<span class="tag t-ok">yes</span>':'<span class="tag t-no">no</span>'}</td></tr>`;});
+  document.getElementById('costBT').innerHTML=h;
+  const g=(lat,dev,route)=>C.rows.find(r=>r.lattice===lat&&r.device===dev&&(!route||r.route===route));
+  const bk=g('2x3','Forte','Amazon Braket'),h2=g('2x3','H2-2'),h24=g('2x4','H2-2'),tp=bk.inv_f_tempo;
+  document.getElementById('costBRead').innerHTML=
+   `<b>Reading it.</b> At 2×3 every device is usable. IonQ Forte on Braket (${n(bk.usd_b[0])} USD) and Quantinuum H2-2 (${usd(h2.usd_b)} USD) cost about the same, but IonQ needs ${n(bk.shots_b)} shots against ${n(h2.shots_b)}: only about 1 shot in ${n(bk.inv_f['B=0'])} is error-free at $B=0$ on Forte, against about 1 in 2 on H2-2, so the IonQ run leans much harder on the noise model being right. `+
+   `At 2×4 only Quantinuum is usable; the cheapest is H2-2 at ${usd(h24.usd_b)} USD. IonQ Tempo would bring 2×3 down to $1/f$ = ${tp['B=0'].toFixed(0)} ($B=0$) and ${tp['B=1'].toFixed(0)} ($B=1$), but it has no public price.`;
+  const DN={quantinuum_h2_2:'H2-2',quantinuum_helios_1:'Helios-1',ionq_forte:'IonQ Forte'};
+  const ff=x=>x>=0.01?x.toFixed(3):x.toExponential(2);
+  document.getElementById('costBPer').innerHTML=Object.entries(C.per_circuit).map(([lat,rs])=>{
+    let t='<tr><th>circuit</th><th>sector</th><th>reference</th><th>k</th><th>N_c (noiseless)</th>'+C.per_circuit_devices.map(d=>`<th>${DN[d]}: f_c</th><th>${DN[d]}: N_c′</th>`).join('')+'</tr>';
+    rs.forEach(r=>{t+=`<tr><td><code>${esc(r.circuit)}</code></td><td>${r.sector}</td><td class="num">${r.reference}</td><td class="num">${r.k}</td><td class="num">${n(r.N_noiseless)}</td>`+
+      C.per_circuit_devices.map(d=>`<td class="num">${ff(r[d].f)}</td><td class="num">${n(r[d].N_noisy)}</td>`).join('')+'</tr>';});
+    return `<details><summary>Shots of every class B circuit, ${lat} (${rs.length} circuits)</summary><div class="scroll"><table class="data">${t}</table></div></details>`;}).join('');
+  document.getElementById('costBSrc').innerHTML='Source: '+C.sources.map(s=>`<a href="../${s}"><code>${esc(s)}</code></a>`).join(', ')+
+   ` (commit <code>${esc(C.git_commit)}</code> + untracked files). Quantinuum numbers: workstream B2, report <code>noisy_encodings_skqd_v1/reports/004-quantinuum-packages.md</code>. IonQ gate counts: the Quantinuum package circuits rewritten to IonQ native gates (GPi, GPi2, ZZ) with the counting of <code>scripts/b1_cost_counts.py</code>; the same recount of class A reproduces report 003 to within 0.4 %. Noise models: published device specifications, not measured calibrations.`;
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const T=window.TRES;
+const DS=['noiseless','quantinuum_h2_2','quantinuum_helios_1'], DEV=['quantinuum_h2_2','quantinuum_helios_1'];
+const SH={nl:'noiseless',h2:'quantinuum_h2_2',he:'quantinuum_helios_1'};
+const LAB={noiseless:'noiseless',quantinuum_h2_2:'H2-2',quantinuum_helios_1:'Helios-1'};
+const COL={noiseless:'var(--s1)',quantinuum_h2_2:'var(--s2)',quantinuum_helios_1:'var(--s3)'};
+const BL=B=>B==='B=0'?'B = 0':'B = 1';
+function R(b,ds,B){ds=SH[ds]||ds;const Bk=(B===0||B===1)?'B='+B:B;
+  return T[b].rows.find(r=>(ds==null||r.ds===undefined||r.ds===ds)&&(Bk==null||r.B===undefined||r.B===Bk));}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- number formatting ---------- */
+function sciParts(v,sig){let e=Math.floor(Math.log10(Math.abs(v)));let m=(v/Math.pow(10,e)).toFixed(sig-1);
+  if(Math.abs(parseFloat(m))>=10){e+=1;m=(v/Math.pow(10,e)).toFixed(sig-1);}return [m,e];}
+function fixSig(v,sig){if(v===0)return '0';let s=Number(v).toPrecision(sig);if(/e/.test(s))s=String(Number(s));return s;}
+function useSci(v){const a=Math.abs(v);return a!==0&&(a<1e-2||a>=1e5);}
+function F(v,f){
+  if(v===null||v===undefined||(typeof v==='number'&&!isFinite(v)))return '—';
+  if(f==='raw')return String(v);
+  if(f==='int')return Math.round(v).toLocaleString('en-US');
+  if(f==='int0')return Math.round(v).toLocaleString('en-US');
+  let m;
+  if((m=/^s(\d)$/.exec(f))){const sig=+m[1];if(useSci(v)){const [a,e]=sciParts(v,sig);return `$${a}\\times10^{${e}}$`;}return `$${fixSig(v,sig)}$`;}
+  if((m=/^f(\d)$/.exec(f)))return `$${Number(v).toFixed(+m[1])}$`;
+  if((m=/^pct(\d)$/.exec(f)))return `$${(100*v).toFixed(+m[1])}\\,\\%$`;
+  if((m=/^x(\d)$/.exec(f)))return `$${Number(v).toFixed(+m[1])}\\times$`;
+  if((m=/^v(\d)$/.exec(f)))return '$['+v.map(x=>Number(x).toFixed(+m[1])).join(',\\ ')+']$';
+  if((m=/^r(\d)$/.exec(f)))return '$['+v.map(x=>F(x,'s'+m[1]).replace(/\$/g,'')).join(',\\ ')+']$';
+  return String(v);
+}
+window.F=F;
+/* plain-text (tooltip/table) formatting */
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function P(v,sig=3){if(v===null||v===undefined||!isFinite(v))return '—';if(useSci(v)){const [a,e]=sciParts(v,sig);return a+'×10'+String(e).split('').map(c=>SUP[c]).join('');}return fixSig(v,sig);}
+
+/* bind data-v placeholders */
+document.querySelectorAll('[data-v]').forEach(el=>{
+  const v=(new Function('T','R','F','return ('+el.getAttribute('data-v')+')'))(T,R,F);
+  el.textContent=F(v,el.getAttribute('data-f')||'s3');
+});
+
+/* ---------- SVG helpers ---------- */
+function mk(s,fs){fs=fs||12;const toks=[];let i=0,cur='';s=String(s);
+  while(i<s.length){const c=s[i];
+    if((c==='_'||c==='^')&&i+1<s.length){if(cur){toks.push([cur,0]);cur='';}let j=i+1,t;
+      if(s[j]==='{'){const k=s.indexOf('}',j);t=s.slice(j+1,k);i=k+1;}else{t=s[j];i=j+1;}toks.push([t,c==='_'?1:-1]);continue;}
+    cur+=c;i++;}
+  if(cur)toks.push([cur,0]);let prev=0,out='';
+  for(const [t,mo] of toks){const off=mo===1?0.3*fs:mo===-1?-0.42*fs:0;const dy=off-prev;prev=off;
+    out+=`<tspan${dy?` dy="${dy.toFixed(1)}"`:''}${mo?' font-size="74%"':''}>${esc(t)}</tspan>`;}
+  return out;}
+function svgNum(v,sig){if(useSci(v)){const [a,e]=sciParts(v,sig||2);return mk(`${a}×10^{${String(e).replace('-','−')}}`);}return esc(fixSig(v,sig||3));}
+function logTickLab(v){const e=Math.round(Math.log10(v));if(e===0)return '1';if(e===1)return '10';if(e===-1)return '0.1';return mk(`10^{${String(e).replace('-','−')}}`);}
+function niceTicks(a,b,n){const span=b-a,st0=span/(n||5),p=Math.pow(10,Math.floor(Math.log10(st0))),f=st0/p;
+  const st=(f<1.5?1:f<3?2:f<7?5:10)*p;const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9*st;v+=st)t.push(Math.abs(v)<st*1e-6?0:+v.toPrecision(12));return t;}
+function scale(ax,r){
+  if(ax.type==='band'){const n=ax.cats.length,bw=(r[1]-r[0])/n;const f=c=>r[0]+bw*(ax.cats.indexOf(c)+0.5);f.bw=bw;f.band=true;return f;}
+  const log=ax.type==='log',t=v=>log?Math.log10(v):v,a=t(ax.domain[0]),b=t(ax.domain[1]);
+  const f=v=>{let u=(t(v)-a)/(b-a);return r[0]+u*(r[1]-r[0]);};f.log=log;f.clamp=v=>{if(log&&!(v>0))return r[0];
+    let u=(t(v)-a)/(b-a);u=Math.max(0,Math.min(1,u));return r[0]+u*(r[1]-r[0]);};return f;}
+function barPath(x,w,yb,yt){const h=Math.abs(yb-yt),r=Math.min(4,w/2,h);
+  if(yt<yb)return `M${x},${yb}V${yt+r}Q${x},${yt} ${x+r},${yt}H${x+w-r}Q${x+w},${yt} ${x+w},${yt+r}V${yb}Z`;
+  return `M${x},${yb}V${yt-r}Q${x},${yt} ${x+r},${yt}H${x+w-r}Q${x+w},${yt} ${x+w},${yt-r}V${yb}Z`;}
+function swatch(s){const c=s.color||'var(--ink)';
+  if(s.kind==='bar')return `<svg viewBox="0 0 24 14"><rect x="5" y="1" width="14" height="12" rx="3" style="fill:${c}"/></svg>`;
+  if(s.kind==='range')return `<svg viewBox="0 0 24 14"><circle cx="8" cy="9" r="3.5" style="fill:var(--muted)"/><path d="M16 2V13M13.5 2H18.5M13.5 13H18.5" style="stroke:var(--muted);stroke-width:2;opacity:.6"/></svg>`;
+  if(s.kind==='sd')return `<svg viewBox="0 0 24 14"><path d="M12 1V13M9 1H15M9 13H15" style="stroke:var(--muted);stroke-width:1.5"/><circle cx="12" cy="7" r="3.5" style="fill:var(--muted)"/></svg>`;
+  if(s.kind==='refl')return `<svg viewBox="0 0 24 14"><line x1="1" x2="23" y1="7" y2="7" class="ref" style="${s.color?'stroke:'+s.color:''}"/></svg>`;
+  if(s.kind==='iv')return `<svg viewBox="0 0 24 14"><rect x="1" y="${7-(s.th||8)/2}" width="22" height="${s.th||8}" rx="2" style="fill:${c};opacity:${s.op||1}"/></svg>`;
+  const mark=s.kind==='line'||s.kind==='dot'||!s.kind;let g='';
+  if(s.kind==='line')g+=`<line x1="1" x2="23" y1="7" y2="7" style="stroke:${c};stroke-width:2${s.dash?';stroke-dasharray:'+s.dash:''}"/>`;
+  if(mark&&!s.nomark)g+=s.open?`<circle cx="12" cy="7" r="4" style="fill:var(--panel);stroke:${c};stroke-width:2"/>`:`<circle cx="12" cy="7" r="4.5" style="fill:${c}"/>`;
+  return `<svg viewBox="0 0 24 14">${g}</svg>`;}
+function legendHTML(items){return '<div class="lg">'+items.map(s=>`<span>${swatch(s)}${s.html||esc(s.name)}</span>`).join('')+'</div>';}
+const RANGE_NOTE='Offset bar = bootstrap 2.5–97.5 % range. For E_R − E_0 it sits above the point because resampling loses states: a spread indicator, not a centred error bar.';
+function srcHTML(blocks,extra){const files=[];blocks.forEach(b=>T[b].src.forEach(s=>{const f=s.split('#')[0];if(!files.includes(f))files.push(f);}));
+  const n=blocks.reduce((a,b)=>a+T[b].src.length,0);
+  return `<div class="src">Source: ${files.map(f=>`<a href="../${f}"><code>${esc(f.replace('noisy_encodings_skqd_v1/','').replace('explain/data/',''))}</code></a>`).join(', ')}
+   via <code>data/tests_results_2x3.json</code> → <code>${blocks.join(', ')}</code> (${n} JSON paths listed there).${extra?' '+extra:''}</div>`;}
+function tableHTML(cols,rows,summ){return `<details><summary>${summ||'numbers'}</summary><div class="scroll"><table class="data"><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${
+  rows.map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="num"':''}>${esc(c)}</td>`).join('')+'</tr>').join('')}</table></div></details>`;}
+function autoTable(spec){const rows=[];spec.series.forEach(s=>(s.pts||[]).forEach(p=>{
+  const xs=spec.x.type==='band'?String(spec.x.lab?spec.x.lab(p.x).replace(/\n.*/,''):p.x):P(p.x,4);
+  rows.push([s.name,xs,p.y==null?(p.label||'—'):P(p.yraw!=null?p.yraw:p.y,4),
+    p.lo!=null?`${P(p.loraw!=null?p.loraw:p.lo,3)} … ${P(p.hiraw!=null?p.hiraw:p.hi,3)}`:'',
+    p.rlo!=null?`${P(p.rloraw!=null?p.rloraw:p.rlo,3)} … ${P(p.rhiraw!=null?p.rhiraw:p.rhi,3)}`:'']);}));
+  return tableHTML(['series',spec.tx||'x',spec.ty||'value','mean ± sd range','bootstrap 95 % range'],rows);}
+
+/* ---------- generic x–y plot (band / lin / log axes) ---------- */
+function plot(spec){
+  const W=spec.w||460,H=spec.h||290,fs=12,m=Object.assign({l:62,r:14,t:16,b:50},spec.m||{});
+  const x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t;
+  const sx=scale(spec.x,[x0,x1]),sy=scale(spec.y,[y0,y1]);let g='';
+  let shL='';
+  (spec.shade||[]).forEach(s=>{const a=sx.clamp(s.x0),b=sx.clamp(s.x1);g+=`<rect x="${Math.min(a,b)}" y="${y1}" width="${Math.abs(b-a)}" height="${y0-y1}" class="shade"/>`;
+    if(s.label){const cx=s.lx!=null?sx(s.lx):(a+b)/2;s.label.split('\n').forEach((t,i)=>{shL+=`<text x="${cx}" y="${y1+14+i*13}" text-anchor="middle" class="tl mut halo">${mk(t)}</text>`;});}});
+  const yt=spec.y.ticks||(spec.y.type==='log'?(()=>{const t=[];for(let e=Math.ceil(Math.log10(spec.y.domain[0])-1e-9);e<=Math.floor(Math.log10(spec.y.domain[1])+1e-9);e++)t.push(Math.pow(10,e));return t;})():niceTicks(spec.y.domain[0],spec.y.domain[1],spec.y.n||5));
+  if(spec.y.type==='log'){const [a,b]=spec.y.domain;for(let e=Math.floor(Math.log10(a));e<=Math.ceil(Math.log10(b));e++)[2,5].forEach(k=>{const v=k*Math.pow(10,e);if(v>a&&v<b)g+=`<line x1="${x0}" x2="${x1}" y1="${sy(v)}" y2="${sy(v)}" class="grid" style="opacity:.45"/>`;});}
+  yt.forEach(v=>{const y=sy(v);g+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" class="grid"/><text x="${x0-6}" y="${y+4}" text-anchor="end" class="tick">${spec.y.fmt?mk(spec.y.fmt(v)):spec.y.type==='log'?logTickLab(v):esc(String(v).replace('-','−'))}</text>`;});
+  if(spec.x.type==='band'){spec.x.cats.forEach(c=>{const lines=(spec.x.lab?spec.x.lab(c):c).split('\n');
+      lines.forEach((t,i)=>{g+=`<text x="${sx(c)}" y="${y0+16+i*13}" text-anchor="middle" class="${i?'tick':'tl'}">${mk(t)}</text>`;});});}
+  else{const xt=spec.x.ticks||(spec.x.type==='log'?(()=>{const t=[];for(let e=Math.ceil(Math.log10(spec.x.domain[0])-1e-9);e<=Math.floor(Math.log10(spec.x.domain[1])+1e-9);e++)t.push(Math.pow(10,e));return t;})():niceTicks(spec.x.domain[0],spec.x.domain[1],spec.x.n||6));
+    xt.forEach(v=>{const x=sx(v);g+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y0+4}" class="axis"/><text x="${x}" y="${y0+17}" text-anchor="middle" class="tick">${spec.x.fmt?mk(spec.x.fmt(v)):spec.x.type==='log'?logTickLab(v):esc(String(v).replace('-','−'))}</text>`;});}
+  g+=`<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" class="axis"/><line x1="${x0}" x2="${x0}" y1="${y1}" y2="${y0}" class="axis"/>`;
+  if(spec.x.label)g+=`<text x="${(x0+x1)/2}" y="${H-8}" text-anchor="middle" class="atitle">${mk(spec.x.label)}</text>`;
+  if(spec.y.label)g+=`<text transform="translate(14,${(y0+y1)/2}) rotate(-90)" text-anchor="middle" class="atitle">${mk(spec.y.label)}</text>`;
+  (spec.refs||[]).forEach(r=>{const st=r.color?` style="stroke:${r.color}"`:'';
+    if(r.y!=null){const y=sy(r.y);g+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" class="ref"${st}/>`;
+      if(r.label)g+=`<text x="${r.anchor==='start'?x0+5:x1-5}" y="${y+(r.below?13:-5)}" text-anchor="${r.anchor||'end'}" class="tl">${mk(r.label)}</text>`;}
+    else{const x=sx(r.x);g+=`<line x1="${x}" x2="${x}" y1="${y1}" y2="${y0}" class="ref"${st}/>`;
+      if(r.label){const L=r.label.split('\n');L.forEach((t,i)=>{const yy=r.bottom?y0-8-(L.length-1-i)*13:y1+12+i*13+(r.dy||0);g+=`<text x="${x+(r.anchor==='end'?-5:5)}" y="${yy}" text-anchor="${r.anchor||'start'}" class="tl">${mk(t)}</text>`;});}}});
+  const grouped=spec.series.filter(s=>s.group!==false&&spec.x.type==='band'&&s.kind!=='level');const ng=grouped.length;
+  const slot=spec.x.type==='band'?Math.min(sx.bw*0.84/Math.max(ng,1),spec.slot||40):0;
+  const base=spec.y.type==='log'?y0:sy(0);
+  spec.series.forEach(s=>{const gi=grouped.indexOf(s);const off=gi<0?0:(gi-(ng-1)/2)*slot;const c=s.color||'var(--ink)';let pts=(s.pts||[]);
+    const X=p=>(spec.x.type==='band'?sx(p.x):sx(p.x))+off+(s.dx||0);
+    if(s.kind==='line'){const pp=pts.filter(p=>p.y!=null&&(spec.y.type!=='log'||p.y>0)).map(p=>`${X(p).toFixed(1)},${sy(p.y).toFixed(1)}`);
+      g+=`<polyline points="${pp.join(' ')}" style="fill:none;stroke:${c};stroke-width:2;stroke-linejoin:round;stroke-linecap:round${s.dash?';stroke-dasharray:'+s.dash:''}"/>`;}
+    pts.forEach(p=>{const pc=p.c||c;const x=X(p);let gg='';
+      if(p.y==null){if(p.label)gg+=`<text x="${x+4}" y="${y0-6}" text-anchor="start" class="tick" transform="rotate(-90 ${x+4} ${y0-6})">${mk(p.label)}</text>`;g+=gg;return;}
+      if(s.kind==='bar'){const bw=Math.min(24,slot*0.82);const yt=sy.clamp(p.y);gg+=`<path d="${barPath(x-bw/2,bw,base,yt)}" style="fill:${pc}${s.op?';opacity:'+s.op:''}"/>`;}
+      if(s.kind==='level'){const lw=Math.min(sx.bw*0.55,90);gg+=`<line x1="${x-lw/2}" x2="${x+lw/2}" y1="${sy(p.y)}" y2="${sy(p.y)}" style="stroke:${pc};stroke-width:3;stroke-linecap:round"/>`;
+        if(p.tag)gg+=`<text x="${x}" y="${sy(p.y)-7}" text-anchor="middle" class="tl">${mk(p.tag)}</text>`;}
+      if(p.lo!=null){const a=sy.clamp(p.lo),b=sy.clamp(p.hi);gg+=`<path d="M${x},${a}V${b}M${x-4},${a}H${x+4}M${x-4},${b}H${x+4}" style="stroke:${pc};stroke-width:1.5;fill:none"/>`;}
+      if(p.rlo!=null){const xr=x+(s.kind==='bar'?0:9);const a=sy.clamp(p.rlo),b=sy.clamp(p.rhi);
+        gg+=`<path d="M${xr},${a}V${b}M${xr-3},${a}H${xr+3}M${xr-3},${b}H${xr+3}" style="stroke:${s.kind==='bar'?'var(--ink)':pc};stroke-width:2;fill:none;opacity:${s.kind==='bar'?.55:.6}"/>`;}
+      if(s.kind!=='bar'&&s.kind!=='level'&&!s.nomark){const y=sy.clamp(p.y);gg+=(p.open||s.open)?`<circle cx="${x}" cy="${y}" r="4.2" style="fill:var(--panel);stroke:${pc};stroke-width:2"/>`:
+        `<circle cx="${x}" cy="${y}" r="4.6" style="fill:${pc};stroke:var(--panel);stroke-width:2"/>`;}
+      if(p.vlab)gg+=`<text x="${x+(p.vdx||0)}" y="${sy.clamp(p.y)+(p.vdy||-9)}" text-anchor="${p.vanchor||'middle'}" class="tl">${svgNum(p.vlab===true?(p.yraw!=null?p.yraw:p.y):p.vlab,p.vsig||2)}</text>`;
+      const tip=p.tip||`${s.name}${spec.x.type==='band'?', '+String(spec.x.lab?spec.x.lab(p.x):p.x).replace(/\n/g,' '):', x = '+P(p.x,4)}: ${P(p.yraw!=null?p.yraw:p.y,4)}${p.lo!=null?` (sd range ${P(p.loraw!=null?p.loraw:p.lo,3)} … ${P(p.hiraw!=null?p.hiraw:p.hi,3)})`:''}${p.rlo!=null?` (bootstrap ${P(p.rloraw!=null?p.rloraw:p.rlo,3)} … ${P(p.rhiraw!=null?p.rhiraw:p.rhi,3)})`:''}`;
+      g+=`<g><title>${esc(tip)}</title>${gg}<circle cx="${x}" cy="${sy.clamp(p.y)}" r="10" style="fill:transparent"/></g>`;});});
+  (spec.marks||[]).forEach(k=>{const x=sx(k.x),y=sy(k.y);g+=`<path d="M${x},${y}V${y0}" style="stroke:${k.color||'var(--ink)'};stroke-width:1.2;stroke-dasharray:3 3"/><path d="M${x},${y-5}L${x+5},${y}L${x},${y+5}L${x-5},${y}Z" style="fill:${k.color||'var(--ink)'}"/>`;
+    if(k.label)g+=`<text x="${x+(k.dx||7)}" y="${y+(k.dy||-6)}" text-anchor="${k.anchor||'start'}" class="tl">${mk(k.label)}</text>`;});
+  (spec.notes||[]).forEach(n=>{const x=n.px!=null?n.px:sx(n.x),y=n.py!=null?n.py:sy(n.y);n.text.split('\n').forEach((t,i)=>{g+=`<text x="${x}" y="${y+i*13}" text-anchor="${n.anchor||'start'}" class="tl${n.muted?' mut':''}">${mk(t)}</text>`;});});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.aria||spec.title||'chart')}">${g}${shL}</svg>`;}
+
+/* ---------- horizontal interval chart ---------- */
+function iplot(spec){
+  const W=spec.w||460,rh=spec.rh||30,m=Object.assign({l:110,r:16,t:30,b:46},spec.m||{});const rows=spec.rows;const H=m.t+m.b+rows.length*rh;
+  const x0=m.l,x1=W-m.r,y0=H-m.b;const sx=scale({type:'lin',domain:spec.x.domain},[x0,x1]);let g='';
+  const xt=spec.x.ticks||niceTicks(spec.x.domain[0],spec.x.domain[1],spec.x.n||5);
+  xt.forEach(v=>{const x=sx(v);g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${y0}" class="grid"/><text x="${x}" y="${y0+16}" text-anchor="middle" class="tick">${spec.x.fmt?mk(spec.x.fmt(v)):esc(String(v).replace('-','−'))}</text>`;});
+  g+=`<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" class="axis"/>`;
+  if(spec.x.label)g+=`<text x="${(x0+x1)/2}" y="${H-8}" text-anchor="middle" class="atitle">${mk(spec.x.label)}</text>`;
+  rows.forEach((r,i)=>{const yc=m.t+rh*(i+0.5);let gg='';
+    gg+=`<text x="${x0-8}" y="${yc+4}" text-anchor="end" class="tl">${mk(r.label)}</text>`;
+    (r.items||[]).forEach(it=>{const a=sx.clamp?sx.clamp(it.lo):sx(it.lo),b=sx.clamp?sx.clamp(it.hi):sx(it.hi);const th=it.th||8;
+      gg+=`<rect x="${Math.min(a,b)}" y="${yc-th/2+(it.dy||0)}" width="${Math.max(1.5,Math.abs(b-a))}" height="${th}" rx="2" style="fill:${it.color||'var(--ink)'};opacity:${it.op||1}"/>`;});
+    if(r.pt!=null){const x=sx.clamp(r.pt);gg+=`<circle cx="${x}" cy="${yc+(r.pdy||0)}" r="4.6" style="fill:${r.pc||'var(--ink)'};stroke:var(--panel);stroke-width:2"/>`;}
+    if(r.rng){const a=sx.clamp(r.rng[0]),b=sx.clamp(r.rng[1]);const yy=yc+9;gg+=`<path d="M${a},${yy}H${b}M${a},${yy-3}V${yy+3}M${b},${yy-3}V${yy+3}" style="stroke:${r.pc||'var(--ink)'};stroke-width:2;opacity:.6;fill:none"/>`;}
+    g+=`<g><title>${esc(r.tip||r.label)}</title>${gg}</g>`;});
+  (spec.refs||[]).forEach(rf=>{const x=sx(rf.x);g+=`<line x1="${x}" x2="${x}" y1="${m.t-4}" y2="${y0}" class="ref"/>`;if(rf.label)g+=`<text x="${x+(rf.anchor==='end'?-4:4)}" y="${m.t-10}" text-anchor="${rf.anchor||'start'}" class="tl">${mk(rf.label)}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.aria||'interval chart')}">${g}</svg>`;}
+
+function put(id,{title,legend,svg,blocks,cap,table,extra}){const el=document.getElementById(id);if(!el)throw new Error('no figure '+id);
+  el.innerHTML=(title?`<h4>${title}</h4>`:'')+(legend?legendHTML(legend):'')+`<div class="scroll">${svg}</div>`+(cap?`<figcaption>${cap}</figcaption>`:'')+srcHTML(blocks,extra)+(table||'');}
+const dsLegend=(ds=DS)=>ds.map(d=>({name:LAB[d],color:COL[d],kind:'dot'}));
+const RL={kind:'range',html:'bootstrap 95 % range (offset)'};
+const exactL={kind:'refl',name:'exact'};
+
+/* =================================================================== A1 */
+(function(){const rows=T.A1.rows;
+  const spec={w:560,x:{type:'band',cats:['B=0','B=1'],lab:BL},y:{type:'log',domain:[5e-5,5e-3],label:'E_R − E_0 (lattice units)'},
+    series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'dot',pts:rows.filter(r=>r.ds===d).map(r=>({x:r.B,y:r.err,rlo:r.boot[0],rhi:r.boot[1],vlab:true,vdx:-8,vanchor:'end',vdy:4,
+      tip:`${LAB[d]}, ${BL(r.B)}: E_R−E_0 = ${P(r.err)}; bootstrap ${P(r.boot[0])} … ${P(r.boot[1])}; ${r.shots} shots (${r.accepted} accepted), |𝓑| = ${r.size}, recall ${P(r.recall,3)}`}))})),slot:64,aria:'Energy error per run'};
+  put('fA1a',{title:'Energy error of each run (log scale)',legend:[...dsLegend(),RL],svg:plot(spec),blocks:['A1'],
+    cap:'Exact $E_0$ would sit at zero, off the bottom of a log axis. '+RANGE_NOTE,
+    table:tableHTML(['data','sector','shots (accepted)','|𝓑|','E_R − E_0','bootstrap 95 %','recall S99.9','r_H'],rows.map(r=>[LAB[r.ds],BL(r.B),`${r.shots} (${r.accepted})`,r.size,P(r.err),`${P(r.boot[0])} … ${P(r.boot[1])}`,P(r.recall,3),P(r.r_H,3)]))});
+  ['B=0','B=1'].forEach((B,bi)=>{const rr=rows.filter(r=>r.B===B);const lo=Math.min(...rr.map(r=>Math.min(r.wein_rel[0],r.kt_rel[0])));
+    const ip={x:{domain:[lo*1.08,Math.max(...rr.map(r=>r.wein_rel[1]))-lo*0.04],label:'E − E_0 (lattice units)'},rh:38,
+      rows:rr.map(r=>({label:LAB[r.ds],items:[{lo:r.wein_rel[0],hi:r.wein_rel[1],color:COL[r.ds],th:10,dy:-5},{lo:r.kt_rel[0],hi:r.kt_rel[1],color:'var(--neutral)',th:5,dy:7}],pt:r.err,pc:COL[r.ds],pdy:-5,
+        tip:`${LAB[r.ds]} ${BL(r.B)}: Weinstein [${P(r.wein_rel[0])}, ${P(r.wein_rel[1])}], Kato–Temple(exact E1) [${P(r.kt_rel[0])}, ${P(r.kt_rel[1])}] relative to E0; E0 inside: ${r.inside}`})),
+      refs:[{x:0,label:'E_0',anchor:'end'}],aria:'Certified intervals '+B};
+    put(bi?'fA1c':'fA1b',{title:`Certified intervals, ${BL(B)}`,legend:[{kind:'iv',name:'Weinstein [E_R − r_H, E_R]',color:'var(--muted)',th:10},{kind:'iv',name:'Kato–Temple (exact E_1)',color:'var(--neutral)',th:5},{kind:'dot',name:'E_R',color:'var(--muted)'}],
+      svg:iplot(ip),blocks:['A1'],cap:'Intervals relative to the exact $E_0$ (dashed line at 0). Every bar must cross the line; all do.',
+      table:tableHTML(['data','Weinstein − E0','Kato–Temple − E0','E0 inside'],rr.map(r=>[LAB[r.ds],`${P(r.wein_rel[0])} … ${P(r.wein_rel[1])}`,`${P(r.kt_rel[0])} … ${P(r.kt_rel[1])}`,String(r.inside)]))});});
+})();
+
+/* =================================================================== A2 */
+(function(){const rows=T.A2.rows;const vals=rows.flatMap(r=>[r.d,...r.boot_rel]).map(v=>v*1e3);
+  const spec={w:560,x:{type:'band',cats:['B=0','B=1'],lab:BL},y:{type:'lin',domain:[Math.min(...vals)*1.15,0.6],label:'Δ⟨O⟩ = ⟨O⟩_R − ⟨O⟩_{exact} (10^{−3})'},slot:64,
+    series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'dot',pts:rows.filter(r=>r.ds===d).map(r=>({x:r.B,y:r.d*1e3,yraw:r.d,rlo:r.boot_rel[0]*1e3,rhi:r.boot_rel[1]*1e3,rloraw:r.boot_rel[0],rhiraw:r.boot_rel[1]}))})),
+    refs:[{y:0,label:'exact',anchor:'start',below:true}]};
+  put('fA2',{title:'Staggered occupation: SKQD minus exact',legend:[...dsLegend(),RL,exactL],svg:plot(spec),blocks:['A2'],
+    cap:'Values in units of $10^{-3}$. The offset bar is the bootstrap 2.5–97.5 % range of $\\Delta\\langle\\mathcal O\\rangle$ (a spread indicator).',table:autoTable(Object.assign(spec,{ty:'Δ⟨O⟩'}))});
+})();
+
+/* =================================================================== A3 */
+(function(){const parts=['mass','electric','hop','plaq','sum'];const PL={mass:'mass',electric:'electric',hop:'hopping',plaq:'plaquette',sum:'total\n(E_R − E_0)'};
+  ['B=0','B=1'].forEach((B,bi)=>{const rr=T.A3.rows.filter(r=>r.B===B);const a1=T.A1.rows.filter(r=>r.B===B);
+    const series=DS.map(d=>{const r=rr.find(x=>x.ds===d),q=a1.find(x=>x.ds===d);return {name:LAB[d],color:COL[d],kind:'bar',
+      pts:parts.map(p=>p==='sum'?{x:p,y:q.err*1e3,yraw:q.err,rlo:q.boot[0]*1e3,rhi:q.boot[1]*1e3,rloraw:q.boot[0],rhiraw:q.boot[1]}:
+        {x:p,y:r.parts[p].d*1e3,yraw:r.parts[p].d,rlo:r.parts[p].boot_rel[0]*1e3,rhi:r.parts[p].boot_rel[1]*1e3,rloraw:r.parts[p].boot_rel[0],rhiraw:r.parts[p].boot_rel[1]})};});
+    const all=series.flatMap(s=>s.pts.flatMap(p=>[p.y,p.rlo,p.rhi]));
+    const spec={x:{type:'band',cats:parts,lab:p=>PL[p]},y:{type:'lin',domain:[Math.min(...all)*1.1,Math.max(...all)*1.08],label:'part − exact part (10^{−3})'},series,m:{b:58},slot:26};
+    put(bi?'fA3b':'fA3a',{title:`Error of each energy part, ${BL(B)}`,legend:[...DS.map(d=>({name:LAB[d],color:COL[d],kind:'bar'})),{kind:'range',html:'bootstrap 95 % range (line on bar)'}],
+      svg:plot(spec),blocks:['A3','A1'],cap:bi?'':'Units of $10^{-3}$ lattice energy. The last group is the total, $E_R-E_0$ (from A1).',table:autoTable(Object.assign(spec,{tx:'part',ty:'part − exact'}))});});
+})();
+
+/* =================================================================== A4 */
+(function(){const rows=T.A4.rows,ex=T.A4.exact;
+  const W=620,H=330,base=212,sc=v=>v*300,xs=[140,330,520];let g='';
+  [0,0.25,0.5].forEach(v=>{g+=`<line x1="50" x2="${W-10}" y1="${base-sc(v)}" y2="${base-sc(v)}" class="grid"/><text x="44" y="${base-sc(v)+4}" text-anchor="end" class="tick">${v}</text>`;});
+  g+=`<text transform="translate(14,${base-80}) rotate(-90)" text-anchor="middle" class="atitle">baryon number on the rung b(x_1)</text>`;
+  // ladder
+  const yb=272,yt2=236;g+=`<line class="lk" x1="${xs[0]}" y1="${yb}" x2="${xs[2]}" y2="${yb}"/><line class="lk" x1="${xs[0]}" y1="${yt2}" x2="${xs[2]}" y2="${yt2}"/>`;
+  xs.forEach(x=>{g+=`<line class="lk" x1="${x}" y1="${yb}" x2="${x}" y2="${yt2}"/>`;});
+  const sites=[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]];
+  sites.forEach(([x1,x2])=>{const s=2*x1+x2,odd=(x1+x2)%2===1;const cx=xs[x1],cy=x2?yt2:yb;g+=`<circle class="${odd?'od':'ev'}" cx="${cx}" cy="${cy}" r="13"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" class="${odd?'on-od':''}">s${s}</text>`;});
+  xs.forEach((x,i)=>{g+=`<text x="${x}" y="${yb+32}" text-anchor="middle" class="tl">rung x₁ = ${i}</text>`;});
+  // bars: exact + 3 data sets
+  const series=[{name:'exact',c:'var(--ink)',v:ex,op:.85},...rows.map(r=>({name:LAB[r.ds],c:COL[r.ds],v:r.rung}))];
+  xs.forEach((x,i)=>{series.forEach((s,j)=>{const bw=18,bx=x-2*(bw+3)+j*(bw+3)+1.5;const h=sc(s.v[i]);
+    g+=`<g><title>${s.name}, rung ${i}: ${P(s.v[i],4)}</title><path d="${barPath(bx,bw,base,base-h)}" style="fill:${s.c}${s.op?';opacity:'+s.op:''}"/></g>`;});
+    g+=`<text x="${x}" y="${base-sc(Math.max(...series.map(s=>s.v[i])))-8}" text-anchor="middle" class="tl">exact ${ex[i].toFixed(4)}</text>`;});
+  g+=`<line x1="50" x2="${W-10}" y1="${base}" y2="${base}" class="axis"/>`;
+  put('fA4a',{title:'Baryon number per rung, drawn on the 2×3 ladder (B = 1)',legend:[{name:'exact',kind:'bar',color:'var(--ink)'},...DS.map(d=>({name:LAB[d],color:COL[d],kind:'bar'}))],
+    svg:`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Baryon profile per rung on the ladder">${g}</svg>`,blocks:['A4'],
+    cap:'Each group of bars stands above its rung (sites $s=2x_1+x_2$; dark = odd sites). The baryon sits on the end rungs.',
+    table:tableHTML(['data','b(0)','b(1)','b(2)','b(0) − b(2)'],[['exact',...ex.map(v=>P(v,5)),P(ex[0]-ex[2],2)],...rows.map(r=>[LAB[r.ds],...r.rung.map(v=>P(v,5)),P(r.rung[0]-r.rung[2],3)])])});
+  [[0,'boot0','left rung b(0)','fA4b'],[1,'boot1','middle rung b(1)','fA4c']].forEach(([i,bk,tt,id])=>{const vals=rows.flatMap(r=>[r.rung[i],...r[bk]]).concat([ex[i]]);
+    const lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*0.15;
+    const spec={x:{type:'band',cats:DS,lab:d=>LAB[d]},y:{type:'lin',domain:[lo-pad,hi+pad],label:tt.replace(/b\((\d)\)/,'b($1)'),fmt:v=>v.toFixed(i?4:3)},m:{l:66},
+      series:[{name:tt,kind:'dot',pts:rows.map(r=>({x:r.ds,y:r.rung[i],c:COL[r.ds],rlo:r[bk][0],rhi:r[bk][1]}))}],refs:[{y:ex[i],label:'exact',anchor:'start',below:true}]};
+    put(id,{title:`Zoom: ${tt}`,legend:[RL,exactL],svg:plot(spec),blocks:['A4'],cap:i?'':'Point = Ritz value; offset bar = bootstrap 95 % range.',table:autoTable(spec)});});
+})();
+
+/* =================================================================== A5 */
+(function(){const cell=19;
+  function heatSVG(B){const M=T.A5.m[B];const ex=M.exact;const diffs=DS.map(d=>M[d].C.map((row,i)=>row.map((v,j)=>v-ex[i][j])));
+    const vE=Math.max(...ex.flat().map(Math.abs)),vD=Math.max(...diffs.flat().flat().map(Math.abs));
+    const panels=[{t:'exact C',M:ex,v:vE},...DS.map((d,k)=>({t:'ΔC '+LAB[d],M:diffs[k],v:vD,d}))];
+    const pw=6*cell,gap=30,l=30,top=34,W=l+4*pw+3*gap+10,H=top+pw+82;let g='';
+    panels.forEach((p,k)=>{const ox=l+k*(pw+gap);g+=`<text x="${ox+pw/2}" y="${top-10}" text-anchor="middle" class="tl">${esc(p.t)}</text>`;
+      p.M.forEach((row,i)=>row.forEach((v,j)=>{const t=Math.max(-1,Math.min(1,v/p.v));const col=`color-mix(in oklab, var(${t>=0?'--dpos':'--dneg'}) ${Math.round(Math.abs(t)*100)}%, var(--dmid))`;
+        g+=`<rect x="${ox+j*cell}" y="${top+i*cell}" width="${cell-1.5}" height="${cell-1.5}" rx="2" style="fill:${col}"><title>${p.t}, ${BL(B)}, s${i}–s${j}: ${P(v,3)}</title></rect>`;}));
+      if(k<2)for(let i=0;i<6;i++){g+=`<text x="${ox-4}" y="${top+i*cell+13}" text-anchor="end" class="tick">s${i}</text>`;}
+      for(let j=0;j<6;j++)g+=`<text x="${ox+j*cell+cell/2-1}" y="${top+pw+11}" text-anchor="middle" class="tick">${j}</text>`;});
+    // two colour bars
+    [[0,vE,'exact scale'],[1,vD,'error scale (ΔC maps)']].forEach(([k,v,lab])=>{const ox=k?l+pw+gap:l,w=k?3*pw+2*gap:pw;const y=top+pw+26;const n=24;
+      for(let q=0;q<n;q++){const t=-1+2*(q+0.5)/n;g+=`<rect x="${ox+q*w/n}" y="${y}" width="${w/n+0.5}" height="9" style="fill:color-mix(in oklab, var(${t>=0?'--dpos':'--dneg'}) ${Math.round(Math.abs(t)*100)}%, var(--dmid))"/>`;}
+      g+=`<text x="${ox}" y="${y+22}" class="tick">−${svgNum(v,2)}</text><text x="${ox+w/2}" y="${y+22}" text-anchor="middle" class="tick">0</text><text x="${ox+w}" y="${y+22}" text-anchor="end" class="tick">+${svgNum(v,2)}</text><text x="${ox+w/2}" y="${y+38}" text-anchor="middle" class="tick">${lab}</text>`;});
+    return {svg:`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Density correlation maps ${B}">${g}</svg>`,vE,vD,diffs,ex};}
+  ['B=0','B=1'].forEach((B,bi)=>{const h=heatSVG(B);const rowsT=[];h.ex.forEach((row,i)=>row.forEach((v,j)=>{if(j>=i)rowsT.push([`s${i}–s${j}`,P(v,4),...h.diffs.map(D=>P(D[i][j],2))]);}));
+    put(bi?'fA5b':'fA5a',{title:`Connected density correlations $C_{xy}$, ${BL(B)}: exact and error maps`,svg:h.svg,blocks:['A5'],
+      cap:'Rows and columns are sites s0…s5. Red = positive, blue = negative. The exact map and the three error maps $\\Delta C=C^R-C^{\\rm exact}$ have <b>different</b> colour scales (bars below).',
+      table:tableHTML(['pair','exact C','ΔC noiseless','ΔC H2-2','ΔC Helios-1'],rowsT)});});
+  const spec={w:560,x:{type:'band',cats:['B=0','B=1'],lab:BL},y:{type:'log',domain:[3e-5,1e-2],label:'max |ΔC_{xy}|'},slot:64,
+    series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'dot',pts:['B=0','B=1'].map(B=>({x:B,y:T.A5.m[B][d].maxabs,rlo:T.A5.m[B][d].boot[0],rhi:T.A5.m[B][d].boot[1]}))}))};
+  put('fA5c',{title:'Largest entry error, with bootstrap range',legend:[...dsLegend(),RL],svg:plot(spec),blocks:['A5'],cap:RANGE_NOTE.replace('E_R − E_0','this maximum'),table:autoTable(spec)});
+})();
+
+/* =================================================================== A6 */
+(function(){const rows=T.A6.rows.filter(r=>r.B==='B=1');const E0=T.exact.E0['B=1'],gap=T.exact.gap['B=1'];
+  const cats=['exact',...DS];
+  const spec={x:{type:'band',cats,lab:c=>c==='exact'?'exact':LAB[c]},y:{type:'lin',domain:[-0.002,0.03],label:'E − E_0 (lattice units)',n:6},m:{r:40},
+    series:[{name:'lower level',kind:'level',pts:[{x:'exact',y:0,c:'var(--ink)',tag:'E_0'},...rows.map(r=>({x:r.ds,y:r.E_R-E0,c:COL[r.ds],tag:'E_R'}))]},
+            {name:'upper level',kind:'level',pts:[{x:'exact',y:gap,c:'var(--ink)',tag:'E_1'},...rows.map(r=>({x:r.ds,y:r.E_R1-E0,c:COL[r.ds],tag:'E_{R,1}'}))]}]};
+  put('fA6a',{title:'Level diagram, B = 1 (energies relative to exact E₀)',svg:plot(spec),blocks:['A6'],
+    cap:'Ritz levels sit slightly above the exact ones (variational). The splitting is the distance between the two bars of a column.',table:autoTable(Object.assign(spec,{ty:'E − E0'}))});
+  const vals=rows.flatMap(r=>[r.split,...r.boot_split]).concat([gap]);const lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*0.2;
+  const s2={x:{type:'band',cats:DS,lab:d=>LAB[d]},y:{type:'lin',domain:[lo-pad,hi+pad],label:'splitting E_{R,1} − E_R',fmt:v=>v.toFixed(4)},m:{l:70},
+    series:[{name:'splitting',kind:'dot',pts:rows.map(r=>({x:r.ds,y:r.split,c:COL[r.ds],rlo:r.boot_split[0],rhi:r.boot_split[1]}))}],refs:[{y:gap,label:'exact E_1 − E_0',anchor:'start',below:true}]};
+  put('fA6b',{title:'Tunnelling splitting, with bootstrap range',legend:[RL,exactL],svg:plot(s2),blocks:['A6'],cap:'Offset bar = bootstrap 95 % range of the splitting.',table:autoTable(s2)});
+})();
+
+/* =================================================================== A7 */
+(function(){const rows=T.A7.rows,ex=T.A7.exact;
+  const ip={x:{domain:[1.64,1.90],label:'M_B (lattice units)',ticks:[1.65,1.7,1.75,1.8,1.85,1.9]},rh:40,m:{l:80},
+    rows:rows.map(r=>({label:LAB[r.ds],items:[{lo:r.wein[0],hi:r.wein[1],color:COL[r.ds],th:10,dy:-5},{lo:r.wein_kt[0],hi:r.wein_kt[1],color:'var(--neutral)',th:5,dy:7}],pt:r.MB,pc:COL[r.ds],pdy:-5,
+      tip:`${LAB[r.ds]}: M_B = ${P(r.MB,7)}; Weinstein both [${P(r.wein[0],6)}, ${P(r.wein[1],6)}]; Weinstein B1 + KT B0 [${P(r.wein_kt[0],6)}, ${P(r.wein_kt[1],6)}]`})),refs:[{x:ex,label:'exact',anchor:'start'}]};
+  put('fA7a',{title:'Certified intervals for M_B',legend:[{kind:'iv',name:'Weinstein in both sectors',color:'var(--muted)',th:10},{kind:'iv',name:'Weinstein B=1 + Kato–Temple B=0',color:'var(--neutral)',th:5}],
+    svg:iplot(ip),blocks:['A7'],cap:'Both kinds of interval contain the exact value for every data set.',
+    table:tableHTML(['data','M_B','Weinstein both','Weinstein/KT','inside'],rows.map(r=>[LAB[r.ds],P(r.MB,7),`${P(r.wein[0],6)} … ${P(r.wein[1],6)}`,`${P(r.wein_kt[0],6)} … ${P(r.wein_kt[1],6)}`,String(r.inside)]))});
+  const vals=rows.flatMap(r=>[r.MB,...r.boot]).concat([ex]);const lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*0.15;
+  const s={x:{type:'band',cats:DS,lab:d=>LAB[d]},y:{type:'lin',domain:[lo-pad,hi+pad],label:'M_B (lattice units)',fmt:v=>v.toFixed(4)},m:{l:70},
+    series:[{name:'M_B',kind:'dot',pts:rows.map(r=>({x:r.ds,y:r.MB,c:COL[r.ds],rlo:r.boot[0],rhi:r.boot[1]}))}],refs:[{y:ex,label:'exact',anchor:'start',below:true}]};
+  put('fA7b',{title:'Zoom: point values and bootstrap ranges',legend:[RL,exactL],svg:plot(s),blocks:['A7'],cap:'The zoom is about 100× narrower than the certified intervals on the left.',table:autoTable(s)});
+})();
+
+/* =================================================================== A8 */
+(function(){const rows=T.A8.r2.rows;const cats=rows.map(r=>`ref ${r.ref}, k = ${r.k}`);
+  const spec={w:560,x:{type:'band',cats,lab:c=>{const r=rows[cats.indexOf(c)];return `ref ${r.ref}\nk = ${r.k}\nF = ${r.fid.toFixed(3)}`;}},y:{type:'lin',domain:[0,1.14],label:'fidelity F with the static coarse state',ticks:[0,0.25,0.5,0.75,1]},m:{b:74},
+    series:[{name:'class A fidelity (noiseless)',kind:'bar',color:'var(--s1)',group:false,pts:rows.map((r,i)=>({x:cats[i],y:r.fid}))}],refs:[{y:1,label:'operator-exact would give F = 1',anchor:'start'}]};
+  put('fA8',{title:'Class A circuits in the r = 2 static sector',svg:plot(spec),blocks:['A8'],
+    cap:'Each bar: one static string reference put in front of the class A step, compared with the static model’s own coarse state at the same angle.',
+    table:tableHTML(['reference','k','fidelity','max |Δψ|','weight outside static codewords'],rows.map(r=>[r.ref,r.k,P(r.fid,4),P(r.dpsi,3),P(r.out,3)]))});
+})();
+
+/* =================================================================== A9 */
+(function(){const G=T.A9.g2;
+  ['B=0','B=1'].forEach((B,bi)=>{const rr=G.filter(r=>r.B===B);
+    const spec={x:{type:'lin',domain:[0.6,8.4],label:'g^2',ticks:[1,2,3,4,5,6,8]},y:{type:'log',domain:[5e-6,0.15],label:'E_R − E_0 (lattice units)'},
+      series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'line',pts:rr.filter(r=>r.ds===d).sort((a,b)=>a.g2-b.g2).map(r=>({x:r.g2,y:r.err}))})),refs:[{x:4,label:'sampled\nat g² = 4'}]};
+    put(bi?'fA9b':'fA9a',{title:`Error after re-diagonalization, ${BL(B)}`,legend:dsLegend().map(s=>Object.assign(s,{kind:'line'})),svg:plot(spec),blocks:['A9'],table:autoTable(Object.assign(spec,{tx:'g²',ty:'E_R − E0'}))});
+    const s2={x:{type:'lin',domain:[0.6,8.4],label:'g^2',ticks:[1,2,3,4,5,6,8]},y:{type:'lin',domain:[0.5,1.02],label:'recall of S_{99.9}',ticks:[0.5,0.6,0.7,0.8,0.9,1]},
+      series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'line',pts:rr.filter(r=>r.ds===d).sort((a,b)=>a.g2-b.g2).map(r=>({x:r.g2,y:r.recall}))})),refs:[{x:4}]};
+    put(bi?'fA9d':'fA9c',{title:`Recall of the important states at each g², ${BL(B)}`,svg:plot(s2),blocks:['A9'],cap:bi?'':'Recall = fraction of the exact $S_{99.9}$ at that $g^2$ that is in the $g^2=4$ subspace.',table:autoTable(Object.assign(s2,{tx:'g²',ty:'recall'}))});
+    const M=T.A9.m.filter(r=>r.B===B);
+    const s3={x:{type:'lin',domain:[0.15,1.6],label:'m (quark mass)',ticks:[0.25,0.5,0.75,1,1.25,1.5]},y:{type:'log',domain:[5e-6,0.05],label:'E_R − E_0 (lattice units)'},
+      series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'line',pts:M.filter(r=>r.ds===d).sort((a,b)=>a.m-b.m).map(r=>({x:r.m,y:r.err}))})),refs:[{x:0.75,label:'sampled\nat m = 0.75'}]};
+    put(bi?'fA9f':'fA9e',{title:`Same at other quark masses (g² = 4), ${BL(B)}`,svg:plot(s3),blocks:['A9'],table:autoTable(Object.assign(s3,{tx:'m',ty:'E_R − E0'}))});});
+})();
+
+/* =================================================================== B1 */
+(function(){const rows=T.B1.rows;
+  const spec={w:560,x:{type:'band',cats:['B=0','B=1'],lab:BL},y:{type:'lin',domain:[0,0.0028],label:'E_R − E_0 (lattice units)',fmt:v=>v===0?'0':(v*1e3).toFixed(1)+'×10^{−3}'},m:{l:74},slot:60,
+    series:[{name:'with the diagonal layer',color:'var(--s1)',kind:'dot',pts:rows.map(r=>({x:r.B,y:r.with_diag.mean,lo:r.with_diag.mean-r.with_diag.sd,hi:r.with_diag.mean+r.with_diag.sd}))},
+            {name:'without it',color:'var(--s1)',kind:'dot',open:true,pts:rows.map(r=>({x:r.B,y:r.without.mean,lo:r.without.mean-r.without.sd,hi:r.without.mean+r.without.sd}))}]};
+  put('fB1',{title:'SKQD error with and without the diagonal layer (noiseless, 20 seeds)',legend:[{name:'with the diagonal layer',color:'var(--s1)',kind:'dot'},{name:'without it',color:'var(--s1)',kind:'dot',open:true},{kind:'sd',html:'mean ± sd over seeds'}],
+    svg:plot(spec),blocks:['B1'],cap:'Identical to the last digit with the same seeds.',table:autoTable(spec)});
+})();
+
+/* =================================================================== B2 */
+(function(){const cats=['all','single','poor'];
+  ['B=0','B=1'].forEach((B,bi)=>{const r=R('B2',null,B);const nz=T.B2.noisy.filter(x=>x.B===B);
+    const lab=c=>c==='all'?'all references\n(the plan)':c==='single'?`best single ref\n|γ₀|² = ${P(r.single_g0,3)}`:`poor ref\n|γ₀|² = ${P(r.poor_g0,2)}`;
+    const nl=k=>({x:k,y:r[k].mean,lo:r[k].mean-r[k].sd,hi:r[k].mean+r[k].sd});
+    const spec={x:{type:'band',cats,lab},y:{type:'log',domain:[3e-4,10],label:'E_R − E_0 (lattice units)'},m:{b:62},slot:44,
+      series:[{name:'noiseless (20 seeds)',color:COL.noiseless,kind:'dot',pts:cats.map(nl)},
+        ...nz.map(x=>({name:LAB[x.ds],color:COL[x.ds],kind:'dot',pts:[{x:'all',y:null},{x:'single',y:x.first.E_R_minus_E0,tip:`${LAB[x.ds]}, first reference, ${x.shots} shots: ${P(x.first.E_R_minus_E0)}, recall ${P(x.first.recall_S999,3)}`},{x:'poor',y:x.poor.E_R_minus_E0,tip:`${LAB[x.ds]}, poor reference, ${x.shots} shots: ${P(x.poor.E_R_minus_E0)}, recall ${P(x.poor.recall_S999,3)}`}]}))],
+      refs:B==='B=1'?[{y:T.exact.gap['B=1'],label:'gap E_1 − E_0',anchor:'start'}]:[]};
+    put(bi?'fB2b':'fB2a',{title:`Reference choice, ${BL(B)}`,legend:bi?null:[...dsLegend(),{kind:'sd',html:'noiseless: mean ± sd'}],svg:plot(spec),blocks:['B2'],
+      cap:bi?'':'Noisy runs exist only for the single-reference comparison (same shots for first and poor reference).',
+      table:tableHTML(['data','reference','shots','E_R − E0','|𝓑|','recall'],[...['all','single','poor'].map(k=>['noiseless (mean ± sd)',k,String(r.plan),`${P(r[k].mean)} ± ${P(r[k].sd,2)}`,'','']),
+        ...nz.flatMap(x=>[[LAB[x.ds],'first (single)',x.shots,P(x.first.E_R_minus_E0),x.first.size,P(x.first.recall_S999,3)],[LAB[x.ds],'poor',x.shots,P(x.poor.E_R_minus_E0),x.poor.size,P(x.poor.recall_S999,3)]])])});});
+})();
+
+/* =================================================================== B3 */
+(function(){['B=0','B=1'].forEach((B,bi)=>{const C=T.B3.curves[B];
+  const spec={x:{type:'lin',domain:[0.6,10.4],label:'Krylov dimension d (states per reference)',ticks:[1,2,3,4,5,6,7,8,9,10]},y:{type:'log',domain:[1e-5,2],label:'E_R − E_0 (lattice units)'},
+    shade:[{x0:6.5,x1:10.4,label:'no class A circuits\n(k ≥ 6): formula only'}],refs:[{x:5,label:'plan',anchor:'end'}],
+    series:[{name:`noiseless (20 seeds, ${C.noiseless.N}/circuit)`,color:COL.noiseless,kind:'line',pts:C.noiseless.pts.map(p=>({x:p.d,y:p.mean,lo:p.mean-p.sd,hi:p.mean+p.sd,tip:`noiseless d=${p.d}: ${P(p.mean)} ± ${P(p.sd,2)}, |𝓑| ≈ ${P(p.size,3)}, ${p.shots} shots`}))},
+      ...DEV.map(d=>({name:`${LAB[d]} (single draw, ${C[d].N}/circuit)`,color:COL[d],kind:'line',pts:C[d].pts.map(p=>({x:p.d,y:p.v,tip:`${LAB[d]} d=${p.d}: ${P(p.v)}, |𝓑| = ${p.size}, ${p.shots} shots`}))}))]};
+  put(bi?'fB3b':'fB3a',{title:`Error versus Krylov dimension, ${BL(B)}`,legend:[...spec.series.map(s=>({name:s.name,color:s.color,kind:'line'})),{kind:'sd',html:'mean ± sd'}],svg:plot(spec),blocks:['B3'],
+    cap:bi?'':'Shots per circuit fixed, so total shots grow with $d$. Lower whiskers that would reach zero are clipped at the axis.',table:autoTable(Object.assign(spec,{tx:'d',ty:'E_R − E0'}))});});})();
+
+/* =================================================================== B4 */
+(function(){const S=T.B4.scan;
+  const spec={w:560,x:{type:'lin',domain:[0,3.15],label:'Δt in units of π/W_B',ticks:[0.25,0.5,0.75,1,1.25,1.5,2,3]},y:{type:'log',domain:[1e-4,0.2],label:'E_R − E_0 (lattice units)'},
+    refs:[{x:1,label:'π/W_B: the plan\nand class A angle'}],
+    series:[{name:'B = 0',color:COL.noiseless,kind:'line',pts:S['B=0'].map(p=>({x:p.x,y:p.mean,lo:p.mean-p.sd,hi:p.mean+p.sd,tip:`B=0, Δt = ${p.x} π/W: ${P(p.mean)} ± ${P(p.sd,2)}, |𝓑| ≈ ${P(p.size,3)}`}))},
+            {name:'B = 1',color:COL.noiseless,kind:'line',dash:'6 4',open:true,dx:4,pts:S['B=1'].map(p=>({x:p.x,y:p.mean,lo:p.mean-p.sd,hi:p.mean+p.sd,tip:`B=1, Δt = ${p.x} π/W: ${P(p.mean)} ± ${P(p.sd,2)}, |𝓑| ≈ ${P(p.size,3)}`}))}]};
+  put('fB4',{title:'Error versus time step (noiseless, plan shots, 20 seeds)',legend:[{name:'B = 0',color:COL.noiseless,kind:'line'},{name:'B = 1',color:COL.noiseless,kind:'line',dash:'6 4',open:true},{kind:'sd',html:'mean ± sd'}],
+    svg:plot(spec),blocks:['B4'],cap:'B = 1 points are shifted 4 px to the right so the whiskers do not overlap.',table:autoTable(Object.assign(spec,{tx:'Δt/(π/W)',ty:'E_R − E0'}))});
+})();
+
+/* =================================================================== B5 */
+(function(){const S=T.B5.sec;
+  const spec={x:{type:'log',domain:[1,700],label:'number of largest-weight states kept, n'},y:{type:'log',domain:[1e-5,1],label:'missing weight 1 − W(n)'},
+    refs:[{y:1e-2,label:'99 %',anchor:'start',below:true},{y:1e-3,label:'99.9 %',anchor:'start',below:true}],
+    series:[{name:'B = 0',kind:'line',color:'var(--ink)',pts:S['B=0'].cum.map(([n,w])=>({x:n,y:1-w,tip:`B=0, n=${n}: weight ${P(w,6)}`}))},
+            {name:'B = 1',kind:'line',color:'var(--ink)',dash:'6 4',open:true,pts:S['B=1'].cum.map(([n,w])=>({x:n,y:1-w,tip:`B=1, n=${n}: weight ${P(w,6)}`}))}],
+    marks:[{x:S['B=0'].S99,y:1e-2,label:`|S₉₉| = ${S['B=0'].S99}`,dx:-6,anchor:'end',dy:16},{x:S['B=1'].S99,y:1e-2,label:`${S['B=1'].S99}`,dy:-8},
+           {x:S['B=0'].S999,y:1e-3,label:`|S₉₉.₉| = ${S['B=0'].S999}`,dx:-6,anchor:'end',dy:16},{x:S['B=1'].S999,y:1e-3,label:`${S['B=1'].S999}`,dy:-8}]};
+  put('fB5a',{title:'How much ground-state weight the n largest states miss',legend:[{name:'B = 0',kind:'line',color:'var(--ink)'},{name:'B = 1',kind:'line',color:'var(--ink)',dash:'6 4',open:true},{kind:'refl',name:'99 % and 99.9 % levels'}],
+    svg:plot(spec),blocks:['B5'],cap:'Diamonds mark $|S_{99}|$ and $|S_{99.9}|$ (B = 0 labelled left, B = 1 right). Weight $W(n)$ is stored at 10 values of $n$ only.',table:autoTable(Object.assign(spec,{tx:'n',ty:'1 − W'}))});
+  const s2={x:{type:'log',domain:[1,700],label:'subspace size |𝓑|'},y:{type:'log',domain:[1e-5,2],label:'E_R − E_0 (lattice units)'},
+    series:[{name:'ideal ordering, B = 0',kind:'line',color:'var(--ink)',pts:S['B=0'].ordered.filter(([n,v])=>v>0).map(([n,v])=>({x:n,y:v}))},
+            {name:'ideal ordering, B = 1',kind:'line',color:'var(--ink)',dash:'6 4',open:true,pts:S['B=1'].ordered.filter(([n,v])=>v>1e-5).map(([n,v])=>({x:n,y:v}))},
+            {name:'SKQD noiseless plan (A1)',kind:'dot',color:COL.noiseless,pts:['B=0','B=1'].map(B=>({x:S[B].skqd[0],y:S[B].skqd[1],open:B==='B=1',tip:`SKQD noiseless ${BL(B)}: |𝓑| = ${S[B].skqd[0]}, ${P(S[B].skqd[1])}`}))}],
+    refs:[{x:S['B=0'].Neff,label:'N_{eff}\n(B = 0)',anchor:'end',bottom:true},{x:S['B=1'].Neff,label:'N_{eff}\n(B = 1)',bottom:true}]};
+  put('fB5b',{title:'Error when keeping the n largest-weight states (“ideal ordering”)',legend:[{name:'ideal ordering, B = 0',kind:'line',color:'var(--ink)'},{name:'B = 1',kind:'line',color:'var(--ink)',dash:'6 4',open:true},{name:'SKQD noiseless plan (filled B = 0, open B = 1)',kind:'dot',color:COL.noiseless}],
+    svg:plot(s2),blocks:['B5'],cap:'The ideal-ordering point at $n=400$, $B=1$, is below the axis and omitted from the line (it is in the table).',table:autoTable(Object.assign(s2,{tx:'|𝓑|',ty:'E_R − E0'}))});
+})();
+
+/* =================================================================== B6 */
+(function(){['B=0','B=1'].forEach((B,bi)=>{const S=T.B6.sec[B];
+  const spec={x:{type:'log',domain:[1000,1e5],label:'total shots'},y:{type:'log',domain:[3e-4,0.1],label:'E_R − E_0 (lattice units)'},
+    series:[{name:'ground-state sampling (20 seeds)',kind:'line',color:'var(--ink)',dash:'6 4',open:true,pts:S.gs.map(p=>({x:p.shots,y:p.mean,lo:p.mean-p.sd,hi:p.mean+p.sd,tip:`ground-state sampling, ${p.shots} shots: ${P(p.mean)} ± ${P(p.sd,2)}, |𝓑| ≈ ${P(p.size,3)}`}))},
+            {name:'SKQD noiseless (20 seeds)',kind:'dot',color:COL.noiseless,pts:[{x:S.skqd.shots,y:S.skqd_seeds.mean,lo:S.skqd_seeds.mean-S.skqd_seeds.sd,hi:S.skqd_seeds.mean+S.skqd_seeds.sd}]}],
+    notes:[{x:S.skqd.shots*1.12,y:S.skqd_seeds.mean,text:'SKQD',muted:false}]};
+  put(bi?'fB6b':'fB6a',{title:`Ground-state sampling vs SKQD, ${BL(B)}`,legend:bi?null:[{name:'ground-state sampling',kind:'line',color:'var(--ink)',dash:'6 4',open:true},{name:'SKQD noiseless',kind:'dot',color:COL.noiseless},{kind:'sd',html:'mean ± sd over 20 seeds'}],
+    svg:plot(spec),blocks:['B6'],cap:bi?'':'Ground-state sampling at ¼×, 1× and 4× the noiseless plan total.',
+    table:autoTable(Object.assign(spec,{tx:'shots',ty:'E_R − E0'}))+tableHTML(['A1 stored-sample point','shots','E_R − E0','|𝓑|'],[[BL(B),S.skqd.shots,P(S.skqd.v),S.skqd.size]],'A1 stored-sample point')});});})();
+
+/* =================================================================== B7 */
+(function(){['B=0','B=1'].forEach((B,bi)=>{const S=T.B7.sec[B];
+  const spec={x:{type:'log',domain:[400,3e5],label:'shots'},y:{type:'lin',domain:[0,S.dim*1.08],label:'distinct valid states seen'},
+    refs:[{y:S.dim,label:`whole sector: ${S.dim} states`,anchor:'start',below:true}],
+    series:[{name:'noiseless class A',kind:'line',color:COL.noiseless,pts:S.noiseless.map(([n,u])=>({x:n,y:u}))},
+      ...DEV.map(d=>({name:LAB[d]+' (accepted)',kind:'line',color:COL[d],pts:S[d].map(([n,u,a])=>({x:n,y:u,tip:`${LAB[d]}, ${n} shots (${a} accepted): ${u} distinct`}))})),
+      {name:'ground-state sampling (5 seeds)',kind:'line',color:'var(--ink)',dash:'6 4',open:true,pts:S.gs.map(([n,m,sd])=>({x:n,y:m,lo:m-sd,hi:m+sd}))}]};
+  put(bi?'fB7b':'fB7a',{title:`Distinct states versus shots, ${BL(B)}`,legend:bi?null:[{name:'noiseless class A',kind:'line',color:COL.noiseless},{name:'H2-2',kind:'line',color:COL.quantinuum_h2_2},{name:'Helios-1',kind:'line',color:COL.quantinuum_helios_1},{name:'ground-state sampling',kind:'line',color:'var(--ink)',dash:'6 4',open:true}],
+    svg:plot(spec),blocks:['B7'],table:autoTable(Object.assign(spec,{tx:'shots',ty:'distinct states'}))});});})();
+
+/* =================================================================== B8 */
+(function(){const S=T.B8.sec['B=0'];const pts=L=>{const b=S.bound[L];const a=[];if(b.dmin)a.push([b.dmin,b.at_dmin]);if(b.min)a.push([b.min.d,b.min.M]);b.pts.forEach(([d,v])=>{if(v)a.push([d,v]);});
+    return a.sort((x,y)=>x[0]-y[0]).filter((v,i,arr)=>i===0||v[0]!==arr[i-1][0]);};
+  const spec={w:560,x:{type:'lin',domain:[0,210],label:'Krylov dimension d',ticks:[0,5,50,100,150,200]},y:{type:'log',domain:[100,3e11],label:'samples per Krylov state M',ticks:[1e2,1e4,1e6,1e8,1e10]},m:{l:66},
+    shade:[{x0:0,x1:S.bound.S99.dmin,label:`no finite\nbound for\nd < ${S.bound.S99.dmin}\n(L = |S₉₉|)`,lx:S.bound.S99.dmin/2+3}],
+    refs:[{x:5,label:'our d = 5',bottom:true,dy:0},...DS.map(d=>({y:S.plan[d].max,color:COL[d]}))],
+    series:[{name:`L = |S₉₉| = ${S.L.S99}`,kind:'dot',color:'var(--ink)',pts:pts('S99').map(([d,v])=>({x:d,y:v}))},
+            {name:`L = |S₉₉.₉| = ${S.L.S999}`,kind:'dot',color:'var(--ink)',open:true,pts:pts('S999').map(([d,v])=>({x:d,y:v}))}]};
+  put('fB8',{title:'Theorem-1 shot bound vs our shot plan (B = 0)',legend:[{name:spec.series[0].name,kind:'dot',color:'var(--ink)'},{name:spec.series[1].name,kind:'dot',color:'var(--ink)',open:true},...DS.map(d=>({kind:'refl',color:COL[d],name:`${LAB[d]} plan: ${S.plan[d].max} shots/circuit`}))],
+    svg:plot(spec),blocks:['B8'],cap:'Points are the $d$ values the script evaluated: the first $d$ with a finite bound, the minimum over $d$, and $d=100, 200$. At $B=1$ no point exists.',table:autoTable(Object.assign(spec,{tx:'d',ty:'M'}))});
+})();
+
+/* =================================================================== B9 */
+(function(){const rows=T.B9.rows;
+  const ip={x:{domain:[0.97,1.03],label:'fitted survival per unit of k, λ',ticks:[0.97,0.98,0.99,1,1.01,1.02,1.03]},rh:34,m:{l:120},
+    rows:rows.map(r=>({label:`${LAB[r.ds]}, ${BL(r.B)}`,items:[{lo:r.ci[0],hi:r.ci[1],color:COL[r.ds],th:7,op:.55}],pt:r.lam,pc:COL[r.ds],
+      tip:`${LAB[r.ds]} ${BL(r.B)}: λ = ${P(r.lam,4)}, 95 % [${P(r.ci[0],4)}, ${P(r.ci[1],4)}]; analytic ${P(r.lam_an,6)}`})),refs:[{x:1,label:'no depth penalty',anchor:'end'}]};
+  put('fB9a',{title:'Fitted λ with its 95 % interval',legend:[{kind:'iv',name:'95 % interval of the fit',color:'var(--muted)',th:7,op:.55},{kind:'dot',name:'fitted λ',color:'var(--muted)'}],svg:iplot(ip),blocks:['B9'],
+    cap:'From a linear fit of $\\ln f_{\\rm hit}$ against $k=1..4$. All four intervals contain 1.',table:tableHTML(['cell','λ measured','95 %','λ analytic'],rows.map(r=>[`${LAB[r.ds]} ${BL(r.B)}`,P(r.lam,4),`${P(r.ci[0],4)} … ${P(r.ci[1],4)}`,P(r.lam_an,6)]))});
+  const series=[...rows.map(r=>({name:`${LAB[r.ds]} ${BL(r.B)} measured`,kind:'line',color:COL[r.ds],dash:r.B==='B=1'?'6 4':null,open:r.B==='B=1',pts:r.f_hit.map(([k,v])=>({x:k,y:v/r.f_hit[0][1],yraw:v}))})),
+    ...DEV.map(d=>{const r=rows.find(x=>x.ds===d&&x.B==='B=0');const f1=r.f_an[0][1];return {name:`counterfactual ${LAB[d]}: k repeated steps, λ = f(k=1)`,kind:'line',color:COL[d],dash:'2 3',nomark:true,pts:[1,2,3,4].map(k=>({x:k,y:Math.pow(f1,k-1)}))};}),
+    {name:'analytic f(k)/f(1), all four cells',kind:'line',color:'var(--ink)',nomark:true,pts:rows[0].f_an.map(([k,v])=>({x:k,y:v/rows[0].f_an[0][1],yraw:v}))}];
+  const spec={x:{type:'lin',domain:[0.8,4.2],label:'k (coarse-step multiple)',ticks:[1,2,3,4]},y:{type:'lin',domain:[0,1.12],label:'f(k) / f(k = 1)',ticks:[0,0.25,0.5,0.75,1]},series};
+  put('fB9b',{title:'Good-shot fraction versus k, relative to k = 1',legend:[{name:'H2-2 measured (B = 0 solid, B = 1 dashed)',kind:'line',color:COL.quantinuum_h2_2},{name:'Helios-1 measured',kind:'line',color:COL.quantinuum_helios_1},{name:'analytic f',kind:'line',color:'var(--ink)',nomark:true},{name:'if each k were k separate steps',kind:'line',color:'var(--muted)',dash:'2 3',nomark:true}],
+    svg:plot(spec),blocks:['B9'],cap:'Indexed to $k=1$ so both quantities share one axis. The dotted counterfactual curves are $f(k{=}1)^{k-1}$, computed here from the stored analytic $f$.',table:autoTable(Object.assign(spec,{tx:'k',ty:'f(k)/f(1)'}))});
+})();
+
+/* =================================================================== B10 */
+(function(){const rows=T.B10.rows;const W=620,rh=34,l=130,r=14,top=10,H=top+rows.length*rh+30;let g='';const w=W-l-r;
+  const segs=[['accepted',x=>x.counts.accepted,'var(--neutral)'],['repaired',x=>x.counts.repaired,'var(--s4)'],['ambiguous (still rejected)',x=>x.counts.ambiguous,'var(--s5)'],['no valid neighbour (still rejected)',x=>x.counts.no_neighbour,'var(--line)']];
+  rows.forEach((x,i)=>{const y=top+i*rh;let cx=l;g+=`<text x="${l-8}" y="${y+19}" text-anchor="end" class="tl">${LAB[x.ds]}, ${BL(x.B)}</text>`;
+    segs.forEach(([n,f,c])=>{const v=f(x),sw=w*v/x.counts.shots;const fr=v/x.counts.shots;
+      g+=`<g><title>${n}: ${v} of ${x.counts.shots} shots (${(100*fr).toFixed(1)} %)</title><rect x="${cx+1}" y="${y+4}" width="${Math.max(sw-2,0)}" height="24" rx="4" style="fill:${c}"/>${sw>44?`<text x="${cx+6}" y="${y+20}" class="tl" style="fill:${c==='var(--s5)'?'#0b0b0b':'var(--ink)'}">${(100*fr).toFixed(0)} %</text>`:''}</g>`;cx+=sw;});});
+  g+=`<text x="${l}" y="${H-8}" class="atitle">share of all shots in the plan</text>`;
+  put('fB10a',{title:'What happens to every shot',legend:segs.map(([n,,c])=>({name:n,kind:'bar',color:c})),svg:`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Shot fates per cell">${g}</svg>`,blocks:['B10'],
+    table:tableHTML(['cell','shots','accepted','rejected','repaired','ambiguous','no neighbour','repaired faulty shots inside ideal support','new states'],rows.map(x=>[`${LAB[x.ds]} ${BL(x.B)}`,x.counts.shots,x.counts.accepted,x.counts.rejected,x.counts.repaired,x.counts.ambiguous,x.counts.no_neighbour,P(x.inside['nf>0'].fraction,4),x.new]))});
+  const cats=rows.map(x=>x.ds+'|'+x.B);
+  const spec={w:560,x:{type:'band',cats,lab:c=>{const [d,B]=c.split('|');return LAB[d]+'\n'+BL(B);}},y:{type:'lin',domain:[0,4.8],label:'E_R − E_0 (10^{−4})'},m:{b:58},slot:30,
+    series:[{name:'rejection only',kind:'bar',color:'var(--neutral)',pts:rows.map((x,i)=>({x:cats[i],y:x.rej.E_R_minus_E0*1e4,yraw:x.rej.E_R_minus_E0,tip:`rejection only: ${P(x.rej.E_R_minus_E0)}, |𝓑| = ${x.rej.size}`}))},
+            {name:'with repair',kind:'bar',color:'var(--s4)',pts:rows.map((x,i)=>({x:cats[i],y:x.rep.E_R_minus_E0*1e4,yraw:x.rep.E_R_minus_E0,tip:`with repair: ${P(x.rep.E_R_minus_E0)}, |𝓑| = ${x.rep.size}`}))}]};
+  put('fB10b',{title:'Energy error before and after repair (same shots)',legend:[{name:'rejection only',kind:'bar',color:'var(--neutral)'},{name:'with repair',kind:'bar',color:'var(--s4)'}],svg:plot(spec),blocks:['B10'],cap:'Units of $10^{-4}$. Single draws (the stored noisy samples).',
+    table:tableHTML(['cell','E_R − E0 rejection','E_R − E0 repair','|𝓑| rej. / repair','missed GS weight rej. / repair'],rows.map(x=>[`${LAB[x.ds]} ${BL(x.B)}`,P(x.rej.E_R_minus_E0),P(x.rep.E_R_minus_E0),`${x.rej.size} / ${x.rep.size}`,`${P(x.miss_rej,2)} / ${P(x.miss_rep,2)}`]))});
+})();
+
+/* =================================================================== B11 */
+(function(){const Fm=T.B11.fam,fams=['frozen','classA','classB'];const FL={frozen:'frozen',classA:'class A',classB:'class B'};
+  const lab=f=>`${FL[f]}\n${P(Fm.quantinuum_h2_2[f].n2q,3)} two-qubit gates`;
+  const spec={w:560,x:{type:'band',cats:fams,lab},y:{type:'log',domain:[0.1,30],label:'shots needed relative to class A (f_A / f)',ticks:[0.1,1,10],fmt:v=>String(v)},m:{b:58,l:66},slot:40,
+    refs:[{y:1,label:'class A',anchor:'end'}],
+    series:DEV.map(d=>({name:LAB[d],color:COL[d],kind:'bar',pts:fams.map(f=>({x:f,y:Fm[d][f].factor,vlab:Fm[d][f].factor,vsig:2,tip:`${LAB[d]} ${FL[f]}: mean f = ${P(Fm[d][f].f,4)}, factor ${P(Fm[d][f].factor,3)}`}))}))};
+  put('fB11a',{title:'Shot cost of each circuit family (from the analytic clean fraction f)',legend:DEV.map(d=>({name:LAB[d],color:COL[d],kind:'bar'})),svg:plot(spec),blocks:['B11'],
+    cap:'Mean analytic $f$ over the $k\\le4$ circuits; shots needed scale as $1/f$.',table:tableHTML(['device','family','2-qubit gates','mean f','f_A/f'],DEV.flatMap(d=>fams.map(f=>[LAB[d],FL[f],P(Fm[d][f].n2q,4),P(Fm[d][f].f,4),P(Fm[d][f].factor,3)])))});
+  ['B=0','B=1'].forEach((B,bi)=>{const s={x:{type:'band',cats:fams,lab:f=>FL[f]},y:{type:'lin',domain:[0,bi?22:9],label:'E_R − E_0 (10^{−4})'},slot:40,
+    series:DEV.map(d=>({name:LAB[d],color:COL[d],kind:'bar',pts:fams.map(f=>{const e=Fm[d][f].equal[B];return e&&e.E_R_minus_E0!=null?{x:f,y:e.E_R_minus_E0*1e4,yraw:e.E_R_minus_E0,tip:`${LAB[d]} ${FL[f]} ${BL(B)}: ${e.shots} shots, ${e.accepted} accepted, E_R−E0 ${P(e.E_R_minus_E0)}, Weinstein width ${P(e.weinstein_width,3)}`}:{x:f,y:null,label:'no samples'};})}))};
+    put(bi?'fB11c':'fB11b',{title:`Equal shots for every family, ${BL(B)}`,legend:bi?null:DEV.map(d=>({name:LAB[d],color:COL[d],kind:'bar'})),svg:plot(s),blocks:['B11'],cap:bi?'':'Units of $10^{-4}$. Shots per cell = min(class A plan, shots available in every family).',
+      table:tableHTML(['device','family','shots','accepted','E_R − E0','|𝓑|','Weinstein width'],DEV.flatMap(d=>fams.map(f=>{const e=Fm[d][f].equal[B];return e&&e.shots?[LAB[d],FL[f],e.shots,e.accepted,P(e.E_R_minus_E0),e.size,P(e.weinstein_width,3)]:[LAB[d],FL[f],'no samples','','','','']})))});});
+})();
+
+/* =================================================================== B12 */
+(function(){const vars=['unfiltered','my_variant_sector_size','literal_2^20'];const VL={unfiltered:'no filter','my_variant_sector_size':'filter, 2^N → sector\nsize (my variant)','literal_2^20':'filter, literal\n2^N = 2^{20}'};
+  ['B=0','B=1'].forEach((B,bi)=>{const rr=T.B12.rows.filter(r=>r.B===B);
+    const spec={x:{type:'band',cats:vars,lab:v=>VL[v]},y:{type:'log',domain:[5e-5,2],label:'E_R − E_0 (lattice units)'},m:{b:62},slot:30,
+      series:DS.map(d=>({name:LAB[d],color:COL[d],kind:'bar',pts:vars.map(v=>{const q=rr.find(r=>r.ds===d)[v];return {x:v,y:q.E_R_minus_E0,tip:`${LAB[d]} ${BL(B)} ${VL[v].replace('\n',' ')}: ${P(q.E_R_minus_E0)}, |𝓑| = ${q.size}${q.kept!=null?`, kept ${q.kept} of ${q.distinct_strings_per_circuit_summed} strings`:''}`};})}))};
+    put(bi?'fB12b':'fB12a',{title:`Effect of the rare-string filter, ${BL(B)}`,legend:bi?null:DS.map(d=>({name:LAB[d],color:COL[d],kind:'bar'})),svg:plot(spec),blocks:['B12'],
+      table:tableHTML(['data','variant','kept strings','|𝓑|','E_R − E0'],rr.flatMap(r=>vars.map(v=>[LAB[r.ds],VL[v].replace('\n',' '),r[v].kept==null?'all':r[v].kept,r[v].size,P(r[v].E_R_minus_E0)])))});});
+})();
+
+/* =================================================================== B13 */
+(function(){const rows=T.B13.rows;const cats=rows.map(r=>r.B+'|'+r.case);
+  const lab=c=>{const r=rows[cats.indexOf(c)];return `${BL(r.B)}, ${r.case==='single_ref_d5'?'one ref':'all refs'}\nd = ${r.d}, M = ${P(r.M,3)}`;};
+  const spec={w:560,x:{type:'band',cats,lab},y:{type:'log',domain:[3e-4,5],label:'E − E_0 (lattice units)'},m:{b:62},slot:36,
+    series:[{name:'SKQD, same budget (20 seeds)',color:'var(--s1)',kind:'dot',pts:rows.map((r,i)=>({x:cats[i],y:r.skqd.mean,lo:r.skqd.mean-r.skqd.sd,hi:r.skqd.mean+r.skqd.sd}))},
+            {name:'KQD without shot noise',color:'var(--s5)',kind:'dot',pts:rows.map((r,i)=>({x:cats[i],y:r.kqd0}))},
+            {name:'KQD with shot noise (200 seeds)',color:'var(--s4)',kind:'dot',pts:rows.map((r,i)=>({x:cats[i],y:r.kqd.mean,lo:Math.max(r.kqd.mean-r.kqd.sd,1e-9),hi:r.kqd.mean+r.kqd.sd,loraw:r.kqd.mean-r.kqd.sd,tip:`KQD noisy: ${P(r.kqd.mean)} ± ${P(r.kqd.sd,2)}; ${P(100*r.below,2)} % of seeds below E0`}))}]};
+  put('fB13',{title:'SKQD versus KQD at the noiseless-plan shot budget',legend:[{name:'SKQD, same budget',color:'var(--s1)',kind:'dot'},{name:'KQD without shot noise',color:'var(--s5)',kind:'dot'},{name:'KQD with shot noise',color:'var(--s4)',kind:'dot'},{kind:'sd',html:'mean ± sd'}],
+    svg:plot(spec),blocks:['B13'],cap:'Blue here is noiseless SKQD, as everywhere on the page. $M$ = shots per estimated real number for KQD.',table:autoTable(Object.assign(spec,{ty:'E − E0'}))});
+})();
+
+/* =================================================================== B14 */
+(function(){const M=T.B14.models;
+  [['E_R','energy E','fB14a'],['stagg_R','staggered occupation ⟨O⟩','fB14b']].forEach(([q,tt,id],bi)=>{const H=M[q].held;
+    const all=H.flatMap(h=>[h.nn_minus_exact,h.spline_minus_exact,h.skqd_minus_exact]);
+    const spec={x:{type:'lin',domain:[0.8,5.6],label:'held-out g^2',ticks:[1,1.5,2,2.5,3,3.5,4,5]},y:{type:'lin',domain:[Math.min(...all,0)*1.15,Math.max(...all,0)*1.15+0.002],label:`${q==='E_R'?'E':'⟨O⟩'} prediction − exact`},m:{l:66},
+      refs:[{y:0,label:'exact',anchor:'start',below:true}],
+      series:[{name:'neural network',color:'var(--s4)',kind:'dot',dx:-8,pts:H.map(h=>({x:h.g2,y:h.nn_minus_exact}))},
+              {name:'cubic spline',color:'var(--s5)',kind:'dot',pts:H.map(h=>({x:h.g2,y:h.spline_minus_exact}))},
+              {name:'direct SKQD at that g²',color:'var(--s1)',kind:'dot',dx:8,pts:H.map(h=>({x:h.g2,y:h.skqd_minus_exact}))}],
+      marks:T.B14.train.filter(g=>g<=5.5).map(g=>({x:g,y:Math.min(...all,0)*1.15,color:'var(--muted)'}))};
+    put(id,{title:`Held-out error of the ${tt}`,legend:bi?null:[{name:'neural network',color:'var(--s4)',kind:'dot'},{name:'cubic spline',color:'var(--s5)',kind:'dot'},{name:'direct SKQD',color:'var(--s1)',kind:'dot'}],svg:plot(spec),blocks:['B14'],
+      cap:bi?'':'Grey diamonds on the axis mark the training values of $g^2$ (8 is off the right edge). Points at the same $g^2$ are spread by ±8 px for legibility.',table:autoTable(Object.assign(spec,{tx:'g²',ty:'prediction − exact'}))});});
+})();
+
+/* =================================================================== EQUAL SHOTS (new in v2) */
+(function(){
+const E=window.EQS; if(!E)throw new Error('data/equal_shots_2x3.js did not load');
+const SEC=['B=0','B=1'], DVS=['noiseless','quantinuum_h2_2','quantinuum_helios_1'];
+const pm=(x,a,b)=>`${P(x.mean,a||3)} ± ${P(x.sd,b||2)}`;
+const cv=(panel,sec,dv)=>E.curves[panel][sec][dv];
+const at=(panel,sec,dv,m)=>cv(panel,sec,dv).find(r=>Math.abs(r.m-m)<1e-9);
+const HD=(sec,dv)=>E.headline_equal_total_shots[sec][dv];
+const OWN=(sec,dv)=>E.own_plan_point[sec][dv];
+const fe=(v,f)=>{if(v===null||v===undefined||(typeof v==='number'&&!isFinite(v)))return '—';
+  if(f==='raw')return String(v);if(f==='int')return Math.round(v).toLocaleString('en-US');
+  let m;if((m=/^p(\d)$/.exec(f)))return P(v,+m[1]);if((m=/^sci(\d)$/.exec(f))){const e=Math.floor(Math.log10(Math.abs(v)));return (v/Math.pow(10,e)).toFixed(+m[1]).replace(/\.0+$/,'')+'e'+e;}
+  if((m=/^pct(\d)$/.exec(f)))return (100*v).toFixed(+m[1])+' %';if((m=/^x(\d)$/.exec(f)))return Number(v).toFixed(+m[1])+'×';
+  if((m=/^f(\d)$/.exec(f)))return Number(v).toFixed(+m[1]);return String(v);};
+document.querySelectorAll('[data-e]').forEach(el=>{
+  const v=(new Function('E','P','pm','HD','OWN','at','return ('+el.getAttribute('data-e')+')'))(E,P,pm,HD,OWN,at);
+  el.textContent=fe(v,el.getAttribute('data-ef')||'p3');});
+const BLs=s=>s==='B=0'?'B = 0':'B = 1';
+
+/* ---------- table 1: equal total shots ---------- */
+(function(){
+  let h='<tr><th>sector</th><th>device</th><th>total shots</th><th>accepted share</th><th>kept states</th><th>E_R − E_0 (mean ± sd)</th><th>ratio to noiseless</th><th>separation</th><th>Weinstein width r_H</th><th>E_0 inside Weinstein</th></tr>';
+  SEC.forEach(sec=>DVS.forEach((dv,i)=>{const r=HD(sec,dv);
+    h+=`<tr${i===0?' style="border-top:2px solid var(--line)"':''}><td>${i===0?BLs(sec):''}</td><td><span style="color:${COL[dv]}">●</span> ${LAB[dv]}</td><td class="num">${r.total.toLocaleString('en-US')}</td><td class="num">${(100*r.acc_frac.mean).toFixed(1)} %</td>
+    <td class="num">${pm(r.size,3,2)}</td><td class="num"><b>${pm(r.err,3,2)}</b></td><td class="num">${dv==='noiseless'?'1 (reference)':P(r.ratio_to_noiseless,3)+'×'}</td>
+    <td class="num">${dv==='noiseless'?'—':(r.separation_in_combined_sd>=0?'+':'−')+Math.abs(r.separation_in_combined_sd).toFixed(2)+' sd'}</td><td class="num">${P(r.r_H.mean,3)}</td><td class="num">${(100*r.inside_frac).toFixed(0)} % of ${r.err.n}</td></tr>`;}));
+  document.getElementById('eqHead').innerHTML=h;
+  let o='<tr><th>sector</th><th>device</th><th>own-plan shots</th><th>factor over equal shots</th><th>E_R − E_0 on new samples (mean ± sd)</th><th>error at equal shots ÷ error at own plan</th><th>report 009 A1 (October samples)</th></tr>';
+  SEC.forEach((sec,si)=>['quantinuum_h2_2','quantinuum_helios_1'].forEach((dv,i)=>{const w=OWN(sec,dv),q=HD(sec,dv);const a1=R('A1',dv==='quantinuum_h2_2'?'h2':'he',si).err;
+    o+=`<tr${i===0?' style="border-top:2px solid var(--line)"':''}><td>${i===0?BLs(sec):''}</td><td><span style="color:${COL[dv]}">●</span> ${LAB[dv]}</td><td class="num">${w.total.toLocaleString('en-US')}</td><td class="num">${P(w.total/q.total,3)}×</td>
+    <td class="num">${pm(w.err,3,2)}</td><td class="num">${P(q.err.mean/w.err.mean,3)}×</td><td class="num">${P(a1,3)}</td></tr>`;}));
+  document.getElementById('eqOwn').innerHTML=o;
+})();
+
+/* ---------- charts ---------- */
+const DX={noiseless:-6,quantinuum_h2_2:0,quantinuum_helios_1:6};
+const srcE=(path)=>`<div class="src">Source: <a href="data/equal_shots_2x3.json"><code>explain/data/equal_shots_2x3.json</code></a> → <code>${path}</code>; made by <code>explain/data/make_equal_shots_2x3.py</code> (commit <code>${E.meta.repo_git_commit}</code> + untracked files, ${E.meta.R} subsamples, base seed ${E.meta.seeds.base}).</div>`;
+function putE(id,o){const el=document.getElementById(id);if(!el)throw new Error('no figure '+id);
+  el.innerHTML=(o.title?`<h4>${o.title}</h4>`:'')+(o.legend?legendHTML(o.legend):'')+`<div class="scroll">${o.svg}</div>`+(o.cap?`<figcaption>${o.cap}</figcaption>`:'')+srcE(o.path)+(o.table||'');}
+const eqLegend=(extra)=>[...DVS.map(d=>({name:LAB[d],color:COL[d],kind:'line'})),{kind:'sd',html:`mean ± sd over ${E.meta.R} subsamples`},{kind:'dot',color:'var(--muted)',open:true,html:'open: &gt; 50 % of a pool used'},...(extra||[])];
+const owndiamond={kind:'iv',color:'var(--ink)',th:2,html:'◆ own N<sub>c</sub>/f plan (colour = device)'};
+function scanSpec(panel,sec,o){
+  const xl=panel==='accepted'?'accepted shots (all circuits)':'total shots (all circuits)';
+  const series=DVS.map(dv=>({name:LAB[dv],color:COL[dv],kind:'line',dx:DX[dv],pts:cv(panel,sec,dv).map(r=>({x:r.total,y:r.err.mean,lo:Math.max(r.err.mean-r.err.sd,1e-9),hi:r.err.mean+r.err.sd,
+    open:r.pool_frac_max>0.5,tip:`${LAB[dv]}, ${BLs(sec)}, m = ${r.m}: ${r.total} ${panel==='accepted'?'accepted':'total'} shots; E_R − E_0 = ${pm(r.err,3,2)}; ${P(r.size.mean,3)} kept states; pool used up to ${(100*r.pool_frac_max).toFixed(0)} %`}))}));
+  const marks=panel==='accepted'?[]:['quantinuum_h2_2','quantinuum_helios_1'].map(dv=>{const w=OWN(sec,dv);return {x:w.total,y:w.err.mean,color:COL[dv]};});
+  return {w:560,h:340,x:{type:'log',domain:[6e2,3e5],label:xl},y:{type:'log',domain:[3e-5,6e-2],label:'E_R − E_0 (lattice units)'},series,marks,
+    refs:[{x:E.plan[sec].total,label:'equal-shot point (m = 1)',bottom:true,anchor:'start'}],aria:`E_R minus E_0 against ${xl}, ${sec}`};}
+const numTable=(panel,sec)=>tableHTML(['device','m','shots','raw shots drawn','E_R − E_0 mean ± sd','median','kept states','accepted share','pool used (max circuit)'],
+  DVS.flatMap(dv=>cv(panel,sec,dv).map(r=>[LAB[dv],r.m,r.total,Math.round(r.raw_shots.mean),pm(r.err,4,2),P(r.err.median,4),P(r.size.mean,4),(100*r.acc_frac.mean).toFixed(1)+' %',(100*r.pool_frac_max).toFixed(0)+' %'])));
+SEC.forEach((sec,i)=>{
+  putE(i?'fEqB':'fEqA',{title:`Energy error against total shots, ${BLs(sec)}`,legend:[...eqLegend(),owndiamond],svg:plot(scanSpec('total',sec)),path:`curves.total['${sec}'], own_plan_point['${sec}']`,
+    cap:i?'':'Both axes logarithmic. Where the noisy curves stop, their stored sample pool is used up.',table:numTable('total',sec)});
+  putE(i?'fEqD':'fEqC',{title:`Distinct kept states against total shots, ${BLs(sec)}`,legend:eqLegend(),
+    svg:plot({w:560,h:320,x:{type:'log',domain:[6e2,3e5],label:'total shots (all circuits)'},y:{type:'lin',domain:[0,E.exact.dim[sec]*1.04],label:'distinct kept states |𝓑|'},
+      series:DVS.map(dv=>({name:LAB[dv],color:COL[dv],kind:'line',dx:DX[dv],pts:cv('total',sec,dv).map(r=>({x:r.total,y:r.size.mean,lo:r.size.mean-r.size.sd,hi:r.size.mean+r.size.sd,open:r.pool_frac_max>0.5,
+        tip:`${LAB[dv]}, ${BLs(sec)}, m = ${r.m}: |𝓑| = ${pm(r.size,4,2)}`}))})),refs:[{y:E.exact.dim[sec],label:'whole sector',anchor:'start'}],aria:'kept states against shots '+sec}),
+    path:`curves.total['${sec}'][].size`,table:tableHTML(['device','m','shots','kept states mean ± sd','of which only in faulty shots','implausible'],
+      DVS.flatMap(dv=>cv('total',sec,dv).map(r=>[LAB[dv],r.m,r.total,pm(r.size,4,2),P(r.n_faulty_only.mean,3),P(r.n_implausible.mean,2)])))});
+  putE(i?'fEqF':'fEqE',{title:`Energy error against subspace size, ${BLs(sec)}`,legend:eqLegend(),
+    svg:plot({w:560,h:320,x:{type:'lin',domain:[50,430],label:'distinct kept states |𝓑|'},y:{type:'log',domain:[3e-5,6e-2],label:'E_R − E_0 (lattice units)'},
+      series:DVS.map(dv=>({name:LAB[dv],color:COL[dv],kind:'line',pts:cv('total',sec,dv).map(r=>({x:r.size.mean,y:r.err.mean,lo:Math.max(r.err.mean-r.err.sd,1e-9),hi:r.err.mean+r.err.sd,open:r.pool_frac_max>0.5,
+        tip:`${LAB[dv]}, ${BLs(sec)}, m = ${r.m}: |𝓑| = ${P(r.size.mean,4)}, E_R − E_0 = ${pm(r.err,3,2)}`}))})),aria:'error against subspace size '+sec}),
+    path:`curves.total['${sec}'][].{size, err}`,cap:i?'':'Each point is one budget multiplier; the line joins them.'});
+  putE(i?'fEqH':'fEqG',{title:`Equal accepted shots, ${BLs(sec)}`,legend:eqLegend(),svg:plot(scanSpec('accepted',sec)),path:`curves.accepted['${sec}']`,
+    cap:i?'':'Horizontal axis counts accepted shots only; a noisy device drew about twice as many raw shots (see numbers table).',table:numTable('accepted',sec)});
+});
+
+/* ---------- controls table ---------- */
+(function(){
+  let h='<tr><th>sector</th><th>device</th><th>kept states: all</th><th>fault-free shots only</th><th>seen only in faulty shots</th><th>implausible</th><th>E_R − E_0: all kept</th><th>fault-free shots only</th><th>implausible removed</th></tr>';
+  SEC.forEach(sec=>['quantinuum_h2_2','quantinuum_helios_1'].forEach((dv,i)=>{const r=HD(sec,dv);
+    h+=`<tr${i===0?' style="border-top:2px solid var(--line)"':''}><td>${i===0?BLs(sec):''}</td><td><span style="color:${COL[dv]}">●</span> ${LAB[dv]}</td><td class="num">${P(r.size.mean,4)}</td><td class="num">${P(r.size_ff.mean,4)}</td>
+    <td class="num">${P(r.n_faulty_only.mean,3)}</td><td class="num">${P(r.n_implausible.mean,2)}</td><td class="num"><b>${pm(r.err,3,2)}</b></td><td class="num">${pm(r.err_ff,3,2)}</td><td class="num">${pm(r.err_plaus,3,2)}</td></tr>`;}));
+  document.getElementById('eqCtl').innerHTML=h;
+})();
+
+/* ---------- verdict, meaning, caveats (numbers from the data) ---------- */
+(function(){
+  const sepAbs=SEC.flatMap(s=>DVS.slice(1).map(d=>Math.abs(HD(s,d).separation_in_combined_sd)));
+  const emin=Math.min(...['total','accepted'].flatMap(p=>SEC.flatMap(s=>DVS.flatMap(d=>cv(p,s,d).map(r=>r.err.min)))));
+  const insideAll=['total','accepted'].every(p=>SEC.every(s=>DVS.every(d=>cv(p,s,d).every(r=>r.inside_frac===1))));
+  const line=(sec)=>DVS.map(d=>`${LAB[d]} ${pm(HD(sec,d).err,3,2)}`).join('; ');
+  document.getElementById('eqVerdict').innerHTML=`<b>Result in one paragraph.</b> At the same total shots (${E.plan['B=0'].total.toLocaleString('en-US')} at $B=0$, ${E.plan['B=1'].total.toLocaleString('en-US')} at $B=1$) the three machines give errors
+    that agree within about one spread: $E_R-E_0$ at $B=0$ is ${line('B=0')}; at $B=1$: ${line('B=1')}. No noisy-versus-noiseless difference exceeds ${P(Math.max(...sepAbs),2)} combined sd.
+    The smaller errors in A1 therefore come from the extra shots, ${P(E.own_plan_totals.quantinuum_h2_2['B=0']/E.plan['B=0'].total,3)}× (H2-2) and ${P(E.own_plan_totals.quantinuum_helios_1['B=0']/E.plan['B=0'].total,3)}× (Helios-1) at $B=0$, not from the noise.`;
+  const f=(dv,sec)=>HD(sec,dv);
+  const m3=SEC.map(s=>{const a=at('total',s,'noiseless',3),b=at('total',s,'quantinuum_h2_2',3);return {s,a,b};});
+  const m5=SEC.map(s=>{const a=at('total',s,'noiseless',5),b=at('total',s,'quantinuum_helios_1',5);return {s,a,b};});
+  const h3=SEC.map(s=>({s,a:at('total',s,'noiseless',3),b:at('total',s,'quantinuum_helios_1',3)}));
+  const sepn=(a,b)=>(b.err.mean-a.err.mean)/Math.hypot(a.err.sd,b.err.sd);
+  const sep=(a,b)=>{const v=sepn(a,b);return (v<0?'−':'+')+Math.abs(v).toFixed(2);};
+  const items=[
+   `<b>No noise penalty or bonus at equal shots, within the spread.</b> Ratios to noiseless: H2-2 ${P(f('quantinuum_h2_2','B=0').ratio_to_noiseless,3)}× ($B=0$) and ${P(f('quantinuum_h2_2','B=1').ratio_to_noiseless,3)}× ($B=1$); Helios-1 ${P(f('quantinuum_helios_1','B=0').ratio_to_noiseless,3)}× and ${P(f('quantinuum_helios_1','B=1').ratio_to_noiseless,3)}×.
+    My prior expectation was noiseless ≤ noisy. The data do not show it: at $B=0$ the noisy means are slightly <i>below</i> the noiseless one, at $B=1$ slightly above, and each difference is smaller than one combined sd.`,
+   `<b>The extra shots explain A1.</b> On the new samples the own-plan errors are ${P(OWN('B=0','quantinuum_h2_2').err.mean,3)} (H2-2) and ${P(OWN('B=0','quantinuum_helios_1').err.mean,3)} (Helios-1) at $B=0$, i.e. ${P(HD('B=0','quantinuum_h2_2').err.mean/OWN('B=0','quantinuum_h2_2').err.mean,3)}× and ${P(HD('B=0','quantinuum_helios_1').err.mean/OWN('B=0','quantinuum_helios_1').err.mean,3)}× lower than the equal-shot errors of the same machines. Report 009's reading of A1 stands.`,
+   `<b>Larger budgets, $B=0$: the noisy runs may pull ahead.</b> Helios-1 at $m=3$: ${pm(h3[0].b.err,3,2)} against noiseless ${pm(h3[0].a.err,3,2)} (separation ${sep(h3[0].a,h3[0].b)} sd; this pool is ${(100*h3[0].b.pool_frac_max).toFixed(0)} % used) and at $m=5$: ${pm(m5[0].b.err,3,2)} against ${pm(m5[0].a.err,3,2)} (${sep(m5[0].a,m5[0].b)} sd; pool ${(100*m5[0].b.pool_frac_max).toFixed(0)} % used, so the sd is too small).
+    H2-2 at $m=3$: ${pm(m3[0].b.err,3,2)} against ${pm(m3[0].a.err,3,2)} (${sep(m3[0].a,m3[0].b)} sd; pool ${(100*m3[0].b.pool_frac_max).toFixed(0)} % used). At $B=1$ the curves stay together: Helios-1 at $m=3$ ${pm(h3[1].b.err,3,2)} against noiseless ${pm(h3[1].a.err,3,2)}; at $m=5$ ${pm(m5[1].b.err,3,2)} against ${pm(m5[1].a.err,3,2)}.
+    A noisy advantage of this size (about ${P(100*(1-m5[0].b.err.mean/m5[0].a.err.mean),2)} % at $m=5$) is suggestive and rests on one noisy pool; I would not call it established.`,
+   `<b>Why half-rejected shots still keep up.</b> Only ${P(100*HD('B=0','quantinuum_h2_2').acc_frac.mean,3)} % (H2-2) and ${P(100*HD('B=0','quantinuum_helios_1').acc_frac.mean,3)} % (Helios-1) of the shots are accepted at $B=0$, yet the subspace has as many kept states as the noiseless one
+    (${P(HD('B=0','quantinuum_h2_2').size.mean,3)} and ${P(HD('B=0','quantinuum_helios_1').size.mean,3)} against ${P(HD('B=0','noiseless').size.mean,3)}). <span class="mine">my reading</span> Faulty shots that still pass the Gauss-law check are spread over more valid states than ideal shots are, so they find new states about as fast: ${P(HD('B=0','quantinuum_h2_2').n_faulty_only.mean,3)} (H2-2) and ${P(HD('B=0','quantinuum_helios_1').n_faulty_only.mean,3)} (Helios-1) of the kept states occur only in faulty shots (control table, section 6).
+    Section 4 shows that at the same number of kept states the three machines have about the same error.`,
+   `<b>The garbage hypothesis is not what lowers $E_R$.</b> Strings that are implausible for their circuit (exact noiseless probability below ${fe(E.meta.implausible_probability_threshold,'sci0')}) are only ${P(HD('B=0','quantinuum_h2_2').n_implausible.mean,2)} (H2-2) and ${P(HD('B=0','quantinuum_helios_1').n_implausible.mean,2)} (Helios-1) states of the subspace at $B=0$ and
+    ${P(HD('B=1','quantinuum_h2_2').n_implausible.mean,2)} / ${P(HD('B=1','quantinuum_helios_1').n_implausible.mean,2)} at $B=1$; removing them changes $E_R-E_0$ by less than ${P(100*Math.max(...SEC.flatMap(s=>['quantinuum_h2_2','quantinuum_helios_1'].map(d=>Math.abs(HD(s,d).err_plaus.mean-HD(s,d).err.mean)/HD(s,d).err.mean))),2)} %.
+    By contrast, keeping <i>only</i> the fault-free shots makes the error ${P(HD('B=0','quantinuum_h2_2').err_ff.mean/HD('B=0','quantinuum_h2_2').err.mean,3)}× (H2-2) and ${P(HD('B=0','quantinuum_helios_1').err_ff.mean/HD('B=0','quantinuum_helios_1').err.mean,3)}× (Helios-1) larger at $B=0$: the accepted faulty shots carry most of the useful states.`,
+   `<b>The variational bound holds everywhere.</b> $E_R\\ge E_0$ because $E_R$ is the lowest eigenvalue of $H$ in a subspace. The smallest $E_R-E_0$ over all ${E.meta.R} subsamples of all budgets and both panels is ${P(emin,3)} (> 0), and $E_0$ lies inside the Weinstein interval in ${insideAll?'every':'not every'} subsample. Extra states, whether physical or noise-made, can only lower $E_R$ towards $E_0$; they cannot push it below.`,
+   `<b>Equal accepted shots (section 5).</b> The noisy devices look better there: at $B=0$ H2-2 gives ${pm(at('accepted','B=0','quantinuum_h2_2',1).err,3,2)} against noiseless ${pm(at('accepted','B=0','noiseless',1).err,3,2)}, ${P(at('accepted','B=0','noiseless',1).err.mean/at('accepted','B=0','quantinuum_h2_2',1).err.mean,3)}× lower. That is the same effect as a doubled total budget, not a new one: they drew ${Math.round(at('accepted','B=0','quantinuum_h2_2',1).raw_shots.mean).toLocaleString('en-US')} raw shots to get ${at('accepted','B=0','quantinuum_h2_2',1).total.toLocaleString('en-US')} accepted ones.`];
+  document.getElementById('eqMeans').innerHTML=items.map(s=>`<li>${s}</li>`).join('');
+  const maxfrac=(p,s,d)=>Math.max(...cv(p,s,d).map(r=>r.pool_frac_max));
+  const caveats=[
+   `<b>Simulated machines.</b> The noisy samples come from the trajectory simulator with published-error-rate models of H2-2 and Helios-1 (workstream E, engine <code>fast</code>), not from hardware. Idle errors, crosstalk or drift that are not in the model are not included.`,
+   `<b>The spread is a subsampling spread.</b> The ${E.meta.R} subsamples of one pool share shots. At $m=1$ this matters little (pools are at least ${P(E.pool_stats.quantinuum_h2_2['B=1'].min_pool_over_plan,2)}× the plan for H2-2 and ${P(E.pool_stats.noiseless['B=1'].min_pool_over_plan,3)}× for the noiseless run), at the right end of each curve it does: at the last budget the most heavily used circuit draws ${(100*Math.max(...SEC.map(s=>maxfrac('total',s,'quantinuum_h2_2')))).toFixed(0)} % of its H2-2 pool, ${(100*Math.max(...SEC.map(s=>maxfrac('total',s,'quantinuum_helios_1')))).toFixed(0)} % of its Helios-1 pool and ${(100*Math.max(...SEC.map(s=>maxfrac('total',s,'noiseless')))).toFixed(0)} % of its noiseless pool. Those points are drawn open and their sd is too small.`,
+   `<b>Equal total shots is not equal cost.</b> A shot costs machine time on a real device, and the two ion-trap machines have different shot rates. This section compares information per shot, not per hour or per dollar.`,
+   `<b>Certificates do not improve.</b> The Weinstein width $r_H$ is ${P(HD('B=0','noiseless').r_H.mean,3)} (noiseless), ${P(HD('B=0','quantinuum_h2_2').r_H.mean,3)} (H2-2) and ${P(HD('B=0','quantinuum_helios_1').r_H.mean,3)} (Helios-1) at $B=0$, $m=1$: the width is ${P(Math.min(...SEC.flatMap(s=>DVS.map(d=>HD(s,d).r_H.mean/HD(s,d).err.mean))),2)}–${P(Math.max(...SEC.flatMap(s=>DVS.map(d=>HD(s,d).r_H.mean/HD(s,d).err.mean))),2)} times the error itself in every case (all devices, both sectors, $m=1$), so the certified interval says little about the small differences compared here.`,
+   `<b>One definition is mine.</b> “Implausible state” (exact noiseless probability below ${fe(E.meta.implausible_probability_threshold,'sci0')} for the producing circuit) is my own cut for the control; the page's main numbers do not depend on it. The noiseless pool is the report-009 sample (all ${E.pool_stats.noiseless['B=0'].shots.toLocaleString('en-US')} / ${E.pool_stats.noiseless['B=1'].shots.toLocaleString('en-US')} shots, $k\\le4$); the noisy pools are workstream E's, so the October samples used by A1 are not used here.`];
+  document.getElementById('eqCaveats').innerHTML=caveats.map(s=>`<li>${s}</li>`).join('');
+  const ck=E.check_report_009_noiseless_prefix;
+  document.getElementById('eqProv').innerHTML=`Data file <a href="data/equal_shots_2x3.json"><code>explain/data/equal_shots_2x3.json</code></a> (also <code>.js</code>), generated ${E.meta.generated_utc} by
+    <code>explain/data/make_equal_shots_2x3.py</code>; command <code>${esc(E.meta.command)}</code>, wall time ${P(E.meta.wall_s,3)} s on cores ${E.meta.machine.affinity.join(', ')} (${esc(E.meta.machine.node)}).
+    Repository commit <code>${E.meta.repo_git_commit}</code>; ${esc(E.meta.repo_state)}.<br>
+    <b>Subsamples:</b> ${E.meta.R} per device, sector and panel; ${esc(E.meta.seeds.sampling)}. <b>Seeds:</b> base ${E.meta.seeds.base}; ${esc(E.meta.seeds.rule)}.<br>
+    <b>Shot plan</b> (<code>${E.meta.sources.plan.path}</code>, sha256 ${E.meta.sources.plan.sha256_16}…): ${esc(E.meta.sources.plan.rows)}. <b>Noiseless samples:</b> <code>${E.meta.sources.noiseless_samples.path}</code> (sha256 ${E.meta.sources.noiseless_samples.sha256_16}…).
+    <b>Noisy samples:</b> <code>${E.meta.sources.noisy_samples.quantinuum_h2_2}</code> and <code>${E.meta.sources.noisy_samples.quantinuum_helios_1}</code>; queue log last line: <code>${esc(E.meta.queue_e_last_line.slice(0,24))}…</code>.
+    <b>Exact $E_0$:</b> ${P(E.exact.E0['B=0'],7)} ($B=0$), ${P(E.exact.E0['B=1'],7)} ($B=1$), from dense diagonalization of the sector (<code>f_common.exact</code>), equal to <code>results/f/physics.json</code> to 1e-9.<br>
+    <b>Pipeline helpers</b> (not reimplemented): ${esc(E.meta.sources.helpers.join('; '))}.<br>
+    <b>Reproduction check:</b> the first $N_c$ noiseless shots of each circuit give $E_R-E_0$ = ${P(ck['B=0'].E_R_minus_E0,4)} ($B=0$) and ${P(ck['B=1'].E_R_minus_E0,4)} ($B=1$), report 009 A1: ${P(ck['B=0'].report_009_A1,4)} and ${P(ck['B=1'].report_009_A1,4)}.`;
+})();
+})();
+
+/* =================================================================== DASHBOARD */
+(function(){const a1=k=>T.A1.rows.find(r=>r.ds===SH[k.split('|')[0]]&&r.B===k.split('|')[1]);
+  const rows=[
+   ['A1','Ground energy + certificate','done','done',()=>`$E_R-E_0$ ($B=0$): nl ${F(a1('nl|B=0').err,'s2')}, H2-2 ${F(a1('h2|B=0').err,'s2')}, Helios-1 ${F(a1('he|B=0').err,'s2')}; $E_0$ inside Weinstein in ${T.A1.rows.filter(r=>r.inside).length}/${T.A1.rows.length}`,'good','PASS; noisy runs beat noiseless only through more shots'],
+   ['A2','Staggered occupation','done','done',()=>`$|\\Delta\\langle\\mathcal O\\rangle|\\le$ ${F(Math.max(...T.A2.rows.map(r=>Math.abs(r.d))),'s2')}`,'good','agrees; small systematic bias'],
+   ['A3','Energy split','done','done',()=>`largest part error = hopping, nl ${F(R('A3','nl',0).parts.hop.d,'s2')} / ${F(R('A3','nl',1).parts.hop.d,'s2')}`,'good','agrees; errors partly cancel in $E_R$'],
+   ['A4','Baryon profile ($B=1$)','done','done',()=>`exact ${F(T.A4.exact,'v3')}; middle rung within $10^{-3}$`,'good','claim confirmed; small left/right asymmetry'],
+   ['A5','Density correlations','done','done',()=>`$\\max|\\Delta C|\\le$ ${F(Math.max(...['B=0','B=1'].flatMap(B=>DS.map(d=>T.A5.m[B][d].maxabs))),'s2')}`,'good','agrees'],
+   ['A6','First excited, $B=1$','done','done',()=>`splitting ${F(R('A6','nl',1).split,'s3')}–${F(R('A6','he',1).split,'s3')} vs exact ${F(T.exact.gap['B=1'],'s3')}`,'good','within 1 %; not certifiable'],
+   ['A7','Baryon mass','done','done',()=>`$M_B$ error $\\le$ ${F(Math.max(...T.A7.rows.map(r=>r.d)),'s2')}; exact ${F(T.A7.exact,'f4')}`,'good','PASS; certified intervals contain exact'],
+   ['A8','Static charges','exact only','not possible',()=>`$V(1)=$ ${F(T.A8.V1,'f4')}, $V(2)=$ ${F(T.A8.V2,'f4')}; class A fidelity ≥ ${F(Math.min(...T.A8.r2.rows.map(r=>r.fid)),'f2')}`,'warn','needs new circuits'],
+   ['A9','$g^2$, $m$ re-diagonalization','done','done',()=>`nl $B=0$: ${F(T.A9.g2.find(r=>r.ds==='noiseless'&&r.B==='B=0'&&r.g2===3).err,'s2')} at $g^2=3$, ${F(T.A9.g2.find(r=>r.ds==='noiseless'&&r.B==='B=0'&&r.g2===1).err,'s2')} at $g^2=1$`,'warn','works for $g^2\\ge3$, degrades below'],
+   ['B1','Drop diagonal layer','done','identical by construction',()=>`max $|\\Delta p|$ ${F(T.B1.rows[0].maxdp,'s2')}`,'info','no effect for one-step circuits'],
+   ['B2','Reference choice','done','done (new runs)',()=>`poor ref, $B=0$: ${F(R('B2',null,0).poor.mean,'s3')} (nl), ${F(T.B2.noisy[0].poor.E_R_minus_E0,'s3')} (H2-2)`,'info','a poor reference fails at $B=0$'],
+   ['B3','Krylov dimension','done ($d\\le10$)','done ($d\\le6$)',()=>`$d=5\\to6$: ${F(T.B3.curves['B=0'].noiseless.pts[4].mean/T.B3.curves['B=0'].noiseless.pts[5].mean,'x1')} lower (nl, $B=0$)`,'info','plan sits on the steep part'],
+   ['B4','Time step','done','not run',()=>`best near $2\\pi/W$ ($B=0$): ${F(T.B4.scan['B=0'].find(p=>p.x===2).mean,'s2')} vs ${F(T.B4.scan['B=0'].find(p=>p.x===1).mean,'s2')}`,'info','$\\pi/W$ is not the optimum at fixed shots'],
+   ['B5','Sparsity','exact','—',()=>`$N_{\\rm eff}$ ${F(T.B5.sec['B=0'].Neff,'f2')} / ${F(T.B5.sec['B=1'].Neff,'f2')}; $|S_{99.9}|$ ${T.B5.sec['B=0'].S999} / ${T.B5.sec['B=1'].S999}`,'info','sparse, but $N_{\\rm eff}$ is far too small a sample estimate'],
+   ['B6','Ideal ground-state sampling','done','—',()=>`${F(T.B6.sec['B=0'].gs[1].mean/T.B6.sec['B=0'].skqd_seeds.mean,'x0')} worse than SKQD ($B=0$)`,'info','not an upper bound here'],
+   ['B7','Distinct states vs shots','done','done',()=>`$2\\times10^5$ shots: ${T.B7.sec['B=0'].noiseless.at(-1)[1]} (SKQD) vs ${Math.round(T.B7.sec['B=0'].gs.at(-1)[1])} (GS sampling)`,'info','SKQD explores 2–3× more states'],
+   ['B8','Theorem-1 shot bound','exact inputs','—',()=>`exists only for $d\\ge$ ${T.B8.sec['B=0'].bound.S99.dmin} ($B=0$); never at $B=1$`,'info','vacuous at 2×3'],
+   ['B9','Best depth under noise','—','done',()=>`$\\lambda$ ${F(Math.min(...T.B9.rows.map(r=>r.lam)),'f3')}–${F(Math.max(...T.B9.rows.map(r=>r.lam)),'f3')}, all CIs contain 1`,'info','no depth penalty for coarse circuits'],
+   ['B10','Gauss-law repair','nothing to repair','done',()=>`$E_R-E_0$ falls ${F(Math.min(...T.B10.rows.map(r=>r.rej.E_R_minus_E0/r.rep.E_R_minus_E0)),'x1')}–${F(Math.max(...T.B10.rows.map(r=>r.rej.E_R_minus_E0/r.rep.E_R_minus_E0)),'x1')}`,'good','repair helps; neural decoder not done'],
+   ['B11','Compression and shots','—','done',()=>`frozen needs ${F(T.B11.fam.quantinuum_h2_2.frozen.factor,'x1')} / ${F(T.B11.fam.quantinuum_helios_1.frozen.factor,'x1')} the shots of class A`,'good','compression pays'],
+   ['B12','Laplace filter','done','done',()=>`literal $2^{20}$: $E_R-E_0$ up to ${F(Math.max(...T.B12.rows.map(r=>r['literal_2^20'].E_R_minus_E0)),'s2')}`,'bad','harmful for SKQD'],
+   ['B13','SKQD vs KQD','done (model)','—',()=>`KQD ${F(Math.min(...T.B13.rows.map(r=>r.kqd.mean)),'s2')}–${F(Math.max(...T.B13.rows.map(r=>r.kqd.mean)),'s2')} vs SKQD ≤ ${F(Math.max(...T.B13.rows.map(r=>r.skqd.mean)),'s2')}`,'good','SKQD far better at this budget'],
+   ['B14','Neural net across $g^2$','done','not run',()=>`max held-out $E$ error: NN ${F(T.B14.models.E_R.max_nn,'s2')}, direct SKQD ${F(T.B14.models.E_R.max_skqd,'s2')}`,'bad','no better than running SKQD']];
+  const ST={good:'✓ agrees',info:'◆ finding',warn:'! limited',bad:'✗ does not help'};
+  const doneCell=s=>/^done|^exact/.test(s)?`<span class="tag t-ok">${s}</span>`:s==='—'?'—':`<span class="tag t-no">${s}</span>`;
+  document.getElementById('dashT').innerHTML='<tr><th>test</th><th>noiseless</th><th>noisy</th><th>headline (from the data)</th><th>verdict (report 009)</th><th>why</th></tr>'+
+    rows.map(([id,t,n,z,h,st,v])=>`<tr><td><a href="#${id}"><b>${id}</b></a> ${t}</td><td>${doneCell(n)}</td><td>${doneCell(z)}</td><td>${h()}</td><td><span class="st st-${st}">${ST[st]}</span> ${v}</td><td><a href="skqd_tests_2x3_justification.html#${id}">→</a></td></tr>`).join('');
+})();
+
+/* =================================================================== NOTICED */
+(function(){const b2=T.B2.noisy.find(x=>x.ds==='quantinuum_h2_2'&&x.B==='B=1');const b13=T.B13.rows.find(r=>r.B==='B=1'&&r.case==='single_ref_d5');const b2s=R('B2',null,1).single;
+  const w=T.B11.fam.quantinuum_h2_2.classA.plan['B=0'];const a1=T.A1.rows.find(r=>r.ds==='quantinuum_h2_2'&&r.B==='B=0');
+  const gits={};Object.entries(T.meta.sources).forEach(([k,s])=>{(gits[s.git_commit]=gits[s.git_commit]||[]).push(s.path.split('/').pop());});
+  const helB1=T.B9.rows.find(r=>r.ds==='quantinuum_helios_1'&&r.B==='B=1');
+  const items=[
+   `<b>B2, H2-2 at $B=1$, shot count.</b> Report 009's B2 table says 12600 shots; both JSON files say ${F(b2.shots,'int')} (<code>b2_noisy_summary.json</code> <code>shots_each</code> and <code>methods_b2.json</code> <code>noisy_single_reference_existing_samples</code>: ${F(b2.first_shots_methods_b2,'int')}). The page uses the JSON value.`,
+   `<b>B13, $B=1$ single-reference SKQD.</b> Report 009's B13 table quotes $(2.60\\pm0.01)\\times10^{-2}$, which is the B2 value (${F(b2s.mean,'s4')}, equal shots ${'per circuit'}). <code>methods_b13.json</code> itself gives ${F(b13.skqd.mean,'s4')} ± ${F(b13.skqd.sd,'s2')} with an unequal split of the same budget over $k=1..4$. The difference is tiny but the two numbers are not the same run; the chart uses <code>methods_b13.json</code>.`,
+   `<b>B11, the stored “width”.</b> <code>methods_b11.json</code> copies a <code>width</code> from the old <code>noisy_skqd.json</code>. For class A on H2-2 it is ${F(w.width,'s3')} at $B=0$ but equals $r_H$ (${F(T.B11.fam.quantinuum_h2_2.classA.plan['B=1'].width,'s3')}) at $B=1$. The $B=0$ value matches the Kato–Temple width $r_H^2/(E_1-E_R)$ with $r_H=$ ${F(a1.r_H,'s3')} from A1, so “width” means Kato–Temple at $B=0$ and Weinstein at $B=1$ <span class="mine">my reading</span>. I did not plot it; the B11 table shows only the equal-shot Weinstein widths, which are consistently $r_H$.`,
+   `<b>B9, a second finite $d^*$.</b> Report 009 mentions only the H2-2 $B=0$ formal value $d^*\\approx$ ${F(T.B9.rows[0].dstar.d_star,'int0')}. Helios-1 at $B=1$ also has a fitted $\\lambda<1$ (${F(helB1.lam,'f4')}) and the JSON gives $d^*\\approx$ ${F(helB1.dstar.d_star,'int0')} for it. Both are artefacts of a $\\lambda$ statistically equal to 1; the conclusion is unchanged.`,
+   `<b>Git commits of the inputs differ.</b> ${Object.entries(gits).map(([c,f])=>`<code>${c}</code>: ${f.join(', ')}`).join('; ')}. Report 009's header names <code>b055fbdb</code>. The study folder is untracked, so the scripts ran across one commit change; nothing in the plotted numbers depends on it as far as I can tell.`,
+   `<b>Bootstrap ranges sit above the point values.</b> In A1 every $E_R-E_0$ bootstrap range lies entirely above its point (e.g. H2-2 $B=0$: point ${F(a1.err,'s3')}, range ${F(a1.boot,'r3')}). This is by design (resampling with replacement loses distinct states), not a bug, but it means these ranges must not be read as error bars.`,
+   `<b>Noisy samples are the October ones.</b> All noisy A-tests and most B-tests use the pre-existing 2026-10-30 class A samples, not workstream E's new samples (still being written when report 009 was made). Path recorded in the JSON: <code>${esc(T.A1.noisy_source.replace(/^old: /,'').replace(/^.*su2qc-skqd\//,''))}</code>.`];
+  document.getElementById('noticedList').innerHTML=items.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('foot').innerHTML=`Page data: <code>explain/data/tests_results_2x3.json</code>, generated ${T.meta.generated_utc} by <code>${T.meta.command}</code> at repository commit <code>${T.meta.repo_git_commit}</code>
+   from ${Object.keys(T.meta.sources).length} source files (each listed with its own commit and sha256 in <code>meta.sources</code>). Results: <a href="../${T.meta.report}"><code>${T.meta.report}</code></a>.
+   Every number on this page is read from that file; prose numbers are filled in by script from the same data.`;
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKQD tests on 2×3</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f7a; --line:#d9d6cf;
+  --link:#9aa0aa; --even:#ffffff; --odd:#3b4252; --quark:#1971c2; --accent:#0b7285; --flux:#d9480f;
+  --g1:#fff0e6; --g2:#e7f5ff; --g3:#ebfbee; --g4:#f3f0ff; --bad:#c92a2a; --good:#2b8a3e; --warn:#b35c00;
+  --bar1:#0b7285; --bar2:#9aa0aa;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+    --link:#5c636e; --even:#1d2026; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --flux:#ff8a4c;
+    --g1:#3a2a20; --g2:#1f3040; --g3:#1f3324; --g4:#2c2640; --bad:#ff8787; --good:#8ce99a; --warn:#ffc078;
+    --bar1:#66d9e8; --bar2:#5c636e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+  --link:#5c636e; --even:#1d2026; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --flux:#ff8a4c;
+  --g1:#3a2a20; --g2:#1f3040; --g3:#1f3324; --g4:#2c2640; --bad:#ff8787; --good:#8ce99a; --warn:#ffc078;
+  --bar1:#66d9e8; --bar2:#5c636e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,section,footer,nav{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+nav a{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+section{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card + .card{margin-top:14px}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0 0 8px;font-size:18px;line-height:1.35}
+.lede{color:var(--muted);margin:0 0 14px}
+.small,.cap{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+code{font-size:.86em;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;max-width:640px;margin:6px auto}
+svg text{fill:var(--ink);font-family:inherit}
+.tid{display:inline-block;min-width:34px;font:700 15px/22px ui-monospace,monospace;color:var(--panel);background:var(--accent);border-radius:6px;text-align:center;margin-right:6px;padding:0 5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:500;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 2px 0 0;vertical-align:2px;white-space:nowrap}
+.t-a{background:var(--g3)} .t-x{background:var(--g2)} .t-n{background:var(--g1)} .t-s{background:var(--g4)} .t-w{border-color:var(--warn);color:var(--warn)}
+.mine{font-size:12px;border:1px dashed var(--muted);border-radius:4px;padding:0 4px;color:var(--muted);white-space:nowrap}
+dl.six{display:grid;grid-template-columns:190px 1fr;gap:8px 16px;margin:10px 0 0}
+dl.six dt{font-weight:600;font-size:14px;color:var(--muted);padding-top:2px}
+dl.six dd{margin:0;min-width:0}
+dl.six dd p{margin:0 0 6px}
+@media (max-width:700px){dl.six{grid-template-columns:1fr;gap:2px}dl.six dt{margin-top:8px}}
+table.data{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+table.data th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto;max-width:100%;position:relative}
+.scroll table{min-width:760px}
+.facts{margin:8px 0 0;padding-left:20px}
+.facts li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.verdict{border-left:4px solid var(--warn);padding:6px 10px;background:var(--bg);border-radius:0 8px 8px 0;margin-top:8px;font-size:15px}
+.gl dt{font-weight:600;margin-top:8px}
+.gl dd{margin:0 0 0 16px}
+footer{margin:30px auto 40px;color:var(--muted);font-size:13px}
+.katex{font-size:1.02em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;position:relative}
+/* svg classes */
+.lk{stroke:var(--link);stroke-width:4;fill:none}
+.ev{fill:var(--even);stroke:var(--ink);stroke-width:2}
+.od{fill:var(--odd);stroke:var(--ink);stroke-width:2}
+.on-od{fill:var(--bg)!important}
+.mut{fill:var(--muted)!important}
+.acc{fill:var(--accent)!important}
+.bx{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.bxa{fill:var(--g2);stroke:var(--line);stroke-width:1.5}
+.bxg{fill:var(--g3);stroke:var(--line);stroke-width:1.5}
+.bxo{fill:var(--g1);stroke:var(--line);stroke-width:1.5}
+.arr{stroke:var(--muted);stroke-width:1.6;fill:none}
+.b1{fill:var(--bar1)} .b2{fill:var(--bar2)}
+.cor{stroke:var(--flux);stroke-width:3;fill:none;stroke-dasharray:7 5}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+</head>
+<body>
+<header>
+  <h1>Why each SKQD test makes sense on the 2×3 ladder</h1>
+  <p>A study page for the test list <code>tests/skqd_tests_2x3_2x4.md</code>: for every row, what it measures, why it matters for SU(2) with staggered quarks,
+  how our duplicated-flux pipeline with the compressed class A circuits would do it, and where it stops being valid. Understanding only. No test results here.</p>
+</header>
+<nav>
+  <a href="index.html">← SKQD explainers</a><a href="skqd_tests_2x3_results.html">Test results (2×3) →</a><a href="#read">How to read</a><a href="#setting">The setting</a><a href="#facts">Five deciding facts</a>
+  <a href="#summary">Summary table</a><a href="#partA">A: physics observables</a><a href="#partB">B: method tests</a>
+  <a href="#verdicts">Not justified at 2×3</a><a href="#papers">Papers</a><a href="#glossary">Glossary</a>
+</nav>
+
+<!-- ============================================================ HOW TO READ -->
+<section id="read"><div class="card">
+  <h2>How to read this page</h2>
+  <p style="margin-top:0">There is one card per test, grouped as in the test list: <b>A</b> = physics observables (A1–A9), <b>B</b> = method tests (B1–B14).
+  Every card answers the same six questions in the same order:</p>
+  <ol class="facts">
+    <li><b>What it measures</b>, in one sentence.</li>
+    <li><b>Why it matters here</b>: the physics or the weakness of the method it probes on the SU(2) 2×3 ladder.</li>
+    <li><b>How, in our pipeline</b>: circuits, sectors, references, what is computed from the sampled subspace, what the exact comparison is.</li>
+    <li><b>Why it is valid, and where not</b>: class A against class B, noise, shot budget, the 2×3 size.</li>
+    <li><b>What would count as informative</b>: stated in words. A number threshold appears only when a source gives one, and the source is named.</li>
+    <li><b>Origin and caveats</b>: what the cited paper did, on which model, and what does not carry over.</li>
+  </ol>
+  <p>The tags under each title say what a test needs:
+  <span class="tag t-a">class A directly</span> the existing 44 class A circuits are enough;
+  <span class="tag t-x">exact formula</span> a noiseless version can be run with the exact coarse-step product formula, because class A reproduces it exactly;
+  <span class="tag t-n">new circuits</span> hardware or gate-level noise needs circuits that do not exist yet;
+  <span class="tag t-s">[my suggestion]</span> the test list marks the row as its author's own proposal;
+  <span class="tag t-w">class A only</span> class B is excluded because the input state changes.</p>
+  <p>The label <span class="mine">my reading</span> marks reasoning that goes beyond what a source file or paper says. Every number carries its source:
+  either a repository file, or <code>explain/data/tests_justification_numbers.json</code>, which I produced with
+  <code>explain/data/tests_justification_verify.py</code> (exact diagonalization with <code>src/skqd</code>, git commit c3a3d519, $g^2=4$, $m=0.75$, run on 3 cores in 143 s).
+  Those numbers are exact reference values that the tests compare against. They are <i>not</i> test results.</p>
+  <p class="small">Results of the test runs (pending, being computed by another agent):
+  <a href="../noisy_encodings_skqd_v1/reports/009-skqd-tests-2x3-class-a.md"><code>noisy_encodings_skqd_v1/reports/009-skqd-tests-2x3-class-a.md</code></a>.</p>
+</div></section>
+
+<!-- ============================================================ SETTING -->
+<section id="setting"><div class="card">
+  <h2>The setting in one card</h2>
+  <div class="grid2">
+    <div>
+      <svg viewBox="0 0 560 300" role="img" aria-label="The 2x3 ladder with site numbers, link numbers, even and odd sites">
+        <line class="lk" x1="80" y1="230" x2="280" y2="230"/><line class="lk" x1="280" y1="230" x2="480" y2="230"/>
+        <line class="lk" x1="80" y1="80" x2="280" y2="80"/><line class="lk" x1="280" y1="80" x2="480" y2="80"/>
+        <line class="lk" x1="80" y1="230" x2="80" y2="80"/><line class="lk" x1="280" y1="230" x2="280" y2="80"/><line class="lk" x1="480" y1="230" x2="480" y2="80"/>
+        <text x="180" y="256" text-anchor="middle" font-size="14">l0</text><text x="380" y="256" text-anchor="middle" font-size="14">l3</text>
+        <text x="180" y="68" text-anchor="middle" font-size="14">l2</text><text x="380" y="68" text-anchor="middle" font-size="14">l5</text>
+        <text x="58" y="160" text-anchor="middle" font-size="14">l1</text><text x="302" y="160" text-anchor="middle" font-size="14">l4</text><text x="502" y="160" text-anchor="middle" font-size="14">l6</text>
+        <text x="180" y="160" text-anchor="middle" font-size="13" class="mut">P0</text><text x="380" y="160" text-anchor="middle" font-size="13" class="mut">P1</text>
+        <circle class="ev" cx="80" cy="230" r="22"/><text x="80" y="235" text-anchor="middle" font-size="14">s0</text>
+        <circle class="od" cx="80" cy="80" r="22"/><text x="80" y="85" text-anchor="middle" font-size="14" class="on-od">s1</text>
+        <circle class="od" cx="280" cy="230" r="22"/><text x="280" y="235" text-anchor="middle" font-size="14" class="on-od">s2</text>
+        <circle class="ev" cx="280" cy="80" r="22"/><text x="280" y="85" text-anchor="middle" font-size="14">s3</text>
+        <circle class="ev" cx="480" cy="230" r="22"/><text x="480" y="235" text-anchor="middle" font-size="14">s4</text>
+        <circle class="od" cx="480" cy="80" r="22"/><text x="480" y="85" text-anchor="middle" font-size="14" class="on-od">s5</text>
+        <text x="80" y="290" text-anchor="middle" font-size="12" class="mut">x1 = 0</text><text x="280" y="290" text-anchor="middle" font-size="12" class="mut">x1 = 1</text><text x="480" y="290" text-anchor="middle" font-size="12" class="mut">x1 = 2</text>
+        <text x="14" y="234" font-size="12" class="mut">x2=0</text><text x="14" y="84" font-size="12" class="mut">x2=1</text>
+        <text x="80" y="30" text-anchor="middle" font-size="12" class="mut">− odd</text><text x="280" y="30" text-anchor="middle" font-size="12" class="mut">+ even</text><text x="480" y="30" text-anchor="middle" font-size="12" class="mut">− odd</text>
+      </svg>
+      <p class="cap">Site $s=2x_1+x_2$. Links: $l_0$ s0→s2, $l_1$ s0→s1, $l_2$ s1→s3, $l_3$ s2→s4, $l_4$ s2→s3, $l_5$ s3→s5, $l_6$ s4→s5.
+      Dark sites (s1, s2, s5) are the odd sites, $(-1)^{x_1+x_2}=-1$, which are filled with $n=2$ quarks in the bare vacuum; light sites (s0, s3, s4) are even and empty.
+      Interior sites s2 and s3 touch three links: that is where the intertwiner $\iota$ lives.</p>
+    </div>
+    <div>
+      <table class="data">
+        <tr><th>item</th><th>value</th><th>source</th></tr>
+        <tr><td>qubits (duplicated flux)</td><td>20</td><td>study guide §4.1</td></tr>
+        <tr><td>physical states / $B=0$ / $B=1$</td><td>1727 / 677 / 426</td><td>checked, numbers JSON <code>dims</code></td></tr>
+        <tr><td>parameters</td><td>$g^2=4$, $m=0.75$</td><td>study guide §2.5</td></tr>
+        <tr><td>exact $E_0$ ($B=0$ / $B=1$)</td><td>−5.602600 / −3.826084</td><td>checked, JSON <code>sectors</code></td></tr>
+        <tr><td>references ($B=0$)</td><td>vacuum + 7 one-meson states</td><td>study guide §3.3</td></tr>
+        <tr><td>references ($B=1$)</td><td>diquark on s0, s3, s4</td><td>study guide §3.3</td></tr>
+        <tr><td>circuits</td><td>32 ($B=0$) + 12 ($B=1$), $k=1..4$; plus $k=5$ check</td><td>study guide §3.3</td></tr>
+        <tr><td>two-qubit gates per circuit</td><td>class A 871 (depth 611); class B 309–465; frozen 2158</td><td><code>2x4_compression_using_ai_v1/reports/004</code> §3.4</td></tr>
+        <tr><td>noiseless shot plan</td><td>8544 ($B=0$) / 9800 ($B=1$)</td><td>study guide §3.7</td></tr>
+        <tr><td>clean fraction $f$, class A</td><td>0.31 (H2-2 model), 0.149 (Helios-1)</td><td><code>noisy_encodings_skqd_v1/reports/000</code> §5</td></tr>
+        <tr><td>noisy plan, class A, H2-2, $k\le4$</td><td>28800 ($B=0$) / 32400 ($B=1$)</td><td>my sum over <code>results/plan/shot_plan.json</code></td></tr>
+      </table>
+    </div>
+  </div>
+  <h3 style="margin-top:16px">What one SKQD run does</h3>
+  <p style="margin-top:0">For each reference basis state $|b_0\rangle$ and $k=1..4$, a circuit prepares $|b_0\rangle$ and applies one <b>coarse step</b>
+  (one product of the term exponentials with a large angle):
+  $$|\psi_k\rangle=\prod_\gamma e^{-i\theta H_\gamma}\,|b_0\rangle,$$
+  where $\theta=k\,\Delta t$ and $\Delta t=\pi/W_B$ ($W_B$ = spectral width of the sector), with the groups $\gamma$ applied in the order diag (mass + electric), hop0…hop6, plaq0, plaq1 (<code>src/skqd/krylov.py</code>).
+  Each shot gives a 20-bit string. The decoder turns it into a physical basis state or rejects it. The union of accepted states is the subspace $\mathcal B$;
+  diagonalizing $H$ restricted to $\mathcal B$ gives the Ritz energy $E_R$ and vector $\psi_R$. Everything a test computes is either $E_R$, $\psi_R$, or $\mathcal B$ itself.</p>
+</div>
+
+<div class="card">
+  <h2>Why 2×3 first: every test has an exact answer</h2>
+  <ul class="facts">
+    <li><b>Exact diagonalization is easy.</b> The sector matrices are 677×677 and 426×426, diagonalized densely in seconds
+      (the whole verification script, including the two static-charge sectors, took 143 s on 3 cores). So every quantity a test produces can be compared with
+      the exact value of the same truncated model. That is the key justification: a disagreement is a statement about the method, not about unknown physics.</li>
+    <li><b>2×2 is too small to fail.</b> At 2×2 the sampled subspace is the whole sector (38 and 20 states), so the energy is exact by saturation and the
+      random-subspace check fails trivially (study guide §3.6, §6.1). A test that cannot fail tells you nothing.</li>
+    <li><b>2×3 is the smallest ladder with the full structure.</b> It has two interior sites (three links each, intertwiner $\iota$), two plaquettes,
+      and a three-level $B=1$ cluster (the baryon at either end or in the middle).</li>
+    <li><b>The circuits exist and are verified.</b> All 44 class A and 44 class B circuits match the target states to $|\Delta\psi|\le3.5\times10^{-14}$ in Aer
+      (<code>2x4_compression_using_ai_v1/reports/004</code> §3.4).</li>
+    <li><b>Caveat.</b> 2×3 is small: $|S_{99.9}|=86$ of 677 states at $B=0$. A method that works here may still fail to scale; arXiv:2605.02494 finds the
+      needed configuration count grows exponentially with size in the models it studied. Passing at 2×3 is necessary, not sufficient.</li>
+  </ul>
+</div></section>
+
+<!-- ============================================================ FIVE FACTS -->
+<section id="facts"><div class="card">
+  <h2>Five facts that decide most of the cards</h2>
+  <ol class="facts">
+    <li><b>Class A vs class B.</b> Class A circuits are <i>operator-exact</i>: they apply the coarse-step product formula correctly to <i>every</i> codeword,
+      so they work from any input state. Class B circuits are exact only on their own reference input, for one coarse step
+      (<code>2x4_compression_using_ai_v1/reports/004</code>, line 21). Consequence: any test that changes the input state (a new reference, a static charge,
+      a repaired string fed back in) can use class A only. Tests that keep the standard references could also use class B.</li>
+    <li><b>The diag layer is only a phase.</b> The diag group (mass + electric) is diagonal in the basis and acts first, on a basis state:
+      $e^{-i\theta H_{\rm diag}}|b_0\rangle=e^{-i\theta d(b_0)}|b_0\rangle$. So the sampled distribution of a coarse-step circuit does not depend on it.
+      I checked this: dropping the diag group changes no probability by more than $2.5\times10^{-15}$, and changing $m$ from 0.75 to 0.3 at fixed $\theta$ changes none
+      by more than $2.2\times10^{-15}$ (vacuum reference, $k=1..4$; JSON <code>coarse_step_checks</code>). In a multi-step Trotter circuit, where diag sits between hop layers,
+      dropping it changes probabilities by up to 0.139, so the fact is special to our one-step design. This decides B1 and half of A9.</li>
+    <li><b>Circuit cost does not grow with $k$.</b> Every $k$ uses the same 871-gate class A skeleton; only the angles change ("skeleton identical for $k=1..4$",
+      report 004 §3.4). The noise, and so $f$, is the same for every $k$. Papers whose Krylov circuits have $k$ Trotter steps have noise that grows with $k$. This decides B9.</li>
+    <li><b>The energy is variational for any subspace.</b> $E_R\ge E_0$ whatever $\mathcal B$ is, because $E_R$ is the lowest eigenvalue of a sub-block of $H$.
+      Adding a wrong state can never push $E_R$ below $E_0$; it only enlarges the matrix. This decides B10 and B12.</li>
+    <li><b>Observables are stricter than the energy.</b> If $\psi_R=\sqrt{1-\epsilon^2}\,\psi_0+\epsilon\,\chi$ with $\chi\perp\psi_0$, the energy error is of order $\epsilon^2$,
+      but an observable error is generally of order $\epsilon$ (standard variational fact). So A2–A5 test the state more sharply than A1 does.</li>
+  </ol>
+</div></section>
+
+<!-- ============================================================ SUMMARY -->
+<section id="summary"><div class="card">
+  <h2>Summary table</h2>
+  <p class="lede">"Class A directly" means the existing 44 class A circuits (k = 1..4, plus k = 5) are enough. The last column is the paper the test list cites.</p>
+  <div class="scroll"><table class="data">
+    <tr><th>test</th><th>what it probes</th><th>runs on class A directly?</th><th>class B?</th><th>needs exact formula / new circuits</th><th>paper origin</th></tr>
+    <tr><td><a href="#A1">A1</a> energy + certificate</td><td>ground energy, error bars without $E_0$</td><td>yes</td><td>yes (own references)</td><td>no</td><td>ours</td></tr>
+    <tr><td><a href="#A2">A2</a> staggered occupation</td><td>matter content, condensate-like order parameter</td><td>yes</td><td>yes</td><td>no</td><td>2510.26951 (Schwinger)</td></tr>
+    <tr><td><a href="#A3">A3</a> energy split [sugg.]</td><td>which terms the subspace gets right</td><td>yes</td><td>yes</td><td>no</td><td>ours</td></tr>
+    <tr><td><a href="#A4">A4</a> baryon profile</td><td>where the baryon sits, $B=1$</td><td>yes</td><td>yes</td><td>no</td><td>ours; idea from 2501.09702 (SIAM)</td></tr>
+    <tr><td><a href="#A5">A5</a> density correlations</td><td>two-point structure of $\psi_R$</td><td>yes</td><td>yes</td><td>no</td><td>2501.09702 (SIAM)</td></tr>
+    <tr><td><a href="#A6">A6</a> first excited, $B=1$</td><td>tunnelling splitting 0.0244</td><td>yes</td><td>yes</td><td>no (certifying it needs more shots, my reading)</td><td>Iiyama slides (not read); 2510.26951 future work</td></tr>
+    <tr><td><a href="#A7">A7</a> baryon mass</td><td>difference of two sector energies</td><td>yes</td><td>yes</td><td>no</td><td>ours</td></tr>
+    <tr><td><a href="#A8">A8</a> static potential</td><td>confinement between fixed charges</td><td><b>no</b></td><td>no</td><td>new register (21 qubits at r = 1) and new circuits; exact formula for a noiseless study</td><td>Iiyama slides (not read)</td></tr>
+    <tr><td><a href="#A9">A9</a> $g^2$ / $m$ rediagonalization</td><td>transfer of one subspace to other parameters</td><td>yes</td><td>yes</td><td>no; the $m$ part is exactly equivalent to re-running at equal $\theta$</td><td>2510.26951 (reuse across θ-term)</td></tr>
+    <tr><td><a href="#B1">B1</a> off-diagonal only</td><td>is the diag layer needed?</td><td>yes</td><td>yes</td><td>answer known exactly: no change</td><td>2510.26951</td></tr>
+    <tr><td><a href="#B2">B2</a> reference choice</td><td>dependence on start overlap $|\gamma_0|^2$</td><td>yes (new preparation only)</td><td><b>no</b></td><td>exact formula for noiseless</td><td>2510.26951</td></tr>
+    <tr><td><a href="#B3">B3</a> Krylov-dimension scan</td><td>convergence with number of circuits</td><td>yes for $d\le5$</td><td>yes for $d\le5$</td><td>new angles (same template) for $k\ge6$</td><td>2609.05957 (SIAM)</td></tr>
+    <tr><td><a href="#B4">B4</a> time-step scan</td><td>is $\Delta t=\pi/W_B$ a good choice?</td><td>new angles</td><td>if re-verified</td><td>exact formula for noiseless</td><td>2510.26951; 2501.09702</td></tr>
+    <tr><td><a href="#B5">B5</a> sparsity</td><td>how concentrated $\psi_0$ is</td><td>no circuits</td><td>—</td><td>exact only</td><td>2605.02494; PoS(LATTICE2025)126</td></tr>
+    <tr><td><a href="#B6">B6</a> ideal sampling</td><td>best any sampler could do</td><td>no circuits</td><td>—</td><td>exact only</td><td>2605.02494</td></tr>
+    <tr><td><a href="#B7">B7</a> unique states vs shots</td><td>saturation of the shot plan</td><td>yes</td><td>yes</td><td>no</td><td>2605.02494</td></tr>
+    <tr><td><a href="#B8">B8</a> theoretical shot bound</td><td>rigorous vs empirical shots</td><td>no circuits</td><td>—</td><td>exact inputs only</td><td>2501.09702; 2609.05957</td></tr>
+    <tr><td><a href="#B9">B9</a> best depth under noise</td><td>noise vs Krylov depth</td><td>—</td><td>—</td><td>premise absent for our circuits (fact 3)</td><td>2609.05957</td></tr>
+    <tr><td><a href="#B10">B10</a> Gauss-law repair</td><td>recovering faulty shots</td><td>yes (repair is classical)</td><td>yes</td><td>needs noisy data</td><td>PoS(LATTICE2025)126 (Z2)</td></tr>
+    <tr><td><a href="#B11">B11</a> compression pays off?</td><td>shots vs gate count</td><td>yes</td><td>yes</td><td>frozen family for comparison exists</td><td>2609.05957</td></tr>
+    <tr><td><a href="#B12">B12</a> drop rare strings</td><td>filtering noise-like strings</td><td>yes</td><td>yes</td><td>no</td><td>2510.26951</td></tr>
+    <tr><td><a href="#B13">B13</a> SKQD vs KQD</td><td>sampling vs matrix-element estimation</td><td>SKQD side only</td><td>SKQD side</td><td>KQD needs interference circuits; simulation only</td><td>2501.09702</td></tr>
+    <tr><td><a href="#B14">B14</a> neural net across $g^2$</td><td>learning observables vs parameters</td><td>via A9 or new angles</td><td>same</td><td>new angles per $g^2$</td><td>2606.15983 (XXZ)</td></tr>
+  </table></div>
+</div></section>
+
+<!-- ============================================================ PART A -->
+<section id="partA">
+<div class="card"><h2>A. Physics observables</h2>
+<p class="lede" style="margin:0">Quantities computed from the SKQD energy $E_R$ and vector $\psi_R$. All of them use the standard references, so all except A8 run on the circuits that exist.</p></div>
+
+<!-- A1 -->
+<article class="card" id="A1">
+  <h3><span class="tid">A1</span>Ground-state energy with certified error bars <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The SKQD energy $E_R$ in each sector, plus an interval that must contain the exact $E_0$ and is computed without knowing $E_0$.</dd>
+    <dt>Why it matters here</dt>
+    <dd><p>It is the headline number. The two sectors stress the certificate in opposite ways: $B=0$ has a large gap ($\Delta_0=2.714$, checked), so the
+      Kato–Temple bound is tight; $B=1$ has a near-degenerate pair (gap 0.02436, checked), so only the Weinstein bound is usable (study guide §3.5).</p></dd>
+    <dt>How, in our pipeline</dt>
+    <dd><p>Run the 32 $B=0$ and 12 $B=1$ circuits at the planned shots, decode, build $\mathcal B$, diagonalize. Then compute the residual with $H$ on the full sector,
+      $r_H=\|(H-E_R)\psi_R\|$ (a 677- or 426-dimensional matrix–vector product), and
+      $$E_0\in[E_R-r_H,\;E_R]\ \ \text{(Weinstein)},\qquad E_0\ge E_R-\frac{r_H^2}{E_1-E_R}\ \ \text{(Kato–Temple)}.$$
+      Exact comparison: $E_0=-5.602600$ ($B=0$), $-3.826084$ ($B=1$).</p></dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd><p>The upper end $E_R\ge E_0$ holds for any subspace, with or without noise (fact 4). The Weinstein lower end needs the eigenvalue nearest $E_R$ to be $E_0$.
+      At $B=1$ this means $E_R-E_0$ must be below half the gap, $0.0122$ <span class="mine">my arithmetic</span>. On hardware this cannot be checked; at 2×3 it can,
+      which is one more reason to start here. Kato–Temple needs a lower bound on $E_1$; in simulation the exact $E_1$ is used, so the $B=0$ certificate is a simulator statement.</p></dd>
+    <dt>What counts as informative</dt>
+    <dd><p>The interval must contain the exact $E_0$; if it does not, there is a bug. The paper's width rule (check CV2) is width $\le0.1$ at $B=0$ (Kato–Temple) and $\le0.15$ at
+      $B=1$ (Weinstein), and the shot and Krylov-order checks use $E_{\rm tol}=0.0142$ / $0.0110$ (study guide §3.2, §3.6). Under noise, the informative quantity is how far
+      $E_R$ and the width move from their noiseless values at the noisy shot plan.</p></dd>
+    <dt>Origin and caveats</dt>
+    <dd>Our own pipeline (paper v5, manual Step 5). No external paper. Noiseless reference values: $E_R-E_0=1.17\times10^{-3}$ / $1.52\times10^{-3}$ (study guide §6.1).</dd>
+  </dl>
+</article>
+
+<!-- A2 -->
+<article class="card" id="A2">
+  <h3><span class="tid">A2</span>Staggered occupation <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The expectation value of $\mathcal O_{\rm st}=\sum_x(-1)^{x_1+x_2}\,n_x$ in $\psi_R$.</dd>
+    <dt>Why it matters here</dt>
+    <dd><p>With staggered fermions, even sites hold quarks and odd sites hold antiquarks as holes in the filled odd sites. Writing
+      $N_{\rm exc}=\sum_{x\ \rm even}n_x+\sum_{x\ \rm odd}(2-n_x)$ for the number of quark and antiquark excitations above the bare vacuum, one has
+      $\mathcal O_{\rm st}=N_{\rm exc}-6$ on every basis state. That is <span class="mine">my arithmetic</span>, checked for all 1727 states in the script.
+      So A2 is the ladder's version of the Schwinger particle number. By the Hellmann–Feynman theorem, $\partial E_0/\partial m=\langle\mathcal O_{\rm st}\rangle$,
+      which is the staggered-fermion form of the chiral condensate (standard).</p>
+      <p>Exact values: $-5.3533$ at $B=0$ (0.647 excitations), $-3.4804$ at $B=1$ (2.520 excitations; two of them are the baryon's quarks, <span class="mine">my reading</span>).</p></dd>
+    <dt>How, in our pipeline</dt>
+    <dd>$\mathcal O_{\rm st}$ is diagonal in the basis, so $\langle\mathcal O_{\rm st}\rangle=\sum_{b\in\mathcal B}|v_b|^2\,\mathcal O_{\rm st}(b)$, with $n_x$ read from the decoded labels.
+      Same circuits and shots as A1; no extra runs.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Pure post-processing of $\psi_R$, so it is valid wherever A1 is, for class A and class B alike. It is a sharper test than the energy (fact 5).
+      It is not independent of A3: the mass part of A3 is exactly $m\langle\mathcal O_{\rm st}\rangle$.</dd>
+    <dt>What counts as informative</dt>
+    <dd>Agreement with the exact value within the spread seen across seeds or half-shot subsets (the same idea as the shot check CV1). No source gives a threshold.
+      A good $E_R$ with a poor $\langle\mathcal O_{\rm st}\rangle$ would mean the subspace misses states that matter for the matter content but little for the energy.</dd>
+    <dt>Origin and caveats</dt>
+    <dd><p>arXiv:2510.26951 (Rosanowski et al.) studies the Schwinger model (1+1-dimensional U(1)) with a θ-term. The gauge field is integrated out with Gauss's law (Eq. 5),
+      Jordan–Wigner gives spins (Eq. 6), and the particle number is $P=N/2+\sum_n(-1)^nZ_n$ (Eq. 9). They follow $E_0$ and $P$ as the θ-term varies to see the
+      phase structure, on 4 trapped-ion qubits and 14–20 (up to 30) qubits on IBM Heron.</p>
+      <p>What does not carry over: in 2+1 dimensions with SU(2) the gauge field cannot be integrated out, so the occupation sits next to flux and intertwiner bits;
+      there is no θ-term; and a 6-site ladder has no phase transition to see.</p></dd>
+  </dl>
+</article>
+
+<!-- A3 -->
+<article class="card" id="A3">
+  <h3><span class="tid">A3</span>Energy split into hop, mass, electric and plaquette parts <span class="tag t-a">class A directly</span><span class="tag t-s">[my suggestion]</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The four parts $\langle H_{\rm hop}\rangle$, $m\langle\mathcal O_{\rm st}\rangle$, $\tfrac{g^2}{2}\langle\sum_l j_l(j_l+1)\rangle$ and $-\tfrac{1}{2g^2}\langle\sum_P(W_P+W_P^\dagger)\rangle$ separately in $\psi_R$.</dd>
+    <dt>Why it matters here</dt>
+    <dd><p>A correct total can hide compensating errors. The parts say which physics the subspace captures: hopping is quark motion dressed by flux
+      (matter–gauge coupling), electric is flux cost, plaquette is the magnetic term. Exact parts at $g^2=4$ (checked; they add up to $E_0$ within $1.4\times10^{-14}$):</p>
+      <table class="data" style="max-width:520px"><tr><th>sector</th><th>hop</th><th>mass</th><th>electric</th><th>plaquette</th></tr>
+      <tr><td>$B=0$</td><td>−2.0191</td><td>−4.0150</td><td>+0.4687</td><td>−0.0372</td></tr>
+      <tr><td>$B=1$</td><td>−1.5625</td><td>−2.6103</td><td>+0.3830</td><td>−0.0363</td></tr></table></dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Compute $\langle\psi_R|H_\gamma|\psi_R\rangle$ for each term with the term matrices of <code>src/skqd/hamiltonian.py</code>, restricted to $\mathcal B$. Classical, same data as A1.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Each part alone is not variational, so it can come out too low or too high. Hop and plaquette are off-diagonal, so they also test the relative phases of the
+      components of $\psi_R$. At $g^2=4$ the plaquette part is 0.7% of $|E_0|$ <span class="mine">my arithmetic</span>, so its relative error will look large and mean little;
+      it becomes informative at small $g^2$.</dd>
+    <dt>What counts as informative</dt>
+    <dd>Which part carries the error. For example, a hop part that is too weak would point to missing meson-like states (one hop away from the vacuum).</dd>
+    <dt>Origin and caveats</dt>
+    <dd>The test list's own suggestion; no paper. The mass part duplicates A2.</dd>
+  </dl>
+</article>
+
+<!-- A4 -->
+<article class="card" id="A4">
+  <h3><span class="tid">A4</span>Baryon profile per rung at $B=1$ <span class="tag t-a">class A directly</span></h3>
+  <div class="grid2">
+  <div>
+  <dl class="six" style="grid-template-columns:1fr">
+    <dt>What it measures</dt>
+    <dd>The expected baryon number on each rung $x_1$,
+      $b(x_1)=\sum_b|v_b|^2\sum_{x_2}\tfrac12\big(n_{x_1,x_2}(b)-n^{\rm vac}_{x_1,x_2}\big)$, from $\psi_R$.</dd>
+    <dt>Why it matters here</dt>
+    <dd>In SU(2) a baryon is two quarks (a diquark). The $B=1$ ground state is the symmetric combination of "diquark at the left end" and "diquark at the right end"
+      (study guide §2.8). The profile shows whether sampling found both ends. Exact profile, checked: $[0.4777,\ 0.0446,\ 0.4777]$, matching the test list's $[0.478, 0.045, 0.478]$.</dd>
+  </dl>
+  </div>
+  <div>
+    <svg viewBox="0 0 400 230" role="img" aria-label="Exact baryon number per rung for the two lowest B=1 states">
+      <line x1="30" y1="190" x2="380" y2="190" style="stroke:var(--line);stroke-width:1.5"/>
+      <rect class="b1" x="62" y="47.7" width="34" height="142.3"/><rect class="b2" x="100" y="45.2" width="34" height="144.8"/>
+      <rect class="b1" x="182" y="176.7" width="34" height="13.3"/><rect class="b2" x="220" y="181.6" width="34" height="8.4"/>
+      <rect class="b1" x="302" y="47.7" width="34" height="142.3"/><rect class="b2" x="340" y="45.2" width="34" height="144.8"/>
+      <text x="79" y="40" text-anchor="middle" font-size="12">0.478</text><text x="117" y="40" text-anchor="middle" font-size="12" class="mut">0.486</text>
+      <text x="199" y="170" text-anchor="middle" font-size="12">0.045</text><text x="237" y="170" text-anchor="middle" font-size="12" class="mut">0.028</text>
+      <text x="319" y="40" text-anchor="middle" font-size="12">0.478</text><text x="357" y="40" text-anchor="middle" font-size="12" class="mut">0.486</text>
+      <text x="98" y="210" text-anchor="middle" font-size="13">rung x1 = 0</text><text x="218" y="210" text-anchor="middle" font-size="13">x1 = 1</text><text x="338" y="210" text-anchor="middle" font-size="13">x1 = 2</text>
+      <text x="98" y="226" text-anchor="middle" font-size="11" class="mut">(s0, s1)</text><text x="218" y="226" text-anchor="middle" font-size="11" class="mut">(s2, s3)</text><text x="338" y="226" text-anchor="middle" font-size="11" class="mut">(s4, s5)</text>
+      <rect class="b1" x="150" y="8" width="12" height="12"/><text x="167" y="18" font-size="12">E0</text>
+      <rect class="b2" x="200" y="8" width="12" height="12"/><text x="217" y="18" font-size="12">E1</text>
+    </svg>
+    <p class="cap">Exact rung profile of the two lowest $B=1$ levels (JSON <code>rung_profile_E0/E1</code>; bar height proportional to the value).</p>
+  </div>
+  </div>
+  <dl class="six">
+    <dt>How, in our pipeline</dt>
+    <dd>Diagonal in the basis: read $n$ from the decoded labels and weight by $|v_b|^2$. Same 12 $B=1$ circuits as A1. The references put the diquark on s0, s3 and s4,
+      so both ends are seeded symmetrically.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd><p>The first excited state has almost the same profile, $[0.486,\ 0.028,\ 0.486]$ (checked). So A4 cannot tell $E_0$ from $E_1$, and it is robust if $\psi_R$ mixes the two
+      <span class="mine">my reading</span>. To tell them apart, look at the relative sign of the two diquark components: $+$ in $E_0$, $-$ in $E_1$ (study guide §2.8).
+      The exact profile is left–right symmetric, so any asymmetry in $\psi_R$ is a direct sign of states missed on one side <span class="mine">my reading</span>.
+      The third level is the middle diquark, $[0.040,\ 0.920,\ 0.040]$ (checked); a $\psi_R$ with weight piling up in the middle would signal a wrong state.</p></dd>
+    <dt>What counts as informative</dt>
+    <dd>Symmetry between rungs 0 and 2, and closeness to the exact values. No source gives a tolerance.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>Exact values are ours (<code>explain/data/b1_location.json</code>, recomputed here). The idea of checking spatially resolved quantities against a trusted
+      reference comes from arXiv:2501.09702 (Yu et al.), which compared impurity–bath correlations with DMRG for the single-impurity Anderson model (see A5).
+      Nothing about baryons or gauge fields carries over from that paper; only the "check more than the energy" logic does.</dd>
+  </dl>
+</article>
+
+<!-- A5 -->
+<article class="card" id="A5">
+  <h3><span class="tid">A5</span>Two-point density correlations <span class="tag t-a">class A directly</span></h3>
+  <div class="grid2">
+  <div>
+  <dl class="six" style="grid-template-columns:1fr">
+    <dt>What it measures</dt>
+    <dd>The connected correlations $C_{xy}=\langle n_xn_y\rangle-\langle n_x\rangle\langle n_y\rangle$ in $\psi_R$, a 6×6 matrix per sector.</dd>
+    <dt>Why it matters here</dt>
+    <dd>Correlations test how the pieces of $\psi_R$ fit together, not only how much weight sits where. The sharpest case is $B=1$: the baryon is at s0 <i>or</i> at s4, never both,
+      so $n_0$ and $n_4$ are strongly anticorrelated. Exact $C_{04}=-0.842$ at $B=1$ (checked). At $B=0$ the neighbours s0–s1 give $C_{01}=-0.048$ (checked):
+      one hop moves a quark from the filled odd site s1 to the empty even site s0, raising $n_0$ and lowering $n_1$.</dd>
+  </dl>
+  </div>
+  <div>
+    <svg viewBox="0 0 560 320" role="img" aria-label="Anticorrelation between sites s0 and s4 in the B=1 ground state">
+      <line class="lk" x1="80" y1="230" x2="480" y2="230"/><line class="lk" x1="80" y1="80" x2="480" y2="80"/>
+      <line class="lk" x1="80" y1="230" x2="80" y2="80"/><line class="lk" x1="280" y1="230" x2="280" y2="80"/><line class="lk" x1="480" y1="230" x2="480" y2="80"/>
+      <path class="cor" d="M 95 248 Q 280 330 465 248"/>
+      <text x="280" y="312" text-anchor="middle" font-size="15">C(s0, s4) = −0.842</text>
+      <circle class="ev" cx="80" cy="230" r="22"/><text x="80" y="235" text-anchor="middle" font-size="14">s0</text>
+      <circle class="od" cx="80" cy="80" r="22"/><text x="80" y="85" text-anchor="middle" font-size="14" class="on-od">s1</text>
+      <circle class="od" cx="280" cy="230" r="22"/><text x="280" y="235" text-anchor="middle" font-size="14" class="on-od">s2</text>
+      <circle class="ev" cx="280" cy="80" r="22"/><text x="280" y="85" text-anchor="middle" font-size="14">s3</text>
+      <circle class="ev" cx="480" cy="230" r="22"/><text x="480" y="235" text-anchor="middle" font-size="14">s4</text>
+      <circle class="od" cx="480" cy="80" r="22"/><text x="480" y="85" text-anchor="middle" font-size="14" class="on-od">s5</text>
+      <text x="106" y="205" text-anchor="start" font-size="12" class="mut">⟨n⟩ = 1.03</text><text x="454" y="205" text-anchor="end" font-size="12" class="mut">⟨n⟩ = 1.03</text>
+      <text x="280" y="30" text-anchor="middle" font-size="13">B = 1: diquark at s0 or at s4, not both</text>
+    </svg>
+    <p class="cap">Exact $B=1$ ground state: mean occupation 1.03 on s0 and s4, connected correlation −0.842 (JSON <code>n_mean_ground</code>, <code>conn_nn_ground</code>).</p>
+  </div>
+  </div>
+  <dl class="six">
+    <dt>How, in our pipeline</dt>
+    <dd>Diagonal in the basis, computed from the decoded labels and $|v_b|^2$. Same data as A1.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Valid wherever A1 is. Correlations draw on the weights of the rarer states more than a single occupation does, so they are more sensitive to states the
+      sampling missed <span class="mine">my reading</span>.</dd>
+    <dt>What counts as informative</dt>
+    <dd>The sign pattern and size of the whole matrix against exact, especially $C_{04}$ at $B=1$. No source gives a tolerance.</dd>
+    <dt>Origin and caveats</dt>
+    <dd><p>arXiv:2501.09702 (Yu et al.): single-impurity Anderson model (SIAM: one interacting impurity orbital coupled to a bath of free orbitals) with 41 bath sites (85 qubits)
+      and 29 bath sites (61 qubits), on ibm_fez with classical work on Frontier. Two-point spin and density correlations between the impurity and bath site $j$
+      (Eqs. 22–23, Fig. 3c) agree well with DMRG.</p>
+      <p>What changes: our reference is exact diagonalization, not DMRG. Our "sites" are colour-singlet dressed sites with flux attached, and there is no impurity.</p></dd>
+  </dl>
+</article>
+
+<!-- A6 -->
+<article class="card" id="A6">
+  <h3><span class="tid">A6</span>First excited state and tunnelling splitting at $B=1$ <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The second-lowest eigenvalue of $H$ in the sampled $B=1$ subspace, and its distance from the lowest.</dd>
+    <dt>Why it matters here</dt>
+    <dd>The two lowest $B=1$ states are the symmetric and antisymmetric combinations of "baryon left" and "baryon right". Their energy difference is a tunnelling splitting,
+      and it shrinks fast as the ladder grows (study guide §2.8). Exact: $E_1=-3.801728$, gap $E_1-E_0=0.024356$ (checked; test list 0.0244). The next level is $0.1574$ above $E_0$ (checked).</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Take the second Ritz value from the same diagonalization as A1. No new circuits.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd><p>By the min–max (Cauchy interlacing) theorem, the second Ritz value is an upper bound on the exact $E_1$. The splitting, however, is a difference of two upper bounds,
+      so its error can have either sign. The manual reports such differences only with two-sided intervals (manual Step 5).
+      $E_0$ and $E_1$ are built on the same two dominant configurations, so a subspace good for one is probably good for the other <span class="mine">my reading</span>.</p>
+      <p>Certifying the splitting is another matter. The noiseless $B=1$ Weinstein width in the paper is 0.104 (study guide §6.1), about four times the splitting.
+      At the current shot plan, the splitting can be compared with exact but not certified <span class="mine">my reading</span>.</p></dd>
+    <dt>What counts as informative</dt>
+    <dd>A second Ritz value close to $-3.8017$ and a splitting close to 0.0244. A second Ritz value near the third level ($-3.6687$) would mean the antisymmetric combination is missing.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>The test list cites Iiyama's QuantHEP 2025 slides ($\mathbb Z_2$ pure gauge theory on a triangular lattice). I could not access them, so I cannot say what was done there.
+      arXiv:2510.26951 lists excited states only as future work. There is no paper procedure to copy; this is our own use of the second Ritz value.</dd>
+  </dl>
+</article>
+
+<!-- A7 -->
+<article class="card" id="A7">
+  <h3><span class="tid">A7</span>Baryon mass <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>$M_B=E_R(B{=}1)-E_R(B{=}0)$, the energy cost of adding one baryon.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It is the lattice mass of the SU(2) baryon (a colour-singlet diquark) at these couplings, the one hadronic quantity the method produces directly.
+      Exact: $1.776516$ (checked; test list and manual 1.7765).</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Two independent SKQD runs, one per sector, then subtract. The certified version combines the two sector intervals by interval arithmetic:
+      $$M_B\in\big[\,\underline E^{(1)}-E_R^{(0)},\ \ E_R^{(1)}-\underline E^{(0)}\,\big],$$
+      where $\underline E$ is each sector's certified lower bound (manual correction C4/X6, Step 5).</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>A difference of two upper bounds has errors of either sign, which is why the interval form is needed. The interval width is dominated by the $B=1$ Weinstein width
+      (0.104 noiseless) rather than the $B=0$ Kato–Temple width ($3.70\times10^{-3}$) (study guide §6.1).</dd>
+    <dt>What counts as informative</dt>
+    <dd>The interval contains 1.7765, and the point error is compared with the two sector errors.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>Our own (manual, Table "derived quantities"). The 2×4 value 1.7851 in the test list comes from the manual and was not recomputed here.</dd>
+  </dl>
+</article>
+
+<!-- A8 -->
+<article class="card" id="A8">
+  <h3><span class="tid">A8</span>Static potential from external charges <span class="tag t-n">new circuits</span><span class="tag t-x">exact formula</span><span class="tag t-w">class A only</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The energy cost of two fixed ("static", infinitely heavy) colour charges a distance $r$ apart: $V(r)=E_0^{\text{static pair at }r,\,B=0}-E_0^{B=0}$ (definition in <code>scripts/gate_E3.py</code>).</dd>
+    <dt>Why it matters here</dt>
+    <dd>It is the standard probe of confinement: a potential that keeps rising with $r$ means a flux string. Exact, checked: $V(1)=1.38718$, $V(2)=2.58985$
+      (manual 1.3872, 2.5898), with the pair on the bottom row at (s0, s2) and (s0, s4).</dd>
+    <dt>How, in our pipeline</dt>
+    <dd><p>A static charge adds a spin-½ to Gauss's law at its site (manual Eq. 2), which gives a new basis: 2729 states (1089 with $B=0$) at $r=1$ and 2418 (978) at $r=2$
+      (checked). It also gives new codewords: a charged interior site needs 5 qubits, so $r=1$ needs 21 qubits, and charged corners keep 3 qubits but with different codeword rules
+      (manual §2.4, <code>src/skqd/codec.py</code>). References are the flux string along the bottom row plus its one-plaquette deformations (<code>src/skqd/krylov.py</code>).</p></dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd><p>The class A circuits are operator-exact on the <i>uncharged</i> 20-qubit code. At $r=1$ the register is different, and at $r=2$ the vertex codewords at s0 and s4 mean
+      different things. So the existing class A circuits cannot be reused as they are; new compressed circuits are needed <span class="mine">my reading of codec.py and manual §2.4</span>.
+      That is a stronger statement than the test list's "exactness unverified". A noiseless study is possible now, by applying the coarse-step product formula on the static basis
+      (<code>Model(3, static_sites=…)</code> with <code>krylov.coarse_states</code>).</p></dd>
+    <dt>What counts as informative</dt>
+    <dd>Intervals for $V(1)$ and $V(2)$ that contain the exact values. $V(2)-V(1)=1.2027$ (manual) hints at a string tension, but two separations cannot establish linear rise.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>Iiyama's slides (not accessed). PoS(LATTICE2025)126 defines vertex charges $q_v$ for the $\mathbb Z_2$ theory but studies only $q_v=0$. In $\mathbb Z_2$ a static charge flips one
+      parity check; in SU(2) it changes the singlet space at the vertex (adding intertwiner options), so the encoding changes, not just a sign.</dd>
+  </dl>
+</article>
+
+<!-- A9 -->
+<article class="card" id="A9">
+  <h3><span class="tid">A9</span>$g^2$ / $m$ scan by re-diagonalization only <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>Sample once at $g^2=4$, $m=0.75$; then diagonalize $H(g^{2\prime},m')$ in the same subspace and compare with the exact $E_0(g^{2\prime},m')$.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It maps parameter dependence without new circuits, and it tests how transferable a sampled subspace is. Exact targets at $m=0.75$ (checked, equal to <code>explain/data/spectra_vs_g2.json</code>):
+      <table class="data" style="max-width:560px"><tr><th>$g^2$</th><th>$E_0$, $B=0$</th><th>$|S_{99.9}|$, $B=0$</th><th>$E_0$, $B=1$</th><th>$|S_{99.9}|$, $B=1$</th></tr>
+      <tr><td>4</td><td>−5.6026</td><td>86</td><td>−3.8261</td><td>95</td></tr>
+      <tr><td>3</td><td>−5.7510</td><td>108</td><td>−3.9524</td><td>126</td></tr>
+      <tr><td>2</td><td>−5.9890</td><td>167</td><td>−4.1699</td><td>180</td></tr>
+      <tr><td>1</td><td>−6.7084</td><td>280</td><td>−4.8848</td><td>251</td></tr></table></dd>
+    <dt>How, in our pipeline</dt>
+    <dd><p><b>Mass.</b> By fact 2, the coarse-step circuit's output does not depend on $m$ at fixed $\theta$ (checked to $2.2\times10^{-15}$). So for $m$, "sample once" loses nothing compared
+      with re-running at the same angles; only the rule $\Delta t=\pi/W_B$ would pick slightly different angles.</p>
+      <p><b>Coupling.</b> $g^2$ enters the off-diagonal plaquette angle $\theta/(2g^2)$, so the samples do depend on $g^2$, and reusing them is an approximation.</p></dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Re-diagonalizing in any subspace is variational at each parameter point, so $E_R(g^{2\prime})\ge E_0(g^{2\prime})$ always. But the ground state spreads as $g^2$ falls
+      ($|S_{99.9}|$ grows from 86 to 280 at $B=0$), so a subspace grown at $g^2=4$ will likely be too small at $g^2=1$ <span class="mine">my reading</span>.
+      The $j_{\max}=\tfrac12$ truncation is also poor at $g^2=1$ (study guide §2.7), so "exact" means exact for the truncated model only.</dd>
+    <dt>What counts as informative</dt>
+    <dd>$E_R-E_0$ as a function of $g^2$ (and $m$). It shows how far a single sampling session can be stretched.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2510.26951 reuses one set of samples across the θ-term parameter $l_0$, because $l_0$ enters only diagonal terms, which their evolution drops (Eqs. 15–16).
+      That is the same structural reason that makes our $m$ scan exact <span class="mine">my reading</span>. They did not scan the coupling ($m_{\rm lat}/g=10$ fixed), so the $g^2$
+      half of A9 goes beyond the paper.</dd>
+  </dl>
+</article>
+</section>
+
+<!-- ============================================================ PART B -->
+<section id="partB">
+<div class="card"><h2>B. Method tests</h2>
+<p class="lede" style="margin:0">Tests of the algorithm itself: what it needs (references, shots, Krylov depth, time step), how it handles noise, and how it compares with alternatives.</p></div>
+
+<!-- B1 -->
+<article class="card" id="B1">
+  <h3><span class="tid">B1</span>Off-diagonal-only time evolution <span class="tag t-a">class A directly</span></h3>
+  <svg viewBox="0 0 640 120" role="img" aria-label="One coarse step: reference, diag phase, hops, plaquettes, measurement">
+    <rect class="bx" x="6" y="35" width="70" height="50" rx="8"/><text x="41" y="65" text-anchor="middle" font-size="14">|b₀⟩</text>
+    <rect class="bxo" x="96" y="35" width="120" height="50" rx="8"/><text x="156" y="57" text-anchor="middle" font-size="13">diag</text><text x="156" y="75" text-anchor="middle" font-size="11" class="mut">only a phase on |b₀⟩</text>
+    <rect class="bxa" x="236" y="35" width="150" height="50" rx="8"/><text x="311" y="57" text-anchor="middle" font-size="13">hop0 … hop6</text><text x="311" y="75" text-anchor="middle" font-size="11" class="mut">spreads the state</text>
+    <rect class="bxa" x="406" y="35" width="120" height="50" rx="8"/><text x="466" y="57" text-anchor="middle" font-size="13">plaq0, plaq1</text><text x="466" y="75" text-anchor="middle" font-size="11" class="mut">spreads the state</text>
+    <rect class="bx" x="546" y="35" width="88" height="50" rx="8"/><text x="590" y="65" text-anchor="middle" font-size="13">measure</text>
+    <path class="arr" d="M76 60 H96 M216 60 H236 M386 60 H406 M526 60 H546"/>
+    <text x="320" y="20" text-anchor="middle" font-size="12" class="mut">one coarse step, angle θ = kΔt (first block acts first)</text>
+    <text x="320" y="110" text-anchor="middle" font-size="12" class="mut">dropping the diag block: max change in any probability 2.5e-15 (checked)</text>
+  </svg>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>Whether removing the diagonal layer (mass + electric) from each step changes the sampled subspace.</dd>
+    <dt>Why it matters here</dt>
+    <dd>If the diag layer costs gates, dropping it would make circuits shorter and cleaner.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>In our coarse step the diag group acts first, on a basis state, where it is only a global phase:
+      $e^{-i\theta H_{\rm diag}}|b_0\rangle=e^{-i\theta d(b_0)}|b_0\rangle$. Dropping it therefore cannot change any outcome probability.
+      I checked this: maximum change $2.5\times10^{-15}$. For contrast, in a multi-step Trotter evolution the same drop changes probabilities by up to 0.139 (checked, $k\le4$).</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>The answer is known exactly in advance for our circuits, so B1 does not test the method at 2×3. It would matter only for multi-step circuits, which we do not run.
+      I did not check whether the compressed class A circuits spend two-qubit gates on the diag layer (the 2×3 Hamiltonian explainer says the duplicated-flux diag needs no separate circuit).
+      If they do, dropping it saves those gates for free.</dd>
+    <dt>What counts as informative</dt>
+    <dd>Nothing beyond confirming the identity. Any difference would point to a bug in the group order.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2510.26951 keeps only the XX+YY hopping terms in its evolution (Eqs. 15–16), arguing that diagonal terms "do not generate superpositions of different states".
+      Their evolution has many Trotter steps, so there the choice does change the samples; in ours it cannot.</dd>
+  </dl>
+  <p class="verdict"><b>Judgment:</b> not informative at 2×3 with one-coarse-step circuits, because the outcome is fixed by structure (fact 2).</p>
+</article>
+
+<!-- B2 -->
+<article class="card" id="B2">
+  <h3><span class="tid">B2</span>Reference-state choice <span class="tag t-w">class A only</span><span class="tag t-x">exact formula</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>How the subspace and $E_R$ change when the circuits start from a deliberately poor reference instead of the vacuum.</dd>
+    <dt>Why it matters here</dt>
+    <dd><p>SKQD's guarantees depend on the overlap $|\gamma_0|^2=|\langle b_0|\psi_0\rangle|^2$ of the reference with the ground state (arXiv:2501.09702, Theorem 1). Exact overlaps (checked):</p>
+      <table class="data" style="max-width:560px"><tr><th>reference</th><th>$n$ on s0…s5</th><th>$|\gamma_0|^2$</th></tr>
+      <tr><td>vacuum ($B=0$)</td><td>[0,2,2,0,0,2]</td><td>0.7171</td></tr>
+      <tr><td>poor: even filled, odd empty ($B=0$) <span class="mine">my suggestion</span></td><td>[2,0,0,2,2,0]</td><td>$8.6\times10^{-8}$</td></tr>
+      <tr><td>diquark on s0 / s4 ($B=1$)</td><td>[2,2,2,0,0,2] / [0,2,2,0,2,2]</td><td>0.3719 each</td></tr>
+      <tr><td>diquark on s3 ($B=1$)</td><td>[0,2,2,2,0,2]</td><td>0.0196</td></tr></table>
+      <p class="small">The "even filled, odd empty" state has $B=\tfrac12\sum_x(n_x-n^{\rm vac}_x)=0$ <span class="mine">my arithmetic</span> and is the analogue of the Schwinger paper's $|10\ldots10\rangle$.</p></dd>
+    <dt>How, in our pipeline</dt>
+    <dd>A new input state: noiselessly, apply the exact product formula from that reference; on hardware or in gate-level noise, use the class A circuit with a different preparation layer.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Class B is excluded: it is exact only on its own reference (fact 1). Class A is operator-exact, so any start is fine. Our vacuum is the ground state of the mass term,
+      just like the Schwinger paper's good reference.</dd>
+    <dt>What counts as informative</dt>
+    <dd>How much $E_R$ and the recall of $S_{99.9}$ degrade, and whether one coarse step from a state with overlap $10^{-7}$ still reaches the important states.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2510.26951: on IBM ($N=14$–$20$) they start from $|10\ldots10\rangle$, which has "minimal overlap with the true ground state", and still converge. The good reference
+      $|01\ldots01\rangle$ (mass-term ground state) reaches $N=30$. Their runs use up to about ten Trotter steps; ours use one coarse step per circuit with $k\le4$,
+      so recovering from a poor start is harder for us <span class="mine">my reading</span>.</dd>
+  </dl>
+</article>
+
+<!-- B3 -->
+<article class="card" id="B3">
+  <h3><span class="tid">B3</span>Krylov-dimension scan <span class="tag t-a">class A directly (d ≤ 5)</span><span class="tag t-n">new angles for k ≥ 6</span></h3>
+  <div class="grid2">
+  <div>
+  <dl class="six" style="grid-template-columns:1fr">
+    <dt>What it measures</dt>
+    <dd>$E_R$ and $|\mathcal B|$ as the number of Krylov circuits $d$ grows, using nested sample sets $\mathcal S_d=\bigcup_{k\le d}\{\text{samples of circuit }k\}$.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It shows whether each extra circuit adds useful states, and where convergence stops.</dd>
+  </dl>
+  </div>
+  <div>
+    <svg viewBox="0 0 360 230" role="img" aria-label="Nested sample sets S1 inside S2 inside S3 inside S4" style="max-width:380px">
+      <text x="180" y="16" text-anchor="middle" font-size="12" class="mut">each new k adds its samples to the union</text>
+      <ellipse cx="180" cy="128" rx="170" ry="96" class="bx"/><ellipse cx="160" cy="133" rx="125" ry="76" class="bxa"/>
+      <ellipse cx="140" cy="138" rx="85" ry="54" class="bxg"/><ellipse cx="120" cy="143" rx="48" ry="32" class="bxo"/>
+      <text x="120" y="148" text-anchor="middle" font-size="13">S₁</text><text x="200" y="141" text-anchor="middle" font-size="13">S₂</text>
+      <text x="262" y="135" text-anchor="middle" font-size="13">S₃</text><text x="318" y="125" text-anchor="middle" font-size="13">S₄</text>
+    </svg>
+    <p class="cap">Nested sets: $E_R(\mathcal S_{d+1})\le E_R(\mathcal S_d)$ by construction (schematic).</p>
+  </div>
+  </div>
+  <dl class="six">
+    <dt>How, in our pipeline</dt>
+    <dd><p>For $d=1..5$ the data already exist ($k=1..4$ plus the $k=5$ check), so the scan is just unions of existing samples. Going to $d=10$ needs $\theta=k\Delta t$ for $k=6..10$.
+      Class A uses one angle-independent template for every $k$ (study guide §5.4 item 8; report 004 §3.4), so the new circuits are the same template with new angles,
+      but they still have to be generated and verified.</p>
+      <p>Exact supports of the vacuum coarse states, counting probabilities above $10^{-12}$: 505, 608, 625, 630 of 677 states for $k=1..4$ (checked).
+      One coarse step already reaches most of the sector, so at 2×3 the scan tests how the probability, and therefore the shots, is spread, not which states are reachable
+      <span class="mine">my reading</span>.</p></dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Valid with class A and class B up to $d=5$ (the references are unchanged). At large $k$ the coarse step is far from $e^{-iHk\Delta t}|b_0\rangle$. That does not matter for SKQD,
+      which uses only the support, but it means Krylov convergence theorems do not describe the scan (study guide §3.2).</dd>
+    <dt>What counts as informative</dt>
+    <dd>Where $E_R(d)$ flattens. A curve that rises with $d$ would mean a bug, because nested sets make it non-increasing.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2609.05957 (Grandadam et al.): 1D single-impurity Anderson model, 20 sites (40 qubits), $d=1..10$ with nested sets (Sect. V, Figs. 2–3). Uncompressed circuits stall near
+      $\Delta E\approx9\times10^{-2}$ while the subspace keeps growing; compressed ones converge. Table I: 6840 → 74 two-qubit gates (depth 619 → 4) at $d=10$ on ibm_fez,
+      fidelity about 0.94, 1000 shots per circuit. Their compression is approximate and their cost grows with $k$; ours is exact and constant in $k$.</dd>
+  </dl>
+</article>
+
+<!-- B4 -->
+<article class="card" id="B4">
+  <h3><span class="tid">B4</span>Time-step scan <span class="tag t-n">new angles</span><span class="tag t-x">exact formula</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>$E_R$ and recall as $\Delta t$ is varied around $\pi/W_B$.</dd>
+    <dt>Why it matters here</dt>
+    <dd>$\Delta t$ sets how far each circuit spreads the state. Our values are $\Delta t=0.156443$ ($B=0$) and $0.186973$ ($B=1$) (checked), from widths $W_B=20.08$ and $16.80$
+      <span class="mine">my arithmetic, $W=\pi/\Delta t$</span>.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Same template, new angles. Noiselessly, use the product formula at each $\Delta t$; class A circuits at the new angles are needed for gate-level noise.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>The rule $\Delta t=\pi/W$ comes from exact Krylov theory (an anti-aliasing condition, manual §1.4). For a single coarse step it is a convention, not a proven optimum
+      <span class="mine">my reading</span>, so the scan is a genuine open question at 2×3. The references do not change, so class B could be used if its circuits are re-verified at the
+      new angles; I did not check whether its construction is angle-generic beyond "skeleton identical for $k=1..4$" (report 004 §3.4).</dd>
+    <dt>What counts as informative</dt>
+    <dd>Whether $E_R$ at fixed shots has a broad minimum near $\pi/W_B$ (supporting the rule) or a better value elsewhere.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2501.09702 uses $\Delta t=\pi/\Delta E_{N-1}$, with $\Delta E_{N-1}=E_{N-1}-E_0$ the spectral width, the same rule as ours. arXiv:2510.26951 chose $dt$ empirically
+      (0.77 on the ion trap; 0.2–0.3 on IBM): too small gives nearly identical samples, too large accumulates Trotter error.</dd>
+  </dl>
+</article>
+
+<!-- B5 -->
+<article class="card" id="B5">
+  <h3><span class="tid">B5</span>Sparsity check <span class="tag t-x">exact only, no circuits</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>How concentrated the exact ground state is on few basis states: the Shannon entropy $S=-\sum_bp_b\ln p_b$ with $p_b=|\langle b|\psi_0\rangle|^2$, the effective number $N_{\rm eff}=e^S$,
+      the cumulative weight curve, and $|S_{99.9}|$.</dd>
+    <dt>Why it matters here</dt>
+    <dd><p>SKQD can only work if the ground state is approximately sparse (arXiv:2501.09702's working assumption; PoS(LATTICE2025)126 Eq. 11). Exact values (checked):</p>
+      <table class="data" style="max-width:560px"><tr><th>sector</th><th>$S$</th><th>$N_{\rm eff}$</th><th>$|S_{99}|$</th><th>$|S_{99.9}|$</th><th>sector size</th></tr>
+      <tr><td>$B=0$</td><td>1.344</td><td>3.83</td><td>31</td><td>86</td><td>677</td></tr>
+      <tr><td>$B=1$</td><td>1.880</td><td>6.55</td><td>42</td><td>95</td><td>426</td></tr></table></dd>
+    <dt>How, in our pipeline</dt>
+    <dd>From the exact ground state alone; no circuits, no sampling.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Purely exact, so 2×3 is ideal. Note that $N_{\rm eff}$ is far below $|S_{99.9}|$: $e^S$ counts the dominant states, but $10^{-3}$-level accuracy needs the tail, which matches what
+      arXiv:2605.02494 reports. At $g^2=4$ the vacuum alone carries 0.717 of the weight, so this ground state is close to strong-coupling perturbation theory, the same remark
+      PoS(LATTICE2025)126 makes about $\mathbb Z_2$ at small coupling <span class="mine">my reading of the parallel</span>. At $g^2=1$, $|S_{99.9}|$ grows to 280 (A9 table).</dd>
+    <dt>What counts as informative</dt>
+    <dd>It is context for every other test. Its growth with ladder length (the paper's 2×4 values are 305 and 470, study guide §3.2) says how the sampling burden scales.</dd>
+    <dt>Origin and caveats</dt>
+    <dd><p>arXiv:2605.02494 (Gaberle and Jattana): Heisenberg (Eq. 4) and Hubbard (Eq. 5) models in 1D and 2D, up to 20 qubits. They define $S$ (Eq. 11), $N_{\rm eff}=e^S$, and argue
+      $k\gtrsim N_{\rm eff}$ (Eq. 12), with energy fidelity $F_E=1-|E_0^k-E_0|/|E_0|$ (Eq. 8) at thresholds 90%, 95% and 99%. Their conclusion is that the needed configuration count grows
+      exponentially with size even under ideal ordering.</p>
+      <p>PoS(LATTICE2025)126: cumulative distribution $f(i)=\sum_{n\le i}|c_n|^2$ (Eq. 11); with $f(i)\ge\alpha$ the SKQD error is $O((1-\alpha)^{1/2})$.</p>
+      <p>Their 99% fidelity is a 1% relative error; our $E_{\rm tol}=0.0142$ on $|E_0|=5.60$ is 0.25% <span class="mine">my arithmetic</span>, a stricter target.</p></dd>
+  </dl>
+</article>
+
+<!-- B6 -->
+<article class="card" id="B6">
+  <h3><span class="tid">B6</span>Ideal-sampling upper bound <span class="tag t-x">exact only, no circuits</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The SKQD energy you would get by sampling bit strings directly from $|\psi_0|^2$ (or by taking the most probable states first) with the same shot budget.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It separates two questions: whether the ground state can be sampled at this budget at all, and whether our circuits sample it well.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Classical only: draw from the exact $|\psi_0|^2$ with the planned shot totals (8544 / 9800), build the subspace, diagonalize.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Exact at 2×3. The paper already has the deterministic version (the "oracle", the best basis of the same size as $\mathcal B$): error $4.46\times10^{-4}$ against SKQD's $1.17\times10^{-3}$
+      at 2×3 $B=0$ (study guide §6.1). The sampled version adds the shot-noise side.</dd>
+    <dt>What counts as informative</dt>
+    <dd>The gap between ideal sampling and SKQD at equal shots, which is the price of sampling Krylov states instead of the unknown ground state.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2605.02494 runs two scenarios from exact ground states: deterministic inclusion by decreasing probability ("an upper bound on the optimal subspace") and sampling from
+      $p_i=|c_i|^2$ (Eq. 7) "mimicking measurement-based SQD". There are no circuits in that paper, just as there are none here.</dd>
+  </dl>
+</article>
+
+<!-- B7 -->
+<article class="card" id="B7">
+  <h3><span class="tid">B7</span>Unique states vs shots <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>$|\mathcal B|$ as a function of the total number of shots.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It tells whether the shot plan sits past saturation. Under noise it also shows false positives: valid but wrong codewords entering $\mathcal B$.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Subsample the existing shots in order, noiseless and noisy. No new circuits.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>Noiseless class A: every accepted string is in the true support, since leakage is $\le1.3\times10^{-30}$ (report 004 §3.4). Noisy: a fault can turn one codeword into another valid one
+      (random acceptance 0.15% at 2×3, study guide §4.1; an $\iota$-bit flip at a three-flux interior site is never caught, encodings explainer). Those states are harmless for $E_R$ (fact 4) but grow $|\mathcal B|$.</dd>
+    <dt>What counts as informative</dt>
+    <dd>The saturation shape, against the exact $|S_{99.9}|=86$ / 95, and the difference between the noiseless and noisy curves.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2605.02494 Fig. 5: unique configurations against measurement steps; "sampling rapidly saturates the dominant configurations". Their samples come from the exact ground state, not from circuits.</dd>
+  </dl>
+</article>
+
+<!-- B8 -->
+<article class="card" id="B8">
+  <h3><span class="tid">B8</span>Theoretical shot bound vs our shot plan <span class="tag t-x">exact inputs only</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The number of shots per Krylov state that a convergence theorem says is sufficient, evaluated with our 2×3 inputs and compared with our plan.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It shows how conservative the rigorous bound is compared with the empirical linear-programming plan (study guide §3.7).</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>arXiv:2501.09702, Theorem 1 (Sec. II.1): with probability at least $1-\eta$ all $L$ important bit strings are seen if each Krylov state gets
+      $$M>\frac{d^2\log(L/\eta)}{|\gamma_0|^2\,\big(\beta_L-2\sqrt{\tilde\epsilon}\big)}$$
+      samples, where $d$ is the Krylov dimension, $\gamma_0$ the reference–ground-state overlap, $\beta_L$ the smallest weight among the $L$ important strings, and $\tilde\epsilon$ a
+      Krylov-error term. The noisy form, arXiv:2609.05957 Eq. 7, puts $\lambda^{d-1}$ in the denominator. Every input is exact at 2×3: $|\gamma_0|^2$ (B2 table), $L=|S_{99}|$, and the
+      weights of $\psi_0$.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>The theorem assumes exact Krylov states $e^{-ik\Delta tH}|\psi_0\rangle$ and the same $M$ for each. Our states are coarse steps, not Krylov states (study guide §3.2), and the plan
+      is per circuit. The SI extension (Eq. S68) tolerates a Trotter error $\gamma$ per state only if $|\gamma_0|^2\beta_L/d^2>\gamma$; our coarse-step error is not small
+      <span class="mine">my reading</span>. So the bound gives a reference scale, not a guarantee.</dd>
+    <dt>What counts as informative</dt>
+    <dd>The ratio of the bound to the plan, and how it changes between $B=0$ (vacuum overlap 0.717) and $B=1$ (best overlap 0.372). It is neither a pass nor a fail.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2501.09702: SIAM on 61 and 85 qubits, $10^5$ shots per Krylov state. arXiv:2609.05957: SIAM on 40 qubits, 1000 shots per circuit.</dd>
+  </dl>
+</article>
+
+<!-- B9 -->
+<article class="card" id="B9">
+  <h3><span class="tid">B9</span>Best Krylov depth under noise</h3>
+  <svg viewBox="0 0 620 210" role="img" aria-label="Gate cost per Krylov index: growing for multi-step Trotter, flat for our coarse step">
+    <text x="150" y="20" text-anchor="middle" font-size="13">multi-step Trotter (paper)</text>
+    <text x="465" y="20" text-anchor="middle" font-size="13">our coarse step (class A)</text>
+    <line x1="20" y1="170" x2="290" y2="170" style="stroke:var(--line)"/><line x1="330" y1="170" x2="600" y2="170" style="stroke:var(--line)"/>
+    <rect class="b2" x="35" y="155" width="18" height="15"/><rect class="b2" x="60" y="140" width="18" height="30"/><rect class="b2" x="85" y="125" width="18" height="45"/>
+    <rect class="b2" x="110" y="110" width="18" height="60"/><rect class="b2" x="135" y="95" width="18" height="75"/><rect class="b2" x="160" y="80" width="18" height="90"/>
+    <rect class="b2" x="185" y="65" width="18" height="105"/><rect class="b2" x="210" y="50" width="18" height="120"/><rect class="b2" x="235" y="35" width="18" height="135"/>
+    <rect class="b1" x="370" y="80" width="30" height="90"/><rect class="b1" x="415" y="80" width="30" height="90"/><rect class="b1" x="460" y="80" width="30" height="90"/>
+    <rect class="b1" x="505" y="80" width="30" height="90"/><rect class="b1" x="550" y="80" width="30" height="90" opacity=".55"/>
+    <text x="150" y="190" text-anchor="middle" font-size="12" class="mut">k = 1 … 9: survival λ^k falls</text>
+    <text x="475" y="74" text-anchor="middle" font-size="12">871 two-qubit gates each</text>
+    <text x="475" y="190" text-anchor="middle" font-size="12" class="mut">k = 1 … 4 (+5): same f for every k</text>
+    <text x="310" y="205" text-anchor="middle" font-size="11" class="mut">schematic: bar height = gate cost of circuit k</text>
+  </svg>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The Krylov dimension $d^*$ that minimizes shots when deeper circuits are noisier, with the survival $\lambda$ taken from our clean fraction $f$.</dd>
+    <dt>Why it matters here</dt>
+    <dd>In the paper's model there is a trade-off: more Krylov states help convergence, but each costs more noise.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>The paper models the depth-$k$ state as $\tilde\rho_k=\lambda^k|\psi_k\rangle\langle\psi_k|+(1-\lambda^k)I/N$ with $\lambda=(1-e)^c$ per evolution step (Eq. 5). The optimum is
+      $$d^*=1+\frac{2}{\ln r}\ln\frac{B(1+2\kappa)}{2\kappa\beta_0},\qquad \kappa=\frac{\ln(1/\lambda)}{\ln r},\qquad r=1+\frac{\pi\Delta E_1}{\Delta E_{N-1}}$$
+      (Eqs. 8–9), where $\beta_0$ is the smallest important weight and $B$ a convergence constant.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd><p>The premise is missing for our circuits. Their circuit $k$ has $k$ evolution steps; ours is one coarse step of 871 gates for every $k$ (fact 3). The survival factor is the same $f$
+      for all $k$, and the $\lambda^{d-1}$ penalty that creates the optimum does not exist <span class="mine">my reading</span>.</p>
+      <p>Also, at $B=1$, $r=1+\pi\cdot0.0244/16.80\approx1.0046$ <span class="mine">my arithmetic</span>, so the formula's finite-$d$ correction decays extremely slowly. The formula is built
+      for gapped, exact Krylov convergence, which our near-degenerate $B=1$ sector and coarse steps do not have.</p></dd>
+    <dt>What counts as informative</dt>
+    <dd>As stated, nothing. The meaningful question for us is B3 (how $E_R$ changes with $k$ at constant cost). B9 would become meaningful only if multi-step Trotter circuits were built (new circuits).</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2609.05957, Eqs. 5–9, depolarizing model, 1D SIAM on 40 qubits.</dd>
+  </dl>
+  <p class="verdict"><b>Judgment:</b> not justified as stated for our circuits, because the depth penalty it optimizes against is absent (fact 3).</p>
+</article>
+
+<!-- B10 -->
+<article class="card" id="B10">
+  <h3><span class="tid">B10</span>Repair samples with Gauss's law instead of rejecting <span class="tag t-a">class A directly (repair is classical)</span></h3>
+  <svg viewBox="0 0 640 230" role="img" aria-label="A link with two copies that disagree: reject, or propose both repaired candidates">
+    <rect class="bx" x="10" y="70" width="150" height="80" rx="8"/>
+    <text x="85" y="92" text-anchor="middle" font-size="12" class="mut">link l0, two copies</text>
+    <text x="85" y="118" text-anchor="middle" font-size="14">s0 end: 1</text><text x="85" y="139" text-anchor="middle" font-size="14">s2 end: 0</text>
+    <text x="85" y="170" text-anchor="middle" font-size="12" class="mut">mismatch: l0 is wrong,</text><text x="85" y="185" text-anchor="middle" font-size="12" class="mut">but which copy?</text>
+    <path class="arr" d="M160 95 L220 50"/><path class="arr" d="M160 125 L220 170"/>
+    <rect class="bxo" x="220" y="20" width="210" height="60" rx="8"/><text x="325" y="46" text-anchor="middle" font-size="13">today: reject the shot</text><text x="325" y="66" text-anchor="middle" font-size="11" class="mut">information lost</text>
+    <rect class="bxa" x="220" y="135" width="210" height="70" rx="8"/><text x="325" y="158" text-anchor="middle" font-size="13">repair: try both</text><text x="325" y="176" text-anchor="middle" font-size="11" class="mut">copies = (1,1) or (0,0); keep those</text><text x="325" y="191" text-anchor="middle" font-size="11" class="mut">whose vertex blocks are valid</text>
+    <path class="arr" d="M430 170 L450 170"/>
+    <rect class="bxg" x="450" y="130" width="184" height="80" rx="8"/><text x="542" y="155" text-anchor="middle" font-size="13">add 1–2 candidates to 𝓑</text><text x="542" y="174" text-anchor="middle" font-size="11" class="mut">a wrong candidate cannot push</text><text x="542" y="189" text-anchor="middle" font-size="11" class="mut">E_R below E_0 (fact 4)</text>
+  </svg>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>Whether turning faulty shots into candidate physical states, instead of discarding them, improves $E_R$ and recall at the same shot count.</dd>
+    <dt>Why it matters here</dt>
+    <dd>With noise, many shots are faulty: $f\approx0.31$ for class A on the H2-2 model is the probability that a shot has no fault at all (report 000 §5). Rejection throws the rest away.
+      The duplicated-flux code carries redundancy, since every link is stored twice, that could point to the intended state.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd><p>Our checks are: the two copies of each link agree; each vertex block is one of the 6 (corner) or 13 (interior) valid patterns; the sector is right. A single mismatched link
+      says which link is wrong but not which copy. Vertex validity sometimes decides. For example, a corner block $(1,1,1)$ ($n=2$) with its first bit flipped becomes $(0,1,1)$, which is flagged;
+      but $(0,0,0)$ ($n=0$) flipped becomes $(1,0,0)$, a valid $n=1$ block <span class="mine">my reading of the codec.py rules</span>. So repair gives one or two candidates.</p>
+      <p>Adding both costs nothing at 2×3, since the subspace stays at most 677 states, and a wrong candidate cannot break $E_R\ge E_0$ (fact 4).</p></dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>It is meaningful only with noise. Noiseless class A has nothing to repair (leakage $\le1.3\times10^{-30}$). Some faults are invisible: an $\iota$-bit flip at a three-flux interior site gives
+      another valid state, so repair cannot help there. Our checks are not a linear parity code, so minimum-weight matching does not carry over directly; a small lookup table per vertex is the natural
+      replacement <span class="mine">my reading</span>.</dd>
+    <dt>What counts as informative</dt>
+    <dd>Recall of $S_{99.9}$ and $E_R$ with repair against rejection, at the same noisy shots, plus the rate of repaired states that are not in the true support.</dd>
+    <dt>Origin and caveats</dt>
+    <dd><p>PoS(LATTICE2025)126 (Nagano, Iiyama et al.): pure $\mathbb Z_2$ gauge theory on a triangular lattice, 108 links and 64 plaquettes, 156 qubits on ibm_kawasaki (link qubits plus plaquette ancillas,
+      matching heavy-hex). A raw string is $b_{\rm raw}=b_{\rm ideal}\oplus e_{\rm true}$ (Eq. 14). Gauss-law syndromes locate the ends of the error chain, minimum-weight perfect matching proposes
+      $e_{\rm pred}$, and a wrong guess inserts a Wilson loop (Eq. 15). A conditional restricted Boltzmann machine, trained on forward–backward circuits $S(-\delta t)^nS(\delta t)^n|\psi_0\rangle$,
+      generates Wilson loops to cancel those. They iterate (Eqs. 16–18; $R=6$, $w=3$, $\epsilon=10^{-20}$). Table 1 gives relative errors against DMRG ($-118.76$) of 0.024 (matching only),
+      0.023 (plus random flips) and 0.014 (matching plus the machine), with 224 CZ + 64 RZZ per step, $\delta t=0.25$, $d=9$.</p>
+      <p>What changes: $\mathbb Z_2$ Gauss's law is a mod-2 parity, which suits matching; SU(2) adds intertwiners and duplicated copies. A learned noise model is overkill for a 20-qubit register
+      <span class="mine">my reading</span>.</p></dd>
+  </dl>
+</article>
+
+<!-- B11 -->
+<article class="card" id="B11">
+  <h3><span class="tid">B11</span>Does compression pay off in shots? <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The noisy shots each circuit family needs to reach the same accuracy: class A, class B, and the frozen (or generic) family.</dd>
+    <dt>Why it matters here</dt>
+    <dd>In the simplest picture, noisy shots scale as $1/f$ (study guide §7.2), and $f$ falls with gate count. Gate-only $f$ on H2-2: frozen 0.150, class A 0.445, class B 0.692
+      (report 004 §3.4). Gate-and-idle model: class A 0.31, class B 0.532 (report 000 §5).</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>Noisy simulation of each family at its own $N/f$ plan, then compare $E_R$ and recall. Class B is allowed here because the references are its own.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>The paper's criterion weighs the noise removed against the error the compression introduces, $e\,(c_0+\ell c-c'_\ell)\gtrsim\delta_\ell$ (Eq. 12). Our compression is exact
+      ($|\Delta\psi|\le3.5\times10^{-14}$ class A, $2.2\times10^{-14}$ class B), so $\delta_\ell=0$ and the criterion is always met. What remains to measure is whether the $1/f$ shot rule holds,
+      which the study guide calls conservative.</dd>
+    <dt>What counts as informative</dt>
+    <dd>The measured ratio of shots needed for equal $E_R$ or recall, set against the ratio of $f$ values.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2609.05957 Eq. 12 and the shot-saving factor $(1-e)^{-(c_0+\ell c-c'_\ell)}$. Their compression is approximate (fidelity about 0.94), so their criterion is a genuine trade-off; ours is not.</dd>
+  </dl>
+</article>
+
+<!-- B12 -->
+<article class="card" id="B12">
+  <h3><span class="tid">B12</span>Drop rarely seen bit strings <span class="tag t-a">class A directly</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>What happens to $E_R$ and $|\mathcal B|$ when strings whose counts are statistically compatible with zero are removed.</dd>
+    <dt>Why it matters here</dt>
+    <dd>In noisy data, rarely seen strings are more likely to be products of faults.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>The paper's Laplace-corrected frequency (Eq. 17): $\bar p_i=(s_i+1)/(n_{\rm shots}+2^N)$, where $s_i$ is the count of string $i$ and $N$ the number of qubits.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd><p>Noiseless class A: every accepted string is in the true support, so dropping can only remove good states. Noisy: wrong states do not harm $E_R$ (fact 4); they only enlarge
+      the matrix, and at 2×3 the matrix is at most 677×677, which costs nothing.</p>
+      <p>With $N=20$, $2^N=1\,048\,576$ dwarfs the 267–2000 shots per circuit, so the $2^N$ prior makes almost every string look like zero. The natural translation is the sector dimension
+      (677 or 426) of the decoded labels <span class="mine">my reading</span>.</p></dd>
+    <dt>What counts as informative</dt>
+    <dd>If $E_R$ rises after dropping, needed states were removed. A change in $|\mathcal B|$ alone matters only at larger ladders.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2510.26951 Eq. 17; on 4 trapped-ion qubits with 400 shots, two of four strings were kept (Eq. 19). There the subspace size mattered relative to $2^4$; here it does not.</dd>
+  </dl>
+  <p class="verdict"><b>Judgment:</b> low value at 2×3. The energy is variational, the matrices are tiny, and the noiseless case can only lose states.</p>
+</article>
+
+<!-- B13 -->
+<article class="card" id="B13">
+  <h3><span class="tid">B13</span>SKQD vs KQD at a fixed shot budget <span class="tag t-n">new circuits for KQD</span><span class="tag t-x">simulation</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>The energy error of SKQD against standard Krylov quantum diagonalization (KQD, which estimates overlaps and Hamiltonian matrix elements between Krylov states on the device) for the same total shots.</dd>
+    <dt>Why it matters here</dt>
+    <dd>It asks whether sampling beats matrix-element estimation. KQD's overlap matrix is ill-conditioned (the repository cites Epperly, Lin and Nakatsukasa for this; study guide §3.8), while SKQD's basis is orthonormal.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>KQD needs interference circuits, such as Hadamard tests with controlled time evolution. No controlled class A circuits exist, so on hardware this needs new circuits. In simulation, use the
+      exact states with matrix elements perturbed by shot noise of size $1/\sqrt M$, as in the paper's supplement.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>At 2×3 it is a simulation study only. KQD built on coarse-step states is not a Krylov space of $H$ <span class="mine">my reading</span>, so both methods must be fed the same states for a fair comparison.</dd>
+    <dt>What counts as informative</dt>
+    <dd>Energy error against total shots for both methods.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2501.09702: the main text says the supplement shows SKQD outperforming KQD at a fixed shot budget. The supplement (Sec. V) uses a perturbed transverse-field Ising model with $d=15$, and KQD
+      matrix elements get Gaussian noise of standard deviation $1/\sqrt M$, $M=5000$. I read this part through a summarizing tool, so check the supplement before quoting it.</dd>
+  </dl>
+</article>
+
+<!-- B14 -->
+<article class="card" id="B14">
+  <h3><span class="tid">B14</span>Learn observables across parameters with a neural network <span class="tag t-n">new angles per $g^2$</span></h3>
+  <dl class="six">
+    <dt>What it measures</dt>
+    <dd>Whether a network trained on SKQD observables at several $g^2$ predicts them at unseen $g^2$.</dd>
+    <dt>Why it matters here</dt>
+    <dd>For expensive hardware data, a learned interpolation saves runs.</dd>
+    <dt>How, in our pipeline</dt>
+    <dd>It needs SKQD data at several $g^2$: either new class A angles at each $g^2$ (same template), or the A9 re-diagonalization of one sample set. Exact labels exist at every $g^2$.</dd>
+    <dt>Why it is valid, and where not</dt>
+    <dd>At 2×3 the exact answer at any $g^2$ costs seconds, so learning adds little beyond a pipeline check. Our project's own learning component (manual §7) is a different object: a ranking model
+      $f_\theta(b;\lambda)\approx\log|\langle b|\Omega_\lambda\rangle|$ for choosing configurations, not a predictor of observables.</dd>
+    <dt>What counts as informative</dt>
+    <dd>Prediction error against exact at held-out $g^2$. That is a stricter check than the paper could make, since it compared mostly against quantum data.</dd>
+    <dt>Origin and caveats</dt>
+    <dd>arXiv:2606.15983 (Jaderberg et al.): 2D Heisenberg XXZ on heavy-hex, 57 and 115 qubits, ibm_boston. SKQD data come from 10 Krylov circuits × $10^5$ shots per $J_z$ point, with $J_z$ from 1.6 to 6.0
+      in steps of 0.1. Local networks predict $\langle Z\rangle$, $\langle Z_iZ_j\rangle$ and 12-site loops; errors are about 2% or less in distribution, and below about 3–4% when extrapolating to $J_z=1.1$–1.4,
+      measured against new quantum data. DMRG is used only to benchmark the data.</dd>
+  </dl>
+  <p class="verdict"><b>Judgment:</b> weakly justified at 2×3, where exact values are cheap. It is better placed at 2×5/2×6, where exact work is costly.</p>
+</article>
+</section>
+
+<!-- ============================================================ VERDICTS -->
+<section id="verdicts"><div class="card">
+  <h2>Tests I judge not (fully) justified at 2×3</h2>
+  <p class="lede">These judgments are <span class="mine">my reading</span>, each based on a fact shown in its card.</p>
+  <table class="data">
+    <tr><th>test</th><th>judgment</th><th>reason</th></tr>
+    <tr><td>B1</td><td>not informative</td><td>The diag layer is a phase on the reference in a one-coarse-step circuit; the outcome "no change" is fixed by structure (checked to $2.5\times10^{-15}$).</td></tr>
+    <tr><td>B9</td><td>not justified as stated</td><td>Our circuit cost is the same for every $k$, so the $\lambda^{d-1}$ depth penalty behind $d^*$ is absent. B3 asks the meaningful version.</td></tr>
+    <tr><td>B12</td><td>low value</td><td>The energy is variational, matrices are at most 677×677, and in noiseless data every accepted string is a true support state.</td></tr>
+    <tr><td>B14</td><td>low value</td><td>Exact values at any $g^2$ are cheap at 2×3; the method is aimed at sizes where they are not.</td></tr>
+    <tr><td>A8</td><td>justified physics, not runnable on class A</td><td>Static charges change the register (21 qubits at $r=1$) or the codeword rules ($r=2$), so new circuits are needed. A noiseless study via the product formula is possible now.</td></tr>
+    <tr><td>A6</td><td>comparable, not certifiable</td><td>The $B=1$ Weinstein width (0.104 noiseless) is about four times the splitting 0.0244.</td></tr>
+    <tr><td>B13</td><td>simulation only</td><td>KQD needs interference circuits that do not exist.</td></tr>
+  </table>
+</div></section>
+
+<!-- ============================================================ PAPERS -->
+<section id="papers"><div class="card">
+  <h2>Papers: what I could and could not read</h2>
+  <div class="scroll"><table class="data">
+    <tr><th>source</th><th>model, size, device</th><th>how I read it</th><th>equations used here</th></tr>
+    <tr><td>arXiv:2510.26951 (Rosanowski, Eisinger, Funcke, Poschinger, Schmidt-Kaler)</td><td>Schwinger model with θ-term; 4 ion-trap qubits; 14–20, up to 30 qubits on ibm_marrakesh / ibm_kingston</td><td>HTML v2 through a summarizing fetch tool (first 100 000 of 123 000 characters)</td><td>Eqs. 5–9, 15–17, 19</td></tr>
+    <tr><td>arXiv:2501.09702 (Yu et al.)</td><td>SIAM, 61 and 85 qubits, ibm_fez + Frontier</td><td>HTML v3 through the summarizing tool (all parts)</td><td>Theorem 1; SI Eq. S68; Eqs. 22–23; SI Sec. V</td></tr>
+    <tr><td>arXiv:2609.05957 (Grandadam, Bohun, Dulal, Koch-Janusz)</td><td>1D SIAM, 40 qubits, ibm_fez</td><td>HTML v1 through the summarizing tool</td><td>Eqs. 5–9, 12; Table I</td></tr>
+    <tr><td>arXiv:2605.02494 (Gaberle, Jattana)</td><td>Heisenberg and Hubbard, 1D/2D, ≤ 20 qubits, no hardware</td><td>PDF v2, text extracted and read directly</td><td>Eqs. 4, 5, 7, 8, 9, 11, 12; Fig. 5</td></tr>
+    <tr><td>arXiv:2606.15983 (Jaderberg et al.)</td><td>2D XXZ, heavy-hex, 57 and 115 qubits, ibm_boston</td><td>HTML v1 through the summarizing tool</td><td>Eq. 1 (model); Sec. IV</td></tr>
+    <tr><td>PoS(LATTICE2025)126 (Nagano, Iiyama et al.)</td><td>$\mathbb Z_2$ pure gauge, triangular, 108 links, 156 qubits, ibm_kawasaki</td><td>PDF, text extracted and read directly</td><td>Eqs. 11, 12, 14–19; Table 1</td></tr>
+    <tr><td>Iiyama, QuantHEP 2025 slides</td><td>$\mathbb Z_2$ pure gauge, triangular (per the test list)</td><td><b>not accessed</b> (no arXiv number); nothing on this page relies on them</td><td>—</td></tr>
+  </table></div>
+  <p class="cap">For the four papers read through the summarizing tool, equation numbers come from that tool's answers and were not checked against the PDFs.
+  The two PDFs read directly (2605.02494 and PoS(LATTICE2025)126) were quoted from the extracted text.</p>
+</div></section>
+
+<!-- ============================================================ GLOSSARY -->
+<section id="glossary"><div class="card">
+  <h2>Glossary</h2>
+  <div class="grid2">
+  <dl class="gl">
+    <dt>SKQD (sample-based Krylov quantum diagonalization)</dt><dd>Run time-evolution circuits, measure bit strings, keep the basis states seen, and diagonalize $H$ in their span on a classical computer.</dd>
+    <dt>KQD (Krylov quantum diagonalization)</dt><dd>The older form: estimate overlaps and matrix elements between Krylov states on the device and solve a generalized eigenproblem.</dd>
+    <dt>Krylov space / dimension $d$</dt><dd>The span of the states reached from a start state by repeated time evolution; $d$ is the number of such states (circuits per reference here).</dd>
+    <dt>Coarse step</dt><dd>One product $\prod_\gamma e^{-i\theta H_\gamma}$ with the full angle $\theta=k\Delta t$, instead of many small Trotter steps (repository term).</dd>
+    <dt>Trotter step / product formula</dt><dd>Approximating $e^{-i\theta H}$ by a product of exponentials of the separate terms.</dd>
+    <dt>Reference state $|b_0\rangle$</dt><dd>The basis state a circuit starts from: vacuum and one-meson states ($B=0$), diquark states ($B=1$).</dd>
+    <dt>Overlap $|\gamma_0|^2$</dt><dd>The weight of the exact ground state on the reference.</dd>
+    <dt>Codeword, decoder</dt><dd>A bit string that encodes a physical state; the decoder maps strings back to states or rejects them.</dd>
+    <dt>Duplicated-flux encoding</dt><dd>The package's 20-qubit code at 2×3: each link's flux stored at both ends, plus one vertex bit per site.</dd>
+    <dt>Gauss's law</dt><dd>Every site must be a colour singlet of its link ends and quarks; only such states are physical.</dd>
+    <dt>Intertwiner $\iota$</dt><dd>The label (0 or 1) that picks one of the two singlets at an interior site with three flux lines and one quark.</dd>
+    <dt>Staggered fermions, staggered occupation</dt><dd>Quarks on even sites, antiquarks as holes on odd sites; $\sum_x(-1)^{x_1+x_2}n_x$ counts excitations relative to the bare vacuum.</dd>
+    <dt>Sector $B$, baryon, diquark</dt><dd>Baryon number $B=\tfrac12\sum_x(n_x-n^{\rm vac}_x)$ is conserved; in SU(2) a baryon is two quarks (a diquark).</dd>
+    <dt>Static charge, static potential $V(r)$</dt><dd>A fixed external colour charge; $V(r)$ is the energy cost of two at distance $r$.</dd>
+    <dt>Class A / class B / frozen</dt><dd>Compressed circuit families: A operator-exact (any input), B exact only on its own reference, frozen = the earlier 2158-gate family.</dd>
+    <dt>Operator-exact</dt><dd>The circuit equals the target operator on every codeword, not only on one input.</dd>
+    <dt>Leakage</dt><dd>Amplitude that ends up outside valid codewords.</dd>
+  </dl>
+  <dl class="gl">
+    <dt>Shot</dt><dd>One run of a circuit ending in one measured bit string.</dd>
+    <dt>Clean fraction $f$</dt><dd>The probability that a shot suffers no fault at all under a device noise model, $f=\prod(1-p_{\rm op})$.</dd>
+    <dt>Ritz value $E_R$, vector $\psi_R$</dt><dd>Lowest eigenvalue and eigenvector of $H$ restricted to the sampled subspace; $E_R\ge E_0$.</dd>
+    <dt>Min–max / Cauchy interlacing</dt><dd>The $k$-th Ritz value is at least the $k$-th exact eigenvalue.</dd>
+    <dt>Residual $r_H$</dt><dd>$\|(H-E_R)\psi_R\|$ with $H$ on the full sector.</dd>
+    <dt>Weinstein bound</dt><dd>Some eigenvalue lies within $r_H$ of $E_R$; if it is $E_0$, then $E_0\in[E_R-r_H,E_R]$.</dd>
+    <dt>Kato–Temple bound</dt><dd>$E_0\ge E_R-r_H^2/(E_1-E_R)$; tight when the gap is large, and it needs a lower bound on $E_1$.</dd>
+    <dt>Interval arithmetic</dt><dd>Combining certified intervals so that a difference such as $M_B$ also gets a guaranteed interval.</dd>
+    <dt>$S_{99}$, $S_{99.9}$, recall</dt><dd>Smallest sets holding 99% / 99.9% of the ground-state weight; recall is the fraction of $S_{99.9}$ found.</dd>
+    <dt>Shannon entropy $S$, $N_{\rm eff}$</dt><dd>$S=-\sum p_b\ln p_b$ of the ground-state weights; $N_{\rm eff}=e^S$ is an effective count of important states.</dd>
+    <dt>Laplace correction</dt><dd>Adding one to every count before normalizing (here over $2^N$ strings), so unseen strings get a small nonzero estimate.</dd>
+    <dt>Hellmann–Feynman theorem</dt><dd>$\partial E_0/\partial\lambda=\langle\partial H/\partial\lambda\rangle$ in the ground state.</dd>
+    <dt>Exact diagonalization</dt><dd>Computing eigenvalues of the full sector matrix directly (dense here).</dd>
+    <dt>DMRG</dt><dd>A tensor-network method used as the reference in the large-system papers.</dd>
+    <dt>Depolarizing noise, survival $\lambda$</dt><dd>Noise model in which the state is replaced by the maximally mixed state with some probability; $\lambda$ is the chance one step survives.</dd>
+    <dt>Hadamard test</dt><dd>An interference circuit with an extra control qubit used to estimate overlaps; KQD needs it, SKQD does not.</dd>
+    <dt>MWPM, CRBM, Wilson loop</dt><dd>Minimum-weight perfect matching (pairs up syndrome defects); conditional restricted Boltzmann machine (a small generative network); Wilson loop = product of link operators around a closed path.</dd>
+    <dt>Schwinger model, θ-term</dt><dd>QED in one space dimension; θ is a background-field parameter.</dd>
+    <dt>SIAM</dt><dd>Single-impurity Anderson model: one interacting orbital coupled to a bath.</dd>
+    <dt>CIPSI, oracle</dt><dd>A classical greedy basis-selection method; "oracle" = the best basis of a given size taken from the exact ground state.</dd>
+  </dl>
+  </div>
+</div></section>
+
+<footer>
+  Exact numbers: <code>explain/data/tests_justification_verify.py</code> → <code>explain/data/tests_justification_numbers.json</code> (git commit c3a3d519, $g^2=4$, $m=0.75$, $j_{\max}=\tfrac12$;
+  dense diagonalization with <code>src/skqd</code>, read-only). Other numbers: <code>explain/su2qc_skqd_study_guide.md</code>, <code>2x4_compression_using_ai_v1/reports/004</code> §3.4,
+  <code>noisy_encodings_skqd_v1/reports/000-inventory-and-timing.md</code> §5, <code>noisy_encodings_skqd_v1/results/plan/shot_plan.json</code>, the manual in <code>proposal/</code>.
+  No test results are shown; they will appear in <code>noisy_encodings_skqd_v1/reports/009-skqd-tests-2x3-class-a.md</code>. KaTeX from cdn.jsdelivr.net typesets the math.
+</footer>
+</body>
+</html>

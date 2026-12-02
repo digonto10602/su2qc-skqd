@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class A Circuits, 2×3</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f7a; --line:#d9d6cf;
+  --link:#9aa0aa; --flux:#d9480f; --odd:#3b4252; --quark:#1971c2; --accent:#0b7285; --jw:#7048e8;
+  --plaq:#fff4e6; --read:#c5f6fa; --idle:#f1f0ec;
+  --c1:#0b7285; --c2:#d9480f; --c3:#7048e8; --c4:#868e96;
+  --theta:#ffd8a8; --theta-s:#d9480f; --const:#e9ecef; --const-s:#6a6f7a;
+  --hopA:#1971c2; --hopB:#74c0fc; --plqA:#d9480f; --plqB:#ffa94d; --diagc:#868e96;
+  --ok:#2b8a3e; --bad:#c92a2a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+    --link:#5c636e; --flux:#ff8a4c; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --jw:#b197fc;
+    --plaq:#3a2a20; --read:#163b40; --idle:#262a31;
+    --c1:#66d9e8; --c2:#ff8a4c; --c3:#b197fc; --c4:#868e96;
+    --theta:#5c3415; --theta-s:#ff8a4c; --const:#2c3038; --const-s:#9aa0aa;
+    --hopA:#4dabf7; --hopB:#a5d8ff; --plqA:#ff8a4c; --plqB:#ffc078; --diagc:#9aa0aa;
+    --ok:#69db7c; --bad:#ff8787;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+  --link:#5c636e; --flux:#ff8a4c; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8; --jw:#b197fc;
+  --plaq:#3a2a20; --read:#163b40; --idle:#262a31;
+  --c1:#66d9e8; --c2:#ff8a4c; --c3:#b197fc; --c4:#868e96;
+  --theta:#5c3415; --theta-s:#ff8a4c; --const:#2c3038; --const-s:#9aa0aa;
+  --hopA:#4dabf7; --hopB:#a5d8ff; --plqA:#ff8a4c; --plqB:#ffc078; --diagc:#9aa0aa;
+  --ok:#69db7c; --bad:#ff8787;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,section,footer,nav{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+nav a{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+section{margin-top:22px}
+a{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0 0 4px;font-size:17px}
+h4{margin:14px 0 4px;font-size:15px}
+.lede{color:var(--muted);margin:0 0 14px}
+.small,.cap{font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+svg.fig{display:block;width:100%;height:auto}
+svg.fig text{fill:var(--ink);font-family:inherit}
+table.data{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;vertical-align:top}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data td.l,table.data th.l{text-align:left}
+.scroll{overflow-x:auto;max-width:100%}
+code{font-size:.88em;overflow-wrap:anywhere}
+footer{margin:30px auto 40px;color:var(--muted);font-size:13px}
+.note{border-left:3px solid var(--accent);padding:4px 10px;margin:10px 0;font-size:15px}
+.mine{border-left:3px solid var(--c3);padding:4px 10px;margin:10px 0;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.steps span{font-size:13px;border-radius:6px;padding:3px 7px;border:1px solid var(--line)}
+.steps span.d{border-color:var(--diagc)} .steps span.h{border-color:var(--hopA)} .steps span.p{border-color:var(--plqA)} .steps span.m{border-color:var(--accent)}
+.term{margin-top:16px}
+.circbox{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-top:8px}
+.circbox svg{display:block;max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:6px 0}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--ink)}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:4px}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+table.data.nw td{white-space:nowrap}
+details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-size:14px}
+/* circuit drawing classes (generated SVG) */
+.cw{stroke:var(--link)} .cl{fill:var(--ink)}
+.gcxl,.gcxt{stroke:var(--c1)} .gcxd{fill:var(--c1)}
+.gczl{stroke:var(--c3)} .gczd{fill:var(--c3)} .gczb{fill:var(--panel);stroke:var(--c3)} .gczt{fill:var(--c3)}
+.g1t{fill:var(--theta);stroke:var(--theta-s)} .g1c{fill:var(--const);stroke:var(--const-s)} .g1x{fill:var(--panel);stroke:var(--ink)}
+.g1tt,.g1ct,.g1xt{fill:var(--ink)}
+.skd{fill:var(--diagc)} .skh0{fill:var(--hopA)} .skh1{fill:var(--hopB)} .skp0{fill:var(--plqA)} .skp1{fill:var(--plqB)}
+/* bits */
+.bits{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.vtx{border:1px solid var(--line);border-radius:6px;padding:3px 4px;text-align:center}
+.vtx .b{display:inline-block;width:20px;height:22px;line-height:22px;font:13px ui-monospace,monospace;border-radius:3px;margin:0 1px;background:var(--idle)}
+.vtx .b.on{background:var(--ink);color:var(--panel)}
+.vtx .b.diff{outline:2px solid var(--flux);outline-offset:-2px}
+.vtx .lab{font-size:11px;color:var(--muted)}
+.verdict{font-weight:600}
+dl.gl dt{font-weight:600;margin-top:8px} dl.gl dd{margin:2px 0 0 0;color:var(--ink)}
+.bar-tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;display:none;z-index:9}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+<script src="data/dupflux_2x3_circuits.js"></script>
+</head>
+<body>
+<header>
+  <h1>Class A compressed circuits on the 2×3 ladder, term by term</h1>
+  <p>The duplicated-flux register (the package's 20-qubit layout, explained on <a href="encodings_2x3.html#dup">States on 2×3</a>)
+  and the most compressed circuits that are exact as an operator: family <code>compressed_circuit_llm_2x3_classA</code> plus its $k=5$ add-on.
+  What each gate block does, what is measured, and how a measured bit string becomes SKQD data.</p>
+</header>
+<nav><a href="index.html">← SKQD explainers</a><a href="encodings_2x3_hamiltonian.html#step">2×3 Hamiltonian (step order)</a><a href="#overview">Overview</a><a href="#organisation">How the circuit is organised</a><a href="#terms">Term by term</a><a href="#full">Whole circuit</a><a href="#measure">Measurement</a><a href="#shots">From shots to SKQD</a><a href="#glossary">Glossary</a></nav>
+
+<!-- ============================================================ 1 -->
+<section id="overview"><div class="card">
+  <h2>1. One Krylov circuit, end to end</h2>
+  <p class="lede">Every circuit of the family has the same three parts. Only the reference state and the angle $\theta=k\,\Delta t$ change.</p>
+  <div class="steps" id="stepStrip"></div>
+  <ol style="padding-left:20px">
+    <li><b>Prepare</b> the reference basis state: an X gate (bit flip) on every qubit that is 1 in the reference's codeword
+    (a <i>codeword</i> is the 20-bit string that encodes one gauge-invariant basis state). <span id="prepText"></span></li>
+    <li><b>One coarse step</b> $U(\theta)=\prod_\gamma e^{-i\theta H_\gamma}$ with the term groups $\gamma$ in the package's order
+    <span id="orderText"></span> (first group acts first; <code>skqd.krylov.apply_groups</code>, step order also on
+    <a href="encodings_2x3_hamiltonian.html#step">the Hamiltonian page, section 2</a>). This product is not $e^{-i\theta H}$; it is the package's definition of the circuit's target.</li>
+    <li><b>Measure</b> all 20 qubits in the computational ($Z$) basis, once per shot (section 6).</li>
+  </ol>
+  <h4>What "class A, operator-exact" means</h4>
+  <p>The study that built this family (<code>2x4_compression_using_ai_v1</code>, report 004) sorts compressed circuits into classes by their <i>contract</i>,
+  the set of inputs on which the circuit must equal the exact step:</p>
+  <ul style="padding-left:20px">
+    <li><b>Class A (operator-exact):</b> <span id="contractA"></span> The step therefore works for any reference, any superposition, repeated steps or a controlled version.</li>
+    <li><b>Class B:</b> exact only on its own reference input. It may drop the diagonal group (on a basis state it is a global phase) and leave unreachable blocks arbitrary. Cheaper, but valid only for "prepare own reference, one step, measure".</li>
+    <li><b>Frozen package family:</b> the package's own generic synthesis of the same 44 circuits, transpiled by qiskit at level 3.</li>
+  </ul>
+  <div class="scroll"><table class="data" id="classTable"></table></div>
+  <p class="cap">Sources: <code>2x4_compression_using_ai_v1/data/report004_tables.json</code> (key <code>2x3</code>, report 004 §3.4) and
+  <code>data/quantinuum/circuits_2x3/B0_ref25_k1.manifest.json</code> (frozen family), all read by the generator.</p>
+  <h4>Is the class A skeleton really the same for every $k$? (checked here)</h4>
+  <p id="skelText"></p>
+  <div class="scroll"><table class="data" id="skelTable"></table></div>
+</div></section>
+
+<!-- ============================================================ 2 -->
+<section id="register"><div class="card">
+  <h2>2. The 20 qubits on the ladder</h2>
+  <div class="grid2">
+    <div><svg class="fig" id="regSvg" viewBox="0 0 520 290" role="img" aria-label="2x3 ladder with the 20 qubits of the duplicated-flux register at their sites and link ends"></svg></div>
+    <div>
+      <p style="margin-top:0">Sites $s=2x_1+x_2$ ($x_1$ = column, $x_2$ = row). Each site owns a block of qubits: one <b>flux bit per link end</b>
+      ($1\Leftrightarrow j_l=\tfrac12$), in link-index order, then one <b>vertex bit</b>. Corner sites (2 link ends) have 3 qubits, the two interior sites (3 ends) have 4.
+      Every link is stored twice, once at each end; on a valid codeword the two copies agree. Qubit $k$ is bit $k$ of the basis integer (little-endian,
+      <code>skqd.reference_sim</code>).</p>
+      <p>The vertex bit holds $n/2$ when the site's flux count is even, the intertwiner $\iota$ when all three ends of an interior site carry flux, and must be 0 when exactly one end carries flux (a 1 there is a <i>flag</i>: an impossible state).</p>
+      <p class="small" id="regCap"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================================================ 3 -->
+<section id="organisation"><div class="card">
+  <h2>3. How the compressed circuit is organised: one block per term, then a finishing pass</h2>
+  <p class="lede">The frozen file stores one flat gate list per circuit, without term markers. The boundaries below are not guessed: they were reconstructed.</p>
+  <p>The study's family builder (<code>c2x4/family.py</code>, spec <code id="specCode"></code>) builds the circuit as
+  <i>prepare</i> + <i>diag</i> + one block per term from the per-term winner in the loop archive, in the package order, and then runs one finishing pass
+  <code>pp2</code> over the whole list: a <i>peephole</i> (cancel identical CX pairs across gates that commute with them, merge equal-axis rotations),
+  a <i>CNOT-run resynthesis</i> (replace a run of consecutive CX gates by a shorter one with the same bit permutation), and the peephole again.
+  The generator re-ran exactly this with every gate tagged by the term it came from.</p>
+  <ul style="padding-left:20px" id="orgList"></ul>
+  <div class="note" id="orgVerdict"></div>
+  <div class="scroll"><table class="data" id="segTable"></table></div>
+  <p class="cap">"Package IR" = the package's own exact synthesis of that term (<code>CircuitFactory.hop_gates</code> / <code>plaq_gates</code>), i.e. the frozen family before qiskit's level-3 transpilation;
+  its sum (<span id="pkgSum"></span>) became <span id="frozenZZ"></span> ZZ after transpilation. "Built" = the class A block before the finishing pass (equal to report 004's per-term table).
+  "In circuit" = the gates of this block that survive in the frozen gate list.</p>
+  <figure style="margin:14px 0 0">
+    <svg class="fig" id="barSvg" viewBox="0 0 700 300" role="img" aria-label="Two-qubit gates per term: package synthesis versus class A"></svg>
+    <figcaption class="cap">Two-qubit gates per term in circuit <code>B0_ref25_k1</code>: the package's exact synthesis of the term (grey) against the class A block as it sits in the circuit (accent). Hover a bar for its value.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ============================================================ 4 -->
+<section id="terms"><div class="card">
+  <h2>4. Term by term</h2>
+  <p class="lede" id="termLede"></p>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--theta);border-color:var(--theta-s)"></span>θ-dependent rotation (angle changes with $k$)</span>
+    <span><span class="sw" style="background:var(--const);border-color:var(--const-s)"></span>θ-independent one-qubit gate (frame)</span>
+    <span><span class="sw" style="background:var(--c1);border-color:var(--c1)"></span>CX: dot = control, ⊕ = target</span>
+    <span><span class="sw" style="background:var(--c3);border-color:var(--c3)"></span>CZ / controlled phase (P)</span>
+  </div>
+  <p class="small">Gate labels: Ry = rotation about $y$; P = phase $\mathrm{diag}(1,e^{i\phi})$; H = Hadamard; X = bit flip; U = a stored one-qubit unitary (a fixed basis change).
+  Hover a gate in a drawing for its exact angle. Wire labels: <code>q6 s2 l0</code> = qubit 6, site s2's copy of link $l_0$; <code>v</code> = the site's vertex bit.
+  In the ladder sketches: <b>filled</b> = qubits the term can change (computed from the term's matrix), <b>ringed</b> = the term's support (qubits its exact matrix depends on), <b>×</b> = the clean ancilla where one is used.</p>
+  <div id="termCards"></div>
+</div></section>
+
+<!-- ============================================================ 5 -->
+<section id="full"><div class="card">
+  <h2>5. The whole circuit at a glance</h2>
+  <p class="lede" id="fullLede"></p>
+  <figure style="margin:0">
+    <div class="circbox" id="skyBox" style="max-height:none"></div>
+    <figcaption class="cap">Each bar is one two-qubit gate, drawn from its first to its second qubit, placed in its two-qubit layer of the as-soon-as-possible schedule
+    (one-qubit gates free). Colour = the term block it belongs to (hops blue, alternating shades; plaquettes orange; diag grey); labels above give each term's layer span.
+    Terms on disjoint qubits overlap in time, so the depth is much smaller than the gate count. Standalone file: <a href="data/dupflux_2x3_circuits/dupflux_2x3_skyline.svg">skyline.svg</a>.</figcaption>
+  </figure>
+  <h4>Native gates on Quantinuum</h4>
+  <p>Quantinuum's native set is <b>Rz</b> (a free "virtual" phase), <b>PhasedX</b> (a rotation about an axis in the $xy$ plane; written <code>U1q</code> in its QASM)
+  and <b>ZZPhase</b> $=e^{-i\frac{\alpha}{2}Z\otimes Z}$ (written <code>RZZ</code>). Each logical CX, CZ or controlled phase becomes exactly one ZZPhase plus one-qubit gates.</p>
+  <div class="scroll"><table class="data" id="nativeTable"></table></div>
+  <p class="cap" id="nativeCap"></p>
+</div></section>
+
+<!-- ============================================================ 6 -->
+<section id="measure"><div class="card">
+  <h2>6. What is measured, and how</h2>
+  <ul style="padding-left:20px" id="measList"></ul>
+  <h4>Measurement errors in the noise models</h4>
+  <div class="scroll"><table class="data" id="spamTable"></table></div>
+  <p class="cap" id="spamCap"></p>
+</div></section>
+
+<!-- ============================================================ 7 -->
+<section id="shots"><div class="card">
+  <h2>7. From a measured bit string to SKQD data</h2>
+  <p class="lede">Each shot gives one 20-bit string. The decoder (<code>skqd.codec.Codec.decode</code>) reads it in five checks; the first failure rejects the shot.</p>
+  <ol style="padding-left:20px">
+    <li>Split into the six vertex blocks.</li>
+    <li><b>Flag</b>: reject if any vertex block is an impossible pattern (vertex bit 1 while exactly one end carries flux).</li>
+    <li><b>Link</b>: reject if any link's two copies disagree.</li>
+    <li>Read $(\{j_l\},\{n_x\},\{\iota_x\})$. <b>Sector</b>: reject if $2B=\sum_x(n_x-n_x^{\rm vac})$ is not the circuit's sector.</li>
+    <li>Look the label up in the basis (<b>unknown</b> = no such state; never seen here). Accepted: the basis index joins the sampled set.</li>
+  </ol>
+  <p id="shotIntro"></p>
+  <div id="examples"></div>
+  <div class="scroll"><table class="data" id="verdictTable"></table></div>
+  <h4>From accepted indices to an energy with a certificate</h4>
+  <p>Pool the accepted basis indices of all circuits of a sector (all references, $k=1..4$ in the plan) together with the references into a set $\mathcal B$.
+  Diagonalize the exact Hamiltonian restricted to $\mathcal B$: $H_{\mathcal B}=P_{\mathcal B}HP_{\mathcal B}$ (<code>skqd.skqd.ritz</code>).
+  Its lowest eigenvalue is the <b>Ritz energy</b> $E_R\ge E_0$ (variational), with eigenvector $\psi_R$. The residual $r_H=\lVert(H-E_R)\psi_R\rVert$, computed with the full $H$, gives
+  the <b>Weinstein</b> interval $[E_R-r_H,\,E_R]$ (contains $E_0$ if the level nearest $E_R$ is the ground state) and the <b>Kato–Temple</b> interval
+  $[E_R-r_H^2/(\alpha-E_R),\,E_R]$ for any $\alpha\le E_1$ (<code>skqd.skqd.certify</code>; the package uses the second Ritz value as $\alpha$, so that interval is "gap-assumed").
+  Noise enters only through which indices land in $\mathcal B$: a wrong state that survives decoding adds a basis vector, which cannot push $E_R$ below $E_0$.</p>
+  <div class="scroll"><table class="data" id="resultTable"></table></div>
+  <p class="cap" id="resultCap"></p>
+  <p>Full results and the reasoning behind each test: <a href="skqd_tests_2x3_results.html">Test results (2×3)</a> and <a href="skqd_tests_2x3_justification.html">why each test is justified</a>.</p>
+</div></section>
+
+<!-- ============================================================ 8 -->
+<section id="glossary"><div class="card">
+  <h2>8. Glossary</h2>
+  <dl class="gl" id="glossaryList"></dl>
+</div></section>
+
+<footer id="foot"></footer>
+<div class="bar-tip" id="tip"></div>
+
+<script>
+(function(){
+const D = window.DUPFLUX2X3, SV = window.DUPFLUX2X3_SVG;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function sci(x, d=2){ if(x===0) return "0"; const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2 && e<4) return (+x.toPrecision(d+1)).toString();
+  const m=(x/Math.pow(10,e)).toFixed(d); return `$${m}\\times10^{${e}}$`; }
+const fx = (x,d=4) => (+x).toFixed(d);
+const seg = Object.fromEntries(D.segments.map(s=>[s.name,s]));
+const L = D.lattice, lay = D.layout;
+const fam = D.family, rep = D.representative;
+const termNames = D.term_order;
+
+// ---------------------------------------------------------------- 1. overview
+const strip = $("stepStrip");
+const stripItems = [["prepare","d",`prepare: ${seg.prepare.ops_final.x||0} X`], ...termNames.map(n=>[n, n==="diag"?"d":(n.startsWith("hop")?"h":"p"), `${n}: ${seg[n].n_2q_final} 2q`]), ["measure","m","measure 20"]];
+strip.innerHTML = stripItems.map(([n,c,t])=>`<span class="${c}">${esc(t)}</span>`).join("");
+$("prepText").innerHTML = `For the representative circuit <code>${rep.circuit_id}</code> (reference ${D.reference.index}: $n=(${D.reference.label.n.join(",")})$, no flux, i.e. the Dirac sea with the odd sites doubly occupied) that is X on qubits ${D.reference.x_qubits.join(", ")}, the vertex bits ($n/2=1$) of sites ${D.reference.label.n.map((v,i)=>v===2?"s"+i:null).filter(Boolean).join(", ")}. The other references need ${[...new Set(D.skeleton.rows.map(r=>r.n_prep_x))].join(" or ")} X gates.`;
+$("orderText").innerHTML = termNames.map(n=>`<code>${n}</code>`).join(" → ");
+$("contractA").innerHTML = `the family header says “${esc(fam.contract)}”.`;
+const r4 = D.native.r004_2x3, fz = D.native.frozen_2x3_same_circuit;
+$("classTable").innerHTML = `<tr><th></th><th>frozen package family</th><th>class A</th><th>class B</th></tr>
+<tr><td>circuits</td><td>44</td><td>${r4.A.n} (+${fam.n_circuits_addon} at $k=5$)</td><td>${r4.B.n}</td></tr>
+<tr><td>two-qubit gates per circuit</td><td>${fz.level0_counts.n_zz}</td><td>${r4.A.n_2q_min}–${r4.A.n_2q_max}</td><td>${r4.B.n_2q_min}–${r4.B.n_2q_max} (mean ${r4.B.n_2q_mean.toFixed(1)})</td></tr>
+<tr><td>two-qubit depth</td><td>${fz.level0_counts.depth_2q}</td><td>${r4.A.depth_2q_min}–${r4.A.depth_2q_max}</td><td>${r4.B.depth_2q_min}–${r4.B.depth_2q_max}</td></tr>
+<tr><td>ratio to frozen (two-qubit)</td><td>1</td><td>${(fz.level0_counts.n_zz/r4.A.n_2q_mean).toFixed(2)}×</td><td>${(fz.level0_counts.n_zz/r4.B.n_2q_mean).toFixed(2)}× (mean)</td></tr>
+<tr><td>circuits passing the state check</td><td>—</td><td>${r4.A.n_pass}/${r4.A.n}, max $|\\Delta\\psi|$ ${sci(r4.A.max_dev_measured)}</td><td>${r4.B.n_pass}/${r4.B.n}, max $|\\Delta\\psi|$ ${sci(r4.B.max_dev_measured)}</td></tr>`;
+const sk = D.skeleton;
+$("skelText").innerHTML = `Yes. The generator compared the gate lists without their angles (the <i>skeleton</i>: gate names and qubits) of all ${sk.rows.reduce((a,r)=>a+r.k.length,0)} circuits
+(${sk.rows.length} references × $k=1..5$, base family + add-on). Within every reference all $k$ give one skeleton; after removing the leading X gates of the preparation, all
+${sk.rows.reduce((a,r)=>a+r.k.length,0)} circuits share <b>${sk.distinct_step_skeletons_all_55}</b> step skeleton, at $B=0$ and $B=1$ alike. In <code>${rep.circuit_id}</code>,
+${sk.theta_dependent_positions} gate positions change their angle with $k$ (${Object.entries(sk.theta_dependent_by_gate).map(([k,v])=>`${v} ${k}`).join(", ")}),
+and every one of them is exactly linear: angle$(k)=k\\cdot$angle$(1)$ to $10^{-9}$ rad (${sk.angle_linear_in_k} of ${sk.angle_linear_in_k+sk.angle_not_linear_in_k}).
+The same positions are the θ-dependent ones at $B=1$ (reference 57): ${sk.same_theta_dependent_positions_B0_ref25_vs_B1_ref57}. This is the study's “angle-linear synthesis”: every structural choice is made on the θ-free coefficient table, and only emitted angles are multiplied by θ.
+So the two-qubit count (${fam.n_2q.min}) and depth (${fam.depth_2q.min}) are the same for all circuits.`;
+$("skelTable").innerHTML = `<tr><th>sector</th><th>reference</th><th>$k$</th><th>prep X gates</th><th>skeletons over $k$</th><th>two-qubit gates</th><th>two-qubit depth</th></tr>` +
+  sk.rows.map(r=>`<tr><td>$2B=${r.twoB}$</td><td>${r.reference}</td><td>${r.k.join(",")}</td><td>${r.n_prep_x}</td><td>${r.distinct_skeletons_incl_prep}</td><td>${r.n_2q.join(",")}</td><td>${r.depth_2q.join(",")}</td></tr>`).join("");
+
+// ---------------------------------------------------------------- ladder geometry (shared)
+const SX = s => 80 + L.sites[s].x1*180, SY = s => 215 - L.sites[s].x2*150;
+function qpos(q){
+  const r = lay[q], s = r.site, x = SX(s), y = SY(s);
+  if(r.kind==="vertex") return [x, y];
+  const o = r.other_site, dx = SX(o)-x, dy = SY(o)-y, n = Math.hypot(dx,dy);
+  return [x + dx/n*40, y + dy/n*40];
+}
+function ladder(svg, opt={}){
+  const sup = new Set(opt.support||[]), chg = new Set(opt.changed||[]), xq = new Set(opt.x||[]), anc = opt.anc;
+  let h = "";
+  if(opt.plaq!==undefined){ const p = L.plaquettes[opt.plaq]; const xs=[p.c00,p.c10,p.c11,p.c01].map(SX), ys=[p.c00,p.c10,p.c11,p.c01].map(SY);
+    h += `<polygon points="${xs.map((x,i)=>x+","+ys[i]).join(" ")}" fill="var(--plaq)" stroke="none"/>`; }
+  for(const l of L.links){ const hot = opt.link===l.l || (opt.plaq!==undefined && ["b","r","t","l"].some(k=>L.plaquettes[opt.plaq][k]===l.l));
+    h += `<line x1="${SX(l.a)}" y1="${SY(l.a)}" x2="${SX(l.b)}" y2="${SY(l.b)}" stroke="${hot?"var(--flux)":"var(--link)"}" stroke-width="${hot?4:2}"/>`;
+    const mx=(SX(l.a)+SX(l.b))/2, my=(SY(l.a)+SY(l.b))/2;
+    h += `<text x="${mx + (l.dir==="y"?12:0)}" y="${my + (l.dir==="x"?-8:4)}" font-size="12" fill="var(--muted)" style="fill:var(--muted)">l${l.l}</text>`; }
+  for(const s of L.sites){ h += `<circle cx="${SX(s.s)}" cy="${SY(s.s)}" r="27" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    h += `<text x="${SX(s.s)}" y="${SY(s.s)+(s.x2?-34:44)}" text-anchor="middle" font-size="12">s${s.s}${s.parity?" (odd)":""}</text>`; }
+  for(const r of lay){ const [x,y] = qpos(r.q); const isS = sup.has(r.q), isC = chg.has(r.q);
+    const fill = isC ? "var(--flux)" : (xq.has(r.q) ? "var(--ink)" : "var(--panel)");
+    const tcol = (isC || xq.has(r.q)) ? "var(--panel)" : "var(--ink)";
+    if(isS) h += `<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+    h += `<circle cx="${x}" cy="${y}" r="10.5" fill="${fill}" stroke="${r.kind==="vertex"?"var(--ink)":"var(--link)"}" stroke-width="${r.kind==="vertex"?1.6:1.2}"/>`;
+    h += `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="600" style="fill:${tcol}">${r.q}</text>`;
+    if(anc===r.q) h += `<text x="${x+12}" y="${y-10}" font-size="13" font-weight="700" style="fill:var(--c3)">×</text>`; }
+  svg.innerHTML = h;
+}
+ladder($("regSvg"), {x: D.reference.x_qubits});
+$("regCap").innerHTML = `Dark qubits: the X gates that prepare reference ${D.reference.index} (codeword integer ${D.reference.bits_int}). Codec widths per site ${D.codec_widths.join(", ")}, offsets ${D.codec_offsets.join(", ")} (<code>skqd.codec.Codec</code>). Links: ` +
+  L.links.map(l=>`$l_${l.l}$ s${l.a}→s${l.b}`).join(", ") + ".";
+
+// ---------------------------------------------------------------- 3. organisation
+const rb = D.rebuild;
+$("specCode").textContent = fam.spec;
+const crossSet = {}; rb.cross_pairs.forEach(p=>{const k=p.join("↔"); crossSet[k]=(crossSet[k]||0)+1;});
+$("orgList").innerHTML = `
+<li>Rebuilding <code>${rep.circuit_id}</code> from the per-term builders and running the pass reproduces the frozen gate list exactly (same ${rep.n_gates} gates, same qubits, identical angles): <b>${rb.equal_to_frozen}</b>.</li>
+<li>Before the pass: ${rb.n_2q_before_pass} two-qubit gates; after: ${rb.n_2q_after_pass}. The peephole cancelled ${rb.cx_pairs_cancelled} CX pairs; ${rb.cx_pairs_cancelled_across_terms} of them across a term boundary (${Object.entries(crossSet).map(([k,v])=>`${v}× ${k}`).join(", ")}; one gate of each pair came from each side of the seam).</li>
+<li>The resynthesis shortened ${rb.resynth_runs_changed.length} CX runs (${rb.resynth_runs_changed.map(r=>`${r.segments.join("+")}: ${r.before}→${r.after}`).join(", ")}); ${rb.resynth_runs_spanning_terms.length} of them spanned two terms. One-qubit merges across terms: ${rb.one_qubit_merges_across_terms.length}.</li>
+<li>Every surviving gate keeps its term tag, and the tags run in term order along the list without interleaving: <b>${rb.tags_contiguous_in_term_order}</b>.</li>`;
+$("orgVerdict").innerHTML = `<b>So the circuit really is per-term.</b> Each Hamiltonian term occupies one contiguous stretch of the frozen gate list (ranges in the table), and the only mixing is the ${rb.cx_pairs_cancelled_across_terms} cancelled CX pairs at the ${Object.keys(crossSet).map(k=>k.replace("↔","/")).join(" and ")} seams. The diagonal group sits between the preparation and hop0${seg.diag.n_gates_built===seg.diag.n_gates_final?", untouched by the pass":""}.`;
+const terms = termNames;
+let pkgSum = 0;
+$("segTable").innerHTML = `<tr><th>block</th><th class="l">construction (archive winner)</th><th>package IR 2q</th><th>class A built 2q</th><th>in circuit 2q</th><th>θ-rotations</th><th>gates (index range)</th></tr>` +
+  ["prepare",...terms].map(n=>{ const s=seg[n]; if(s.package_ir_2q) pkgSum+=s.package_ir_2q;
+    return `<tr><td>${n}</td><td class="l">${s.proposal?`<code>${s.proposal}</code>`:(n==="diag"?"package <code>diag_gates</code> (not compressed)":"X gates")}</td><td>${s.package_ir_2q??"—"}</td><td>${s.n_2q_built}</td><td>${s.n_2q_final}</td><td>${s.n_theta_dependent}</td><td>${s.n_gates_final} (${s.gate_range_in_frozen_list.join("–")})</td></tr>`;}).join("") +
+  `<tr><th>total</th><th></th><th>${pkgSum}</th><th>${rb.n_2q_before_pass}</th><th>${rb.n_2q_after_pass}</th><th>${sk.theta_dependent_positions}</th><th>${rb.n_gates_after_pass}</th></tr>`;
+$("pkgSum").textContent = pkgSum; $("frozenZZ").textContent = fz.level0_counts.n_zz;
+
+// bar chart
+(function(){
+  const svg = $("barSvg"), W=700, H=300, ml=46, mb=40, mt=24, mr=10;
+  const ns = terms, max = Math.max(...ns.map(n=>seg[n].package_ir_2q||0));
+  const top = Math.ceil(max/100)*100, bw = (W-ml-mr)/ns.length, y = v => H-mb - (H-mb-mt)*v/top;
+  let h = "";
+  for(let t=0;t<=top;t+=200){ h += `<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${ml-6}" y="${y(t)+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${t}</text>`; }
+  ns.forEach((n,i)=>{ const x0 = ml + i*bw + bw*0.14, w = bw*0.34, a = seg[n].package_ir_2q, b = seg[n].n_2q_final;
+    h += `<rect class="bar" data-tip="${n}: package synthesis ${a} two-qubit gates" x="${x0}" y="${y(a)}" width="${w}" height="${Math.max(0,y(0)-y(a))}" rx="3" fill="var(--c4)"/>`;
+    h += `<rect class="bar" data-tip="${n}: class A ${b} two-qubit gates" x="${x0+w+2}" y="${y(b)}" width="${w}" height="${Math.max(0,y(0)-y(b))}" rx="3" fill="var(--accent)"/>`;
+    h += `<text x="${x0+w+1}" y="${H-mb+16}" text-anchor="middle" font-size="11">${n}</text>`;
+    h += `<text x="${x0+w*1.5+2}" y="${y(b)-4}" text-anchor="middle" font-size="10" style="fill:var(--muted)">${b}</text>`; });
+  h += `<line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)"/>`;
+  h += `<rect x="${ml+8}" y="6" width="11" height="11" rx="2" fill="var(--c4)"/><text x="${ml+24}" y="15" font-size="12">package exact synthesis (frozen family IR)</text>`;
+  h += `<rect x="${ml+300}" y="6" width="11" height="11" rx="2" fill="var(--accent)"/><text x="${ml+316}" y="15" font-size="12">class A (in circuit)</text>`;
+  svg.innerHTML = h;
+})();
+// tooltips for bars
+const tip = $("tip");
+document.addEventListener("mousemove", e=>{ const t = e.target.closest && e.target.closest(".bar"); if(t){ tip.style.display="block"; tip.textContent=t.dataset.tip; tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; } else tip.style.display="none"; });
+
+// ---------------------------------------------------------------- 4. term cards
+$("termLede").innerHTML = `One card per block of <code>${rep.circuit_id}</code> ($2B=0$, reference ${rep.reference}, $k=${rep.k}$, $\\theta=${fx(rep.theta,6)}$). Every other circuit has the same gates on the same qubits; only the orange angles differ (section 1).`;
+const between = (a,b) => L.sites.map(s=>s.s).filter(s=>s>Math.min(a,b) && s<Math.max(a,b));
+const copyOf = (l,s) => lay.find(r=>r.kind==="flux" && r.link===l && r.site===s).q;
+const qlist = a => a.map(q=>`q${q}`).join(", ");
+const CONS = {
+  full_lin: `<b><code>full_lin</code></b> — the package's exact block synthesis applied directly to the term on its local codewords, through the study's angle-linear synthesis.
+    The term's matrix splits into small <i>blocks</i> (groups of codewords it connects; each is bipartite with zero diagonal), and each block's exponential is written as
+    $e^{\\theta A}=\\mathcal O^{T}\\Pi(\\theta)\\mathcal O$: a θ-independent basis change $\\mathcal O$, one round $\\Pi(\\theta)$ of pair rotations (the only θ-dependent gates), and $\\mathcal O^{T}$.
+    Each rotation round is a <i>multiplexor</i>; its Walsh coefficients are chosen by a linear programme (LP). No frame.`,
+  bframed_lin: `<b><code>bframed_lin</code></b> — a frame first, at both end vertices: a <i>parity fold</i> (CX from the vertex's other flux bits into its copy of the hopping link,
+    so that qubit then holds the flux parity, i.e. $n \\bmod 2$) and a <i>bright rotation</i> of the vertex bit where the hop reaches two intertwiner states (so that the combination
+    the hop reaches, "bright", and the one it annihilates, "dark", become basis states). Then the same angle-linear block synthesis as <code>full_lin</code> on the framed term, then the frame in reverse.`,
+  jwc_bframed_milp: `<b><code>jwc_bframed_milp</code></b> — the <code>bframed</code> frame plus a <i>Jordan–Wigner conjugation</i>: the sign $(-1)^{\\text{parity of the sites between the two ends}}$
+    is folded into one qubit $p$, the term is synthesised without those bits, and every θ-multiplexor's target $t$ is conjugated by CZ$(p,t)$, which flips the sign of its angle
+    ($Z\\,R_y(\\varphi)\\,Z=R_y(-\\varphi)$). Walsh supports chosen by the exact MILP instead of the LP.`,
+  cb1: `<b><code>cb1</code></b> — the <i>clean-ancilla</i> frame (<code>hopframe.vertex_bright_frame_clean</code>, donor = the link's end site): the end site folds its flux parity
+    into its first other flux qubit and applies its bright rotation; its copy of the hopping link is then cleared by a CX from the start site's copy (the two copies are equal on every codeword),
+    so that qubit is $|0\\rangle$ inside the term — a <i>clean ancilla</i>; then the start site folds and rotates. A multiplexor may then use a <i>flag</i>: an AND of 2–3 control bits written into
+    the clean ancilla by a relative-phase Toffoli (Margolus 3 CX or RC3X 6 CX, computed and uncomputed), so that its nonzero angles are switched by one bit instead of many. LP Walsh supports.`,
+  cfg_lin: `<b><code>cfg_lin</code></b> — the plaquette recipe (manual §3 (c)–(f)). <i>Corner frames</i>: at each corner a CX between its two plaquette-link qubits (one of them then holds
+    their XOR $x_c$) and, at interior corners, the bright rotation of the intertwiner; <i>sign fixing</i> over $\\mathbb F_2$; a <i>CX ladder</i> from one qubit $p_\\star$ (at corner $c_{00}$)
+    into the other corners, after which the simultaneous flip of all four links is a flip of $p_\\star$ alone; <i>clean ancillas</i> from the duplicated link bits; <i>dark flags</i>
+    $g_c=\\tau_c\\wedge q_c$ written with Margolus Toffolis. Then <b>one</b> multiplexed rotation on $p_\\star$ whose angle depends on the remaining controls, then the whole frame in reverse. (This is the manual's general recipe; which sign corrections, ancillas and flags are actually used is decided per plaquette by <code>plaqfactor.cfg_gates</code> and is not broken out in the data here.)`
+};
+function termPhysics(n){
+  if(n==="diag") return `<p>The <b>diagonal group</b> $H_{\\rm diag}=m\\sum_x(-1)^{x_1+x_2}n_x+\\tfrac{g^2}{2}\\sum_l j_l(j_l+1)$ (mass + electric energy, $g^2=${fam.g2}$, $m=${fam.m}$). It is diagonal in the computational basis, so
+    $e^{-i\\theta H_{\\rm diag}}$ only multiplies each codeword by a phase. The package's <code>diag_gates</code>: at each corner site a CX computes the flux parity, a phase P acts on it, the CX is undone,
+    and a phase on the vertex bit gives the $n=2$ case; at an interior site two CX fold the parity, P on parity and vertex bit plus one controlled phase CP, then two CX back; the electric phase sits on the
+    "out" copy of each link. Class A keeps this block unchanged (class B drops it: on a basis state it is a global phase).</p>`;
+  if(n.startsWith("hop")){ const l = L.links[+n.slice(3)], jw = between(l.a,l.b);
+    return `<p><b>Hopping on link $l_${l.l}$</b> (s${l.a} → s${l.b}, ${l.dir}-link, phase $\\eta=${l.eta}$): $H=-\\tfrac{\\eta}{2}\\psi^\\dagger_{s${l.a}}U\\psi_{s${l.b}}+{\\rm h.c.}$ moves one quark between the two sites and flips $j_{l_${l.l}}$
+    between 0 and ½ (both copies, qubits ${qlist([copyOf(l.l,l.a), copyOf(l.l,l.b)])}). The amplitude depends on the other flux at both ends (SU(2) recoupling), and
+    ${jw.length?`the Jordan–Wigner sign of the site${jw.length>1?"s":""} between them in site order (${jw.map(s=>"s"+s).join(", ")}) multiplies it by $(-1)^{n}$`:"no Jordan–Wigner sign is needed (no site lies between the ends in site order)"}.
+    So the term can <b>change</b> ${qlist(seg[n].changed_qubits)} but its matrix also <b>depends on</b> ${qlist(seg[n].support.filter(q=>!seg[n].changed_qubits.includes(q)))}.</p>`; }
+  const p = L.plaquettes[+n.slice(4)];
+  return `<p><b>Plaquette P${n.slice(4)}</b> (corners s${p.c00}, s${p.c10}, s${p.c11}, s${p.c01}; links $l_${p.b}$, $l_${p.r}$, $l_${p.t}$, $l_${p.l}$): $H=-\\frac{1}{2g^2}(W_P+W_P^\\dagger)$ flips all four links at once
+    (eight link-end qubits) and recouples the intertwiner at the interior corners. It can <b>change</b> ${qlist(seg[n].changed_qubits)}; its support is ${seg[n].support.length} qubits.</p>`;
+}
+function muxTable(s){
+  if(!s.multiplexors || !s.multiplexors.length) return "";
+  return `<h4>Multiplexors and their certificates</h4>
+  <p class="small">A <i>multiplexor</i> rotates one target qubit by an angle that depends on control qubits. Written as $\\prod_S e^{-\\frac i2 a_S Z_S Y_t}$ over masks $S$ of controls,
+  each nonzero $a_S$ ("Walsh coefficient") costs CNOTs; the CNOTs come from a closed <i>walk</i> through the nonzero masks, so walk CNOTs $\\ge$ support + 1.
+  "Support lower bound" is the MILP's proof that no choice of the free table entries needs fewer masks (for this target, control set and frame).</p>
+  <div class="scroll"><table class="data nw"><tr><th>#</th><th>controls</th><th>support used</th><th>support lower bound</th><th>walk CNOTs</th><th>walk lower bound</th><th>flag CNOTs</th><th>frame CNOTs</th><th>fixed / free table slots</th><th class="l">certified minimal support</th></tr>` +
+  s.multiplexors.map(m=>`<tr><td>${m.mux}</td><td>${m.n_controls}</td><td>${m.support_used}</td><td>${m.support_lb}</td><td>${m.walk_cnots}</td><td>${m.walk_lower_bound}</td><td>${m.flag_cnots}</td><td>${m.frame_cnots}</td><td>${m.n_fixed} / ${m.n_free}</td><td class="l" title="${esc(m.milp_status)}">${m.certified_optimal?'<span class="pass">yes</span>':'<span class="fail">no</span>'}${m.n_free===0?' <span class="small">(unique table)</span>':' <span class="small">(MILP)</span>'}</td></tr>`).join("") +
+  `</table></div><p class="cap">Source: <code>${esc(D.certificate_file)}</code>, rows of this term (study script <code>certify_family.py</code>).</p>`;
+}
+function countsTable(s){
+  const ops = Object.entries(s.ops_final).sort((a,b)=>b[1]-a[1]);
+  let h = `<table class="data"><tr><th>gate</th><th>count</th><th>θ-dependent</th></tr>` + ops.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td><td>${s.theta_dependent_ops[k]||0}</td></tr>`).join("") +
+    `<tr><th>two-qubit</th><th>${s.n_2q_final}</th><th></th></tr></table>`;
+  if(s.split_my_reading && s.name!=="diag"){ const r = s.split_my_reading;
+    h += `<p class="small">Two-qubit gates before the first θ-rotation / between first and last / after the last: ${r.before_first_theta_gate_2q} / ${r.between_2q} / ${r.after_last_theta_gate_2q}
+    (<i>my reading</i>: the outer parts are mostly the frame and its inverse; the middle holds the multiplexor walks, which also contain θ-free gates).</p>`; }
+  return h;
+}
+const cards = [];
+for(const n of terms){
+  const s = seg[n]; const isHop = n.startsWith("hop"), isPl = n.startsWith("plaq");
+  let anc;
+  if(s.proposal==="cb1"){ const l = L.links[+n.slice(3)]; anc = copyOf(l.l, l.b); }
+  const id = "lad_"+n;
+  const tt = Object.entries(s.theta_rotation_targets).map(([q,c])=>`q${q} (${c})`).join(", ");
+  cards.push(`<div class="card term" id="t_${n}" style="padding:16px">
+   <h3>${n}${isHop?` — hop on $l_${n.slice(3)}$`:isPl?` — plaquette P${n.slice(4)}`:" — mass + electric phases"} <span class="pill">${s.n_2q_final} two-qubit gates</span>${s.proposal?`<span class="pill">${s.proposal}</span>`:""}</h3>
+   <div class="grid2">
+     <div><svg class="fig" id="${id}" viewBox="0 0 520 290" role="img" aria-label="Qubits of ${n} on the ladder"></svg></div>
+     <div>${termPhysics(n)}
+       ${s.proposal?`<p>${CONS[s.proposal]||""}</p>`:""}
+       ${anc!==undefined?`<p class="small">Clean ancilla in this term: q${anc} (site s${L.links[+n.slice(3)].b}'s copy of $l_${n.slice(3)}$).</p>`:""}
+       <p class="small">θ-dependent rotations act on ${tt||"—"}${isPl?" — a single target, the $p_\\star$ of the recipe":""}.
+       ${s.package_ir_2q!==undefined?`Package synthesis of the same term: ${s.package_ir_2q} two-qubit gates; class A built ${s.n_2q_built}, in the circuit ${s.n_2q_final}.`:""}
+       ${s.cross_cancellations_with.length?`Shares cancelled CX pairs with ${s.cross_cancellations_with.join(", ")} (section 3).`:""}</p>
+     </div>
+   </div>
+   <div class="scroll" style="max-width:460px">${countsTable(s)}</div>${muxTable(s)}
+   <figure style="margin:10px 0 0"><div class="circbox">${SV[n]||""}</div>
+   <figcaption class="cap">${n}: gates ${s.gate_range_in_frozen_list.join("–")} of the frozen gate list of <code>${rep.circuit_id}</code> (after the finishing pass), only the ${s.svg_dims.wires.length} wires it touches; ${s.svg_dims.columns} drawing columns. Scroll inside the box. <a href="${s.svg}">Standalone SVG</a>.</figcaption></figure>
+  </div>`);
+}
+$("termCards").innerHTML = cards.join("");
+for(const n of terms){ const s = seg[n]; let anc; if(s.proposal==="cb1"){ const l=L.links[+n.slice(3)]; anc = copyOf(l.l,l.b); }
+  ladder($("lad_"+n), {support: s.support, changed: s.changed_qubits||[], link: n.startsWith("hop")?+n.slice(3):undefined, plaq: n.startsWith("plaq")?+n.slice(4):undefined, anc}); }
+
+// ---------------------------------------------------------------- 5. full circuit
+const F = D.full, N = D.native, M = D.measurement;
+$("fullLede").innerHTML = `${F.n_2q} two-qubit gates in ${F.depth_2q_recomputed} two-qubit layers (recomputed here; the family header says ${fam.depth_2q.min}), on ${F.n_distinct_pairs} distinct qubit pairs. The busiest pairs: ${F.top_pairs.slice(0,5).map(([p,c])=>`q${p.replace("-","–q")} (${c})`).join(", ")}.`;
+$("skyBox").innerHTML = SV.skyline;
+const iq = N.inventory_quantinuum_l3, mn = M.manifest_native_counts, cf = N.clean_fraction_campaign;
+$("nativeTable").innerHTML = `<tr><th class="l">form of <code>${rep.circuit_id}</code></th><th>two-qubit</th><th>one-qubit</th><th>two-qubit depth</th><th>total depth</th></tr>
+<tr><td class="l">study IR (logical CX + CZ + CP)</td><td>${rep.n_2q}</td><td>${rep.n_1q}</td><td>${rep.depth_2q}</td><td>—</td></tr>
+<tr><td class="l">package native export, pytket level 0 for H2-2 (the file in the Quantinuum package)</td><td>${mn.n_zz} ZZPhase</td><td>${mn.n_phasedx} PhasedX + ${mn.n_rz} Rz</td><td>${mn.depth_2q}</td><td>${mn.depth}</td></tr>
+<tr><td class="l">pytket level 3 (inventory, representative $k=5$ circuit)</td><td>${iq.n_2q} ZZPhase</td><td>${iq.n_1q_phasedx} PhasedX</td><td>${iq.depth_2q}</td><td>${iq.depth}</td></tr>
+<tr><td class="l">frozen package family, same circuit, level 0</td><td>${fz.level0_counts.n_zz} ZZPhase</td><td>${fz.level0_counts.n_phasedx} PhasedX</td><td>${fz.level0_counts.depth_2q}</td><td>${fz.level0_counts.depth}</td></tr>`;
+$("nativeCap").innerHTML = `Clean fraction $f$ (probability that a shot suffers no modelled fault) of the campaign's compile: H2-2 ${fx(cf.quantinuum_h2_2.f,3)} (two-qubit part ${fx(cf.quantinuum_h2_2.f_gate_2q,3)}, memory ${fx(cf.quantinuum_h2_2.f_memory,3)}, readout ${fx(cf.quantinuum_h2_2.f_readout,3)}),
+Helios-1 ${fx(cf.quantinuum_helios_1.f,3)} (two-qubit ${fx(cf.quantinuum_helios_1.f_gate_2q,3)}, memory ${fx(cf.quantinuum_helios_1.f_memory,3)}, readout ${fx(cf.quantinuum_helios_1.f_readout,3)}).
+All 44 native exports pass the package's conversion proof Q1L (native = IR): ${N.summary.all_Q1L_ok}; ZZ count equals the IR two-qubit count: ${N.summary.zz_equals_ir_2q}.
+Sources: <code>${esc(M.qasm_file)}</code> manifest entry, <code>${esc(N.inventory_file)}</code> (rows <code>dupflux_classA_2x3</code>), <code>${esc(N.file)}</code>, <code>${esc(N.frozen_2x3_same_circuit.file)}</code>.`;
+
+// ---------------------------------------------------------------- 6. measurement
+const mm = M.manifest_measure_map;
+$("measList").innerHTML = `
+<li><b>What:</b> all ${M.n_measure} qubits, the data register itself — this encoding has no ancilla qubits (manifest: <code>n_ancilla = 0</code>). Basis: computational ($Z$); the export contains no basis-change gates after the step.</li>
+<li><b>When:</b> once, at the end of each qubit's part of the circuit. In the exported QASM each <code>measure</code> is placed right after that qubit's last gate, so measurements are interleaved with gates on <i>other</i> qubits
+(${M.gate_lines_after_first_measure_line} gate lines follow the first measure line), but no gate ever acts on a qubit after it has been measured (${M.gates_on_a_qubit_after_its_measure} such gates).
+So it is a final measurement, not a mid-circuit one: nothing is reset or reused. First qubits measured: ${M.measure_order_in_file.slice(0,6).map(q=>"q"+q).join(", ")}…; last: ${M.measure_order_in_file.slice(-3).map(q=>"q"+q).join(", ")}.</li>
+<li><b>How the bits are stored:</b> <code>measure q[k] -> c[k]</code> for every $k$ (identity map: ${M.map_identity}); the manifest records the rule “${esc(mm.rule)}” and the shot key ${esc(mm.key)}.
+So a shot is the integer $\\sum_k c_k 2^k$: bit $k$ = qubit $k$, the package's little-endian convention (<code>skqd.reference_sim.bits_to_int</code>). Careful: qiskit prints count keys with qubit 0 on the <i>right</i>
+(<code>qiskit_key_to_bits</code> reverses them), while <code>Codec.decode_counts</code> reads a plain string with qubit 0 on the <i>left</i>.</li>
+<li><b>Decoder named in the manifest:</b> ${esc(mm.decoder)}. The noisy campaign uses an equivalent lookup table from sector codewords to basis indices (checked identical on the 1000 shots below: ${D.shots.campaign_lookup_decoder_equivalent}).</li>
+<li><b>Planned shots for this circuit</b> (manifest): H2-2 ${M.manifest_devices["H2-2"].planned_shots}, Helios-1 ${M.manifest_devices["Helios-1"].planned_shots} = the noiseless plan (${M.manifest_devices["H2-2"].N_noiseless}) divided by $f$ and rounded up to hundreds.
+Nothing in the package has been submitted; it needs the owner's Nexus login.</li>`;
+const sp = M.spam, mi = M.model_inputs;
+$("spamTable").innerHTML = `<tr><th class="l">device</th><th>$P(1\\mid0)$ used</th><th>$P(0\\mid1)$ used</th><th class="l">published value and source</th></tr>
+<tr><td class="l">H2-2</td><td>${sci(mi.quantinuum_h2_2.spam0)}</td><td>${sci(mi.quantinuum_h2_2.spam1)}</td><td class="l">spam_0 ${sci(sp["H2-2"].spam_0.value)} ± ${sci(sp["H2-2"].spam_0.uncertainty)}, spam_1 ${sci(sp["H2-2"].spam_1.value)} ± ${sci(sp["H2-2"].spam_1.uncertainty)} (Performance Validation page); measurement crosstalk ${sci(sp["H2-2"].measurement_crosstalk.value)} (not used by the model)</td></tr>
+<tr><td class="l">Helios-1</td><td>${sci(mi.quantinuum_helios_1.spam0)}</td><td>${sci(mi.quantinuum_helios_1.spam1)}</td><td class="l">${esc(sp["Helios-1"].spam_0.qualification)} / ${esc(sp["Helios-1"].spam_1.qualification)} (Helios paper); average SPAM ${sci(sp["Helios-1"].spam.value)} on the Performance Validation page (not used)</td></tr>`;
+$("spamCap").innerHTML = `In the noise model (<code>noise_models.py</code>) readout error is a classical, asymmetric bit flip applied to each sampled bit after the quantum trajectory: a measured 0 becomes 1 with $P(1\\mid0)$, a 1 becomes 0 with $P(0\\mid1)$.
+Over 20 bits this keeps a shot unflipped with probability ${fx(cf.quantinuum_h2_2.f_readout,4)} (H2-2) and ${fx(cf.quantinuum_helios_1.f_readout,4)} (Helios-1) in the campaign's $f$ (which uses the mean of the two flip probabilities).
+Values: <code>${esc(D.sources.noise_specs)}</code> (<code>model_inputs</code>, sources ${esc(M.spam_sources.pv.url)}, ${esc(M.spam_sources.helios_paper.url)}). The gate faults of the same model act on the logical IR gates (noise placement: ${esc(D.shots.noise_placement)}).`;
+
+// ---------------------------------------------------------------- 7. shots
+const SH = D.shots, ex = SH.examples;
+$("shotIntro").innerHTML = `Real shots from the noisy campaign: <code>${esc(SH.file)}</code> (device model ${SH.device}, ${SH.shots} shots of <code>${rep.circuit_id}</code>, seeds ${SH.seed_simulator} / ${SH.seed_readout}).
+Each array entry <code>post</code> is the measured key after the readout flips; <code>nf</code> is the number of gate/memory faults inserted in that shot's trajectory (readout flips are not counted in it).
+Bits are shown below as q0…q19 left to right, grouped by site; outlined bits differ from the reference string.`;
+function bitsHtml(bits, diff){
+  let h = '<div class="bits">';
+  for(let s=0;s<6;s++){ const o = D.codec_offsets[s], w = D.codec_widths[s];
+    h += `<div class="vtx">`; for(let q=o;q<o+w;q++) h += `<span class="b${bits[q]?" on":""}${diff.includes(q)?" diff":""}" title="q${q}">${bits[q]}</span>`;
+    const labs = lay.filter(r=>r.site===s).map(r=>r.kind==="vertex"?"v":"l"+r.link);
+    h += `<div class="lab">s${s}: ${labs.join(" ")}</div></div>`; }
+  return h + '</div>';
+}
+const lab = l => `$2j_l=(${l.j2.join(",")})$, $n=(${l.n.join(",")})$, $\\iota=(${l.iota.join(",")})$`;
+const exOrder = [["accepted_reference","Accepted: the reference itself"],["accepted_other","Accepted: a new basis state"],["link","Rejected: link mismatch"],["sector","Rejected: wrong sector"],["flag","Rejected: flag"]];
+$("examples").innerHTML = exOrder.filter(([k])=>ex[k]).map(([k,t])=>{ const e = ex[k], d = e.decode; let why = "";
+  if(d.verdict==="accepted") why = `decodes to basis index <b>${d.index}</b>: ${lab(d.label)}; ideal probability of this state in the exact circuit output ${sci(e.p_ideal,3)}. ${d.index===rep.reference?"":"The index joins $\\mathcal B$."}`;
+  if(d.verdict==="link") why = d.mismatched_links.map(m=>`link $l_${m.link}$: copy q${m.copies[0][0]} = ${m.copies[0][1]}, copy q${m.copies[1][0]} = ${m.copies[1][1]}`).join("; ") + ". The two copies disagree, so no gauge-invariant state matches: rejected.";
+  if(d.verdict==="sector") why = `every vertex is valid and every link agrees, but it reads $n=(${d.n.join(",")})$, i.e. $2B=${d.twoB}$, while the circuit is in $2B=${rep.twoB}$: rejected. One flipped vertex bit changes a site's $n$ by 2.`;
+  if(d.verdict==="flag"){ const both = L.links.filter(l=>e.differs_from_reference.includes(copyOf(l.l,l.a)) && e.differs_from_reference.includes(copyOf(l.l,l.b)));
+    const bad = [0,1,2,3,4,5].filter(si=>{ const o=D.codec_offsets[si], w=D.codec_widths[si], k=w-1; let f=0; for(let q=o;q<o+k;q++) f+=e.bits_q0_to_q19[q]; return f===1 && e.bits_q0_to_q19[o+k]===1; });
+    why = (both.length?`Both copies of ${both.map(l=>"$l_"+l.l+"$").join(", ")} flipped together, so the link check alone would pass. `:"") +
+      `Site${bad.length>1?"s":""} ${bad.map(x=>"s"+x).join(", ")} now ${bad.length>1?"have":"has"} exactly one flux end while ${bad.length>1?"their":"its"} vertex bit is 1, a pattern no state uses: rejected at the flag check.`; }
+  return `<div style="margin-top:10px"><b>${t}</b> <span class="small">(shot ${e.shot}, key ${e.key}, qiskit-style string <code>${e.qiskit_style_string_q19_left}</code>, faults in trajectory: ${e.n_faults_in_trajectory}; rule: ${esc(SH.example_rules[k])})</span>
+  ${bitsHtml(e.bits_q0_to_q19, e.differs_from_reference)}<div class="small">Differs from the reference on ${e.differs_from_reference.length?qlist(e.differs_from_reference):"no qubit"}. ${why}</div></div>`; }).join("");
+const vc = SH.verdict_counts;
+$("verdictTable").innerHTML = `<tr><th class="l">over all ${SH.shots} shots of this file</th><th>shots</th></tr>` +
+  ["accepted","flag","link","sector","unknown"].map(k=>`<tr><td class="l">${k}</td><td>${vc[k]||0}</td></tr>`).join("") +
+  `<tr><td class="l">fault-free trajectories (<code>nf = 0</code>)</td><td>${SH.fault_free_shots}</td></tr>
+   <tr><td class="l">distinct accepted basis states</td><td>${SH.n_unique_accepted}</td></tr>
+   <tr><td class="l">accepted shots whose state has nonzero ideal probability</td><td>${SH.accepted_with_nonzero_ideal_probability}</td></tr>
+   <tr><td class="l">states with nonzero ideal probability in this circuit's output (sector size ${SH.sector_size})</td><td>${SH.ideal_support_size}</td></tr>`;
+const R = D.skqd_result.datasets;
+$("resultTable").innerHTML = `<tr><th class="l">data ($2B=0$, class A)</th><th>plan shots</th><th>accepted</th><th>$|\\mathcal B|$</th><th>$E_R$</th><th>$E_R-E_0$</th><th>Weinstein interval</th><th>$E_0$ inside</th></tr>` +
+  Object.entries(R).map(([k,r])=>`<tr><td class="l">${k.split("|")[0]}</td><td>${r.plan_total_shots}</td><td>${r.accepted}</td><td>${r.size}</td><td>${fx(r.E_R,5)}</td><td>${sci(r.E_R_minus_E0)}</td><td>[${fx(r.weinstein[0],5)}, ${fx(r.weinstein[1],5)}]</td><td>${r.E0_inside_weinstein}</td></tr>`).join("");
+$("resultCap").innerHTML = `Exact $E_0=${fx(Object.values(R)[0].E0,6)}$ (lattice energy units, $g^2=${fam.g2}$, $m=${fam.m}$). Source: <code>${esc(D.skqd_result.file)}</code> (workstream F, report <code>noisy_encodings_skqd_v1/reports/009</code>), which used the earlier noisy samples of the same cells, not the file shown above.`;
+
+// ---------------------------------------------------------------- 8. glossary
+const G = [
+ ["SKQD","Sample-based Krylov quantum diagonalization: run time-evolution circuits (here one coarse step at $\\theta=k\\Delta t$) from reference basis states, keep the measured basis states, and diagonalize $H$ exactly in their span on a classical computer."],
+ ["coarse step","The circuit's unitary $\\prod_\\gamma e^{-i\\theta H_\\gamma}$ with $\\theta=k\\,\\Delta t$: one product over all term groups at the full angle (no repeated Trotter steps)."],
+ ["term group $H_\\gamma$","One summand of $H$ exponentiated as a whole: <code>diag</code>, one <code>hop</code> per link, one <code>plaq</code> per plaquette."],
+ ["reference state","The basis state each circuit starts from: the Dirac sea and one one-meson state per link at $2B=0$, one diquark per even site at $2B=2$ (<code>skqd.krylov.references</code>)."],
+ ["codeword","The 20-bit string encoding one gauge-invariant basis state in the duplicated-flux register."],
+ ["duplicated flux","The package's register: each link's flux bit stored at both end sites, plus one vertex bit per site."],
+ ["vertex bit","The last qubit of a site's block: $n/2$, or the intertwiner $\\iota$, or must-be-0 (flag), depending on the site's flux count."],
+ ["intertwiner $\\iota$","Label of the two SU(2) singlets of an interior site with three flux ends and one quark."],
+ ["bright / dark state","Of two intertwiner states coupled to the same partner by a term: the combination the term reaches / the one it annihilates."],
+ ["class A / class B","Operator-exact on every codeword / exact only on the circuit's own reference input."],
+ ["contract","The set of inputs on which a compressed circuit must equal the exact step."],
+ ["frozen family","The package's own (uncompressed) circuits, built by its generic exact synthesis; never modified."],
+ ["skeleton","A gate list with the angles removed (names and qubits only)."],
+ ["angle-linear synthesis","The study's rule that every structural decision is made on θ-free coefficients, so only rotation angles scale with θ and the skeleton is the same for every $k$."],
+ ["multiplexor","A rotation of one target qubit whose angle depends on the values of control qubits (uniformly controlled rotation)."],
+ ["Walsh coefficient, support","The angle table of a multiplexor written as $\\sum_S a_S(-1)^{|S\\cap c|}$ over masks $S$ of controls; the support is the number of nonzero $a_S$ with $S$ nonempty."],
+ ["walk","The order in which the nonzero masks are visited; neighbouring masks differ by CNOTs, so the walk length is the multiplexor's CNOT cost."],
+ ["MILP, LP","Mixed-integer / plain linear programme (HiGHS via scipy). The MILP proves a lower bound on the support; the LP is the cheaper heuristic used in most terms."],
+ ["certificate","A recorded MILP lower bound equal to the support used: no smaller support exists for that target, control set and frame (other constructions are not covered)."],
+ ["frame","A cheap θ-independent change of basis applied before a term and undone after it (study's label)."],
+ ["parity fold","CX gates that write a site's flux parity into one qubit."],
+ ["clean ancilla","A qubit that is $|0\\rangle$ on every codeword inside a term, because its information is duplicated elsewhere (here: one copy of the hopping link)."],
+ ["flag","An AND of a few bits written into a clean ancilla so that a multiplexor is switched by one bit (study's label). Also, in the decoder: a vertex bit pattern that no state uses."],
+ ["relative-phase Toffoli","A Toffoli gate correct up to a diagonal phase that cancels between compute and uncompute: Margolus (3 CX, 2 controls), RC3X (6 CX, 3 controls)."],
+ ["Jordan–Wigner sign","The fermionic sign $(-1)^n$ of the sites lying between a hop's two ends in site order."],
+ ["peephole","Cancel pairs of identical CX gates across gates that commute with them, merge equal-axis rotations."],
+ ["CNOT-run resynthesis","Replace a run of consecutive CX gates by a shorter one that performs the same permutation of bit strings (Gaussian elimination over $\\mathbb F_2$)."],
+ ["two-qubit depth","Length of the longest chain of two-qubit gates when every gate runs as soon as possible and one-qubit gates take no time."],
+ ["ZZPhase, PhasedX, Rz","Quantinuum native gates: $e^{-i\\frac\\alpha2Z\\otimes Z}$; a rotation about an axis in the $xy$ plane; a $z$ phase done in software."],
+ ["Q1L","The package's check that a native circuit equals its IR circuit (two-qubit skeleton, one-qubit segments, rounding bound)."],
+ ["clean fraction $f$","Probability that a shot has no modelled fault (gate, memory, readout)."],
+ ["SPAM","State preparation and measurement error: the probability of reading the wrong value of a prepared 0 or 1."],
+ ["sector $2B$","Twice the baryon number, $\\sum_x(n_x-n_x^{\\rm vac})$; circuits stay in one sector, shots in another are rejected."],
+ ["Ritz energy, Weinstein, Kato–Temple","Lowest eigenvalue of $H$ in the sampled subspace ($\\ge E_0$), and the two intervals built from its residual that bound $E_0$ (section 7)."],
+ ["little-endian","Qubit $k$ is bit $k$ of the integer, i.e. $2^k$."]
+];
+$("glossaryList").innerHTML = G.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("");
+
+$("foot").innerHTML = `Every number and drawing on this page comes from <code>${esc(D.produced_by)}</code> → <code>explain/data/dupflux_2x3_circuits.json</code> (+ <code>.js</code>, SVGs in <code>explain/data/dupflux_2x3_circuits/</code>),
+written ${esc(D.written_utc)} at git commit <code>${esc(D.git_commit)}</code>; command <code>${esc(D.command)}</code>. Family <code>${esc(fam.name)}</code> (${esc(fam.version)}, spec <code>${esc(fam.spec)}</code>, file sha256 <code>${fam.file_sha256.slice(0,16)}…</code>) and <code>${esc(fam.addon)}</code> (sha256 <code>${fam.addon_file_sha256.slice(0,16)}…</code>).`;
+})();
+</script>
+</body>
+</html>

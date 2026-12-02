@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Qubit Encodings</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f7a; --line:#d9d6cf;
+  --link:#9aa0aa; --flux:#d9480f; --even:#ffffff; --odd:#3b4252; --quark:#1971c2; --accent:#0b7285;
+  --g1:#fff0e6; --g2:#e7f5ff; --g3:#ebfbee; --g4:#f3f0ff; --bad:#c92a2a; --good:#2b8a3e; --flip:#f59f00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+    --link:#5c636e; --flux:#ff8a4c; --even:#1d2026; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8;
+    --g1:#3a2a20; --g2:#1f3040; --g3:#1f3324; --g4:#2c2640; --bad:#ff8787; --good:#8ce99a; --flip:#ffd43b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e8ea; --muted:#9aa0aa; --line:#30343c;
+  --link:#5c636e; --flux:#ff8a4c; --even:#1d2026; --odd:#c9ced6; --quark:#74c0fc; --accent:#66d9e8;
+  --g1:#3a2a20; --g2:#1f3040; --g3:#1f3324; --g4:#2c2640; --bad:#ff8787; --good:#8ce99a; --flip:#ffd43b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,section,footer,nav{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+nav a{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+section{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:0 0 4px;font-size:18px}
+.lede{color:var(--muted);margin:0 0 14px}
+.small,.cap{font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:inherit}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border:0;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+.controls label{font-size:14px;color:var(--muted)}
+.btn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.reg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.grp{border-radius:8px;padding:4px 6px 2px;border:1px solid var(--line)}
+.grp .gl{font-size:11px;color:var(--muted);text-align:center;white-space:nowrap}
+.bits{display:flex;gap:3px}
+.bit{width:30px;text-align:center}
+.bit .v{display:block;border:1.5px solid var(--ink);border-radius:5px;font:600 15px/26px ui-monospace,monospace;background:var(--panel)}
+.bit.click .v{cursor:pointer}
+.bit.flipped .v{background:var(--flip);color:#1d1f24}
+.bit .q{display:block;font-size:10px;color:var(--muted)}
+.bit .r{display:block;font-size:10px;color:var(--muted);height:13px;white-space:nowrap;overflow:visible}
+.verdict{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);margin-top:6px}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.enc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.enc .tagline{color:var(--muted);margin:0 0 6px;font-size:15px}
+.rules{margin:8px 0 0;padding-left:18px;font-size:15px}
+.rules li{margin:3px 0}
+table.data{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;vertical-align:top}
+table.data th:first-child,table.data td:first-child{text-align:left}
+code{font-size:.88em}
+.super{font:13px/1.5 ui-monospace,monospace;margin-top:6px;overflow-x:auto;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}
+footer{margin:30px auto 40px;color:var(--muted);font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+</head>
+<body>
+<header>
+  <h1>Four ways to write the same states in qubits</h1>
+  <p>The gauge-invariant basis of the SU(2) ladder, and how the SKQD package and the encoding study turn each basis state into bit strings.</p>
+</header>
+<nav><a href="index.html">← SKQD explainers</a><a href="encodings_2x3.html">2×3 version (intertwiners) →</a><a href="#states">The states</a><a href="#dup">Duplicated flux (package)</a><a href="#spin">Spin network</a><a href="#lsh">LSH</a><a href="#twelve">12-qubit</a><a href="#compare">Comparison</a></nav>
+
+<section id="states"><div class="card">
+  <h2>1. What every encoding has to store</h2>
+  <p class="lede">All four encodings represent exactly the same physical basis states, so they give identical energies.
+  They differ in how many qubits they use, how cheap the circuits are, and which errors the decoder can catch.</p>
+  <div class="grid2">
+    <div>
+      <svg id="ladder" viewBox="0 0 360 290" role="img" aria-label="2x2 ladder with the selected state"></svg>
+      <div class="controls"><label>Example state</label><div class="seg" id="exSeg"></div></div>
+      <div class="cap" id="exCap"></div>
+    </div>
+    <div>
+      <p style="margin-top:0">A basis state is a list of three kinds of labels (paper Eq. (5), <code>src/skqd/basis.py</code>):</p>
+      <ul class="rules">
+        <li><b>Link flux</b> $j_l\in\{0,\tfrac12\}$ on every link (drawn thick orange when $j=\tfrac12$). Stored as $2j_l\in\{0,1\}$.</li>
+        <li><b>Quark number</b> $n_x\in\{0,1,2\}$ on every site (blue dots). The vacuum (Dirac sea) has $n=0$ on even
+          sites (hollow) and $n=2$ on odd sites (filled), and the baryon number is $B=\tfrac12\sum_x(n_x-n^{\rm vac}_x)$.</li>
+        <li><b>Intertwiner</b> $\iota_x\in\{0,1\}$, needed only at an interior site (three links) with all three fluxes
+          $\tfrac12$ and one quark, where Gauss's law allows two singlets. The 2×2 ladder has only corner sites, so
+          $\iota=0$ everywhere in these examples.</li>
+      </ul>
+      <p><b>Gauss's law</b> (colour neutrality at every site) is what makes this list short: at a corner, two equal fluxes force
+      $n\in\{0,2\}$, two different fluxes force $n=1$ (a quark ends the flux line). On 2×2 that leaves 82 states:
+      38 with $B=0$, 20 with $B=1$ (and 24 with other $B$).</p>
+      <p class="small">2×2 numbering (from <code>src/skqd/lattice.py</code>): site $s=2x_1+x_2$; links
+      $l_0$: s0→s2 (bottom), $l_1$: s0→s1 (left rung), $l_2$: s1→s3 (top), $l_3$: s2→s3 (right rung).
+      Each site lists its link ends in link order: s0 $(l_0,l_1)$, s1 $(l_1,l_2)$, s2 $(l_0,l_3)$, s3 $(l_2,l_3)$.</p>
+    </div>
+  </div>
+  <div class="controls" style="margin-top:6px">
+    <label>Decoder is told the sector</label>
+    <div class="seg" id="secSeg"></div>
+    <button class="btn" id="resetBtn" type="button">Undo my flips</button>
+  </div>
+  <p class="small" style="margin:0">In the three registers below that a single string can represent, <b>click any qubit to flip it</b>
+  (a simulated bit-flip error) and see whether the decoder catches it. Try flipping the last qubit of site s0 in the vacuum.</p>
+</div></section>
+
+<section id="dup"><div class="card enc" style="border-top:1px solid var(--line);margin-top:0">
+  <h3>2. Duplicated-flux encoding — the one the SKQD pipeline uses</h3>
+  <p class="tagline">Each site owns a block of qubits: one <i>flux bit</i> per link end, then one <i>vertex bit</i>.
+  Every link's flux is therefore stored twice, once at each end. 3 qubits per corner, 4 per interior site:
+  12 / 20 / 28 qubits on 2×2 / 2×3 / 2×4. Code: <code>src/skqd/codec.py</code>; paper §II.C.</p>
+  <div id="regDup"></div>
+  <ul class="rules">
+    <li>Vertex bit at a corner: equal flux bits → bit $=n/2$; unequal flux bits → $n=1$ and the bit must be 0
+      (1 is a <i>flag</i>). Interior site: even number of flux ends → $n/2$; one flux end → 0; three flux ends → $\iota$.</li>
+    <li>Decoder: reject if a site is flagged, if the two copies of a link's flux disagree, or if $B$ is not the target;
+      otherwise read off the labels. The duplicate is a parity check, so <b>every single flux-bit flip is caught</b>.</li>
+    <li>One basis state = one bit string. The compressed SKQD circuits (class A/B) and all noisy runs use this register.</li>
+  </ul>
+</div></section>
+
+<section id="spin"><div class="card enc" style="margin-top:0;border-top:1px solid var(--line)">
+  <h3>3. Spin network (compact)</h3>
+  <p class="tagline">The same rules with the duplicate removed: one qubit per link holding $2j_l$, one vertex qubit per site.
+  Links + sites = 8 / 13 / 18 qubits, the fewest of all. Code: <code>skqd.codec_dedup.DedupCodec</code>, used unchanged by the study.</p>
+  <div id="regSpin"></div>
+  <ul class="rules">
+    <li>Vertex bit rules as in the duplicated-flux code; the decoder checks flags and the sector.</li>
+    <li>No bit is stored twice, so a flip can turn one valid string into another valid one and pass silently:
+      with the sector known it detects 0.804–1.000 of single flips, without it 0.386–0.600
+      (paper Table/§V.E, <code>five_encodings_skqd_v1/reports/tests/014</code>, <code>028</code>).</li>
+    <li>Example: flip the vertex bit of s0 in the vacuum → the string becomes the <i>diquark</i> state. Only the sector check
+      ($B=1\neq0$) catches it; set the decoder to "not told" and it is accepted.</li>
+  </ul>
+</div></section>
+
+<section id="lsh"><div class="card enc" style="margin-top:0;border-top:1px solid var(--line)">
+  <h3>4. Loop–string–hadron (LSH)</h3>
+  <p class="tagline">Raychowdhury–Stryker variables: at each site integer occupations that are already colour singlets —
+  a loop number $n_l$ and two quark bits $n_i,n_o$ (string "in"/"out"). 3 qubits per corner; an interior site is split
+  by a virtual link into a gluon site $(\ell_{12},\ell_{2v},\ell_{v1})$ and a matter site, 6 qubits. 12 / 24 / 36 qubits.
+  Code: <code>five_encodings_skqd_v1/src/fenc/codecs/lsh.py</code>; research report 001 §c.</p>
+  <div id="regLsh"></div>
+  <ul class="rules">
+    <li>Fluxes are <i>computed</i>, not stored: $N_L=n_l+n_o(1-n_i)$ is the flux of the site's first link end,
+      $N_R=n_l+n_i(1-n_o)$ of the second, and $n=n_i+n_o$ (RS20 Eqs. 48).</li>
+    <li>Decoder: each site needs $N_L,N_R\le1$ (6 of 8 codes valid); the two ends of every link must agree
+      (an <i>Abelian</i> Gauss law); the sector must match. Detects <b>every</b> single flip (1.000 on all ladders).</li>
+    <li>One basis state = one bit string. Circuits: each LSH term is $T^\dagger C\,T$ with $C$ the spin-network
+      circuit and $T$ a reversible transcoder LSH → spin network.</li>
+  </ul>
+</div></section>
+
+<section id="twelve"><div class="card enc" style="margin-top:0;border-top:1px solid var(--line)">
+  <h3>5. 12-qubit encoding (link basis $|j,m_L,m_R\rangle$)</h3>
+  <p class="tagline">Nothing is solved in advance: each link stores its electric state with 3 qubits (a flag for
+  $j=\tfrac12$ and the magnetic numbers $m$, $m'$ at its two ends), each site stores its two quark colours as 2 fermion-mode
+  qubits. 3·links + 2·sites = 20 / 33 / 46 qubits; a plaquette touches the 12 qubits of its four links, hence the name.
+  Code: <code>five_encodings_skqd_v1/src/fenc/codecs/twelve.py</code>; research report 001 §a.</p>
+  <div id="regTwelve"></div>
+  <ul class="rules">
+    <li>Gauge invariance is <b>not</b> in the bit strings: a basis state is a superposition of strings weighted by the
+      vertex singlet tensors (a spin-½ singlet is $(|\!\uparrow\downarrow\rangle-|\!\downarrow\uparrow\rangle)/\sqrt2$ — hence the ± signs).
+      The plaquette loop above is 16 strings with amplitude ±¼: two terms per corner singlet, $2^4=16$.</li>
+    <li>Decoder: reject invalid link codes (001, 010, 011), the wrong sector, or a vertex pattern no singlet contains;
+      otherwise return <i>every</i> basis state the string overlaps (the "overlap rule"). Detects every single flip.</li>
+    <li>Link codes (bits $q_j q_m q_{m'}$): $|0\rangle\to000$, $|{+}{+}\rangle\to111$, $|{+}{-}\rangle\to110$,
+      $|{-}{+}\rangle\to101$, $|{-}{-}\rangle\to100$. Below, strings are drawn in qubit order ($q_{m'},q_m,q_j$ per link).</li>
+  </ul>
+</div></section>
+
+<section id="compare"><div class="card">
+  <h2>6. Side by side</h2>
+  <div class="scroll"><table class="data" id="cmp"></table></div>
+  <p class="cap">Qubit counts: paper Table I and <code>paper/v4/tables/numbers_enc.tex</code>. Detection with the sector known:
+  paper §V.E. CX per coarse step: loop variant of the encoding study (<code>\peTwelve/Spin/LshTwo…LoopCX</code>), counted as CX before
+  native compilation — not comparable with the native two-qubit counts of the duplicated-flux circuits (e.g. 2×4 class A),
+  which come from a different construction. "Live 2×2" columns are computed by this page's own decoders over all
+  $2^{n_q}$ strings (a check that the rules above are complete: they must accept exactly 38 strings at $B=0$ and 20 at $B=1$).</p>
+  <ul class="rules">
+    <li><b>Trade-off:</b> fewer qubits (spin network) ↔ weaker error detection; full detection (12-qubit, LSH, duplicated flux on flux bits)
+      costs extra qubits. The 12-qubit code also pays in decoding: one string can mean several basis states.</li>
+    <li><b>Same physics:</b> all four give the same spectrum; SKQD's noiseless thresholds were the same in the three study encodings (paper §V.F).</li>
+  </ul>
+</div></section>
+
+<footer>
+  Example bit strings are produced by the real codecs: <code>explain/data/make_encoding_examples.py</code> →
+  <code>explain/data/encoding_examples.json</code> (git commit recorded inside). Strings are written qubit 0 first
+  (the package's qubit k = bit k, little-endian). The only network use is KaTeX from cdn.jsdelivr.net to typeset the math.
+</footer>
+
+<script src="data/encoding_examples.js"></script>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const tx=(s,a,p)=>{const t=el("text",a,p);t.textContent=s;return t;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const H=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+
+// ---- 2x2 geometry (src/skqd/lattice.py) ----
+const LINKS=[[0,2],[0,1],[1,3],[2,3]];            // l0 bottom, l1 left rung, l2 top, l3 right rung
+const ENDS=[[0,1],[1,2],[0,3],[2,3]];              // link ends of each site, in link order
+const NVAC=[0,2,2,0];
+const POS=[[70,220],[70,70],[290,220],[290,70]];   // s0 (0,0), s1 (0,1), s2 (1,0), s3 (1,1)
+const EX=window.ENC["2"].examples;
+const NAMES={vacuum:"Vacuum (B = 0)",plaquette_loop:"Plaquette loop (B = 0)",string_link0:"Quark string on l0 (B = 0)",diquark_site0:"Diquark on s0 (B = 1)"};
+const CAPS={
+  vacuum:"No flux anywhere; even sites empty, odd sites doubly occupied. This is the strong-coupling vacuum.",
+  plaquette_loop:"The plaquette term has created a closed loop of flux ½ around the square; quark numbers unchanged.",
+  string_link0:"A quark hopped along l0 from the odd site s2 to the even site s0: both ends now have n = 1, joined by a flux line (a meson-like string).",
+  diquark_site0:"Two extra quarks on the even site s0: one baryon (for SU(2) a colour-singlet diquark), B = 1."
+};
+let cur="vacuum", sector="0", flips={dup:new Set(),spin:new Set(),lsh:new Set(),none:new Set()};
+
+function drawLadder(){
+  const svg=document.getElementById("ladder"); svg.replaceChildren();
+  const [j2,n]=EX[cur].label;
+  LINKS.forEach(([a,b],l)=>{
+    const on=j2[l]===1;
+    el("line",{x1:POS[a][0],y1:POS[a][1],x2:POS[b][0],y2:POS[b][1],stroke:on?css("--flux"):css("--link"),"stroke-width":on?8:3,"stroke-linecap":"round"},svg);
+    const mx=(POS[a][0]+POS[b][0])/2, my=(POS[a][1]+POS[b][1])/2, horiz=POS[a][1]===POS[b][1];
+    tx(`l${l}${on?"  j=½":""}`,{x:mx+(horiz?0:12),y:my+(horiz?(my>150?24:-14):4),"text-anchor":horiz?"middle":"start","font-size":13,fill:on?css("--flux"):css("--muted")},svg);
+  });
+  POS.forEach(([x,y],s)=>{
+    const even=NVAC[s]===0;
+    el("circle",{cx:x,cy:y,r:24,fill:even?css("--even"):css("--panel"),stroke:css("--odd"),"stroke-width":even?2:5},svg);
+    const k=n[s];
+    for(let i=0;i<k;i++) el("circle",{cx:x+(k===1?0:(i?8:-8)),cy:y,r:6.5,fill:css("--quark")},svg);
+    tx(`s${s}`,{x:x+(x<180?-38:38),y:y+5,"text-anchor":"middle","font-size":14,"font-weight":600},svg);
+    tx(`${even?"even":"odd"}, n=${k}`,{x:x,y:y+(y>150?44:-34),"text-anchor":"middle","font-size":11,fill:css("--muted")},svg);
+  });
+  document.getElementById("exCap").textContent=CAPS[cur];
+}
+
+// ---- decoders (2x2, all corners) ----
+const twoB=n=>n.reduce((a,v,s)=>a+v-NVAC[s],0);
+function chkSector(n){ if(sector==="any") return null; const b=twoB(n)/2; return b===+sector?null:`wrong sector: B = ${b}, decoder expects B = ${sector}`; }
+function decDup(bits){
+  const n=[], fl=[[],[],[],[]];
+  for(let s=0;s<4;s++){
+    const fa=bits[3*s],fb=bits[3*s+1],v=bits[3*s+2];
+    fl[s]=[fa,fb];
+    if(fa===fb) n.push(2*v); else { if(v) return {ok:false,why:`site s${s} is flagged (unequal flux bits need vertex bit 0)`}; n.push(1); }
+  }
+  for(let l=0;l<4;l++){
+    const [a,b]=LINKS[l]; const ea=fl[a][ENDS[a].indexOf(l)], eb=fl[b][ENDS[b].indexOf(l)];
+    if(ea!==eb) return {ok:false,why:`the two copies of link l${l} disagree (s${a} says ${ea}, s${b} says ${eb})`};
+  }
+  const j2=LINKS.map((_,l)=>fl[LINKS[l][0]][ENDS[LINKS[l][0]].indexOf(l)]);
+  const sec=chkSector(n); if(sec) return {ok:false,why:sec};
+  return {ok:true,j2,n};
+}
+function decSpin(bits){
+  const j2=bits.slice(0,4), n=[];
+  for(let s=0;s<4;s++){
+    const [a,b]=ENDS[s], v=bits[4+s];
+    if(j2[a]===j2[b]) n.push(2*v); else { if(v) return {ok:false,why:`site s${s} is flagged`}; n.push(1); }
+  }
+  const sec=chkSector(n); if(sec) return {ok:false,why:sec};
+  return {ok:true,j2,n};
+}
+function decLsh(bits){
+  const n=[], ends=[[],[],[],[]];
+  for(let s=0;s<4;s++){
+    const nl=bits[3*s],ni=bits[3*s+1],no=bits[3*s+2];
+    const NL=nl+no*(1-ni), NR=nl+ni*(1-no);
+    if(NL>1||NR>1) return {ok:false,why:`site s${s}: flux ${NL>1?"N_L":"N_R"} = 2 is above the cap`};
+    ends[s]=[NL,NR]; n.push(ni+no);
+  }
+  const j2=[];
+  for(let l=0;l<4;l++){
+    const [a,b]=LINKS[l]; const ea=ends[a][ENDS[a].indexOf(l)], eb=ends[b][ENDS[b].indexOf(l)];
+    if(ea!==eb) return {ok:false,why:`Abelian Gauss law broken on l${l} (s${a}: ${ea}, s${b}: ${eb})`};
+    j2.push(ea);
+  }
+  const sec=chkSector(n); if(sec) return {ok:false,why:sec};
+  return {ok:true,j2,n};
+}
+function nameOf(j2,n){
+  for(const k in EX){const [a,b]=EX[k].label; if(a.join()===j2.join()&&b.join()===n.join()) return NAMES[k];}
+  return null;
+}
+
+// ---- register widgets ----
+function bitsOf(str){return str.split("").map(Number);}
+function regWidget(boxId,key,str,groups,decoder){
+  const box=document.getElementById(boxId); box.replaceChildren();
+  const base=bitsOf(str), bits=base.map((b,q)=>flips[key].has(q)?1-b:b);
+  const reg=H("div","reg");
+  groups.forEach(g=>{
+    const G=H("div","grp"); G.style.background=css(g.bg);
+    G.appendChild(H("div","gl",g.label));
+    const row=H("div","bits");
+    g.qubits.forEach((q,i)=>{
+      const b=H("div","bit"+(decoder?" click":"")+(flips[key].has(q)?" flipped":""));
+      b.appendChild(H("span","r",g.roles?g.roles[i]:""));
+      const v=H("span","v",String(bits[q])); b.appendChild(v);
+      b.appendChild(H("span","q","q"+q));
+      if(decoder){ v.title="click to flip"; v.onclick=()=>{flips[key].has(q)?flips[key].delete(q):flips[key].add(q); renderRegs();}; }
+      row.appendChild(b);
+    });
+    G.appendChild(row); reg.appendChild(G);
+  });
+  box.appendChild(reg);
+  if(decoder){
+    const d=decoder(bits), V=H("div","verdict");
+    const nf=flips[key].size;
+    if(d.ok){
+      const nm=nameOf(d.j2,d.n);
+      V.innerHTML="";
+      V.appendChild(H("span","ok","✓ accepted"));
+      V.appendChild(document.createTextNode(` → 2j = (${d.j2.join(",")}), n = (${d.n.join(",")})${nm?" = "+nm:""}`));
+      if(nf) V.appendChild(H("span","no",nm===NAMES[cur]?"":"  — the error went undetected"));
+    } else { V.appendChild(H("span","no","✗ rejected")); V.appendChild(document.createTextNode(": "+d.why)); }
+    box.appendChild(V);
+  }
+}
+function renderRegs(){
+  const e=EX[cur];
+  regWidget("regDup","dup",e.pkg,[0,1,2,3].map(s=>({label:`site s${s}`,bg:["--g1","--g2","--g3","--g4"][s],qubits:[3*s,3*s+1,3*s+2],roles:[`l${ENDS[s][0]}`,`l${ENDS[s][1]}`,"vtx"]})),decDup);
+  regWidget("regSpin","spin",e.spinnet[0][0],[
+    {label:"links (2j)",bg:"--g1",qubits:[0,1,2,3],roles:["l0","l1","l2","l3"]},
+    {label:"vertex bits",bg:"--g2",qubits:[4,5,6,7],roles:["s0","s1","s2","s3"]}],decSpin);
+  regWidget("regLsh","lsh",e.lsh[0][0],[0,1,2,3].map(s=>({label:`site s${s}`,bg:["--g1","--g2","--g3","--g4"][s],qubits:[3*s,3*s+1,3*s+2],roles:["n_l","n_i","n_o"]})),decLsh);
+  // 12-qubit: static superposition
+  const box=document.getElementById("regTwelve"); box.replaceChildren();
+  const terms=e.twelve, first=terms[0][0];
+  const groups=[0,1,2,3].map(l=>({label:`link l${l}`,bg:["--g1","--g2","--g3","--g4"][l],qubits:[3*l,3*l+1,3*l+2],roles:["m′","m","j"]}))
+    .concat([0,1,2,3].map(s=>({label:`s${s} colours`,bg:"--g2",qubits:[12+2*s,13+2*s],roles:["c0","c1"]})));
+  const tmp=document.createElement("div"); tmp.id="__t"; box.appendChild(tmp);
+  regWidget("__t","none",first,groups,null);
+  const p=H("div","super");
+  const shown=terms.slice(0,8).map(([s,a])=>`${a[0]>=0?"+":"−"}${Math.abs(a[0])}·|${s}⟩`).join("  ");
+  p.textContent=`|state⟩ = ${shown}${terms.length>8?`  … (${terms.length} strings in all)`:""}`;
+  box.appendChild(H("div","small",`This state is ${terms.length===1?"a single string":"a superposition of "+terms.length+" strings"} (first one drawn above):`));
+  box.appendChild(p);
+}
+
+// ---- live statistics over all strings (2x2) ----
+function liveStats(dec,nq){
+  const save=sector, out={};
+  for(const B of ["0","1"]){
+    sector=B; let acc=[], det=0, tot=0;
+    for(let k=0;k<(1<<nq);k++){ const b=[...Array(nq)].map((_,q)=>(k>>q)&1); if(dec(b).ok) acc.push(b); }
+    for(const b of acc) for(let q=0;q<nq;q++){ const c=b.slice(); c[q]^=1; tot++; if(!dec(c).ok) det++; }
+    out[B]={acc:acc.length,det:det/tot};
+  }
+  sector=save; return out;
+}
+function renderCompare(){
+  const dup=liveStats(decDup,12), spin=liveStats(decSpin,8), lsh=liveStats(decLsh,12);
+  const f=x=>x.toFixed(3);
+  const rows=[
+    ["Duplicated flux (package, SKQD pipeline)","12 / 20 / 28","3 per corner, 4 per interior site","every flux-bit flip (paper §II.C)","—",dup,"1 string"],
+    ["Spin network (compact)","8 / 13 / 18","links + sites","0.804–1.000","139 / 511 / 883",spin,"1 string"],
+    ["LSH","12 / 24 / 36","3 per corner, 6 per interior site","1.000","189 / 617 / 1047",lsh,"1 string"],
+    ["12-qubit","20 / 33 / 46","3 per link + 2 per site","1.000","431 / 786 / 1141",null,"superposition"],
+  ];
+  document.getElementById("cmp").innerHTML=
+    `<thead><tr><th>encoding</th><th>qubits 2×2 / 2×3 / 2×4</th><th>rule</th><th>single-flip detection, sector known (study)</th><th>CX per step, loop variant</th><th>live 2×2: accepted strings B=0 / B=1</th><th>live 2×2: flips detected B=0 / B=1</th><th>basis state is</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]?r[5]["0"].acc+" / "+r[5]["1"].acc:"(not decoded here)"}</td><td>${r[5]?f(r[5]["0"].det)+" / "+f(r[5]["1"].det):"1.000 (study)"}</td><td>${r[6]}</td></tr>`).join("")+`</tbody>`;
+}
+
+// ---- controls ----
+const exSeg=document.getElementById("exSeg");
+Object.keys(NAMES).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=NAMES[k];b.onclick=()=>{cur=k;sector=(k==="diquark_site0")?"1":"0";for(const s in flips)flips[s].clear();render();};b.dataset.k=k;exSeg.appendChild(b);});
+const secSeg=document.getElementById("secSeg");
+[["0","B = 0"],["1","B = 1"],["any","not told"]].forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.v=v;b.onclick=()=>{sector=v;render();};secSeg.appendChild(b);});
+document.getElementById("resetBtn").onclick=()=>{for(const s in flips)flips[s].clear();render();};
+function render(){
+  exSeg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));
+  secSeg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===sector));
+  drawLadder(); renderRegs();
+}
+render(); renderCompare();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{render();});
+</script>
+</body>
+</html>
