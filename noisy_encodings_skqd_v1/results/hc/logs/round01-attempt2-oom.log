@@ -1,0 +1,57 @@
+Running as unit: skqd-hc-r01b.scope; invocation ID: e41a979bd4b84af1a93040b7d024d654
+dupflux-bulk: 0 submitted: 
+dupflux-start: 0 submitted: 
+spinnet-bulk: 4 submitted: compress_h/programs/spinnet-bulk/finish/001-const-cancel-fuse.py, compress_h/programs/spinnet-bulk/frameshare/001-plaq-corner-merge.py, compress_h/programs/spinnet-bulk/native2q/001-ctrl-block-fuse.py, compress_h/programs/spinnet-bulk/termresynth/001-plaq-pivot-mux.py
+spinnet-start: 1 submitted: compress_h/programs/spinnet-start/startreach/001-reach-onehot.py
+[spinnet-bulk] evaluate + archive compress_h/programs/spinnet-bulk/finish/001-const-cancel-fuse.py (count gate: on)
+spinnet-bulk full 001-const-cancel-fuse.py: 61 cases, 1342 builds in 4 workers
+  builds done in 118.0 s
+  X1 unit 2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag signs=[] set=1: batch0 250.9 core-s x 32 batches -> HEAVY, 17 blocks
+  X1 unit 2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag signs=[] set=0: batch0 253.9 core-s x 32 batches -> HEAVY, 17 blocks
+  X1 unit 2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag signs=[] set=1: batch0 382.7 core-s x 35 batches -> HEAVY, 35 blocks
+  X1 unit 2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag signs=[] set=2: batch0 391.9 core-s x 35 batches -> HEAVY, 35 blocks
+  X1 unit 2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag signs=[] set=1: batch0 95.7 core-s x 32 batches -> HEAVY, 7 blocks
+Traceback (most recent call last):
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_round.py", line 258, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_round.py", line 172, in main
+    e = A.add(task, prog, rnd, eval_kw={"jobs": a.jobs, "cores": a.cores, "best_keys": best,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_archive.py", line 153, in add
+    res = (evaluate or E.evaluate_program)(program, task, mode, chains=chains, **(eval_kw or {}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_evaluate.py", line 1558, in evaluate_program
+    x1res, x1timing = run_x1_units(x1_units, jobs, cores, heavy, block_batches, fail_fast, use_cache, say, origin) \
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_evaluate.py", line 931, in run_x1_units
+    r = f.result()
+        ^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+EXIT round1 1
+Traceback (most recent call last):
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 282, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 261, in main
+    d = build(a.round)
+        ^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 87, in build
+    rec = _load(LEVELS / f"assembly-r{rnd:02d}.json")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 41, in _load
+    return json.loads(pathlib.Path(p).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/compress_h/levels/assembly-r01.json'
+EXIT report1 1

@@ -1,0 +1,1522 @@
+{
+ "what": "Lean rule registry of workstream HC (PLAN-HC section 4), generated from a clean build log",
+ "round": 0,
+ "build_log": "results/hc/lean/build-r00.log",
+ "build_log_sha256": "3009a871dec9b916f777ad733c07b9f54f78d13d04b602c3360cb6c4a5e8e2ef",
+ "build_status": "PASS",
+ "lean_toolchain": "leanprover/lean4:v4.35.0",
+ "audit_file": {
+  "file": "lean/CompressVqe/AxiomAudit.lean",
+  "rewritten": true,
+  "n_print_axioms": 80,
+  "sha256": "26cca03d073ad9ace4cb1ea3c656cf67bad8067b33e05de49eb70d51aa86764b"
+ },
+ "n_rules": 80,
+ "note": "Lean proves the rules (identities for every register size and every angle).  That a particular circuit is an instance of a rule, and every hypothesis listed under hypotheses_numerical_for_an_instance for that instance, stay numerical (X1-X5, manual 6.3).",
+ "rules": {
+  "CZ_mul_CZ": {
+   "theorems": [
+    "Compress2x4.CZ_mul_CZ"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Sanity.lean",
+   "line": 19,
+   "statement_one_line": "Two adjacent CZ gates on the same pair cancel (template: CZ CZ = I).",
+   "signature": "theorem CZ_mul_CZ : CZ * CZ = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "RZZ_comm": {
+   "theorems": [
+    "Compress2x4.RZZ_comm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Sanity.lean",
+   "line": 43,
+   "statement_one_line": "theorem RZZ_comm (a b : \u211d) : RZZ a * RZZ b = RZZ b * RZZ a",
+   "signature": "theorem RZZ_comm (a b : \u211d) : RZZ a * RZZ b = RZZ b * RZZ a",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "RZZ_mul_RZZ": {
+   "theorems": [
+    "Compress2x4.RZZ_mul_RZZ"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Sanity.lean",
+   "line": 34,
+   "statement_one_line": "Two ZZ rotations on the same pair merge by adding their angles (rewrite: RZZ a RZZ b = RZZ (a + b)); in particular they commute.",
+   "signature": "theorem RZZ_mul_RZZ (a b : \u211d) : RZZ a * RZZ b = RZZ (a + b)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "agree_on_reachable": {
+   "theorems": [
+    "Compress2x4.agree_on_reachable"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Sanity.lean",
+   "line": 70,
+   "statement_one_line": "Restriction to reachable states, two steps: if the candidate step V1 agrees with the exact step U1 on a set S1 of inputs, U1 maps S1 into S2, and V2 agrees with U2 on S2, then the two-step products agree on S1. A circuit only has to be exact on the states it can actually receive.",
+   "signature": "theorem agree_on_reachable {M : Type*} (U1 V1 U2 V2 : M \u2192 M) (S1 S2 : Set M) (h1 : \u2200 x \u2208 S1, V1 x = U1 x) (hmap : \u2200 x \u2208 S1, U1 x \u2208 S2) (h2 : \u2200 y \u2208 S2, V2 y = U2 y) : \u2200 x \u2208 S1, V2 (V1 x) = U2 (U1 x)",
+   "hypotheses_numerical_for_an_instance": [
+    "(h1 : \u2200 x \u2208 S1, V1 x = U1 x)",
+    "(hmap : \u2200 x \u2208 S1, U1 x \u2208 S2)",
+    "(h2 : \u2200 y \u2208 S2, V2 y = U2 y)"
+   ],
+   "axioms": [],
+   "vendored": true
+  },
+  "agree_on_reachable_n": {
+   "theorems": [
+    "Compress2x4.agree_on_reachable_n"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Reach.lean",
+   "line": 33,
+   "statement_one_line": "theorem agree_on_reachable_n (U V : \u2115 \u2192 M \u2192 M) (S : \u2115 \u2192 Set M) (hagree : \u2200 i, \u2200 x \u2208 S i, V i x = U i x) (hmap : \u2200 i, \u2200 x \u2208 S i, U i x \u2208 S (i + 1)) : \u2200 k, \u2200 x \u2208 S 0, run V k x = run U k x \u2227 run U k x \u2208 S k",
+   "signature": "theorem agree_on_reachable_n (U V : \u2115 \u2192 M \u2192 M) (S : \u2115 \u2192 Set M) (hagree : \u2200 i, \u2200 x \u2208 S i, V i x = U i x) (hmap : \u2200 i, \u2200 x \u2208 S i, U i x \u2208 S (i + 1)) : \u2200 k, \u2200 x \u2208 S 0, run V k x = run U k x \u2227 run U k x \u2208 S k",
+   "hypotheses_numerical_for_an_instance": [
+    "(hagree : \u2200 i, \u2200 x \u2208 S i, V i x = U i x)",
+    "(hmap : \u2200 i, \u2200 x \u2208 S i, U i x \u2208 S (i + 1))"
+   ],
+   "axioms": [],
+   "vendored": true
+  },
+  "ccz_circuit": {
+   "theorems": [
+    "Compress2x4.ccz_circuit"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 147,
+   "statement_one_line": "The CCZ decomposition at the level of operators: conjugating CP(-pi/2)(b,c) by CX(a,b) and multiplying by CP(pi/2)(b,c) CP(pi/2)(a,c) gives the doubly-controlled Z, diag((-1)^{abc}).",
+   "signature": "theorem ccz_circuit {n : \u2115} (a b c : Fin n) (hab : a \u2260 b) (hbc : b \u2260 c) : diagonal (cpDiag b c (Real.pi / 2)) * (perm (cxE a b hab) * diagonal (cpDiag b c (-(Real.pi / 2))) * perm (cxE a b hab).symm) * diagonal (cpDiag a c (Real.pi / 2)) = diagonal (fun s => Complex.exp (Real.pi * (((s a).toNat * (s b).toNat * (s c).toNat : \u2115) : \u211d) * Complex.I))",
+   "hypotheses_numerical_for_an_instance": [
+    "(hab : a \u2260 b)",
+    "(hbc : b \u2260 c)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "ccz_phase": {
+   "theorems": [
+    "Compress2x4.ccz_phase"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 136,
+   "statement_one_line": "The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.",
+   "signature": "theorem ccz_phase (a b c : Bool) : ((b.toNat * c.toNat : \u2124) - ((xor a b).toNat * c.toNat : \u2124) + (a.toNat * c.toNat : \u2124)) = 2 * (a.toNat * b.toNat * c.toNat : \u2124)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [],
+   "vendored": true
+  },
+  "circuit_exact_on_reachable": {
+   "theorems": [
+    "Compress2x4.circuit_exact_on_reachable"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 121,
+   "statement_one_line": "G3: per-step agreement on vectors supported on S_i and the reachability map S_i -> S_{i+1} of the exact steps give: the candidate circuit equals the exact one on the reference basis vector (and every vector supported on S_0).",
+   "signature": "theorem circuit_exact_on_reachable (V U : \u2115 \u2192 (\u03b9 \u2192 \u2102) \u2192 (\u03b9 \u2192 \u2102)) (S : \u2115 \u2192 Set \u03b9) (hagree : \u2200 i v, (\u2200 p, p \u2209 S i \u2192 v p = 0) \u2192 V i v = U i v) (hmap : \u2200 i v, (\u2200 p, p \u2209 S i \u2192 v p = 0) \u2192 \u2200 p, p \u2209 S (i + 1) \u2192 U i v p = 0) (v : \u03b9 \u2192 \u2102) (hv : \u2200 p, p \u2209 S 0 \u2192 v p = 0) : \u2200 k, run V k v = run U k v",
+   "hypotheses_numerical_for_an_instance": [
+    "(hagree : \u2200 i v, (\u2200 p, p \u2209 S i \u2192 v p = 0) \u2192 V i v = U i v)",
+    "(hmap : \u2200 i v, (\u2200 p, p \u2209 S i \u2192 v p = 0) \u2192 \u2200 p, p \u2209 S (i + 1) \u2192 U i v p = 0)",
+    "(hv : \u2200 p, p \u2209 S 0 \u2192 v p = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "commute_proj_of_block": {
+   "theorems": [
+    "Compress2x4.commute_proj_of_block"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 66,
+   "statement_one_line": "theorem commute_proj_of_block (M : Matrix \u03b9 \u03b9 \u2102) (C : Set \u03b9) [DecidablePred (\u00b7 \u2208 C)] (hM : \u2200 i j, (i \u2208 C \u2227 j \u2209 C) \u2228 (i \u2209 C \u2227 j \u2208 C) \u2192 M i j = 0) : Commute M (projOn C)",
+   "signature": "theorem commute_proj_of_block (M : Matrix \u03b9 \u03b9 \u2102) (C : Set \u03b9) [DecidablePred (\u00b7 \u2208 C)] (hM : \u2200 i j, (i \u2208 C \u2227 j \u2209 C) \u2228 (i \u2209 C \u2227 j \u2208 C) \u2192 M i j = 0) : Commute M (projOn C)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hM : \u2200 i j, (i \u2208 C \u2227 j \u2209 C) \u2228 (i \u2209 C \u2227 j \u2208 C) \u2192 M i j = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cxE_apply": {
+   "theorems": [
+    "Compress2x4.cxE_apply"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 21,
+   "statement_one_line": "theorem cxE_apply (c t : Fin n) (hct : c \u2260 t) (s : Q n) : cxE c t hct s = cxFun c t s",
+   "signature": "theorem cxE_apply (c t : Fin n) (hct : c \u2260 t) (s : Q n) : cxE c t hct s = cxFun c t s",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cxE_symm": {
+   "theorems": [
+    "Compress2x4.cxE_symm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 23,
+   "statement_one_line": "theorem cxE_symm (c t : Fin n) (hct : c \u2260 t) : (cxE c t hct).symm = cxE c t hct",
+   "signature": "theorem cxE_symm (c t : Fin n) (hct : c \u2260 t) : (cxE c t hct).symm = cxE c t hct",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cxFun_comm": {
+   "theorems": [
+    "Compress2x4.cxFun_comm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 53,
+   "statement_one_line": "R3 at the level of relabellings.",
+   "signature": "theorem cxFun_comm (c t c' t' : Fin n) (hct : c \u2260 t) (hc't' : c' \u2260 t') (h1 : c \u2260 t') (h2 : c' \u2260 t) (s : Q n) : cxFun c t (cxFun c' t' s) = cxFun c' t' (cxFun c t s)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)",
+    "(hc't' : c' \u2260 t')",
+    "(h1 : c \u2260 t')",
+    "(h2 : c' \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cxFun_cxFun": {
+   "theorems": [
+    "Compress2x4.cxFun_cxFun"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 106,
+   "statement_one_line": "theorem cxFun_cxFun {n : \u2115} (c t : Fin n) (hct : c \u2260 t) (s : Q n) : cxFun c t (cxFun c t s) = s",
+   "signature": "theorem cxFun_cxFun {n : \u2115} (c t : Fin n) (hct : c \u2260 t) (s : Q n) : cxFun c t (cxFun c t s) = s",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_comm_cx": {
+   "theorems": [
+    "Compress2x4.cx_comm_cx"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 66,
+   "statement_one_line": "theorem cx_comm_cx (c t c' t' : Fin n) (hct : c \u2260 t) (hc't' : c' \u2260 t') (h1 : c \u2260 t') (h2 : c' \u2260 t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct)",
+   "signature": "theorem cx_comm_cx (c t c' t' : Fin n) (hct : c \u2260 t) (hc't' : c' \u2260 t') (h1 : c \u2260 t') (h2 : c' \u2260 t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)",
+    "(hc't' : c' \u2260 t')",
+    "(h1 : c \u2260 t')",
+    "(h2 : c' \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_comm_diagonal_of_indep": {
+   "theorems": [
+    "Compress2x4.cx_comm_diagonal_of_indep"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 36,
+   "statement_one_line": "theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c \u2260 t) (d : Q n \u2192 \u2102) (hd : \u2200 s : Q n, \u2200 b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct)",
+   "signature": "theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c \u2260 t) (d : Q n \u2192 \u2102) (hd : \u2200 s : Q n, \u2200 b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)",
+    "(hd : \u2200 s : Q n, \u2200 b : Bool, d (Function.update s t b) = d s)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_comm_flip_target": {
+   "theorems": [
+    "Compress2x4.cx_comm_flip_target"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 78,
+   "statement_one_line": "R4: X on the target commutes with the CNOT.",
+   "signature": "theorem cx_comm_flip_target (c t : Fin n) (hct : c \u2260 t) : perm (cxE c t hct) * perm (flipE (unitVec t)) = perm (flipE (unitVec t)) * perm (cxE c t hct)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_comm_lincomb_flip_target": {
+   "theorems": [
+    "Compress2x4.cx_comm_lincomb_flip_target"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 89,
+   "statement_one_line": "Any linear combination a 1 + b X_t (in particular Rx(theta) on the target) commutes with the CNOT.",
+   "signature": "theorem cx_comm_lincomb_flip_target (c t : Fin n) (hct : c \u2260 t) (a b : \u2102) : perm (cxE c t hct) * (a \u2022 (1 : Matrix (Q n) (Q n) \u2102) + b \u2022 perm (flipE (unitVec t))) = (a \u2022 (1 : Matrix (Q n) (Q n) \u2102) + b \u2022 perm (flipE (unitVec t))) * perm (cxE c t hct)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_conj_xt_target": {
+   "theorems": [
+    "Compress2x4.cx_conj_xt_target"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 63,
+   "statement_one_line": "theorem cx_conj_xt_target (i t : Fin n) (hit : i \u2260 t) : perm (cxE i t hit) * xt t * perm (cxE i t hit).symm = xt t",
+   "signature": "theorem cx_conj_xt_target (i t : Fin n) (hit : i \u2260 t) : perm (cxE i t hit) * xt t * perm (cxE i t hit).symm = xt t",
+   "hypotheses_numerical_for_an_instance": [
+    "(hit : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_conj_yt": {
+   "theorems": [
+    "Compress2x4.cx_conj_yt"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 69,
+   "statement_one_line": "W1: one CNOT from control i into the target turns Y_t into Z_i Y_t.",
+   "signature": "theorem cx_conj_yt (i t : Fin n) (hit : i \u2260 t) : perm (cxE i t hit) * yt t * perm (cxE i t hit).symm = zd i * yt t",
+   "hypotheses_numerical_for_an_instance": [
+    "(hit : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_conj_zd_target": {
+   "theorems": [
+    "Compress2x4.cx_conj_zd_target"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 54,
+   "statement_one_line": "theorem cx_conj_zd_target (i t : Fin n) (hit : i \u2260 t) : perm (cxE i t hit) * zd t * perm (cxE i t hit).symm = zd i * zd t",
+   "signature": "theorem cx_conj_zd_target (i t : Fin n) (hit : i \u2260 t) : perm (cxE i t hit) * zd t * perm (cxE i t hit).symm = zd i * zd t",
+   "hypotheses_numerical_for_an_instance": [
+    "(hit : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_involutive": {
+   "theorems": [
+    "Compress2x4.cx_involutive"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 119,
+   "statement_one_line": "theorem cx_involutive {n : \u2115} (c t : Fin n) (hct : c \u2260 t) : perm (cxE c t hct) * perm (cxE c t hct) = 1",
+   "signature": "theorem cx_involutive {n : \u2115} (c t : Fin n) (hct : c \u2260 t) : perm (cxE c t hct) * perm (cxE c t hct) = 1",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cx_xorLinear": {
+   "theorems": [
+    "Compress2x4.cx_xorLinear"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 126,
+   "statement_one_line": "theorem cx_xorLinear {n : \u2115} (c t : Fin n) (hct : c \u2260 t) : XorLinear (cxE c t hct)",
+   "signature": "theorem cx_xorLinear {n : \u2115} (c t : Fin n) (hct : c \u2260 t) : XorLinear (cxE c t hct)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hct : c \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "cz_conj_ucr": {
+   "theorems": [
+    "Compress2x4.cz_conj_ucr"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Conj.lean",
+   "line": 30,
+   "statement_one_line": "theorem cz_conj_ucr {c : Type*} [Fintype c] [DecidableEq c] (\u03b8 : c \u2192 \u211d) : blockDiagonal (fun pc : Bool \u00d7 c => if pc.1 then pz else (1 : Matrix (Fin 2) (Fin 2) \u2102)) * blockDiagonal (fun pc : Bool \u00d7 c => Ry (\u03b8 pc.2)) * blockDiagonal (fun pc : Bool \u00d7 c => if pc.1 then pz else (1 : Matrix (Fin 2) (Fin 2) \u2102)) = blockDiagonal (fun pc : Bool \u00d7 c => if pc.1 then Ry (-\u03b8 pc.2) else Ry (\u03b8 pc.2))",
+   "signature": "theorem cz_conj_ucr {c : Type*} [Fintype c] [DecidableEq c] (\u03b8 : c \u2192 \u211d) : blockDiagonal (fun pc : Bool \u00d7 c => if pc.1 then pz else (1 : Matrix (Fin 2) (Fin 2) \u2102)) * blockDiagonal (fun pc : Bool \u00d7 c => Ry (\u03b8 pc.2)) * blockDiagonal (fun pc : Bool \u00d7 c => if pc.1 then pz else (1 : Matrix (Fin 2) (Fin 2) \u2102)) = blockDiagonal (fun pc : Bool \u00d7 c => if pc.1 then Ry (-\u03b8 pc.2) else Ry (\u03b8 pc.2))",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "diag_comm_xt": {
+   "theorems": [
+    "Compress2x4.diag_comm_xt"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 94,
+   "statement_one_line": "A phase table that ignores bit t commutes with X_t.",
+   "signature": "theorem diag_comm_xt (t : Fin n) (D : Q n \u2192 \u2102) (hD : \u2200 s, D ((flipE (unitVec t)) s) = D s) : xt t * diagonal D = diagonal D * xt t",
+   "hypotheses_numerical_for_an_instance": [
+    "(hD : \u2200 s, D ((flipE (unitVec t)) s) = D s)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "diag_cx_invariant": {
+   "theorems": [
+    "Compress2x4.diag_cx_invariant"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Peephole.lean",
+   "line": 26,
+   "statement_one_line": "R2: a phase function that ignores the target bit is invariant under the CNOT relabelling.",
+   "signature": "theorem diag_cx_invariant (c t : Fin n) (d : Q n \u2192 \u2102) (hd : \u2200 s : Q n, \u2200 b : Bool, d (Function.update s t b) = d s) (s : Q n) : d (cxFun c t s) = d s",
+   "hypotheses_numerical_for_an_instance": [
+    "(hd : \u2200 s : Q n, \u2200 b : Bool, d (Function.update s t b) = d s)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "diagonal_mulVec_single": {
+   "theorems": [
+    "Compress2x4.diagonal_mulVec_single"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Sanity.lean",
+   "line": 49,
+   "statement_one_line": "A diagonal operator acting on a computational-basis vector returns that vector times one phase. This is the fact behind dropping the diagonal term group of the coarse step when it acts first on the reference basis state: its effect is a global phase.",
+   "signature": "theorem diagonal_mulVec_single {n : Type*} [Fintype n] [DecidableEq n] (d : n \u2192 \u2102) (i : n) : (Matrix.diagonal d).mulVec (Pi.single i 1) = d i \u2022 Pi.single i 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "dropped_part_bound": {
+   "theorems": [
+    "Compress2x4.dropped_part_bound"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Budget.lean",
+   "line": 20,
+   "statement_one_line": "theorem dropped_part_bound (V U : E \u2192+ E) (hV : \u2200 x, \u2016V x\u2016 = \u2016x\u2016) (hU : \u2200 x, \u2016U x\u2016 = \u2016x\u2016) (\u03c6 p : E) (hagree : V (\u03c6 - p) = U (\u03c6 - p)) : \u2016V \u03c6 - U \u03c6\u2016 \u2264 2 * \u2016p\u2016",
+   "signature": "theorem dropped_part_bound (V U : E \u2192+ E) (hV : \u2200 x, \u2016V x\u2016 = \u2016x\u2016) (hU : \u2200 x, \u2016U x\u2016 = \u2016x\u2016) (\u03c6 p : E) (hagree : V (\u03c6 - p) = U (\u03c6 - p)) : \u2016V \u03c6 - U \u03c6\u2016 \u2264 2 * \u2016p\u2016",
+   "hypotheses_numerical_for_an_instance": [
+    "(hV : \u2200 x, \u2016V x\u2016 = \u2016x\u2016)",
+    "(hU : \u2200 x, \u2016U x\u2016 = \u2016x\u2016)",
+    "(hagree : V (\u03c6 - p) = U (\u03c6 - p))"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "entry_err_sq": {
+   "theorems": [
+    "Compress2x4.entry_err_sq"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Rounding.lean",
+   "line": 68,
+   "statement_one_line": "theorem entry_err_sq (p q r s x y : \u2102) : \u2016p * x + q * y\u2016 ^ 2 + \u2016r * x + s * y\u2016 ^ 2 \u2264 (\u2016p\u2016 ^ 2 + \u2016q\u2016 ^ 2 + \u2016r\u2016 ^ 2 + \u2016s\u2016 ^ 2) * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+   "signature": "theorem entry_err_sq (p q r s x y : \u2102) : \u2016p * x + q * y\u2016 ^ 2 + \u2016r * x + s * y\u2016 ^ 2 \u2264 (\u2016p\u2016 ^ 2 + \u2016q\u2016 ^ 2 + \u2016r\u2016 ^ 2 + \u2016s\u2016 ^ 2) * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_agree_mulVec": {
+   "theorems": [
+    "Compress2x4.exp_agree_mulVec"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Exp.lean",
+   "line": 47,
+   "statement_one_line": "Vector form: the exponentials agree on every vector fixed by the projector.",
+   "signature": "theorem exp_agree_mulVec (A B P : Matrix m m \u2102) (hP : P * P = P) (hAB : A * P = B * P) (hinv : B * P = P * B * P) (v : m \u2192 \u2102) (hv : P *\u1d65 v = v) : exp A *\u1d65 v = exp B *\u1d65 v",
+   "hypotheses_numerical_for_an_instance": [
+    "(hP : P * P = P)",
+    "(hAB : A * P = B * P)",
+    "(hinv : B * P = P * B * P)",
+    "(hv : P *\u1d65 v = v)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_agree_of_intertwine": {
+   "theorems": [
+    "Compress2x4.exp_agree_of_intertwine"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Exp.lean",
+   "line": 33,
+   "statement_one_line": "Two generators that intertwine P with the same C have the same exponential on the range of P.",
+   "signature": "theorem exp_agree_of_intertwine (A B P C : Matrix m m \u2102) (hA : A * P = P * C) (hB : B * P = P * C) : exp A * P = exp B * P",
+   "hypotheses_numerical_for_an_instance": [
+    "(hA : A * P = P * C)",
+    "(hB : B * P = P * C)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_agree_on_invariant": {
+   "theorems": [
+    "Compress2x4.exp_agree_on_invariant"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Exp.lean",
+   "line": 39,
+   "statement_one_line": "Projector form: if P is idempotent, A and B agree on the range of P, and B maps the range of P into itself, then exp A and exp B agree on the range of P.",
+   "signature": "theorem exp_agree_on_invariant (A B P : Matrix m m \u2102) (hP : P * P = P) (hAB : A * P = B * P) (hinv : B * P = P * B * P) : exp A * P = exp B * P",
+   "hypotheses_numerical_for_an_instance": [
+    "(hP : P * P = P)",
+    "(hAB : A * P = B * P)",
+    "(hinv : B * P = P * B * P)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_conj_cx_yt": {
+   "theorems": [
+    "Compress2x4.exp_conj_cx_yt"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 82,
+   "statement_one_line": "The exponential form used by the circuits: exp(c Z_i Y_t) = CX exp(c Y_t) CX.",
+   "signature": "theorem exp_conj_cx_yt (i t : Fin n) (hit : i \u2260 t) (c : \u2102) : exp (c \u2022 (zd i * yt t)) = perm (cxE i t hit) * exp (c \u2022 yt t) * perm (cxE i t hit).symm",
+   "hypotheses_numerical_for_an_instance": [
+    "(hit : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_conj_frame": {
+   "theorems": [
+    "Compress2x4.exp_conj_frame"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Exp.lean",
+   "line": 53,
+   "statement_one_line": "Changing frame: the exponential of a conjugated generator is the conjugated exponential.",
+   "signature": "theorem exp_conj_frame (U G : Matrix m m \u2102) (hU : IsUnit U) : exp (U * G * U\u207b\u00b9) = U * exp G * U\u207b\u00b9",
+   "hypotheses_numerical_for_an_instance": [
+    "(hU : IsUnit U)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_intertwine": {
+   "theorems": [
+    "Compress2x4.exp_intertwine"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Exp.lean",
+   "line": 26,
+   "statement_one_line": "Intertwining passes to the exponential.",
+   "signature": "theorem exp_intertwine (A P C : Matrix m m \u2102) (h : A * P = P * C) : exp A * P = P * exp C",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : A * P = P * C)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_mulVec_supported": {
+   "theorems": [
+    "Compress2x4.exp_mulVec_supported"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 86,
+   "statement_one_line": "theorem exp_mulVec_supported (M : Matrix \u03b9 \u03b9 \u2102) (C : Set \u03b9) [DecidablePred (\u00b7 \u2208 C)] (hM : \u2200 i j, (i \u2208 C \u2227 j \u2209 C) \u2228 (i \u2209 C \u2227 j \u2208 C) \u2192 M i j = 0) (v : \u03b9 \u2192 \u2102) (hv : \u2200 i, i \u2209 C \u2192 v i = 0) : \u2200 i, i \u2209 C \u2192 (exp M *\u1d65 v) i = 0",
+   "signature": "theorem exp_mulVec_supported (M : Matrix \u03b9 \u03b9 \u2102) (C : Set \u03b9) [DecidablePred (\u00b7 \u2208 C)] (hM : \u2200 i j, (i \u2208 C \u2227 j \u2209 C) \u2228 (i \u2209 C \u2227 j \u2208 C) \u2192 M i j = 0) (v : \u03b9 \u2192 \u2102) (hv : \u2200 i, i \u2209 C \u2192 v i = 0) : \u2200 i, i \u2209 C \u2192 (exp M *\u1d65 v) i = 0",
+   "hypotheses_numerical_for_an_instance": [
+    "(hM : \u2200 i j, (i \u2208 C \u2227 j \u2209 C) \u2228 (i \u2209 C \u2227 j \u2208 C) \u2192 M i j = 0)",
+    "(hv : \u2200 i, i \u2209 C \u2192 v i = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_step_maps": {
+   "theorems": [
+    "Compress2x4.exp_step_maps"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 139,
+   "statement_one_line": "G2 in the form G3 needs: an exact step exp(M) with M block diagonal for C = S_{i+1} \u2287 S_i maps vectors supported on S_i to vectors supported on S_{i+1}.",
+   "signature": "theorem exp_step_maps (M : Matrix \u03b9 \u03b9 \u2102) (Si Sj : Set \u03b9) [DecidablePred (\u00b7 \u2208 Sj)] (hsub : Si \u2286 Sj) (hM : \u2200 i j, (i \u2208 Sj \u2227 j \u2209 Sj) \u2228 (i \u2209 Sj \u2227 j \u2208 Sj) \u2192 M i j = 0) (v : \u03b9 \u2192 \u2102) (hv : \u2200 p, p \u2209 Si \u2192 v p = 0) : \u2200 p, p \u2209 Sj \u2192 (exp M *\u1d65 v) p = 0",
+   "hypotheses_numerical_for_an_instance": [
+    "(hsub : Si \u2286 Sj)",
+    "(hM : \u2200 i j, (i \u2208 Sj \u2227 j \u2209 Sj) \u2228 (i \u2209 Sj \u2227 j \u2208 Sj) \u2192 M i j = 0)",
+    "(hv : \u2200 p, p \u2209 Si \u2192 v p = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_sum_commuting": {
+   "theorems": [
+    "Compress2x4.exp_sum_commuting"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 92,
+   "statement_one_line": "W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.",
+   "signature": "theorem exp_sum_commuting {\u03b9 : Type*} (s : Finset \u03b9) (f : \u03b9 \u2192 Matrix (Q n) (Q n) \u2102) (h : (s : Set \u03b9).Pairwise (fun a b => Commute (f a) (f b))) : exp (\u2211 i \u2208 s, f i) = s.noncommProd (fun i => exp (f i)) (fun _ hi _ hj _ => (h.forall\u2082 hi hj).exp)",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : (s : Set \u03b9).Pairwise (fun a b => Commute (f a) (f b)))"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "exp_xt_diag": {
+   "theorems": [
+    "Compress2x4.exp_xt_diag"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 120,
+   "statement_one_line": "G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.",
+   "signature": "theorem exp_xt_diag (t : Fin n) (D : Q n \u2192 \u2102) (hD : \u2200 s, D ((flipE (unitVec t)) s) = D s) (c : \u2102) : exp (c \u2022 (xt t * diagonal D)) = ht t * exp (c \u2022 (zd t * diagonal D)) * ht t",
+   "hypotheses_numerical_for_an_instance": [
+    "(hD : \u2200 s, D ((flipE (unitVec t)) s) = D s)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "flipE_unitVec_apply_ne": {
+   "theorems": [
+    "Compress2x4.flipE_unitVec_apply_ne"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 33,
+   "statement_one_line": "theorem flipE_unitVec_apply_ne (t i : Fin n) (h : i \u2260 t) (s : Q n) : (flipE (unitVec t)).symm s i = s i",
+   "signature": "theorem flipE_unitVec_apply_ne (t i : Fin n) (h : i \u2260 t) (s : Q n) : (flipE (unitVec t)).symm s i = s i",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "flipE_unitVec_t": {
+   "theorems": [
+    "Compress2x4.flipE_unitVec_t"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 24,
+   "statement_one_line": "theorem flipE_unitVec_t (t : Fin n) (s : Q n) : (flipE (unitVec t)) s t = !(s t)",
+   "signature": "theorem flipE_unitVec_t (t : Fin n) (s : Q n) : (flipE (unitVec t)) s t = !(s t)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "gate_round_sq": {
+   "theorems": [
+    "Compress2x4.gate_round_sq"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Rounding.lean",
+   "line": 53,
+   "statement_one_line": "theorem gate_round_sq (a b c d x y et eb : \u2102) (\u03b3 : \u211d) (h\u03b3 : 0 \u2264 \u03b3) (ht : \u2016et\u2016 \u2264 \u03b3 * (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016)) (hb : \u2016eb\u2016 \u2264 \u03b3 * (\u2016c\u2016 * \u2016x\u2016 + \u2016d\u2016 * \u2016y\u2016)) : \u2016et\u2016 ^ 2 + \u2016eb\u2016 ^ 2 \u2264 \u03b3 ^ 2 * (\u2016a\u2016 ^ 2 + \u2016b\u2016 ^ 2 + \u2016c\u2016 ^ 2 + \u2016d\u2016 ^ 2) * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+   "signature": "theorem gate_round_sq (a b c d x y et eb : \u2102) (\u03b3 : \u211d) (h\u03b3 : 0 \u2264 \u03b3) (ht : \u2016et\u2016 \u2264 \u03b3 * (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016)) (hb : \u2016eb\u2016 \u2264 \u03b3 * (\u2016c\u2016 * \u2016x\u2016 + \u2016d\u2016 * \u2016y\u2016)) : \u2016et\u2016 ^ 2 + \u2016eb\u2016 ^ 2 \u2264 \u03b3 ^ 2 * (\u2016a\u2016 ^ 2 + \u2016b\u2016 ^ 2 + \u2016c\u2016 ^ 2 + \u2016d\u2016 ^ 2) * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+   "hypotheses_numerical_for_an_instance": [
+    "(h\u03b3 : 0 \u2264 \u03b3)",
+    "(ht : \u2016et\u2016 \u2264 \u03b3 * (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016))",
+    "(hb : \u2016eb\u2016 \u2264 \u03b3 * (\u2016c\u2016 * \u2016x\u2016 + \u2016d\u2016 * \u2016y\u2016))"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "ht_diag_ht": {
+   "theorems": [
+    "Compress2x4.ht_diag_ht"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 110,
+   "statement_one_line": "theorem ht_diag_ht (t : Fin n) (D : Q n \u2192 \u2102) (hD : \u2200 s, D ((flipE (unitVec t)) s) = D s) : ht t * diagonal D * ht t = diagonal D",
+   "signature": "theorem ht_diag_ht (t : Fin n) (D : Q n \u2192 \u2102) (hD : \u2200 s, D ((flipE (unitVec t)) s) = D s) : ht t * diagonal D * ht t = diagonal D",
+   "hypotheses_numerical_for_an_instance": [
+    "(hD : \u2200 s, D ((flipE (unitVec t)) s) = D s)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "ht_mul_ht": {
+   "theorems": [
+    "Compress2x4.ht_mul_ht"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 70,
+   "statement_one_line": "theorem ht_mul_ht (t : Fin n) : ht t * ht t = 1",
+   "signature": "theorem ht_mul_ht (t : Fin n) : ht t * ht t = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "ht_xt_ht": {
+   "theorems": [
+    "Compress2x4.ht_xt_ht"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 78,
+   "statement_one_line": "theorem ht_xt_ht (t : Fin n) : ht t * xt t * ht t = zd t",
+   "signature": "theorem ht_xt_ht (t : Fin n) : ht t * xt t * ht t = zd t",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "kron_agree_of_support": {
+   "theorems": [
+    "Compress2x4.kron_agree_of_support"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 44,
+   "statement_one_line": "theorem kron_agree_of_support (W U : Matrix \u03c3 \u03c3 \u2102) (T : Set \u03c3) (hcol : \u2200 i, \u2200 j \u2208 T, W i j = U i j) (v : \u03c3 \u00d7 \u03c4 \u2192 \u2102) (hv : \u2200 p : \u03c3 \u00d7 \u03c4, p.1 \u2209 T \u2192 v p = 0) : (W \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v = (U \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v",
+   "signature": "theorem kron_agree_of_support (W U : Matrix \u03c3 \u03c3 \u2102) (T : Set \u03c3) (hcol : \u2200 i, \u2200 j \u2208 T, W i j = U i j) (v : \u03c3 \u00d7 \u03c4 \u2192 \u2102) (hv : \u2200 p : \u03c3 \u00d7 \u03c4, p.1 \u2209 T \u2192 v p = 0) : (W \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v = (U \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v",
+   "hypotheses_numerical_for_an_instance": [
+    "(hcol : \u2200 i, \u2200 j \u2208 T, W i j = U i j)",
+    "(hv : \u2200 p : \u03c3 \u00d7 \u03c4, p.1 \u2209 T \u2192 v p = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "kron_disjoint_comm": {
+   "theorems": [
+    "Compress2x4.kron_disjoint_comm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Sanity.lean",
+   "line": 60,
+   "statement_one_line": "Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.",
+   "signature": "theorem kron_disjoint_comm {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (A : Matrix m m \u2102) (B : Matrix n n \u2102) : (A \u2297\u2096 (1 : Matrix n n \u2102)) * ((1 : Matrix m m \u2102) \u2297\u2096 B) = ((1 : Matrix m m \u2102) \u2297\u2096 B) * (A \u2297\u2096 (1 : Matrix n n \u2102))",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "kron_one_mulVec_apply": {
+   "theorems": [
+    "Compress2x4.kron_one_mulVec_apply"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 32,
+   "statement_one_line": "theorem kron_one_mulVec_apply (W : Matrix \u03c3 \u03c3 \u2102) (v : \u03c3 \u00d7 \u03c4 \u2192 \u2102) (i : \u03c3) (e : \u03c4) : ((W \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v) (i, e) = \u2211 j, W i j * v (j, e)",
+   "signature": "theorem kron_one_mulVec_apply (W : Matrix \u03c3 \u03c3 \u2102) (v : \u03c3 \u00d7 \u03c4 \u2192 \u2102) (i : \u03c3) (e : \u03c4) : ((W \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v) (i, e) = \u2211 j, W i j * v (j, e)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "mul_perm_apply": {
+   "theorems": [
+    "Compress2x4.mul_perm_apply"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 46,
+   "statement_one_line": "theorem mul_perm_apply {n : \u2115} (M : Matrix (Q n) (Q n) \u2102) (\u03c4 : Q n \u2243 Q n) (i j : Q n) : (M * perm \u03c4) i j = M i (\u03c4 j)",
+   "signature": "theorem mul_perm_apply {n : \u2115} (M : Matrix (Q n) (Q n) \u2102) (\u03c4 : Q n \u2243 Q n) (i j : Q n) : (M * perm \u03c4) i j = M i (\u03c4 j)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "neg_generator_conj": {
+   "theorems": [
+    "Compress2x4.neg_generator_conj"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Conj.lean",
+   "line": 42,
+   "statement_one_line": "theorem neg_generator_conj {m : Type*} [Fintype m] [DecidableEq m] (B L : Matrix m m \u2102) (hB : IsUnit B) (A : Matrix m m \u2102) (hA : A = B\u207b\u00b9 * L * B) (t : \u2102) : exp (t \u2022 (-A)) = B\u207b\u00b9 * exp ((-t) \u2022 L) * B",
+   "signature": "theorem neg_generator_conj {m : Type*} [Fintype m] [DecidableEq m] (B L : Matrix m m \u2102) (hB : IsUnit B) (A : Matrix m m \u2102) (hA : A = B\u207b\u00b9 * L * B) (t : \u2102) : exp (t \u2022 (-A)) = B\u207b\u00b9 * exp ((-t) \u2022 L) * B",
+   "hypotheses_numerical_for_an_instance": [
+    "(hB : IsUnit B)",
+    "(hA : A = B\u207b\u00b9 * L * B)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "normSq_sub_le": {
+   "theorems": [
+    "Compress2x4.normSq_sub_le"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Budget.lean",
+   "line": 34,
+   "statement_one_line": "Pointwise: | |a|^2 - |b|^2 | <= |a - b| |a + b| for complex numbers.",
+   "signature": "theorem normSq_sub_le (a b : \u2102) : |\u2016a\u2016 ^ 2 - \u2016b\u2016 ^ 2| \u2264 \u2016a - b\u2016 * \u2016a + b\u2016",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "pair_round_bound": {
+   "theorems": [
+    "Compress2x4.pair_round_bound"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Rounding.lean",
+   "line": 24,
+   "statement_one_line": "theorem pair_round_bound (a b x y e1 e2 e3 : \u2102) (\u03bc u : \u211d) (h1 : \u2016e1\u2016 \u2264 \u03bc) (h2 : \u2016e2\u2016 \u2264 \u03bc) (h3 : \u2016e3\u2016 \u2264 u) (h\u03bc : 0 \u2264 \u03bc) (hu : 0 \u2264 u) : \u2016(a * x * (1 + e1) + b * y * (1 + e2)) * (1 + e3) - (a * x + b * y)\u2016 \u2264 (\u03bc + u + \u03bc * u) * (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016)",
+   "signature": "theorem pair_round_bound (a b x y e1 e2 e3 : \u2102) (\u03bc u : \u211d) (h1 : \u2016e1\u2016 \u2264 \u03bc) (h2 : \u2016e2\u2016 \u2264 \u03bc) (h3 : \u2016e3\u2016 \u2264 u) (h\u03bc : 0 \u2264 \u03bc) (hu : 0 \u2264 u) : \u2016(a * x * (1 + e1) + b * y * (1 + e2)) * (1 + e3) - (a * x + b * y)\u2016 \u2264 (\u03bc + u + \u03bc * u) * (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016)",
+   "hypotheses_numerical_for_an_instance": [
+    "(h1 : \u2016e1\u2016 \u2264 \u03bc)",
+    "(h2 : \u2016e2\u2016 \u2264 \u03bc)",
+    "(h3 : \u2016e3\u2016 \u2264 u)",
+    "(h\u03bc : 0 \u2264 \u03bc)",
+    "(hu : 0 \u2264 u)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_apply": {
+   "theorems": [
+    "Compress2x4.perm_apply"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 43,
+   "statement_one_line": "theorem perm_apply {n : \u2115} (\u03c3 : Q n \u2243 Q n) (i j : Q n) : perm \u03c3 i j = if i = \u03c3 j then 1 else 0",
+   "signature": "theorem perm_apply {n : \u2115} (\u03c3 : Q n \u2243 Q n) (i j : Q n) : perm \u03c3 i j = if i = \u03c3 j then 1 else 0",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_conj_diagonal": {
+   "theorems": [
+    "Compress2x4.perm_conj_diagonal"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 76,
+   "statement_one_line": "Moving a diagonal (phase) operator through a permutation (a CNOT network).",
+   "signature": "theorem perm_conj_diagonal {n : \u2115} (\u03c3 : Q n \u2243 Q n) (d : Q n \u2192 \u2102) : perm \u03c3 * diagonal d * perm \u03c3.symm = diagonal (d \u2218 \u03c3.symm)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_eq_of_fun_eq": {
+   "theorems": [
+    "Compress2x4.perm_eq_of_fun_eq"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Conj.lean",
+   "line": 65,
+   "statement_one_line": "CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.",
+   "signature": "theorem perm_eq_of_fun_eq {n : \u2115} (\u03c3 \u03c4 : Q n \u2243 Q n) (h : \u2200 s, \u03c3 s = \u03c4 s) : perm \u03c3 = perm \u03c4",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : \u2200 s, \u03c3 s = \u03c4 s)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_mul": {
+   "theorems": [
+    "Compress2x4.perm_mul"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 56,
+   "statement_one_line": "theorem perm_mul {n : \u2115} (\u03c3 \u03c4 : Q n \u2243 Q n) : perm \u03c3 * perm \u03c4 = perm (\u03c4.trans \u03c3)",
+   "signature": "theorem perm_mul {n : \u2115} (\u03c3 \u03c4 : Q n \u2243 Q n) : perm \u03c3 * perm \u03c4 = perm (\u03c4.trans \u03c3)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_mul_symm": {
+   "theorems": [
+    "Compress2x4.perm_mul_symm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 67,
+   "statement_one_line": "theorem perm_mul_symm {n : \u2115} (\u03c3 : Q n \u2243 Q n) : perm \u03c3 * perm \u03c3.symm = 1",
+   "signature": "theorem perm_mul_symm {n : \u2115} (\u03c3 : Q n \u2243 Q n) : perm \u03c3 * perm \u03c3.symm = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_one": {
+   "theorems": [
+    "Compress2x4.perm_one"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 62,
+   "statement_one_line": "theorem perm_one {n : \u2115} : perm (Equiv.refl (Q n)) = 1",
+   "signature": "theorem perm_one {n : \u2115} : perm (Equiv.refl (Q n)) = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "perm_symm_mul": {
+   "theorems": [
+    "Compress2x4.perm_symm_mul"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 71,
+   "statement_one_line": "theorem perm_symm_mul {n : \u2115} (\u03c3 : Q n \u2243 Q n) : perm \u03c3.symm * perm \u03c3 = 1",
+   "signature": "theorem perm_symm_mul {n : \u2115} (\u03c3 : Q n \u2243 Q n) : perm \u03c3.symm * perm \u03c3 = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "projOn_mulVec_of_support": {
+   "theorems": [
+    "Compress2x4.projOn_mulVec_of_support"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 77,
+   "statement_one_line": "theorem projOn_mulVec_of_support (C : Set \u03b9) [DecidablePred (\u00b7 \u2208 C)] (v : \u03b9 \u2192 \u2102) (hv : \u2200 i, i \u2209 C \u2192 v i = 0) : projOn C *\u1d65 v = v",
+   "signature": "theorem projOn_mulVec_of_support (C : Set \u03b9) [DecidablePred (\u00b7 \u2208 C)] (v : \u03b9 \u2192 \u2102) (hv : \u2200 i, i \u2209 C \u2192 v i = 0) : projOn C *\u1d65 v = v",
+   "hypotheses_numerical_for_an_instance": [
+    "(hv : \u2200 i, i \u2209 C \u2192 v i = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "reindex_kron_agree": {
+   "theorems": [
+    "Compress2x4.reindex_kron_agree"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 106,
+   "statement_one_line": "G1 on the global register: the term's support is chosen by an equivalence e : \u03b9 \u2243 \u03c3 \u00d7 \u03c4 (which qubits are local), and the candidate W \u2297 1 agrees with the exact U \u2297 1 on every vector supported on the strings whose local part lies in T.",
+   "signature": "theorem reindex_kron_agree {\u03c3 \u03c4 : Type*} [Fintype \u03c3] [DecidableEq \u03c3] [Fintype \u03c4] [DecidableEq \u03c4] (e : \u03b9 \u2243 \u03c3 \u00d7 \u03c4) (W U : Matrix \u03c3 \u03c3 \u2102) (T : Set \u03c3) (hcol : \u2200 i, \u2200 j \u2208 T, W i j = U i j) (v : \u03b9 \u2192 \u2102) (hv : \u2200 p, (e p).1 \u2209 T \u2192 v p = 0) : reindex e.symm e.symm (W \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v = reindex e.symm e.symm (U \u2297\u2096 (1 : Matrix \u03c4 \u03c4 \u2102)) *\u1d65 v",
+   "hypotheses_numerical_for_an_instance": [
+    "(hcol : \u2200 i, \u2200 j \u2208 T, W i j = U i j)",
+    "(hv : \u2200 p, (e p).1 \u2209 T \u2192 v p = 0)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "relphase_cancel": {
+   "theorems": [
+    "Compress2x4.relphase_cancel"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Reach.lean",
+   "line": 105,
+   "statement_one_line": "Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.",
+   "signature": "theorem relphase_cancel {n : Type*} [Fintype n] [DecidableEq n] (D Dinv T Tinv B : Matrix n n \u2102) (hD : Dinv * D = 1) (hcomm : D * B = B * D) : (Tinv * Dinv) * B * (D * T) = Tinv * B * T",
+   "hypotheses_numerical_for_an_instance": [
+    "(hD : Dinv * D = 1)",
+    "(hcomm : D * B = B * D)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "row_sq_le": {
+   "theorems": [
+    "Compress2x4.row_sq_le"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Rounding.lean",
+   "line": 49,
+   "statement_one_line": "theorem row_sq_le (a b x y : \u2102) : (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016) ^ 2 \u2264 (\u2016a\u2016 ^ 2 + \u2016b\u2016 ^ 2) * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+   "signature": "theorem row_sq_le (a b x y : \u2102) : (\u2016a\u2016 * \u2016x\u2016 + \u2016b\u2016 * \u2016y\u2016) ^ 2 \u2264 (\u2016a\u2016 ^ 2 + \u2016b\u2016 ^ 2) * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "ry_add_two_pi": {
+   "theorems": [
+    "Compress2x4.ry_add_two_pi"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Reach.lean",
+   "line": 97,
+   "statement_one_line": "theorem ry_add_two_pi (\u03c6 : \u211d) : Ry (\u03c6 + 2 * Real.pi) = -Ry \u03c6",
+   "signature": "theorem ry_add_two_pi (\u03c6 : \u211d) : Ry (\u03c6 + 2 * Real.pi) = -Ry \u03c6",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "single_supported": {
+   "theorems": [
+    "Compress2x4.single_supported"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Glue.lean",
+   "line": 131,
+   "statement_one_line": "The reference basis vector is supported on {r}.",
+   "signature": "theorem single_supported (r : \u03b9) (S : Set \u03b9) (hr : r \u2208 S) : \u2200 p, p \u2209 S \u2192 (Pi.single r (1 : \u2102) : \u03b9 \u2192 \u2102) p = 0",
+   "hypotheses_numerical_for_an_instance": [
+    "(hr : r \u2208 S)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "smul_intertwine": {
+   "theorems": [
+    "Compress2x4.smul_intertwine"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Exp.lean",
+   "line": 59,
+   "statement_one_line": "Scalar multiples: (t G) intertwines P with t C when G intertwines P with C, so the restriction lemmas apply at every angle theta (generator -i theta h).",
+   "signature": "theorem smul_intertwine (t : \u2102) (A P C : Matrix m m \u2102) (h : A * P = P * C) : (t \u2022 A) * P = P * (t \u2022 C)",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : A * P = P * C)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "sqrt2_inv_sq": {
+   "theorems": [
+    "Compress2x4.sqrt2_inv_sq"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 66,
+   "statement_one_line": "theorem sqrt2_inv_sq : ((Real.sqrt 2 : \u2102)\u207b\u00b9) * ((Real.sqrt 2 : \u2102)\u207b\u00b9) = (1 / 2 : \u2102)",
+   "signature": "theorem sqrt2_inv_sq : ((Real.sqrt 2 : \u2102)\u207b\u00b9) * ((Real.sqrt 2 : \u2102)\u207b\u00b9) = (1 / 2 : \u2102)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "telescoping_bound": {
+   "theorems": [
+    "Compress2x4.telescoping_bound"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Reach.lean",
+   "line": 52,
+   "statement_one_line": "theorem telescoping_bound (U V : \u2115 \u2192 E \u2192 E) (hV : \u2200 i x y, \u2016V i x - V i y\u2016 \u2264 \u2016x - y\u2016) (\u03c8 : E) : \u2200 k, \u2016run V k \u03c8 - run U k \u03c8\u2016 \u2264 \u2211 i \u2208 Finset.range k, \u2016V i (run U i \u03c8) - U i (run U i \u03c8)\u2016",
+   "signature": "theorem telescoping_bound (U V : \u2115 \u2192 E \u2192 E) (hV : \u2200 i x y, \u2016V i x - V i y\u2016 \u2264 \u2016x - y\u2016) (\u03c8 : E) : \u2200 k, \u2016run V k \u03c8 - run U k \u03c8\u2016 \u2264 \u2211 i \u2208 Finset.range k, \u2016V i (run U i \u03c8) - U i (run U i \u03c8)\u2016",
+   "hypotheses_numerical_for_an_instance": [
+    "(hV : \u2200 i x y, \u2016V i x - V i y\u2016 \u2264 \u2016x - y\u2016)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "telescoping_bound_mirror": {
+   "theorems": [
+    "Compress2x4.telescoping_bound_mirror"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Reach.lean",
+   "line": 73,
+   "statement_one_line": "L6 mirrored (used by the pruned simulator): if every EXACT step is 1-Lipschitz (unitary), the distance between the computed run (each step followed by pruning tiny amplitudes, V) and the exact run (U) is at most the sum of what was changed along the COMPUTED trajectory: sum_i || V_i(v_i) - U_i(v_i) ||, v_i = run V i psi.",
+   "signature": "theorem telescoping_bound_mirror (U V : \u2115 \u2192 E \u2192 E) (hU : \u2200 i x y, \u2016U i x - U i y\u2016 \u2264 \u2016x - y\u2016) (\u03c8 : E) : \u2200 k, \u2016run V k \u03c8 - run U k \u03c8\u2016 \u2264 \u2211 i \u2208 Finset.range k, \u2016V i (run V i \u03c8) - U i (run V i \u03c8)\u2016",
+   "hypotheses_numerical_for_an_instance": [
+    "(hU : \u2200 i x y, \u2016U i x - U i y\u2016 \u2264 \u2016x - y\u2016)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "tv_le_norm_sub": {
+   "theorems": [
+    "Compress2x4.tv_le_norm_sub"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Budget.lean",
+   "line": 46,
+   "statement_one_line": "Summed: sum_s | |a_s|^2 - |b_s|^2 | <= sqrt(sum |a_s - b_s|^2) sqrt(sum |a_s + b_s|^2).",
+   "signature": "theorem tv_le_norm_sub {\u03b9 : Type*} (s : Finset \u03b9) (a b : \u03b9 \u2192 \u2102) : \u2211 i \u2208 s, |\u2016a i\u2016 ^ 2 - \u2016b i\u2016 ^ 2| \u2264 Real.sqrt (\u2211 i \u2208 s, \u2016a i - b i\u2016 ^ 2) * Real.sqrt (\u2211 i \u2208 s, \u2016a i + b i\u2016 ^ 2)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "ucr_comm_ctrl_phase": {
+   "theorems": [
+    "Compress2x4.ucr_comm_ctrl_phase"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Conj.lean",
+   "line": 54,
+   "statement_one_line": "Flags (linsynth._flag_gates): a uniformly controlled rotation commutes with any phase that is diagonal in its control labels (here: the relative phase of a Margolus/RC3X AND whose inputs and output are all controls of the multiplexor), so a relative-phase compute ... uncompute pair around it cancels (with `relphase_cancel`).",
+   "signature": "theorem ucr_comm_ctrl_phase {c : Type*} [Fintype c] [DecidableEq c] (R : c \u2192 Matrix (Fin 2) (Fin 2) \u2102) (d : c \u2192 \u2102) : blockDiagonal R * blockDiagonal (fun i => d i \u2022 (1 : Matrix (Fin 2) (Fin 2) \u2102)) = blockDiagonal (fun i => d i \u2022 (1 : Matrix (Fin 2) (Fin 2) \u2102)) * blockDiagonal R",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "walk_factors_comm": {
+   "theorems": [
+    "Compress2x4.walk_factors_comm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 156,
+   "statement_one_line": "The factors Z_i Y_t and Z_j Y_t of the parity walk commute (i, j != t), the premise of W2.",
+   "signature": "theorem walk_factors_comm (i j t : Fin n) (hi : i \u2260 t) (hj : j \u2260 t) : Commute (zd i * yt t) (zd j * yt t)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hi : i \u2260 t)",
+    "(hj : j \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "xorLinear_conj_flip": {
+   "theorems": [
+    "Compress2x4.xorLinear_conj_flip"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 94,
+   "statement_one_line": "Conjugating an X-string by a CNOT network gives the X-string of the transformed flip vector.",
+   "signature": "theorem xorLinear_conj_flip {n : \u2115} (L : Q n \u2243 Q n) (hL : XorLinear L) (v : Q n) : perm L * perm (flipE v) * perm L.symm = perm (flipE (L v))",
+   "hypotheses_numerical_for_an_instance": [
+    "(hL : XorLinear L)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "xorLinear_trans": {
+   "theorems": [
+    "Compress2x4.xorLinear_trans"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Bits.lean",
+   "line": 88,
+   "statement_one_line": "theorem xorLinear_trans {n : \u2115} {L M : Q n \u2243 Q n} (hL : XorLinear L) (hM : XorLinear M) : XorLinear (L.trans M)",
+   "signature": "theorem xorLinear_trans {n : \u2115} {L M : Q n \u2243 Q n} (hL : XorLinear L) (hM : XorLinear M) : XorLinear (L.trans M)",
+   "hypotheses_numerical_for_an_instance": [
+    "(hL : XorLinear L)",
+    "(hM : XorLinear M)"
+   ],
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "xt_comm_zd": {
+   "theorems": [
+    "Compress2x4.xt_comm_zd"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Ucr.lean",
+   "line": 37,
+   "statement_one_line": "theorem xt_comm_zd (t i : Fin n) (h : i \u2260 t) : xt t * zd i = zd i * xt t",
+   "signature": "theorem xt_comm_zd (t i : Fin n) (h : i \u2260 t) : xt t * zd i = zd i * xt t",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "xt_mul_xt": {
+   "theorems": [
+    "Compress2x4.xt_mul_xt"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 27,
+   "statement_one_line": "theorem xt_mul_xt (t : Fin n) : xt t * xt t = 1",
+   "signature": "theorem xt_mul_xt (t : Fin n) : xt t * xt t = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "xt_zd_anticomm": {
+   "theorems": [
+    "Compress2x4.xt_zd_anticomm"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 42,
+   "statement_one_line": "X_t Z_t X_t = - Z_t, written as an anticommutation.",
+   "signature": "theorem xt_zd_anticomm (t : Fin n) : xt t * zd t = -(zd t * xt t)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "z_ry_z": {
+   "theorems": [
+    "Compress2x4.z_ry_z"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Conj.lean",
+   "line": 24,
+   "statement_one_line": "theorem z_ry_z (\u03c6 : \u211d) : pz * Ry \u03c6 * pz = Ry (-\u03c6)",
+   "signature": "theorem z_ry_z (\u03c6 : \u211d) : pz * Ry \u03c6 * pz = Ry (-\u03c6)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "zd_comm_yt": {
+   "theorems": [
+    "Compress2x4.zd_comm_yt"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 148,
+   "statement_one_line": "Z_i commutes with Y_t for i != t (Y_t = i X_t Z_t).",
+   "signature": "theorem zd_comm_yt (i t : Fin n) (h : i \u2260 t) : zd i * yt t = yt t * zd i",
+   "hypotheses_numerical_for_an_instance": [
+    "(h : i \u2260 t)"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "zd_mul_diag": {
+   "theorems": [
+    "Compress2x4.zd_mul_diag"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 143,
+   "statement_one_line": "The diagonal in the frame: Z_t diag(D) = diag(s -> (-1)^{s_t} D(s)).",
+   "signature": "theorem zd_mul_diag (t : Fin n) (D : Q n \u2192 \u2102) : zd t * diagonal D = diagonal (fun s => (if s t then (-1 : \u2102) else 1) * D s)",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  },
+  "zd_mul_zd": {
+   "theorems": [
+    "Compress2x4.zd_mul_zd"
+   ],
+   "library": "Compress2x4",
+   "file": "lean/Compress2x4/Pair.lean",
+   "line": 34,
+   "statement_one_line": "theorem zd_mul_zd (t : Fin n) : zd t * zd t = 1",
+   "signature": "theorem zd_mul_zd (t : Fin n) : zd t * zd t = 1",
+   "hypotheses_numerical_for_an_instance": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "vendored": true
+  }
+ },
+ "provenance": {
+  "git": {
+   "commit": "b720efca",
+   "hc_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/hc_lean_registry.py --round 0",
+  "utc": "2026-12-03T01:49:37Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "round": 0,
+  "wall_s_this_command": 79.18261909484863
+ },
+ "nonfinite_fields": []
+}

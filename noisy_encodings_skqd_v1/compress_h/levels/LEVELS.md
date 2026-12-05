@@ -1,0 +1,1264 @@
+# Level after round 0
+
+Source: `compress_h/levels/assembly-r00.json`; rules from `compress_h/lean_rules.json` (build log sha256 `e71158a899fdcbdc2f639018839f767b42e69d828bd004f56eb7c84ddc3b052f`).  Every number below is read from `compress_h/levels/round-00.json`.
+
+Round 0 against the H3 baseline (`results/h/circuits/gate_counts.json`): PASS (56 of 56 units equal).
+
+## 1. Level table
+
+| encoding | unit | key before | key after | -ln P0 after (H2-2 / Helios-1) | pieces | X1 | valid |
+|---|---|---|---|---|---|---|---|
+| dupflux | U1 2x3 HD | [687, None, None] | [687, 537, 735] | 0.9109 / 1.4913 | 1 | 7.69e-13 | True |
+| dupflux | U1 2x3 HPD | [859, None, None] | [859, 610, 899] | 1.1370 / 1.8626 | 1 | 9.54e-13 | True |
+| dupflux | U1 2x4 HD | [1107, None, None] | [1107, 809, 1258] | 1.4693 / 2.4139 | 1 | 2.62e-12 | True |
+| dupflux | U1 2x4 HPD | [1480, None, None] | [1480, 947, 1606] | 1.9573 / 3.2124 | 1 | 6.05e-12 | True |
+| dupflux | U2 2x3 HD | n/a | [1374, 942, 1470] | 1.8257 / 2.9956 | 1 | 1.69e-12 | True |
+| dupflux | U2 2x3 HPD | n/a | [1718, 1220, 1798] | 2.2754 / 3.7356 | 1 | 2.02e-12 | True |
+| dupflux | U2 2x4 HD | n/a | [2214, 1286, 2516] | 2.9418 / 4.8308 | 1 | 4.7e-12 | True |
+| dupflux | U2 2x4 HPD | n/a | [2960, 1840, 3212] | 3.9176 / 6.4403 | 1 | 1.22e-11 | True |
+| dupflux | U3 2x3 B0 HD L=1 | [687, None, None] | [687, 537, 738] | 0.9119 / 1.4923 | 1 | 8.01e-13 | True |
+| dupflux | U3 2x3 B0 HPD L=1 | [859, None, None] | [859, 610, 902] | 1.1372 / 1.8628 | 1 | 9.4e-13 | True |
+| dupflux | U3 2x3 B1 HD L=1 | [691, None, None] | [691, 537, 744] | 0.9185 / 1.5078 | 1 | 7.68e-13 | True |
+| dupflux | U3 2x3 B1 HPD L=1 | [863, None, None] | [863, 610, 908] | 1.1440 / 1.8784 | 1 | 9.47e-13 | True |
+| dupflux | U3 2x4 B0 HD L=1 | [1107, None, None] | [1107, 809, 1262] | 1.4711 / 2.4156 | 1 | 1.3e-12 | True |
+| dupflux | U3 2x4 B0 HPD L=1 | [1480, None, None] | [1480, 947, 1610] | 1.9580 / 3.2130 | 1 | 3.99e-12 | True |
+| dupflux | U3 2x4 B1 HD L=1 | [1114, None, None] | [1114, 809, 1268] | 1.4779 / 2.4222 | 1 | 1.29e-12 | True |
+| dupflux | U3 2x4 B1 HPD L=1 | [1487, None, None] | [1487, 947, 1616] | 1.9691 / 3.2364 | 1 | 4.37e-12 | True |
+| dupflux | U4 2x3 B0 HD L=2 | [1374, None, None] | [1374, 942, 1473] | 1.8256 / 2.9954 | 2 | 1.52e-12 | True |
+| dupflux | U4 2x3 B0 HD L=3 | [2061, None, None] | [2061, 1347, 2208] | 2.7398 / 4.4991 | 2 | 2.3e-12 | True |
+| dupflux | U4 2x3 B0 HPD L=2 | [1718, None, None] | [1718, 1220, 1801] | 2.2770 / 3.7371 | 2 | 1.89e-12 | True |
+| dupflux | U4 2x3 B0 HPD L=3 | [2577, None, None] | [2577, 1830, 2700] | 3.4141 / 5.6088 | 2 | 3.68e-12 | True |
+| dupflux | U4 2x3 B1 HD L=2 | [1378, None, None] | [1378, 942, 1479] | 1.8299 / 2.9996 | 2 | 1.53e-12 | True |
+| dupflux | U4 2x3 B1 HD L=3 | [2065, None, None] | [2065, 1347, 2214] | 2.7450 / 4.5041 | 2 | 2.29e-12 | True |
+| dupflux | U4 2x3 B1 HPD L=2 | [1722, None, None] | [1722, 1220, 1807] | 2.2827 / 3.7517 | 2 | 1.9e-12 | True |
+| dupflux | U4 2x3 B1 HPD L=3 | [2581, None, None] | [2581, 1830, 2706] | 3.4224 / 5.6259 | 2 | 2.83e-12 | True |
+| dupflux | U4 2x4 B0 HD L=2 | [2214, None, None] | [2214, 1286, 2520] | 2.9400 / 4.8291 | 2 | 4.44e-12 | True |
+| dupflux | U4 2x4 B0 HD L=3 | [3321, None, None] | [3321, 1763, 3778] | 4.4099 / 7.2436 | 2 | 3.9e-12 | True |
+| dupflux | U4 2x4 B0 HPD L=2 | [2960, None, None] | [2960, 1840, 3216] | 3.9196 / 6.4423 | 2 | 1.01e-11 | True |
+| dupflux | U4 2x4 B0 HPD L=3 | [4440, None, None] | [4440, 2733, 4822] | 5.8791 / 9.6694 | 2 | 5e-12 | True |
+| dupflux | U4 2x4 B1 HD L=2 | [2221, None, None] | [2221, 1286, 2526] | 2.9489 / 4.8376 | 2 | 2.57e-12 | True |
+| dupflux | U4 2x4 B1 HD L=3 | [3328, None, None] | [3328, 1763, 3784] | 4.4184 / 7.2517 | 2 | 4.07e-12 | True |
+| dupflux | U4 2x4 B1 HPD L=2 | [2967, None, None] | [2967, 1840, 3222] | 3.9288 / 6.4510 | 2 | 5.83e-12 | True |
+| dupflux | U4 2x4 B1 HPD L=3 | [4447, None, None] | [4447, 2733, 4828] | 5.8886 / 9.6785 | 2 | 5.16e-12 | True |
+| spinnet | U1 2x3 HD | [301, None, None] | [301, 201, 534] | 0.4015 / 0.6586 | 1 | 5.94e-13 | True |
+| spinnet | U1 2x3 HPD | [511, None, None] | [511, 354, 902] | 0.6802 / 1.1157 | 1 | 9.89e-13 | True |
+| spinnet | U1 2x4 HD | [498, None, None] | [498, 316, 885] | 0.6618 / 1.0800 | 1 | 9.82e-13 | True |
+| spinnet | U1 2x4 HPD | [883, None, None] | [883, 576, 1565] | 1.1819 / 1.9625 | 1 | 4.98e-12 | True |
+| spinnet | U2 2x3 HD | n/a | [602, 399, 1068] | 0.8028 / 1.3171 | 1 | 1.23e-12 | True |
+| spinnet | U2 2x3 HPD | n/a | [1022, 705, 1804] | 1.3600 / 2.2311 | 1 | 1.99e-12 | True |
+| spinnet | U2 2x4 HD | n/a | [996, 624, 1770] | 1.3257 / 2.1711 | 1 | 2.71e-12 | True |
+| spinnet | U2 2x4 HPD | n/a | [1766, 1143, 3130] | 2.3664 / 3.9389 | 1 | 3.69e-12 | True |
+| spinnet | U3 2x3 B0 HD L=1 | [301, None, None] | [301, 201, 537] | 0.4015 / 0.6586 | 1 | 6.03e-13 | True |
+| spinnet | U3 2x3 B0 HPD L=1 | [511, None, None] | [511, 354, 905] | 0.6802 / 1.1157 | 1 | 9.72e-13 | True |
+| spinnet | U3 2x3 B1 HD L=1 | [305, None, None] | [305, 201, 543] | 0.4059 / 0.6629 | 1 | 5.89e-13 | True |
+| spinnet | U3 2x3 B1 HPD L=1 | [515, None, None] | [515, 354, 911] | 0.6846 / 1.1200 | 1 | 9.77e-13 | True |
+| spinnet | U3 2x4 B0 HD L=1 | [498, None, None] | [498, 316, 889] | 0.6618 / 1.0800 | 1 | 9.84e-13 | True |
+| spinnet | U3 2x4 B0 HPD L=1 | [883, None, None] | [883, 576, 1569] | 1.1819 / 1.9625 | 1 | 2.77e-12 | True |
+| spinnet | U3 2x4 B1 HD L=1 | [505, None, None] | [505, 316, 895] | 0.6719 / 1.0988 | 1 | 9.75e-13 | True |
+| spinnet | U3 2x4 B1 HPD L=1 | [890, None, None] | [890, 576, 1575] | 1.1926 / 1.9842 | 1 | 3.35e-12 | True |
+| spinnet | U4 2x3 B0 HD L=2 | [602, None, None] | [602, 399, 1071] | 0.8028 / 1.3171 | 2 | 1.17e-12 | True |
+| spinnet | U4 2x3 B0 HD L=3 | [903, None, None] | [903, 597, 1605] | 1.2041 / 1.9755 | 2 | 1.78e-12 | True |
+| spinnet | U4 2x3 B0 HPD L=2 | [1022, None, None] | [1022, 705, 1807] | 1.3600 / 2.2311 | 2 | 1.95e-12 | True |
+| spinnet | U4 2x3 B0 HPD L=3 | [1533, None, None] | [1533, 1056, 2709] | 2.0399 / 3.3464 | 2 | 3.26e-12 | True |
+| spinnet | U4 2x3 B1 HD L=2 | [606, None, None] | [606, 399, 1077] | 0.8073 / 1.3213 | 2 | 1.18e-12 | True |
+| spinnet | U4 2x3 B1 HD L=3 | [907, None, None] | [907, 597, 1611] | 1.2086 / 1.9798 | 2 | 1.76e-12 | True |
+| spinnet | U4 2x3 B1 HPD L=2 | [1026, None, None] | [1026, 705, 1813] | 1.3645 / 2.2354 | 2 | 1.95e-12 | True |
+| spinnet | U4 2x3 B1 HPD L=3 | [1537, None, None] | [1537, 1056, 2715] | 2.0443 / 3.3507 | 2 | 2.92e-12 | True |
+| spinnet | U4 2x4 B0 HD L=2 | [996, None, None] | [996, 624, 1774] | 1.3257 / 2.1711 | 2 | 3.03e-12 | True |
+| spinnet | U4 2x4 B0 HD L=3 | [1494, None, None] | [1494, 932, 2659] | 1.9896 / 3.2621 | 2 | 2.92e-12 | True |
+| spinnet | U4 2x4 B0 HPD L=2 | [1766, None, None] | [1766, 1143, 3134] | 2.3664 / 3.9389 | 2 | 5.66e-12 | True |
+| spinnet | U4 2x4 B0 HPD L=3 | [2649, None, None] | [2649, 1710, 4699] | 3.5478 / 5.9009 | 2 | 5.08e-12 | True |
+| spinnet | U4 2x4 B1 HD L=2 | [1003, None, None] | [1003, 624, 1780] | 1.3359 / 2.1899 | 2 | 1.95e-12 | True |
+| spinnet | U4 2x4 B1 HD L=3 | [1501, None, None] | [1501, 932, 2665] | 1.9998 / 3.2809 | 2 | 2.96e-12 | True |
+| spinnet | U4 2x4 B1 HPD L=2 | [1773, None, None] | [1773, 1143, 3140] | 2.3741 / 3.9463 | 2 | 4.71e-12 | True |
+| spinnet | U4 2x4 B1 HPD L=3 | [2656, None, None] | [2656, 1710, 4705] | 3.5585 / 5.9226 | 2 | 5.13e-12 | True |
+
+Proven lower bounds (plan section 1): start circuit of the B=1 start only; layers have only trivial bounds.
+
+| cell | B=1 start bound (two-qubit gates) | best B=1 start key | proof |
+|---|---|---|---|
+| dupflux 2x3 | [2] | [4, 4, 9] | argument on paper, not Lean (product_over_components) |
+| spinnet 2x3 | [2] | [4, 4, 9] | argument on paper, not Lean (product_over_components) |
+| dupflux 2x4 | [3] | [7, 4, 10] | argument on paper, not Lean (product_over_components) |
+| spinnet 2x4 | [3] | [7, 4, 10] | argument on paper, not Lean (product_over_components) |
+
+## 2. Adopted candidates
+
+### `r00-seed-000` (dupflux-bulk, family seed, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "every operator-exact segment is built as the H3 term circuits (src/h_circuits.py builders) concatenated in factor order, with no finishing pass."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "each H3 term circuit equals exp(-i theta H_gamma) on every valid state of both sectors and keeps them valid (H3 check T, results/h/circuits/verify.json), so their product in factor order equals the segment's unitary on the valid states."
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag` | inside a term | n/a | [18, 5, 19] | 2.46e-14 | 4 | 4412 | 0 / 2.19e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:diag|hop0` | layer boundary | n/a | [148, 120, 165] | 1.72e-13 | 4 | 4412 | 2.99e-15 / 1.63e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0` | inside a term | n/a | [130, 115, 146] | 1.5e-13 | 4 | 4412 | 2.84e-15 / 1.41e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1` | term boundary | n/a | [182, 145, 182] | 1.9e-13 | 4 | 4412 | 2.69e-15 / 1.8e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | n/a | [712, 553, 716] | 7.47e-13 | 4 | 4412 | 1.54e-14 / 7.08e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | n/a | [730, 554, 735] | 7.7e-13 | 4 | 4412 | 1.24e-14 / 7.3e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | n/a | [1460, 973, 1470] | 1.74e-12 | 4 | 4412 | 2.31e-13 / 1.46e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | n/a | [914, 626, 899] | 9.54e-13 | 4 | 4412 | 1.54e-14 / 9.07e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | n/a | [1828, 1252, 1798] | 2.01e-12 | 4 | 4412 | 1.34e-13 / 1.81e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop1` | inside a term | n/a | [52, 40, 36] | 4.17e-14 | 4 | 4412 | 3.18e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x3:hop1>hop2` | term boundary | n/a | [162, 123, 118] | 1.36e-13 | 4 | 4412 | 2.09e-15 / 1.26e-13 | 0 | 0 | n/a |
+| `2x3:hop2` | inside a term | n/a | [110, 92, 82] | 9.37e-14 | 4 | 4412 | 1.85e-15 / 8.7e-14 | 0 | 0 | n/a |
+| `2x3:hop2>hop3` | term boundary | n/a | [234, 197, 184] | 2.16e-13 | 4 | 4412 | 9.19e-15 / 2.01e-13 | 0 | 0 | n/a |
+| `2x3:hop3` | inside a term | n/a | [124, 111, 102] | 1.25e-13 | 4 | 4412 | 7.81e-15 / 1.14e-13 | 0 | 0 | n/a |
+| `2x3:hop3>hop4` | term boundary | n/a | [254, 203, 266] | 2.83e-13 | 4 | 4412 | 8.95e-15 / 2.66e-13 | 0 | 0 | n/a |
+| `2x3:hop4` | inside a term | n/a | [130, 101, 164] | 1.58e-13 | 4 | 4412 | 1.29e-15 / 1.52e-13 | 0 | 0 | n/a |
+| `2x3:hop4>hop5` | term boundary | n/a | [244, 188, 314] | 3.02e-13 | 4 | 4412 | 3.66e-15 / 2.89e-13 | 0 | 0 | n/a |
+| `2x3:hop5` | inside a term | n/a | [114, 89, 150] | 1.43e-13 | 4 | 4412 | 1.85e-15 / 1.37e-13 | 0 | 0 | n/a |
+| `2x3:hop5>hop6` | term boundary | n/a | [166, 130, 186] | 1.85e-13 | 4 | 4412 | 2.15e-15 / 1.75e-13 | 0 | 0 | n/a |
+| `2x3:hop6` | inside a term | n/a | [52, 41, 36] | 4.17e-14 | 4 | 4412 | 3.29e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x3:hop6>diag` | term boundary | n/a | [70, 42, 55] | 6.45e-14 | 4 | 4412 | 2.76e-16 / 6.05e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:hop6>plaq0` | term boundary | n/a | [140, 55, 110] | 1.26e-13 | 4 | 4412 | 1.28e-15 / 1.19e-13 | 0 | 0 | n/a |
+| `2x3:plaq0` | inside a term | n/a | [88, 55, 74] | 8.38e-14 | 4 | 4412 | 8.42e-16 / 8e-14 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | n/a | [184, 112, 164] | 1.86e-13 | 4 | 4412 | 1.54e-15 / 1.77e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | n/a | [96, 57, 90] | 1.02e-13 | 4 | 4412 | 7.97e-16 / 9.71e-14 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | n/a | [114, 62, 109] | 1.23e-13 | 4 | 4412 | 7.97e-16 / 1.19e-13 | 0 | 1.78e-15 | n/a |
+| `2x4:diag` | inside a term | n/a | [28, 5, 26] | 3.65e-14 | 4 | 4016 | 0 / 3.14e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:diag|hop0` | layer boundary | n/a | [158, 120, 172] | 2.13e-13 | 4 | 4016 | 3.59e-14 / 1.73e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0` | inside a term | n/a | [130, 115, 146] | 3.94e-13 | 4 | 4016 | 2.49e-13 / 1.41e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1` | term boundary | n/a | [182, 145, 182] | 6.71e-13 | 4 | 4016 | 4.85e-13 / 1.8e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9` | term boundary | n/a | [1144, 832, 1232] | 2.06e-12 | 4 | 4016 | 8.17e-13 / 1.2e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | n/a | [1172, 833, 1258] | 2.44e-12 | 4 | 4016 | 1.17e-12 / 1.23e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | n/a | [2344, 1322, 2516] | 4.62e-12 | 4 | 4016 | 2.07e-12 / 2.47e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | n/a | [1558, 972, 1606] | 6.18e-12 | 4 | 4016 | 4.14e-12 / 1.61e-12 | 5.18e-26 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | n/a | [3116, 1889, 3212] | 1.16e-11 | 4 | 4016 | 8.08e-12 / 3.22e-12 | 4.31e-26 | 4.44e-16 | n/a |
+| `2x4:hop1` | inside a term | n/a | [52, 40, 36] | 1.45e-13 | 4 | 4016 | 1.04e-13 / 3.86e-14 | 0 | 0 | n/a |
+| `2x4:hop1>hop2` | term boundary | n/a | [162, 123, 118] | 2.14e-13 | 4 | 4016 | 8.27e-14 / 1.26e-13 | 0 | 0 | n/a |
+| `2x4:hop2` | inside a term | n/a | [110, 92, 82] | 2.03e-13 | 4 | 4016 | 1.12e-13 / 8.7e-14 | 0 | 0 | n/a |
+| `2x4:hop2>hop3` | term boundary | n/a | [278, 202, 272] | 4.27e-13 | 4 | 4016 | 1.46e-13 / 2.73e-13 | 0 | 0 | n/a |
+| `2x4:hop3` | inside a term | n/a | [168, 129, 190] | 1.95e-13 | 4 | 4016 | 2.86e-15 / 1.86e-13 | 0 | 0 | n/a |
+| `2x4:hop3>hop4` | term boundary | n/a | [298, 212, 354] | 4.16e-13 | 4 | 4016 | 6.94e-14 / 3.37e-13 | 0 | 0 | n/a |
+| `2x4:hop4` | inside a term | n/a | [130, 101, 164] | 2.89e-13 | 4 | 4016 | 1.33e-13 / 1.52e-13 | 0 | 0 | n/a |
+| `2x4:hop4>hop5` | term boundary | n/a | [264, 187, 326] | 5.92e-13 | 4 | 4016 | 2.74e-13 / 3.08e-13 | 0 | 0 | n/a |
+| `2x4:hop5` | inside a term | n/a | [134, 95, 162] | 2.43e-13 | 4 | 4016 | 8.22e-14 / 1.56e-13 | 0 | 0 | n/a |
+| `2x4:hop5>hop6` | term boundary | n/a | [258, 200, 264] | 5.31e-13 | 4 | 4016 | 2.53e-13 / 2.7e-13 | 0 | 0 | n/a |
+| `2x4:hop6` | inside a term | n/a | [124, 111, 102] | 3.81e-13 | 4 | 4016 | 2.64e-13 / 1.14e-13 | 0 | 0 | n/a |
+| `2x4:hop6>hop7` | term boundary | n/a | [254, 203, 266] | 6.77e-13 | 4 | 4016 | 4.04e-13 / 2.66e-13 | 0 | 0 | n/a |
+| `2x4:hop7` | inside a term | n/a | [130, 101, 164] | 2.34e-13 | 4 | 4016 | 7.81e-14 / 1.52e-13 | 0 | 0 | n/a |
+| `2x4:hop7>hop8` | term boundary | n/a | [244, 188, 314] | 4.39e-13 | 4 | 4016 | 1.42e-13 / 2.89e-13 | 0 | 0 | n/a |
+| `2x4:hop8` | inside a term | n/a | [114, 89, 150] | 2.87e-13 | 4 | 4016 | 1.46e-13 / 1.37e-13 | 0 | 0 | n/a |
+| `2x4:hop8>hop9` | term boundary | n/a | [166, 130, 186] | 5.09e-13 | 4 | 4016 | 3.27e-13 / 1.75e-13 | 0 | 0 | n/a |
+| `2x4:hop9` | inside a term | n/a | [52, 41, 36] | 1.01e-13 | 4 | 4016 | 5.96e-14 / 3.86e-14 | 0 | 0 | n/a |
+| `2x4:hop9>diag` | term boundary | n/a | [80, 42, 62] | 1.31e-13 | 4 | 4016 | 5.88e-14 / 6.99e-14 | 0 | 0 | n/a |
+| `2x4:hop9>plaq0` | term boundary | n/a | [140, 55, 110] | 5.08e-13 | 4 | 4016 | 3.42e-13 / 1.19e-13 | 1.88e-27 | 0 | n/a |
+| `2x4:plaq0` | inside a term | n/a | [88, 55, 74] | 6.99e-13 | 4 | 4016 | 4.89e-13 / 8e-14 | 1.66e-26 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | n/a | [290, 181, 258] | 2.3e-12 | 4 | 4016 | 1.77e-12 / 2.78e-13 | 5.83e-26 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | n/a | [386, 236, 348] | 3.13e-12 | 4 | 4016 | 2.52e-12 / 3.75e-13 | 5.05e-26 | 0 | n/a |
+| `2x4:plaq1` | inside a term | n/a | [202, 126, 184] | 1.67e-12 | 4 | 4016 | 1.28e-12 / 1.98e-13 | 3.63e-26 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | n/a | [298, 181, 274] | 2.85e-12 | 4 | 4016 | 2.27e-12 / 2.95e-13 | 7.8e-26 | 0 | n/a |
+| `2x4:plaq2` | inside a term | n/a | [96, 57, 90] | 6.36e-13 | 4 | 4016 | 5.18e-13 / 9.71e-14 | 3.26e-28 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | n/a | [124, 62, 116] | 6.74e-13 | 4 | 4016 | 5.24e-13 / 1.28e-13 | 3.37e-28 | 4.44e-16 | n/a |
+
+### `r00-seed-001` (dupflux-bulk, family seed, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "c2x4 peephole pass pp2 (merge equal-axis rotations and cancel CX pairs across commuting gates, then CNOT-run resynthesis, then the peephole again), applied to the parent circuit."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "every cancellation commutes a CX past gates that commute with it (disjoint qubits, diagonal gates off its target, CX pairs without control-target conflict, X-type gates on its target) and removes CX CX = 1, and every resynthesised CNOT run has the same GF(2) permutation as the run it replaces (checked on all labels), so the rewritten circuit is the same operator for every angle."
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag|hop0` | layer boundary | [148, 120, 165] | [144, 119, 165] | 1.72e-13 | 4 | 4412 | 3.27e-15 / 1.63e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0` | inside a term | [130, 115, 146] | [126, 114, 146] | 1.5e-13 | 4 | 4412 | 2.84e-15 / 1.41e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1` | term boundary | [182, 145, 182] | [174, 142, 182] | 1.9e-13 | 4 | 4412 | 2.71e-15 / 1.8e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | [712, 553, 716] | [669, 536, 716] | 7.48e-13 | 4 | 4412 | 1.56e-14 / 7.08e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [730, 554, 735] | [687, 537, 735] | 7.69e-13 | 4 | 4412 | 1.25e-14 / 7.3e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [1460, 973, 1470] | [1374, 942, 1470] | 1.69e-12 | 4 | 4412 | 1.85e-13 / 1.46e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [914, 626, 899] | [859, 610, 899] | 9.54e-13 | 4 | 4412 | 1.57e-14 / 9.07e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1828, 1252, 1798] | [1718, 1220, 1798] | 2.02e-12 | 4 | 4412 | 1.45e-13 / 1.81e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop1` | inside a term | [52, 40, 36] | [48, 38, 36] | 4.17e-14 | 4 | 4412 | 2.96e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x3:hop1>hop2` | term boundary | [162, 123, 118] | [149, 119, 118] | 1.36e-13 | 4 | 4412 | 2.03e-15 / 1.26e-13 | 0 | 0 | n/a |
+| `2x3:hop2` | inside a term | [110, 92, 82] | [101, 90, 82] | 9.37e-14 | 4 | 4412 | 1.76e-15 / 8.7e-14 | 0 | 0 | n/a |
+| `2x3:hop2>hop3` | term boundary | [234, 197, 184] | [220, 189, 184] | 2.16e-13 | 4 | 4412 | 9.02e-15 / 2.01e-13 | 0 | 0 | n/a |
+| `2x3:hop3` | inside a term | [124, 111, 102] | [123, 109, 102] | 1.24e-13 | 4 | 4412 | 7.68e-15 / 1.14e-13 | 0 | 0 | n/a |
+| `2x3:hop3>hop4` | term boundary | [254, 203, 266] | [240, 198, 266] | 2.83e-13 | 4 | 4412 | 8.79e-15 / 2.66e-13 | 0 | 0 | n/a |
+| `2x3:hop4` | inside a term | [130, 101, 164] | [121, 98, 164] | 1.58e-13 | 4 | 4412 | 1.16e-15 / 1.52e-13 | 0 | 0 | n/a |
+| `2x3:hop4>hop5` | term boundary | [244, 188, 314] | [231, 184, 314] | 3.02e-13 | 4 | 4412 | 3.38e-15 / 2.89e-13 | 0 | 0 | n/a |
+| `2x3:hop5` | inside a term | [114, 89, 150] | [110, 88, 150] | 1.43e-13 | 4 | 4412 | 1.84e-15 / 1.37e-13 | 0 | 0 | n/a |
+| `2x3:hop5>hop6` | term boundary | [166, 130, 186] | [158, 127, 186] | 1.85e-13 | 4 | 4412 | 2.13e-15 / 1.75e-13 | 0 | 0 | n/a |
+| `2x3:hop6` | inside a term | [52, 41, 36] | [48, 39, 36] | 4.17e-14 | 4 | 4412 | 3.1e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x3:hop6>diag` | term boundary | [70, 42, 55] | [66, 40, 55] | 6.45e-14 | 4 | 4412 | 2.97e-16 / 6.05e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:hop6>plaq0` | term boundary | [140, 55, 110] | [136, 55, 110] | 1.26e-13 | 4 | 4412 | 1.27e-15 / 1.19e-13 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | [114, 62, 109] | [106, 61, 109] | 1.23e-13 | 4 | 4412 | 7.97e-16 / 1.19e-13 | 0 | 1.78e-15 | n/a |
+| `2x4:diag|hop0` | layer boundary | [158, 120, 172] | [154, 119, 172] | 2.13e-13 | 4 | 4016 | 3.57e-14 / 1.73e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0` | inside a term | [130, 115, 146] | [126, 114, 146] | 4.01e-13 | 4 | 4016 | 2.55e-13 / 1.41e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1` | term boundary | [182, 145, 182] | [174, 142, 182] | 5.29e-13 | 4 | 4016 | 3.43e-13 / 1.8e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9` | term boundary | [1144, 832, 1232] | [1079, 808, 1232] | 2.14e-12 | 4 | 4016 | 8.97e-13 / 1.2e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [1172, 833, 1258] | [1107, 809, 1258] | 2.62e-12 | 4 | 4016 | 1.35e-12 / 1.23e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [2344, 1322, 2516] | [2214, 1286, 2516] | 4.7e-12 | 4 | 4016 | 2.16e-12 / 2.47e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [1558, 972, 1606] | [1480, 947, 1606] | 6.05e-12 | 4 | 4016 | 3.93e-12 / 1.61e-12 | 5.79e-26 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [3116, 1889, 3212] | [2960, 1840, 3212] | 1.22e-11 | 4 | 4016 | 8.66e-12 / 3.22e-12 | 4.35e-26 | 4.44e-16 | n/a |
+| `2x4:hop1` | inside a term | [52, 40, 36] | [48, 38, 36] | 4.19e-14 | 4 | 4016 | 2.79e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x4:hop1>hop2` | term boundary | [162, 123, 118] | [149, 119, 118] | 3.1e-13 | 4 | 4016 | 1.78e-13 / 1.26e-13 | 0 | 0 | n/a |
+| `2x4:hop2` | inside a term | [110, 92, 82] | [101, 90, 82] | 1.44e-13 | 4 | 4016 | 5.36e-14 / 8.7e-14 | 0 | 0 | n/a |
+| `2x4:hop2>hop3` | term boundary | [278, 202, 272] | [261, 195, 272] | 3.56e-13 | 4 | 4016 | 7.42e-14 / 2.73e-13 | 0 | 0 | n/a |
+| `2x4:hop3` | inside a term | [168, 129, 190] | [164, 128, 190] | 1.95e-13 | 4 | 4016 | 2.82e-15 / 1.86e-13 | 0 | 0 | n/a |
+| `2x4:hop3>hop4` | term boundary | [298, 212, 354] | [281, 208, 354] | 3.52e-13 | 4 | 4016 | 4.34e-15 / 3.37e-13 | 0 | 0 | n/a |
+| `2x4:hop4` | inside a term | [130, 101, 164] | [121, 98, 164] | 2.85e-13 | 4 | 4016 | 1.29e-13 / 1.52e-13 | 0 | 0 | n/a |
+| `2x4:hop4>hop5` | term boundary | [264, 187, 326] | [250, 181, 326] | 4.44e-13 | 4 | 4016 | 1.26e-13 / 3.08e-13 | 0 | 0 | n/a |
+| `2x4:hop5` | inside a term | [134, 95, 162] | [129, 92, 162] | 2.43e-13 | 4 | 4016 | 8.22e-14 / 1.56e-13 | 0 | 0 | n/a |
+| `2x4:hop5>hop6` | term boundary | [258, 200, 264] | [252, 195, 264] | 4.91e-13 | 4 | 4016 | 2.12e-13 / 2.7e-13 | 0 | 0 | n/a |
+| `2x4:hop6` | inside a term | [124, 111, 102] | [123, 109, 102] | 4.13e-13 | 4 | 4016 | 2.96e-13 / 1.14e-13 | 0 | 0 | n/a |
+| `2x4:hop6>hop7` | term boundary | [254, 203, 266] | [240, 198, 266] | 6.55e-13 | 4 | 4016 | 3.82e-13 / 2.66e-13 | 0 | 0 | n/a |
+| `2x4:hop7` | inside a term | [130, 101, 164] | [121, 98, 164] | 2.32e-13 | 4 | 4016 | 7.61e-14 / 1.52e-13 | 0 | 0 | n/a |
+| `2x4:hop7>hop8` | term boundary | [244, 188, 314] | [231, 184, 314] | 6.77e-13 | 4 | 4016 | 3.8e-13 / 2.89e-13 | 0 | 0 | n/a |
+| `2x4:hop8` | inside a term | [114, 89, 150] | [110, 88, 150] | 2.6e-13 | 4 | 4016 | 1.19e-13 / 1.37e-13 | 0 | 0 | n/a |
+| `2x4:hop8>hop9` | term boundary | [166, 130, 186] | [158, 127, 186] | 4.73e-13 | 4 | 4016 | 2.91e-13 / 1.75e-13 | 0 | 0 | n/a |
+| `2x4:hop9` | inside a term | [52, 41, 36] | [48, 39, 36] | 4.22e-14 | 4 | 4016 | 2.91e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x4:hop9>diag` | term boundary | [80, 42, 62] | [76, 40, 62] | 7.36e-14 | 4 | 4016 | 3.65e-16 / 6.99e-14 | 0 | 0 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [140, 55, 110] | [136, 55, 110] | 4.31e-13 | 4 | 4016 | 2.66e-13 / 1.19e-13 | 1.78e-27 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [290, 181, 258] | [289, 181, 258] | 2.33e-12 | 4 | 4016 | 1.81e-12 / 2.78e-13 | 5.56e-26 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [386, 236, 348] | [385, 234, 348] | 3.14e-12 | 4 | 4016 | 2.53e-12 / 3.75e-13 | 5.06e-26 | 0 | n/a |
+| `2x4:plaq1` | inside a term | [202, 126, 184] | [201, 126, 184] | 1.69e-12 | 4 | 4016 | 1.31e-12 / 1.98e-13 | 3.49e-26 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [298, 181, 274] | [297, 179, 274] | 2.95e-12 | 4 | 4016 | 2.44e-12 / 2.95e-13 | 4.09e-26 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | [124, 62, 116] | [116, 61, 116] | 6.74e-13 | 4 | 4016 | 5.24e-13 / 1.28e-13 | 3.37e-28 | 4.44e-16 | n/a |
+
+### `r00-seed-000` (dupflux-start, family seed, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "the start state is prepared by the H3 start circuit (X gates for B0, h_circuits.sparse_prep_ir for the B1 fixed-symmetry start) followed by the H3 term circuits of the first n factors, with no finishing pass."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "the H3 start circuit prepares the encoded start vector exactly (H3 check S) and each H3 term circuit equals exp(-i theta H_gamma) on every valid state (H3 check T), so the product prepares the ansatz state after n factors."
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start` | start | n/a | [0, 0, 3] | 0 | 4 | 4 | 0 / 0 | 0 | 0 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | n/a | [730, 554, 738] | 7.78e-13 | 4 | 4 | 2.44e-14 / 7.3e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | n/a | [914, 626, 902] | 9.42e-13 | 4 | 4 | 9.38e-15 / 9.07e-13 | 0 | 0 | n/a |
+| `2x3:B1:start` | start | n/a | [4, 4, 9] | 3.36e-15 | 8 | 8 | 5.55e-17 / 3.14e-15 | 0 | 0 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | n/a | [734, 554, 744] | 7.65e-13 | 8 | 8 | 6.69e-15 / 7.34e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | n/a | [918, 626, 908] | 9.5e-13 | 8 | 8 | 7.67e-15 / 9.11e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start` | start | n/a | [0, 0, 4] | 0 | 4 | 4 | 0 / 0 | 0 | 0 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | n/a | [1172, 833, 1262] | 1.29e-12 | 4 | 4 | 3e-14 / 1.23e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | n/a | [1558, 972, 1610] | 4.08e-12 | 11 | 11 | 2.1e-12 / 1.61e-12 | 2.39e-28 | 0 | n/a |
+| `2x4:B1:start` | start | n/a | [7, 4, 10] | 5.51e-15 | 16 | 16 | 6.21e-17 / 5.23e-15 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | n/a | [1179, 833, 1268] | 1.29e-12 | 16 | 16 | 1.09e-14 / 1.24e-12 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | n/a | [1565, 972, 1616] | 4.28e-12 | 24 | 24 | 2.35e-12 / 1.61e-12 | 0 | 1.78e-15 | n/a |
+
+### `r00-seed-001` (dupflux-start, family seed, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "c2x4 peephole pass pp2 (merge equal-axis rotations and cancel CX pairs across commuting gates, then CNOT-run resynthesis, then the peephole again), applied to the parent circuit."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "every cancellation commutes a CX past gates that commute with it (disjoint qubits, diagonal gates off its target, CX pairs without control-target conflict, X-type gates on its target) and removes CX CX = 1, and every resynthesised CNOT run has the same GF(2) permutation as the run it replaces (checked on all labels), so the rewritten circuit is the same operator for every angle."
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [730, 554, 738] | [687, 537, 738] | 8.01e-13 | 4 | 4 | 4.58e-14 / 7.3e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [914, 626, 902] | [859, 610, 902] | 9.4e-13 | 4 | 4 | 7.25e-15 / 9.07e-13 | 0 | 0 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [734, 554, 744] | [691, 537, 744] | 7.68e-13 | 8 | 8 | 9e-15 / 7.34e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [918, 626, 908] | [863, 610, 908] | 9.47e-13 | 8 | 8 | 9.04e-15 / 9.11e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [1172, 833, 1262] | [1107, 809, 1262] | 1.3e-12 | 4 | 4 | 2.99e-14 / 1.23e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [1558, 972, 1610] | [1480, 947, 1610] | 3.99e-12 | 11 | 11 | 2e-12 / 1.61e-12 | 1.11e-27 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [1179, 833, 1268] | [1114, 809, 1268] | 1.29e-12 | 16 | 16 | 1.08e-14 / 1.24e-12 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [1565, 972, 1616] | [1487, 947, 1616] | 4.37e-12 | 24 | 24 | 2.42e-12 / 1.61e-12 | 5.2e-28 | 1.78e-15 | n/a |
+
+### `r00-seed-000` (spinnet-bulk, family seed, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "every operator-exact segment is built as the H3 term circuits (src/h_circuits.py builders) concatenated in factor order, with no finishing pass."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "each H3 term circuit equals exp(-i theta H_gamma) on every valid state of both sectors and keeps them valid (H3 check T, results/h/circuits/verify.json), so their product in factor order equals the segment's unitary on the valid states."
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag` | inside a term | n/a | [20, 15, 25] | 2.9e-14 | 4 | 4412 | 0 / 2.61e-14 | 0 | 8.88e-16 | n/a |
+| `2x3:diag|hop0` | layer boundary | n/a | [66, 45, 115] | 1.34e-13 | 4 | 4412 | 7.44e-15 / 1.22e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0` | inside a term | n/a | [46, 33, 90] | 1.06e-13 | 4 | 4412 | 6.87e-15 / 9.62e-14 | 0 | 0 | n/a |
+| `2x3:hop0>hop1` | term boundary | n/a | [69, 48, 128] | 1.44e-13 | 4 | 4412 | 5.37e-15 / 1.35e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | n/a | [281, 189, 509] | 5.75e-13 | 4 | 4412 | 2.33e-14 / 5.39e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | n/a | [301, 201, 534] | 5.94e-13 | 4 | 4412 | 1.35e-14 / 5.65e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | n/a | [602, 399, 1068] | 1.23e-12 | 4 | 4412 | 6.38e-14 / 1.13e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | n/a | [511, 354, 902] | 9.89e-13 | 4 | 4412 | 2.53e-14 / 9.42e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | n/a | [1022, 705, 1804] | 1.99e-12 | 4 | 4412 | 5.96e-14 / 1.88e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop1` | inside a term | n/a | [23, 18, 38] | 4.22e-14 | 4 | 4412 | 1.52e-15 / 3.87e-14 | 0 | 0 | n/a |
+| `2x3:hop1>hop2` | term boundary | n/a | [71, 47, 128] | 1.46e-13 | 4 | 4412 | 8.41e-15 / 1.34e-13 | 0 | 0 | n/a |
+| `2x3:hop2` | inside a term | n/a | [48, 32, 90] | 1.03e-13 | 4 | 4412 | 5.36e-15 / 9.51e-14 | 0 | 0 | n/a |
+| `2x3:hop2>hop3` | term boundary | n/a | [98, 65, 180] | 2.02e-13 | 4 | 4412 | 5.2e-15 / 1.91e-13 | 0 | 0 | n/a |
+| `2x3:hop3` | inside a term | n/a | [50, 33, 90] | 1.01e-13 | 4 | 4412 | 1.82e-15 / 9.62e-14 | 0 | 0 | n/a |
+| `2x3:hop3>hop4` | term boundary | n/a | [105, 71, 192] | 2.15e-13 | 4 | 4412 | 5.87e-15 / 2.04e-13 | 0 | 0 | n/a |
+| `2x3:hop4` | inside a term | n/a | [55, 38, 102] | 1.15e-13 | 4 | 4412 | 4.46e-15 / 1.08e-13 | 0 | 0 | n/a |
+| `2x3:hop4>hop5` | term boundary | n/a | [91, 62, 162] | 1.86e-13 | 4 | 4412 | 8.97e-15 / 1.72e-13 | 0 | 0 | n/a |
+| `2x3:hop5` | inside a term | n/a | [36, 25, 60] | 6.79e-14 | 4 | 4412 | 1.09e-15 / 6.48e-14 | 0 | 0 | n/a |
+| `2x3:hop5>hop6` | term boundary | n/a | [59, 42, 99] | 1.1e-13 | 4 | 4412 | 2.64e-15 / 1.06e-13 | 0 | 0 | n/a |
+| `2x3:hop6` | inside a term | n/a | [23, 18, 39] | 4.27e-14 | 4 | 4412 | 9.74e-16 / 4.08e-14 | 0 | 0 | n/a |
+| `2x3:hop6>diag` | term boundary | n/a | [43, 30, 64] | 7.19e-14 | 4 | 4412 | 6.78e-16 / 6.69e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:hop6>plaq0` | term boundary | n/a | [128, 93, 223] | 2.38e-13 | 4 | 4412 | 3.44e-15 / 2.29e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:plaq0` | inside a term | n/a | [105, 77, 184] | 1.96e-13 | 4 | 4412 | 2.27e-15 / 1.88e-13 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | n/a | [210, 154, 368] | 3.9e-13 | 4 | 4412 | 3.65e-15 / 3.76e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | n/a | [105, 77, 184] | 1.95e-13 | 4 | 4412 | 2.03e-15 / 1.88e-13 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | n/a | [125, 90, 209] | 2.22e-13 | 4 | 4412 | 2.26e-15 / 2.14e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:diag` | inside a term | n/a | [32, 21, 38] | 4.48e-14 | 4 | 4016 | 0 / 3.97e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:diag|hop0` | layer boundary | n/a | [78, 45, 128] | 1.48e-13 | 4 | 4016 | 9.33e-15 / 1.36e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0` | inside a term | n/a | [46, 33, 90] | 1.03e-13 | 4 | 4016 | 3.7e-15 / 9.62e-14 | 0 | 0 | n/a |
+| `2x4:hop0>hop1` | term boundary | n/a | [69, 48, 128] | 1.46e-13 | 4 | 4016 | 6.51e-15 / 1.35e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9` | term boundary | n/a | [466, 304, 847] | 9.47e-13 | 4 | 4016 | 2.66e-14 / 8.98e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | n/a | [498, 316, 885] | 9.82e-13 | 4 | 4016 | 2.28e-14 / 9.38e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | n/a | [996, 624, 1770] | 2.71e-12 | 4 | 4016 | 6.64e-13 / 1.88e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | n/a | [883, 576, 1565] | 4.98e-12 | 4 | 4016 | 2.81e-12 / 1.64e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | n/a | [1766, 1143, 3130] | 3.69e-12 | 4 | 4016 | 2.96e-13 / 3.28e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:hop1` | inside a term | n/a | [23, 18, 38] | 4.26e-14 | 4 | 4016 | 1.61e-15 / 3.87e-14 | 0 | 0 | n/a |
+| `2x4:hop1>hop2` | term boundary | n/a | [71, 47, 128] | 1.46e-13 | 4 | 4016 | 8.76e-15 / 1.34e-13 | 0 | 0 | n/a |
+| `2x4:hop2` | inside a term | n/a | [48, 32, 90] | 1.06e-13 | 4 | 4016 | 7.65e-15 / 9.51e-14 | 0 | 0 | n/a |
+| `2x4:hop2>hop3` | term boundary | n/a | [119, 71, 223] | 2.55e-13 | 4 | 4016 | 1.16e-14 / 2.36e-13 | 0 | 0 | n/a |
+| `2x4:hop3` | inside a term | n/a | [71, 39, 133] | 1.54e-13 | 4 | 4016 | 9.32e-15 / 1.41e-13 | 0 | 0 | n/a |
+| `2x4:hop3>hop4` | term boundary | n/a | [126, 77, 235] | 2.72e-13 | 4 | 4016 | 1.67e-14 / 2.49e-13 | 0 | 0 | n/a |
+| `2x4:hop4` | inside a term | n/a | [55, 38, 102] | 1.14e-13 | 4 | 4016 | 3.8e-15 / 1.08e-13 | 0 | 0 | n/a |
+| `2x4:hop4>hop5` | term boundary | n/a | [114, 76, 206] | 2.35e-13 | 4 | 4016 | 1.13e-14 / 2.18e-13 | 0 | 0 | n/a |
+| `2x4:hop5` | inside a term | n/a | [59, 38, 104] | 1.17e-13 | 4 | 4016 | 3.08e-15 / 1.11e-13 | 0 | 0 | n/a |
+| `2x4:hop5>hop6` | term boundary | n/a | [109, 71, 194] | 2.17e-13 | 4 | 4016 | 4.95e-15 / 2.07e-13 | 0 | 0 | n/a |
+| `2x4:hop6` | inside a term | n/a | [50, 33, 90] | 1.01e-13 | 4 | 4016 | 2.2e-15 / 9.62e-14 | 0 | 0 | n/a |
+| `2x4:hop6>hop7` | term boundary | n/a | [105, 71, 190] | 2.17e-13 | 4 | 4016 | 9.01e-15 / 2.03e-13 | 0 | 0 | n/a |
+| `2x4:hop7` | inside a term | n/a | [55, 38, 100] | 1.16e-13 | 4 | 4016 | 6.74e-15 / 1.07e-13 | 0 | 0 | n/a |
+| `2x4:hop7>hop8` | term boundary | n/a | [91, 62, 160] | 1.83e-13 | 4 | 4016 | 7.76e-15 / 1.71e-13 | 0 | 0 | n/a |
+| `2x4:hop8` | inside a term | n/a | [36, 25, 60] | 6.76e-14 | 4 | 4016 | 1.56e-15 / 6.48e-14 | 0 | 0 | n/a |
+| `2x4:hop8>hop9` | term boundary | n/a | [59, 42, 100] | 1.1e-13 | 4 | 4016 | 2.39e-15 / 1.06e-13 | 0 | 0 | n/a |
+| `2x4:hop9` | inside a term | n/a | [23, 18, 40] | 4.27e-14 | 4 | 4016 | 9.14e-16 / 4.08e-14 | 0 | 0 | n/a |
+| `2x4:hop9>diag` | term boundary | n/a | [55, 30, 78] | 8.51e-14 | 4 | 4016 | 8.63e-16 / 8.05e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:hop9>plaq0` | term boundary | n/a | [128, 77, 224] | 2.38e-13 | 4 | 4016 | 3.01e-15 / 2.29e-13 | 0 | 0 | n/a |
+| `2x4:plaq0` | inside a term | n/a | [105, 77, 184] | 1.95e-13 | 4 | 4016 | 2.07e-15 / 1.88e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | n/a | [280, 212, 496] | 5.32e-13 | 4 | 4016 | 5.64e-15 / 5.12e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | n/a | [385, 289, 680] | 7.26e-13 | 4 | 4016 | 7.38e-15 / 7e-13 | 0 | 0 | n/a |
+| `2x4:plaq1` | inside a term | n/a | [175, 135, 312] | 3.37e-13 | 4 | 4016 | 3.87e-15 / 3.24e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | n/a | [280, 212, 496] | 5.33e-13 | 4 | 4016 | 6.39e-15 / 5.12e-13 | 0 | 0 | n/a |
+| `2x4:plaq2` | inside a term | n/a | [105, 77, 184] | 1.95e-13 | 4 | 4016 | 2.08e-15 / 1.88e-13 | 0 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | n/a | [137, 93, 222] | 2.37e-13 | 4 | 4016 | 2.08e-15 / 2.28e-13 | 0 | 4.44e-16 | n/a |
+
+### `r00-seed-000` (spinnet-start, family seed, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "the start state is prepared by the H3 start circuit (X gates for B0, h_circuits.sparse_prep_ir for the B1 fixed-symmetry start) followed by the H3 term circuits of the first n factors, with no finishing pass."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "the H3 start circuit prepares the encoded start vector exactly (H3 check S) and each H3 term circuit equals exp(-i theta H_gamma) on every valid state (H3 check T), so the product prepares the ansatz state after n factors."
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start` | start | n/a | [0, 0, 3] | 0 | 4 | 4 | 0 / 0 | 0 | 0 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | n/a | [301, 201, 537] | 6.03e-13 | 4 | 4 | 1.93e-14 / 5.65e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | n/a | [511, 354, 905] | 9.72e-13 | 4 | 4 | 6.31e-15 / 9.42e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start` | start | n/a | [4, 4, 9] | 3.36e-15 | 8 | 8 | 5.55e-17 / 3.14e-15 | 0 | 0 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | n/a | [305, 201, 543] | 5.89e-13 | 8 | 8 | 6.73e-15 / 5.69e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | n/a | [515, 354, 911] | 9.77e-13 | 8 | 8 | 8.85e-15 / 9.45e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start` | start | n/a | [0, 0, 4] | 0 | 4 | 4 | 0 / 0 | 0 | 0 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | n/a | [498, 316, 889] | 9.84e-13 | 4 | 4 | 2.35e-14 / 9.38e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | n/a | [883, 576, 1569] | 2.77e-12 | 11 | 11 | 8.87e-13 / 1.64e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:B1:start` | start | n/a | [7, 4, 10] | 5.51e-15 | 16 | 16 | 6.21e-17 / 5.23e-15 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | n/a | [505, 316, 895] | 9.75e-13 | 16 | 16 | 9.47e-15 / 9.43e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | n/a | [890, 576, 1575] | 3.35e-12 | 24 | 24 | 1.41e-12 / 1.64e-12 | 0 | 8.88e-16 | n/a |
+
+## 3. Rejected candidates
+
+None.
+
+## 4. Loop state
+
+- dupflux-bulk: verdict n/a; runs used 0; live families ['seed']; retired []
+- dupflux-start: verdict n/a; runs used 0; live families ['seed']; retired []
+- spinnet-bulk: verdict n/a; runs used 0; live families ['seed']; retired []
+- spinnet-start: verdict n/a; runs used 0; live families ['seed']; retired []
+
+
+# Level after round 1
+
+Source: `compress_h/levels/assembly-r01.json`; rules from `compress_h/lean_rules.json` (build log sha256 `e71158a899fdcbdc2f639018839f767b42e69d828bd004f56eb7c84ddc3b052f`).  Every number below is read from `compress_h/levels/round-01.json`.
+
+## 1. Level table
+
+| encoding | unit | key before | key after | -ln P0 after (H2-2 / Helios-1) | pieces | X1 | valid |
+|---|---|---|---|---|---|---|---|
+| dupflux | U1 2x3 HD | [687, 537, 735] | [667, 524, 707] | 0.8812 / 1.4447 | 1 | 7.47e-13 | True |
+| dupflux | U1 2x3 HPD | [859, 610, 899] | [819, 604, 859] | 1.0860 / 1.7774 | 3 | 9.12e-13 | True |
+| dupflux | U1 2x4 HD | [1107, 809, 1258] | [1079, 789, 1218] | 1.4291 / 2.3500 | 1 | 2.73e-12 | True |
+| dupflux | U1 2x4 HPD | [1480, 947, 1606] | [1369, 911, 1541] | 1.8128 / 2.9723 | 3 | 6.11e-12 | True |
+| dupflux | U2 2x3 HD | [1374, 942, 1470] | [1334, 917, 1414] | 1.7697 / 2.9055 | 1 | 1.71e-12 | True |
+| dupflux | U2 2x3 HPD | [1718, 1220, 1798] | [1638, 1208, 1718] | 2.1716 / 3.5636 | 6 | 1.94e-12 | True |
+| dupflux | U2 2x4 HD | [2214, 1286, 2516] | [2158, 1258, 2436] | 2.8649 / 4.7063 | 1 | 4.89e-12 | True |
+| dupflux | U2 2x4 HPD | [2960, 1840, 3212] | [2738, 1814, 3082] | 3.6283 / 5.9599 | 6 | 5.37e-12 | True |
+| dupflux | U3 2x3 B0 HD L=1 | [687, 537, 738] | [212, 157, 198] | 0.2756 / 0.4553 | 1 | 2.71e-13 | True |
+| dupflux | U3 2x3 B0 HPD L=1 | [859, 610, 902] | [364, 212, 341] | 0.4768 / 0.7845 | 1 | 3.97e-13 | True |
+| dupflux | U3 2x3 B1 HD L=1 | [691, 537, 744] | [282, 220, 244] | 0.3707 / 0.6101 | 1 | 2.99e-13 | True |
+| dupflux | U3 2x3 B1 HPD L=1 | [863, 610, 908] | [434, 275, 387] | 0.5706 / 0.9381 | 1 | 4.49e-13 | True |
+| dupflux | U3 2x4 B0 HD L=1 | [1107, 809, 1262] | [326, 229, 291] | 0.4222 / 0.6978 | 1 | 3.9e-13 | True |
+| dupflux | U3 2x4 B0 HPD L=1 | [1480, 947, 1610] | [631, 325, 574] | 0.8260 / 1.3647 | 1 | 2.45e-12 | True |
+| dupflux | U3 2x4 B1 HD L=1 | [1114, 809, 1268] | [424, 316, 349] | 0.5563 / 0.9154 | 1 | 4.26e-13 | True |
+| dupflux | U3 2x4 B1 HPD L=1 | [1487, 947, 1616] | [729, 413, 632] | 0.9581 / 1.5805 | 1 | 2.63e-12 | True |
+| dupflux | U4 2x3 B0 HD L=2 | [1374, 942, 1473] | [879, 624, 905] | 1.1595 / 1.9027 | 2 | 9.85e-13 | True |
+| dupflux | U4 2x3 B0 HD L=3 | [2061, 1347, 2208] | [1546, 1017, 1612] | 2.0470 / 3.3625 | 2 | 1.74e-12 | True |
+| dupflux | U4 2x3 B0 HPD L=2 | [1718, 1220, 1801] | [1183, 816, 1200] | 1.5667 / 2.5748 | 4 | 1.29e-12 | True |
+| dupflux | U4 2x3 B0 HPD L=3 | [2577, 1830, 2700] | [2002, 1420, 2059] | 2.6497 / 4.3584 | 7 | 2.85e-12 | True |
+| dupflux | U4 2x3 B1 HD L=2 | [1378, 942, 1479] | [949, 687, 951] | 1.2535 / 2.0563 | 2 | 1.04e-12 | True |
+| dupflux | U4 2x3 B1 HD L=3 | [2065, 1347, 2214] | [1616, 1080, 1658] | 2.1426 / 3.5177 | 2 | 1.77e-12 | True |
+| dupflux | U4 2x3 B1 HPD L=2 | [1722, 1220, 1807] | [1253, 879, 1246] | 1.6579 / 2.7258 | 4 | 1.34e-12 | True |
+| dupflux | U4 2x3 B1 HPD L=3 | [2581, 1830, 2706] | [2072, 1483, 2105] | 2.7474 / 4.5156 | 7 | 2.23e-12 | True |
+| dupflux | U4 2x4 B0 HD L=2 | [2214, 1286, 2520] | [1405, 889, 1509] | 1.8505 / 3.0471 | 2 | 3.58e-12 | True |
+| dupflux | U4 2x4 B0 HD L=3 | [3321, 1763, 3778] | [2484, 1358, 2727] | 3.2854 / 5.4025 | 2 | 2.94e-12 | True |
+| dupflux | U4 2x4 B0 HPD L=2 | [2960, 1840, 3216] | [2000, 1181, 2115] | 2.6390 / 4.3372 | 4 | 7.89e-12 | True |
+| dupflux | U4 2x4 B0 HPD L=3 | [4440, 2733, 4822] | [3369, 2084, 3656] | 4.4522 / 7.3226 | 7 | 3.81e-12 | True |
+| dupflux | U4 2x4 B1 HD L=2 | [2221, 1286, 2526] | [1503, 952, 1567] | 1.9888 / 3.2686 | 2 | 1.67e-12 | True |
+| dupflux | U4 2x4 B1 HD L=3 | [3328, 1763, 3784] | [2582, 1421, 2785] | 3.4166 / 5.6173 | 2 | 3.04e-12 | True |
+| dupflux | U4 2x4 B1 HPD L=2 | [2967, 1840, 3222] | [2098, 1269, 2173] | 2.7742 / 4.5558 | 4 | 4.53e-12 | True |
+| dupflux | U4 2x4 B1 HPD L=3 | [4447, 2733, 4828] | [3467, 2172, 3714] | 4.5883 / 7.5421 | 7 | 4.09e-12 | True |
+| spinnet | U1 2x3 HD | [301, 201, 534] | [294, 197, 529] | 0.3881 / 0.6394 | 1 | 5.94e-13 | True |
+| spinnet | U1 2x3 HPD | [511, 354, 902] | [445, 300, 801] | 0.5883 / 0.9640 | 1 | 8.82e-13 | True |
+| spinnet | U1 2x4 HD | [498, 316, 885] | [489, 312, 878] | 0.6440 / 1.0538 | 1 | 9.82e-13 | True |
+| spinnet | U1 2x4 HPD | [883, 576, 1565] | [758, 464, 1361] | 1.0093 / 1.6836 | 1 | 4.77e-12 | True |
+| spinnet | U2 2x3 HD | [602, 399, 1068] | [588, 392, 1058] | 0.7802 / 1.2827 | 1 | 1.2e-12 | True |
+| spinnet | U2 2x3 HPD | [1022, 705, 1804] | [890, 598, 1602] | 1.1770 / 1.9375 | 1 | 1.8e-12 | True |
+| spinnet | U2 2x4 HD | [996, 624, 1770] | [978, 618, 1756] | 1.2962 / 2.1245 | 1 | 2.64e-12 | True |
+| spinnet | U2 2x4 HPD | [1766, 1143, 3130] | [1516, 921, 2722] | 2.0179 / 3.3664 | 1 | 3.28e-12 | True |
+| spinnet | U3 2x3 B0 HD L=1 | [301, 201, 537] | [179, 127, 295] | 0.2313 / 0.3810 | 1 | 3.56e-13 | True |
+| spinnet | U3 2x3 B0 HPD L=1 | [511, 354, 905] | [358, 271, 563] | 0.4724 / 0.7898 | 1 | 6.2e-13 | True |
+| spinnet | U3 2x3 B1 HD L=1 | [305, 201, 543] | [201, 144, 408] | 0.2597 / 0.4273 | 1 | 4.6e-13 | True |
+| spinnet | U3 2x3 B1 HPD L=1 | [515, 354, 911] | [383, 293, 682] | 0.5055 / 0.8474 | 1 | 7.51e-13 | True |
+| spinnet | U3 2x4 B0 HD L=1 | [498, 316, 889] | [276, 186, 433] | 0.3580 / 0.6026 | 1 | 5.16e-13 | True |
+| spinnet | U3 2x4 B0 HPD L=1 | [883, 576, 1569] | [602, 409, 1112] | 0.7819 / 1.3180 | 1 | 2.86e-12 | True |
+| spinnet | U3 2x4 B1 HD L=1 | [505, 316, 895] | [323, 214, 638] | 0.4163 / 0.6902 | 1 | 7.24e-13 | True |
+| spinnet | U3 2x4 B1 HPD L=1 | [890, 576, 1575] | [649, 437, 1317] | 0.8426 / 1.4217 | 1 | 3.58e-12 | True |
+| spinnet | U4 2x3 B0 HD L=2 | [602, 399, 1071] | [473, 322, 824] | 0.6214 / 1.0222 | 2 | 9.19e-13 | True |
+| spinnet | U4 2x3 B0 HD L=3 | [903, 597, 1605] | [767, 517, 1353] | 1.0121 / 1.6641 | 2 | 1.53e-12 | True |
+| spinnet | U4 2x3 B0 HPD L=2 | [1022, 705, 1807] | [803, 569, 1364] | 1.0591 / 1.7427 | 2 | 1.49e-12 | True |
+| spinnet | U4 2x3 B0 HPD L=3 | [1533, 1056, 2709] | [1248, 867, 2165] | 1.6423 / 2.7019 | 2 | 2.76e-12 | True |
+| spinnet | U4 2x3 B1 HD L=2 | [606, 399, 1077] | [495, 339, 937] | 0.6494 / 1.0682 | 2 | 1.05e-12 | True |
+| spinnet | U4 2x3 B1 HD L=3 | [907, 597, 1611] | [789, 534, 1466] | 1.0423 / 1.7122 | 2 | 1.64e-12 | True |
+| spinnet | U4 2x3 B1 HPD L=2 | [1026, 705, 1813] | [828, 591, 1483] | 1.0883 / 1.7889 | 2 | 1.62e-12 | True |
+| spinnet | U4 2x3 B1 HPD L=3 | [1537, 1056, 2715] | [1273, 889, 2284] | 1.6786 / 2.7639 | 2 | 2.48e-12 | True |
+| spinnet | U4 2x4 B0 HD L=2 | [996, 624, 1774] | [765, 492, 1311] | 1.0002 / 1.6500 | 2 | 2.37e-12 | True |
+| spinnet | U4 2x4 B0 HD L=3 | [1494, 932, 2659] | [1254, 798, 2189] | 1.6505 / 2.7189 | 2 | 2.47e-12 | True |
+| spinnet | U4 2x4 B0 HPD L=2 | [1766, 1143, 3134] | [1360, 866, 2473] | 1.7915 / 3.0019 | 2 | 5.51e-12 | True |
+| spinnet | U4 2x4 B0 HPD L=3 | [2649, 1710, 4699] | [2118, 1323, 3834] | 2.7978 / 4.6825 | 2 | 4.17e-12 | True |
+| spinnet | U4 2x4 B1 HD L=2 | [1003, 624, 1780] | [812, 520, 1516] | 1.0657 / 1.7583 | 2 | 1.7e-12 | True |
+| spinnet | U4 2x4 B1 HD L=3 | [1501, 932, 2665] | [1301, 826, 2394] | 1.7118 / 2.8232 | 2 | 2.78e-12 | True |
+| spinnet | U4 2x4 B1 HPD L=2 | [1773, 1143, 3140] | [1407, 894, 2678] | 1.8551 / 3.1082 | 2 | 4.59e-12 | True |
+| spinnet | U4 2x4 B1 HPD L=3 | [2656, 1710, 4705] | [2165, 1351, 4039] | 2.8629 / 4.7904 | 2 | 4.49e-12 | True |
+
+Proven lower bounds (plan section 1): start circuit of the B=1 start only; layers have only trivial bounds.
+
+| cell | B=1 start bound (two-qubit gates) | best B=1 start key | proof |
+|---|---|---|---|
+| dupflux 2x3 | [2] | [3, 3, 8] | argument on paper, not Lean (product_over_components) |
+| spinnet 2x3 | [2] | [3, 3, 8] | argument on paper, not Lean (product_over_components) |
+| dupflux 2x4 | [3] | [5, 5, 12] | argument on paper, not Lean (product_over_components) |
+| spinnet 2x4 | [3] | [5, 5, 12] | argument on paper, not Lean (product_over_components) |
+
+## 2. Adopted candidates
+
+### `r01-diagfold-001` (dupflux-bulk, family diagfold, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "the diag factor becomes one diagonal block per vertex (corner: phase on the parity of its two flux bits; interior: phases on the flux parity P, on P*iw and on iw) plus single-wire phases, all solved once from the diag generator on the valid codes of both sectors; a block may leave the diag across every whole term whose generator commutes with it on both sectors and then enter the tail (head) gates of the next term that commute with it on the whole register; a corner block is one rzz or a cx-p-cx and an interior block a two-CX fold onto any duplicated-flux copy of its wires; position and form of every block are chosen by coordinate descent on the pp2-finished key at fixed reference angles, and the plain H3 circuit is kept unless beaten."; segments ['term:diag', 'pair:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "every block is a diagonal operator equal on each valid code to its part of exp(-i theta H_diag) (linear identity in the features checked to 1e-10, duplicated-flux wires are equal on valid codes, folds are undone), it crosses only whole terms whose generator commutes with it on both sectors (their exact unitaries commute with it on the valid subspace, which every term circuit preserves) and inside a term only gates that commute with it on the whole register, so the segment equals the ordered product on the valid states up to one global phase, and the choice reads gate counts at fixed angles only (one skeleton, angles -theta w affine)."
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `diag_cx_invariant`: Compress2x4.diag_cx_invariant (`lean/Compress2x4/Peephole.lean`): R2: a phase function that ignores the target bit is invariant under the CNOT relabelling.; stays numerical: ['(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag` | inside a term | [18, 5, 19] | [14, 5, 15] | 4.93e-14 | 4 | 4412 | 0 / 2.72e-14 | 0 | 8.88e-16 | n/a |
+| `2x3:diag|hop0` | layer boundary | [144, 119, 165] | [136, 116, 161] | 1.98e-13 | 4 | 4412 | 3.32e-15 / 1.69e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [687, 537, 735] | [674, 541, 732] | 7.81e-13 | 4 | 4412 | 1.36e-14 / 7.35e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [1374, 942, 1470] | [1347, 945, 1465] | 1.76e-12 | 4 | 4412 | 2.52e-13 / 1.47e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [859, 610, 899] | [855, 610, 899] | 9.62e-13 | 4 | 4412 | 1.59e-14 / 9.09e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1718, 1220, 1798] | [1710, 1220, 1798] | 2.04e-12 | 4 | 4412 | 1.64e-13 / 1.82e-12 | 0 | 1.78e-15 | n/a |
+| `2x3:hop6>diag` | term boundary | [66, 40, 55] | [62, 39, 51] | 9.73e-14 | 4 | 4412 | 2.97e-16 / 6.57e-14 | 0 | 4.44e-16 | n/a |
+| `2x4:diag` | inside a term | [28, 5, 26] | [24, 5, 22] | 7.82e-14 | 4 | 4016 | 0 / 3.66e-14 | 0 | 1.78e-15 | n/a |
+| `2x4:diag|hop0` | layer boundary | [154, 119, 172] | [146, 116, 168] | 3.63e-13 | 4 | 4016 | 1.81e-13 / 1.78e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [1107, 809, 1258] | [1086, 818, 1255] | 2.94e-12 | 4 | 4016 | 1.66e-12 / 1.24e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [2214, 1286, 2516] | [2171, 1299, 2511] | 5.05e-12 | 4 | 4016 | 2.5e-12 / 2.47e-12 | 8.03e-28 | 8.88e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [1480, 947, 1606] | [1468, 950, 1606] | 6.11e-12 | 4 | 4016 | 3.97e-12 / 1.61e-12 | 8.16e-26 | 8.88e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [2960, 1840, 3212] | [2936, 1845, 3212] | 1.28e-11 | 4 | 4016 | 9.19e-12 / 3.22e-12 | 7.48e-26 | 8.88e-16 | n/a |
+| `2x4:hop9>diag` | term boundary | [76, 40, 62] | [72, 39, 58] | 1.04e-13 | 4 | 4016 | 3.65e-16 / 7.52e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:plaq2>diag` | term boundary | [116, 61, 116] | [114, 60, 114] | 6.77e-13 | 4 | 4016 | 5.24e-13 / 1.32e-13 | 3.37e-28 | 4.44e-16 | n/a |
+
+### `r01-finish-001` (dupflux-bulk, family finish, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "pp2 peephole, then every pair CX(c,t) ... CX(c,t) whose middle holds only Z-type (rz/p) or only Y-type (ry) rotations on t plus gates that avoid t and are diagonal on c becomes one rzz(c,t) (Y-type: dressed by rx(+-pi/2) on t), repeated with pp2 to a fixed point."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "the middle gates that avoid t and are diagonal on c (or use c as a CX control) commute with CX(c,t) and with Z_c, and the t-rotations live on t alone, so CX R_A(theta) CX = exp(-i theta/2 Z_c A_t) (A = Z: rzz_as_cx_rz_cx, plus a global phase for p; A = Y: exp_conj_cx_yt with the frame rx(-pi/2) Z rx(pi/2) = Y) is the same operator at every angle, with a parameter that is the affine sum of the merged rotation parameters."
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `exp_conj_cx_yt`: Compress2x4.exp_conj_cx_yt (`lean/Compress2x4/Ucr.lean`): The exponential form used by the circuits: exp(c Z_i Y_t) = CX exp(c Y_t) CX.; stays numerical: ['(hit : i ≠ t)']
+  - rule `cx_conj_yt`: Compress2x4.cx_conj_yt (`lean/Compress2x4/Ucr.lean`): W1: one CNOT from control i into the target turns Y_t into Z_i Y_t.; stays numerical: ['(hit : i ≠ t)']
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:plaq1>diag` | term boundary | [106, 61, 109] | [104, 61, 107] | 1.25e-13 | 4 | 4412 | 7.97e-16 / 1.21e-13 | 0 | 1.78e-15 | n/a |
+
+### `r01-frameshare-001` (dupflux-bulk, family frameshare, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "carry the interior-vertex coupling basis: the closing edge block of a term (constant single-label multiplexed Ry on the intertwiner wire, controlled by the vertex's three flux bits) is carried past every later term that commutes with it exactly and merged with the next opening block at that vertex into one block (8 CX; 5 two-qubit gates when the product is -1 on the label; nothing when it is +1); blocks are placed in the folded or the raw flux frame per term kind (4 placements), each finished with pp2, and the lowest (n_2q, 2q depth, n_1q) wins."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "each term equals G_close T_stripped G_open exactly on the whole register (fold CNOTs only relabel the block's controls, the other gates beside it act on other wires), a carried G crosses only whole terms that commute with it on every state (checked by simulation at fixed reference angles, independent of the case angles), two single-label operators on one label multiply label by label, and the choice among placements uses gate counts only, which do not depend on the angles, so the gate list is one skeleton with constant block angles."
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `conj_merge`: CompressVqe.conj_merge (`lean/CompressVqe/Seed.lean`): `conj_merge`: two terms in the same frame W (W W' = 1) share it: (W' A W)(W' B W) = W' (A B) W.; stays numerical: ["(hW : W * W' = 1)"]
+  - rule `conj_merge_through`: CompressVqe.conj_merge_through (`lean/CompressVqe/Seed.lean`): `conj_merge_through`: an operator M that commutes with the frame W can sit between the two terms: (W' A W) M (W' B W) = W' (A M B) W.; stays numerical: ["(hW : W * W' = 1)", '(hM : W * M = M * W)']
+  - rule `exp_comm_indep_angles`: CompressVqe.exp_comm_indep_angles (`lean/CompressVqe/Seed.lean`): `exp_comm_indep_angles`: if A B = B A, then e^{aA} e^{bB} = e^{bB} e^{aA} for all a, b (independent angles): commuting terms may be reordered whatever their angles.; stays numerical: ['(h : A * B = B * A)']
+  - rule `ccz_phase`: Compress2x4.ccz_phase (`lean/Compress2x4/Bits.lean`): The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:hop0` | inside a term | [126, 114, 146] | [126, 114, 142] | 1.44e-13 | 4 | 4412 | 2.53e-15 / 1.37e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | [669, 536, 716] | [653, 524, 692] | 7.2e-13 | 4 | 4412 | 1.55e-14 / 6.83e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [674, 541, 732] | [671, 525, 711] | 7.43e-13 | 4 | 4412 | 1.49e-14 / 7.05e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [1347, 945, 1465] | [1342, 918, 1422] | 1.72e-12 | 4 | 4412 | 2.77e-13 / 1.41e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [855, 610, 899] | [835, 591, 865] | 9.14e-13 | 4 | 4412 | 1.54e-14 / 8.69e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1710, 1220, 1798] | [1643, 1171, 1690] | 1.88e-12 | 4 | 4412 | 1.31e-13 / 1.7e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop1>hop2` | term boundary | [149, 119, 118] | [148, 118, 114] | 1.3e-13 | 4 | 4412 | 1.99e-15 / 1.21e-13 | 0 | 0 | n/a |
+| `2x3:hop2` | inside a term | [101, 90, 82] | [100, 90, 78] | 8.82e-14 | 4 | 4412 | 1.58e-15 / 8.25e-14 | 0 | 0 | n/a |
+| `2x3:hop4` | inside a term | [121, 98, 164] | [121, 97, 160] | 1.53e-13 | 4 | 4412 | 1.41e-15 / 1.47e-13 | 0 | 0 | n/a |
+| `2x3:hop4>hop5` | term boundary | [231, 184, 314] | [231, 183, 310] | 2.96e-13 | 4 | 4412 | 2.97e-15 / 2.84e-13 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [184, 112, 164] | [176, 105, 154] | 1.71e-13 | 4 | 4412 | 1.04e-15 / 1.64e-13 | 0 | 0 | n/a |
+| `2x4:hop0` | inside a term | [126, 114, 146] | [126, 114, 142] | 3.8e-13 | 4 | 4016 | 2.4e-13 / 1.37e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9` | term boundary | [1079, 808, 1232] | [1055, 789, 1196] | 2.18e-12 | 4 | 4016 | 9.77e-13 / 1.16e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [1086, 818, 1255] | [1083, 790, 1222] | 2.73e-12 | 4 | 4016 | 1.5e-12 / 1.19e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [2171, 1299, 2511] | [2166, 1259, 2444] | 5.18e-12 | 4 | 4016 | 2.72e-12 / 2.39e-12 | 1.02e-28 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [1468, 950, 1606] | [1440, 924, 1550] | 5.86e-12 | 4 | 4016 | 3.83e-12 / 1.54e-12 | 6.71e-26 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [2936, 1845, 3212] | [2826, 1788, 3020] | 1.11e-11 | 4 | 4016 | 7.87e-12 / 3.01e-12 | 1.31e-26 | 4.44e-16 | n/a |
+| `2x4:hop1>hop2` | term boundary | [149, 119, 118] | [148, 118, 114] | 1.96e-13 | 4 | 4016 | 7.06e-14 / 1.21e-13 | 0 | 0 | n/a |
+| `2x4:hop2` | inside a term | [101, 90, 82] | [100, 90, 78] | 2.44e-13 | 4 | 4016 | 1.59e-13 / 8.25e-14 | 0 | 0 | n/a |
+| `2x4:hop4` | inside a term | [121, 98, 164] | [121, 97, 160] | 1.53e-13 | 4 | 4016 | 1.37e-15 / 1.47e-13 | 0 | 0 | n/a |
+| `2x4:hop4>hop5` | term boundary | [250, 181, 326] | [250, 179, 318] | 3.11e-13 | 4 | 4016 | 2.37e-15 / 2.99e-13 | 0 | 0 | n/a |
+| `2x4:hop5` | inside a term | [129, 92, 162] | [129, 92, 158] | 1.6e-13 | 4 | 4016 | 1.13e-15 / 1.51e-13 | 0 | 0 | n/a |
+| `2x4:hop5>hop6` | term boundary | [252, 195, 264] | [252, 194, 256] | 5.81e-13 | 4 | 4016 | 3.14e-13 / 2.61e-13 | 0 | 0 | n/a |
+| `2x4:hop7` | inside a term | [121, 98, 164] | [121, 97, 160] | 1.53e-13 | 4 | 4016 | 1.09e-15 / 1.47e-13 | 0 | 0 | n/a |
+| `2x4:hop7>hop8` | term boundary | [231, 184, 314] | [231, 183, 310] | 5.38e-13 | 4 | 4016 | 2.47e-13 / 2.84e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [289, 181, 258] | [281, 176, 248] | 2.49e-12 | 4 | 4016 | 1.93e-12 / 2.65e-13 | 8.54e-26 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [385, 234, 348] | [369, 225, 328] | 3.58e-12 | 4 | 4016 | 2.98e-12 / 3.49e-13 | 6.28e-26 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [297, 179, 274] | [289, 175, 264] | 2.57e-12 | 4 | 4016 | 2.1e-12 / 2.82e-13 | 3.51e-26 | 0 | n/a |
+
+### `r01-termresynth-001` (dupflux-bulk, family termresynth, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "re-synthesise every plaquette term from the H3 circuit's corner frames and ladder: replace the per-corner flags g = third AND q by exact dark indicators d = (third XOR x) AND q (one in-place CX + one Margolus relative-phase Toffoli per interior corner), either OR them into one flag G (relative-phase OR tree; spare wires obtained by clearing a duplicated link copy outside the plaquette with one CX, also used instead of 2-CX in-frame clears) and rotate with a multiplexor over (x, G), or rotate with a multiplexor over (x, d); move each CCZ sign correction of the frame into the rotation as a relative-phase Toffoli flip of the target around the parity walk (3 CX instead of 5); Walsh support and walk re-solved on the theta-free table (exhaustive for 4 controls, MILP for 5, LP above); the variant with the lowest (n_2q, 2q depth, n_1q) is kept."; segments ['term:*', 'group:plaqs']
+- (b) WHY (proposer's words): "the frame F (H3's without its flags and CCZ blocks) maps the plaquette generator to X_t (x) diag(s Phi) on the occupied strings, where the sign s = (-1)^((NOT x) AND third) of each removed CCZ is restored exactly by flipping t with that bit inside the diagonal walk, Phi is a function of the multiplexor's controls on every occupied string (checked at build), the flag computation C and the flips are permutations times phases diagonal on wires other than t, so they cancel against their inverses and F^-1 C^-1 M C F = exp(-i theta h) on every valid state; a cleared link copy is restored by the same CX because the plaquette never changes that link."
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `ucr_comm_ctrl_phase`: Compress2x4.ucr_comm_ctrl_phase (`lean/Compress2x4/Conj.lean`): Flags (linsynth._flag_gates): a uniformly controlled rotation commutes with any phase that is diagonal in its control labels (here: the relative phase of a Margolus/RC3X AND whose inputs and output are all controls of the multiplexor), so a relative-phase compute ... uncompute pair around it cancels (with `relphase_cancel`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `exp_agree_mulVec`: Compress2x4.exp_agree_mulVec (`lean/Compress2x4/Exp.lean`): Vector form: the exponentials agree on every vector fixed by the projector.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)', '(hv : P *ᵥ v = v)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `xorLinear_conj_flip`: Compress2x4.xorLinear_conj_flip (`lean/Compress2x4/Bits.lean`): Conjugating an X-string by a CNOT network gives the X-string of the transformed flip vector.; stays numerical: ['(hL : XorLinear L)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+  - rule `ccz_phase`: Compress2x4.ccz_phase (`lean/Compress2x4/Bits.lean`): The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.; stays numerical: none
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:plaq0` | inside a term | [88, 55, 74] | [74, 38, 80] | 7.32e-14 | 4 | 4412 | 1.54e-15 / 6.94e-14 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [176, 105, 154] | [156, 78, 152] | 1.56e-13 | 4 | 4412 | 2.16e-15 / 1.47e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | [96, 57, 90] | [82, 40, 72] | 8.21e-14 | 4 | 4412 | 8.19e-16 / 7.81e-14 | 0 | 0 | n/a |
+| `2x4:plaq0` | inside a term | [88, 55, 74] | [74, 38, 80] | 7.34e-14 | 4 | 4016 | 1.16e-15 / 6.94e-14 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [369, 225, 328] | [302, 131, 326] | 3.18e-13 | 4 | 4016 | 3.16e-15 / 3.03e-13 | 0 | 0 | n/a |
+| `2x4:plaq1` | inside a term | [201, 126, 184] | [146, 57, 174] | 1.63e-13 | 4 | 4016 | 1.8e-15 / 1.56e-13 | 0 | 0 | n/a |
+| `2x4:plaq2` | inside a term | [96, 57, 90] | [82, 39, 72] | 8.24e-14 | 4 | 4016 | 8.19e-16 / 7.81e-14 | 0 | 0 | n/a |
+
+### `r01-startreach-001` (dupflux-start, family startreach, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "B=1 start as a one-hot (W-type) preparation with one rzz-form controlled-ry per extra branch (3 two-qubit gates at 2x3, 5 at 2x4, against 4 and 7); every layer-1 hop (c2x4 rpkg_lin) and plaquette (cfg_t_lin) synthesised only on the blocks of its term graph touched by the sign-independent reachable set (where cheaper than the H3 term at the fixed reference angle 0.37), diagonal group as in H3; then every two-qubit gate with a qubit constant on the state's support (or a diagonal gate seeing at most 3 of its 4 pair values), read from sparse simulations at two fixed generic reference angle sets and all sign patterns, is replaced by its one-qubit reduct; then the pp2 finishing pass."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "the one-hot start equals cos(a) u1 + sin(a) u on every sign pattern (cry_as_rzz, cx_xorLinear), each restricted term equals exp(-i theta H_gamma) on every string of the blocks its reachable set touches so by induction the state stays exact (agree_on_reachable_n, circuit_exact_on_reachable), each reduced gate agrees with the original on every column of the support (kron_agree_of_support, up to one global phase for the diagonal case) and the support at a generic reference point contains the support at every angle set (amplitudes are trigonometric polynomials in the angles), and pp2 only rewrites operator identities."
+  - rule `agree_on_reachable_n`: Compress2x4.agree_on_reachable_n (`lean/Compress2x4/Reach.lean`): theorem agree_on_reachable_n (U V : ℕ → M → M) (S : ℕ → Set M) (hagree : ∀ i, ∀ x ∈ S i, V i x = U i x) (hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1)) : ∀ k, ∀ x ∈ S 0, run V k x = run U k x ∧ run U k x ∈ S k; stays numerical: ['(hagree : ∀ i, ∀ x ∈ S i, V i x = U i x)', '(hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1))']
+  - rule `circuit_exact_on_reachable`: Compress2x4.circuit_exact_on_reachable (`lean/Compress2x4/Glue.lean`): G3: per-step agreement on vectors supported on S_i and the reachability map S_i -> S_{i+1} of the exact steps give: the candidate circuit equals the exact one on the reference basis vector (and every vector supported on S_0).; stays numerical: ['(hagree : ∀ i v, (∀ p, p ∉ S i → v p = 0) → V i v = U i v)', '(hmap : ∀ i v, (∀ p, p ∉ S i → v p = 0) → ∀ p, p ∉ S (i + 1) → U i v p = 0)', '(hv : ∀ p, p ∉ S 0 → v p = 0)']
+  - rule `exp_step_maps`: Compress2x4.exp_step_maps (`lean/Compress2x4/Glue.lean`): G2 in the form G3 needs: an exact step exp(M) with M block diagonal for C = S_{i+1} ⊇ S_i maps vectors supported on S_i to vectors supported on S_{i+1}.; stays numerical: ['(hsub : Si ⊆ Sj)', '(hM : ∀ i j, (i ∈ Sj ∧ j ∉ Sj) ∨ (i ∉ Sj ∧ j ∈ Sj) → M i j = 0)', '(hv : ∀ p, p ∉ Si → v p = 0)']
+  - rule `exp_mulVec_supported`: Compress2x4.exp_mulVec_supported (`lean/Compress2x4/Glue.lean`): theorem exp_mulVec_supported (M : Matrix ι ι ℂ) (C : Set ι) [DecidablePred (· ∈ C)] (hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0) (v : ι → ℂ) (hv : ∀ i, i ∉ C → v i = 0) : ∀ i, i ∉ C → (exp M *ᵥ v) i = 0; stays numerical: ['(hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0)', '(hv : ∀ i, i ∉ C → v i = 0)']
+  - rule `kron_agree_of_support`: Compress2x4.kron_agree_of_support (`lean/Compress2x4/Glue.lean`): theorem kron_agree_of_support (W U : Matrix σ σ ℂ) (T : Set σ) (hcol : ∀ i, ∀ j ∈ T, W i j = U i j) (v : σ × τ → ℂ) (hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0) : (W ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v = (U ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v; stays numerical: ['(hcol : ∀ i, ∀ j ∈ T, W i j = U i j)', '(hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0)']
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `cx_xorLinear`: Compress2x4.cx_xorLinear (`lean/Compress2x4/Bits.lean`): theorem cx_xorLinear {n : ℕ} (c t : Fin n) (hct : c ≠ t) : XorLinear (cxE c t hct); stays numerical: ['(hct : c ≠ t)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [687, 537, 738] | [232, 168, 190] | 2.35e-13 | 4 | 4 | 2.05e-14 / 1.99e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [859, 610, 902] | [378, 222, 327] | 3.67e-13 | 4 | 4 | 1.95e-15 / 3.5e-13 | 0 | 0 | n/a |
+| `2x3:B1:start` | start | [4, 4, 9] | [3, 3, 8] | 5.52e-15 | 8 | 8 | 1.64e-16 / 5.23e-15 | 0 | 0 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [691, 537, 744] | [297, 230, 241] | 2.73e-13 | 8 | 8 | 1.36e-15 / 2.55e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [863, 610, 908] | [443, 284, 378] | 4.28e-13 | 8 | 8 | 1.94e-15 / 4.06e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [1107, 809, 1262] | [355, 245, 278] | 3.36e-13 | 4 | 4 | 2.4e-14 / 2.92e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [1480, 947, 1610] | [655, 340, 554] | 2.4e-12 | 11 | 11 | 1.51e-12 / 5.96e-13 | 8.7e-28 | 8.88e-16 | n/a |
+| `2x4:B1:start` | start | [7, 4, 10] | [5, 5, 12] | 9.9e-15 | 16 | 16 | 1.7e-16 / 9.41e-15 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [1114, 809, 1268] | [445, 329, 344] | 3.9e-13 | 16 | 16 | 2.33e-15 / 3.65e-13 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [1487, 947, 1616] | [745, 426, 620] | 2.6e-12 | 24 | 24 | 1.64e-12 / 6.69e-13 | 4.29e-28 | 1.78e-15 | n/a |
+
+### `r01-frameshare-001` (spinnet-bulk, family frameshare, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "between two consecutive spin-network plaquettes P, Q the wrapper tail V_P^dag and head V_Q are fused: at every interior corner s that both plaquettes share (same three links a, b, c, same vertex bit v), the two 17-CX corner blocks (3-AND flag, corner-bit uncompute/compute, recoupling cry) become one 10-CX block S_v Z_w . CX(v,w) . UCRy_{abc->v}(r_Q^T r_P) . CX(v,w) . S_v^dag Z_w, with Q's corner-bit wires relabelled so that both plaquettes use the same corner wire w; unshared corners, gauge CZs and the inner circuits are the continued H3 gates unchanged."; segments ['pair:plaq0,plaq1', 'group:plaqs', 'pair:*', 'layer:HPD', 'layer2:HPD']
+- (b) WHY (proposer's words): "on states with the scratch flags t1 = t2 = 0 each corner block equals ctrl_{abc}[Y (v,w)] ctrl_{abc}[r on v] with Y = CX(v->w).S_v Z_w the rccx(t2, v, cb) at t2 = 1 (identity at t2 = 0), so the P-tail/Q-head product at s is ctrl_{abc}[Y Rm Y] = S_v Z_w CX ctrl_{abc}(Rm) CX S_v^dag Z_w (the outer factors cancel at abc != 111), blocks on different corners act on disjoint targets with links only as controls and commute, and a reflection part Z_v of Rm equals Z_w on the input because Y must clear w there (w = abc AND v, the exactness of P's term circuit); a permutation of ancilla wires that are |0> at a term's start does not change the term."
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `agree_on_reachable`: Compress2x4.agree_on_reachable (`lean/Compress2x4/Sanity.lean`): Restriction to reachable states, two steps: if the candidate step V1 agrees with the exact step U1 on a set S1 of inputs, U1 maps S1 into S2, and V2 agrees with U2 on S2, then the two-step products agree on S1. A circuit only has to be exact on the states it can actually receive.; stays numerical: ['(h1 : ∀ x ∈ S1, V1 x = U1 x)', '(hmap : ∀ x ∈ S1, U1 x ∈ S2)', '(h2 : ∀ y ∈ S2, V2 y = U2 y)']
+  - rule `z_ry_z`: Compress2x4.z_ry_z (`lean/Compress2x4/Conj.lean`): theorem z_ry_z (φ : ℝ) : pz * Ry φ * pz = Ry (-φ); stays numerical: none
+  - rule `exp_conj_cx_yt`: Compress2x4.exp_conj_cx_yt (`lean/Compress2x4/Ucr.lean`): The exponential form used by the circuits: exp(c Z_i Y_t) = CX exp(c Y_t) CX.; stays numerical: ['(hit : i ≠ t)']
+  - rule `walk_factors_comm`: Compress2x4.walk_factors_comm (`lean/Compress2x4/Pair.lean`): The factors Z_i Y_t and Z_j Y_t of the parity walk commute (i, j != t), the premise of W2.; stays numerical: ['(hi : i ≠ t)', '(hj : j ≠ t)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [511, 354, 902] | [462, 313, 797] | 8.74e-13 | 4 | 4412 | 2.45e-14 / 8.31e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1022, 705, 1804] | [924, 623, 1594] | 1.8e-12 | 4 | 4412 | 8.86e-14 / 1.66e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [210, 154, 368] | [161, 113, 263] | 2.74e-13 | 4 | 4412 | 2.65e-15 / 2.65e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [883, 576, 1565] | [785, 483, 1355] | 4.43e-12 | 4 | 4016 | 2.54e-12 / 1.42e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [1766, 1143, 3130] | [1570, 957, 2710] | 3.2e-12 | 4 | 4016 | 2.68e-13 / 2.83e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [280, 212, 496] | [231, 163, 391] | 4.16e-13 | 4 | 4016 | 4.71e-15 / 4.01e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [385, 289, 680] | [287, 196, 470] | 4.95e-13 | 4 | 4016 | 5.59e-15 / 4.79e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [280, 212, 496] | [231, 168, 391] | 4.16e-13 | 4 | 4016 | 4.36e-15 / 4.01e-13 | 0 | 0 | n/a |
+
+### `r01-native2q-001` (spinnet-bulk, family native2q, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "a pass that finds every run of two-qubit gates on one qubit pair (cx, cz, cp, rzz; one-qubit gates on the two wires and, for a chosen control wire c, other two-qubit gates that touch c only through its Z basis may sit in between) in which c is a Z-control of every run gate and carries only diagonal one-qubit gates, writes the run as sum_k |k><k|_c (x) e^{i g_k} R_P(psi_k) C_k by a symbolic Clifford-frame normal form (C_k constant Clifford, psi_k and g_k affine in the gate parameters with exact rational coefficients), and re-emits it as one rzz (C_1 C_0^dag a rotation of P by a multiple of pi/2), one cx / cz (C_1 C_0^dag = R_P(k pi/2) Q, Q a Pauli anticommuting with P), or one-qubit gates only when the branches agree."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "a c-diagonal block with branches e^{i g_0} R_P(psi_0) C_0 and e^{i g_1} R_P(psi_1) Q^e C_0 equals p_c(g_1-g_0) V^dag rz(m) rzz(d) V C_0 (e = 0; m, d the half sum and half difference, V P V^dag = Z; rules rzz_as_cx_rz_cx, cry_as_rzz) or p_c(g_1-g_0) R_P((psi_0+psi_1)/2) CQ R_P((psi_0-psi_1)/2) C_0 (e = 1) as an operator identity for every angle, gates that act on c only through Z commute with every gate of such a block so the block may be moved past them, the new parameters are fixed rational combinations of the old ones plus multiples of pi/2 (skeleton and affine law kept), and every replaced 4x4 block is compared with the original at build time."
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `z_ry_z`: Compress2x4.z_ry_z (`lean/Compress2x4/Conj.lean`): theorem z_ry_z (φ : ℝ) : pz * Ry φ * pz = Ry (-φ); stays numerical: none
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `RZZ_mul_RZZ`: Compress2x4.RZZ_mul_RZZ (`lean/Compress2x4/Sanity.lean`): Two ZZ rotations on the same pair merge by adding their angles (rewrite: RZZ a RZZ b = RZZ (a + b)); in particular they commute.; stays numerical: none
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag` | inside a term | [20, 15, 25] | [14, 11, 19] | 2.89e-14 | 4 | 4412 | 0 / 2.61e-14 | 0 | 8.88e-16 | n/a |
+| `2x3:diag|hop0` | layer boundary | [66, 45, 115] | [60, 42, 109] | 1.34e-13 | 4 | 4412 | 7.46e-15 / 1.22e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [301, 201, 534] | [294, 197, 529] | 5.94e-13 | 4 | 4412 | 1.35e-14 / 5.65e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [602, 399, 1068] | [588, 392, 1058] | 1.2e-12 | 4 | 4412 | 3.57e-14 / 1.13e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [462, 313, 797] | [445, 300, 801] | 8.82e-13 | 4 | 4412 | 2.45e-14 / 8.39e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [924, 623, 1594] | [890, 598, 1602] | 1.8e-12 | 4 | 4412 | 7.86e-14 / 1.68e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop6>diag` | term boundary | [43, 30, 64] | [36, 26, 59] | 7.34e-14 | 4 | 4412 | 6.78e-16 / 6.69e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:hop6>plaq0` | term boundary | [128, 93, 223] | [117, 84, 220] | 2.36e-13 | 4 | 4412 | 3.34e-15 / 2.26e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:plaq0` | inside a term | [105, 77, 184] | [94, 68, 181] | 1.93e-13 | 4 | 4412 | 2.44e-15 / 1.86e-13 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [161, 113, 263] | [151, 104, 271] | 2.81e-13 | 4 | 4412 | 2.78e-15 / 2.72e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | [105, 77, 184] | [98, 71, 188] | 2.03e-13 | 4 | 4412 | 1.94e-15 / 1.95e-13 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | [125, 90, 209] | [112, 81, 207] | 2.29e-13 | 4 | 4412 | 2.2e-15 / 2.21e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:diag` | inside a term | [32, 21, 38] | [24, 16, 30] | 4.5e-14 | 4 | 4016 | 0 / 3.97e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:diag|hop0` | layer boundary | [78, 45, 128] | [70, 42, 120] | 1.45e-13 | 4 | 4016 | 5.86e-15 / 1.36e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [498, 316, 885] | [489, 312, 878] | 9.82e-13 | 4 | 4016 | 2.28e-14 / 9.38e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [996, 624, 1770] | [978, 618, 1756] | 2.64e-12 | 4 | 4016 | 6.07e-13 / 1.88e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [785, 483, 1355] | [758, 464, 1361] | 4.77e-12 | 4 | 4016 | 2.82e-12 / 1.43e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [1570, 957, 2710] | [1516, 921, 2722] | 3.28e-12 | 4 | 4016 | 3.19e-13 / 2.86e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:hop9>diag` | term boundary | [55, 30, 78] | [46, 26, 71] | 8.6e-14 | 4 | 4016 | 8.63e-16 / 8.05e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [128, 77, 224] | [117, 68, 221] | 2.36e-13 | 4 | 4016 | 3.3e-15 / 2.26e-13 | 0 | 0 | n/a |
+| `2x4:plaq0` | inside a term | [105, 77, 184] | [94, 68, 181] | 1.93e-13 | 4 | 4016 | 2.08e-15 / 1.86e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [231, 163, 391] | [213, 147, 396] | 4.21e-13 | 4 | 4016 | 4.75e-15 / 4.07e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [287, 196, 470] | [269, 180, 482] | 5.06e-13 | 4 | 4016 | 5.04e-15 / 4.9e-13 | 0 | 0 | n/a |
+| `2x4:plaq1` | inside a term | [175, 135, 312] | [160, 121, 313] | 3.42e-13 | 4 | 4016 | 3.7e-15 / 3.29e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [231, 168, 391] | [216, 154, 399] | 4.28e-13 | 4 | 4016 | 4.11e-15 / 4.12e-13 | 0 | 0 | n/a |
+| `2x4:plaq2` | inside a term | [105, 77, 184] | [98, 71, 188] | 2.02e-13 | 4 | 4016 | 1.99e-15 / 1.95e-13 | 0 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | [137, 93, 222] | [122, 83, 218] | 2.44e-13 | 4 | 4016 | 2.03e-15 / 2.34e-13 | 0 | 4.44e-16 | n/a |
+
+### `r01-termresynth-001` (spinnet-bulk, family termresynth, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "each plaquette term is re-synthesised from ctx.term_matrix: CX fan-out from a pivot link onto the other plaquette links, greedy class-controlled Givens rotations (Gray-code uniformly controlled Ry, the class given by the pivot side and 2-3 frame-bit literals) on the recoupled vertex bits until every coupling is a pivot flip, up to two rccx AND-flags on clean ancillas, then H . (sparse Walsh phase polynomial of the pivot amplitude D, rz/rzz on a TSP-ordered parity walk, angles 2 theta w_S) . H and the inverse frame; plaquettes whose multiplexor needs more than 9 control bits (2x4 plaq1) and all other factors keep the continued H3 term circuit."; segments ['term:plaq0', 'term:plaq1', 'group:plaqs']
+- (b) WHY (proposer's words): "in the theta-free frame W (fan-out, Givens rotations, AND-flags) the generator on the span of the valid image equals X_pivot (x) diag(D) (every coupling checked at build time to be the pivot partner, to 1e-11), D = sum_S w_S Z_S exactly on every constrained entry, so W^dag H_p exp(-i theta sum_S w_S Z_S Z_p) H_p W = exp(-i theta H_gamma) on every valid state of both sectors and every theta, and the rccx relative phases are diagonal on wires the middle block only reads, so they cancel."
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_agree_on_invariant`: Compress2x4.exp_agree_on_invariant (`lean/Compress2x4/Exp.lean`): Projector form: if P is idempotent, A and B agree on the range of P, and B maps the range of P into itself, then exp A and exp B agree on the range of P.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:plaq0` | inside a term | [94, 68, 181] | [77, 63, 82] | 8.38e-14 | 4 | 4412 | 1.48e-15 / 8.05e-14 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | [98, 71, 188] | [86, 72, 91] | 9.9e-14 | 4 | 4412 | 1.11e-15 / 9.51e-14 | 0 | 0 | n/a |
+| `2x4:plaq0` | inside a term | [94, 68, 181] | [77, 63, 82] | 8.34e-14 | 4 | 4016 | 8.74e-16 / 8.05e-14 | 0 | 0 | n/a |
+
+### `r01-startreach-001` (spinnet-start, family startreach, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "B=1 start as a one-hot preparation (ry(2a) on the sin pivot, one rzz-form controlled-ry per extra branch, parity fan-out; 3 two-qubit gates at 2x3, 5 at 2x4 against 4 and 7); every layer-1 hop and plaquette either as the continued H3 term or, where cheaper at the fixed reference angle 0.37, as the c2x4 block synthesis (reach.synth_on, LP linear-reversible stage) on the sector strings of the components that the reachable set touches only; diagonal group as in H3; then every two-qubit gate with a qubit constant on the structural support (sparse simulations at two fixed generic reference angle sets, every sign pattern) is replaced by its one-qubit reduct, then the pp2 finishing pass."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "the one-hot start equals cos(a) u1 + sin(a) u on every sign pattern (cry_as_rzz, cx_xorLinear), each restricted term equals exp(-i theta H_gamma) on every codeword of the components its reachable set touches so by induction the state stays exact (agree_on_reachable_n, circuit_exact_on_reachable), each reduced gate agrees with the original on every column of the support (kron_agree_of_support, one global phase for the diagonal case), whose generic-point value contains the support at every angle set, and pp2 only rewrites operator identities."
+  - rule `agree_on_reachable_n`: Compress2x4.agree_on_reachable_n (`lean/Compress2x4/Reach.lean`): theorem agree_on_reachable_n (U V : ℕ → M → M) (S : ℕ → Set M) (hagree : ∀ i, ∀ x ∈ S i, V i x = U i x) (hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1)) : ∀ k, ∀ x ∈ S 0, run V k x = run U k x ∧ run U k x ∈ S k; stays numerical: ['(hagree : ∀ i, ∀ x ∈ S i, V i x = U i x)', '(hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1))']
+  - rule `circuit_exact_on_reachable`: Compress2x4.circuit_exact_on_reachable (`lean/Compress2x4/Glue.lean`): G3: per-step agreement on vectors supported on S_i and the reachability map S_i -> S_{i+1} of the exact steps give: the candidate circuit equals the exact one on the reference basis vector (and every vector supported on S_0).; stays numerical: ['(hagree : ∀ i v, (∀ p, p ∉ S i → v p = 0) → V i v = U i v)', '(hmap : ∀ i v, (∀ p, p ∉ S i → v p = 0) → ∀ p, p ∉ S (i + 1) → U i v p = 0)', '(hv : ∀ p, p ∉ S 0 → v p = 0)']
+  - rule `exp_step_maps`: Compress2x4.exp_step_maps (`lean/Compress2x4/Glue.lean`): G2 in the form G3 needs: an exact step exp(M) with M block diagonal for C = S_{i+1} ⊇ S_i maps vectors supported on S_i to vectors supported on S_{i+1}.; stays numerical: ['(hsub : Si ⊆ Sj)', '(hM : ∀ i j, (i ∈ Sj ∧ j ∉ Sj) ∨ (i ∉ Sj ∧ j ∈ Sj) → M i j = 0)', '(hv : ∀ p, p ∉ Si → v p = 0)']
+  - rule `exp_mulVec_supported`: Compress2x4.exp_mulVec_supported (`lean/Compress2x4/Glue.lean`): theorem exp_mulVec_supported (M : Matrix ι ι ℂ) (C : Set ι) [DecidablePred (· ∈ C)] (hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0) (v : ι → ℂ) (hv : ∀ i, i ∉ C → v i = 0) : ∀ i, i ∉ C → (exp M *ᵥ v) i = 0; stays numerical: ['(hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0)', '(hv : ∀ i, i ∉ C → v i = 0)']
+  - rule `kron_agree_of_support`: Compress2x4.kron_agree_of_support (`lean/Compress2x4/Glue.lean`): theorem kron_agree_of_support (W U : Matrix σ σ ℂ) (T : Set σ) (hcol : ∀ i, ∀ j ∈ T, W i j = U i j) (v : σ × τ → ℂ) (hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0) : (W ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v = (U ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v; stays numerical: ['(hcol : ∀ i, ∀ j ∈ T, W i j = U i j)', '(hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0)']
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `cx_xorLinear`: Compress2x4.cx_xorLinear (`lean/Compress2x4/Bits.lean`): theorem cx_xorLinear {n : ℕ} (c t : Fin n) (hct : c ≠ t) : XorLinear (cxE c t hct); stays numerical: ['(hct : c ≠ t)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [301, 201, 537] | [197, 137, 301] | 3.5e-13 | 4 | 4 | 2.21e-14 / 3.14e-13 | 0 | 1.33e-15 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [511, 354, 905] | [382, 286, 566] | 6.04e-13 | 4 | 4 | 4.14e-15 / 5.83e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start` | start | [4, 4, 9] | [3, 3, 8] | 5.52e-15 | 8 | 8 | 1.64e-16 / 5.23e-15 | 0 | 0 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [305, 201, 543] | [218, 154, 429] | 4.67e-13 | 8 | 8 | 4.84e-15 / 4.5e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [515, 354, 911] | [405, 308, 699] | 7.5e-13 | 8 | 8 | 6.7e-15 / 7.25e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [498, 316, 889] | [304, 202, 443] | 5.02e-13 | 4 | 4 | 2.1e-14 / 4.61e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [883, 576, 1569] | [663, 451, 1139] | 2.32e-12 | 11 | 11 | 9.24e-13 / 1.16e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:B1:start` | start | [7, 4, 10] | [5, 5, 12] | 9.9e-15 | 16 | 16 | 1.7e-16 / 9.41e-15 | 0 | 0 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [505, 316, 895] | [350, 229, 674] | 7.37e-13 | 16 | 16 | 6.87e-15 / 7.1e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [890, 576, 1575] | [709, 478, 1370] | 2.99e-12 | 24 | 24 | 1.3e-12 / 1.4e-12 | 0 | 1.78e-15 | n/a |
+
+## 3. Rejected candidates
+
+- `r01-flagflow-001` (dupflux-bulk, flagflow): reason `timeout`, decisions [], worst case `n/a` error n/a
+
+## 4. Loop state
+
+- dupflux-bulk: verdict n/a; runs used 5; live families ['seed', 'diagfold', 'finish', 'flagflow', 'frameshare', 'termresynth']; retired []
+- dupflux-start: verdict n/a; runs used 1; live families ['seed', 'startreach']; retired []
+- spinnet-bulk: verdict n/a; runs used 3; live families ['seed', 'frameshare', 'native2q', 'termresynth']; retired []
+- spinnet-start: verdict n/a; runs used 1; live families ['seed', 'startreach']; retired []
+
+
+# Level after round 2
+
+Source: `compress_h/levels/assembly-r02.json`; rules from `compress_h/lean_rules.json` (build log sha256 `e71158a899fdcbdc2f639018839f767b42e69d828bd004f56eb7c84ddc3b052f`).  Every number below is read from `compress_h/levels/round-02.json`.
+
+## 1. Level table
+
+| encoding | unit | key before | key after | -ln P0 after (H2-2 / Helios-1) | pieces | X1 | valid |
+|---|---|---|---|---|---|---|---|
+| dupflux | U1 2x3 HD | [667, 524, 707] | [649, 512, 622] | 0.8575 / 1.4038 | 1 | 6.86e-13 | True |
+| dupflux | U1 2x3 HPD | [819, 604, 859] | [797, 581, 759] | 1.0572 / 1.7316 | 3 | 8.38e-13 | True |
+| dupflux | U1 2x4 HD | [1079, 789, 1218] | [1044, 779, 1052] | 1.3816 / 2.2662 | 1 | 2.98e-12 | True |
+| dupflux | U1 2x4 HPD | [1369, 911, 1541] | [1337, 908, 1333] | 1.7713 / 2.9071 | 3 | 6.17e-12 | True |
+| dupflux | U2 2x3 HD | [1334, 917, 1414] | [1295, 889, 1245] | 1.7189 / 2.8205 | 1 | 1.51e-12 | True |
+| dupflux | U2 2x3 HPD | [1638, 1208, 1718] | [1592, 1162, 1517] | 2.1119 / 3.4700 | 6 | 1.78e-12 | True |
+| dupflux | U2 2x4 HD | [2158, 1258, 2436] | [2085, 1241, 2104] | 2.7658 / 4.5349 | 1 | 6.39e-12 | True |
+| dupflux | U2 2x4 HPD | [2738, 1814, 3082] | [2672, 1809, 2665] | 3.5398 / 5.8114 | 6 | 5.7e-12 | True |
+| dupflux | U3 2x3 B0 HD L=1 | [212, 157, 198] | [206, 158, 170] | 0.2675 / 0.4385 | 1 | 2.24e-13 | True |
+| dupflux | U3 2x3 B0 HPD L=1 | [364, 212, 341] | [341, 194, 288] | 0.4476 / 0.7384 | 1 | 3.32e-13 | True |
+| dupflux | U3 2x3 B1 HD L=1 | [282, 220, 244] | [261, 206, 202] | 0.3447 / 0.5671 | 1 | 2.43e-13 | True |
+| dupflux | U3 2x3 B1 HPD L=1 | [434, 275, 387] | [396, 242, 319] | 0.5201 / 0.8533 | 1 | 3.95e-13 | True |
+| dupflux | U3 2x4 B0 HD L=1 | [326, 229, 291] | [316, 228, 256] | 0.4100 / 0.6734 | 1 | 3.45e-13 | True |
+| dupflux | U3 2x4 B0 HPD L=1 | [631, 325, 574] | [580, 274, 498] | 0.7626 / 1.2532 | 1 | 2.8e-12 | True |
+| dupflux | U3 2x4 B1 HD L=1 | [424, 316, 349] | [398, 301, 298] | 0.5239 / 0.8589 | 1 | 3.88e-13 | True |
+| dupflux | U3 2x4 B1 HPD L=1 | [729, 413, 632] | [662, 347, 539] | 0.8735 / 1.4359 | 1 | 2.8e-12 | True |
+| dupflux | U4 2x3 B0 HD L=2 | [879, 624, 905] | [853, 609, 792] | 1.1280 / 1.8542 | 2 | 8.95e-13 | True |
+| dupflux | U4 2x3 B0 HD L=3 | [1546, 1017, 1612] | [1499, 986, 1415] | 1.9859 / 3.2584 | 2 | 1.6e-12 | True |
+| dupflux | U4 2x3 B0 HPD L=2 | [1183, 816, 1200] | [1137, 775, 1044] | 1.5048 / 2.4700 | 4 | 1.14e-12 | True |
+| dupflux | U4 2x3 B0 HPD L=3 | [2002, 1420, 2059] | [1932, 1356, 1802] | 2.5571 / 4.2061 | 7 | 2.6e-12 | True |
+| dupflux | U4 2x3 B1 HD L=2 | [949, 687, 951] | [908, 657, 824] | 1.2021 / 1.9708 | 2 | 9.02e-13 | True |
+| dupflux | U4 2x3 B1 HD L=3 | [1616, 1080, 1658] | [1554, 1034, 1447] | 2.0630 / 3.3869 | 2 | 1.58e-12 | True |
+| dupflux | U4 2x3 B1 HPD L=2 | [1253, 879, 1246] | [1192, 823, 1075] | 1.5770 / 2.5938 | 4 | 1.2e-12 | True |
+| dupflux | U4 2x3 B1 HPD L=3 | [2072, 1483, 2105] | [1987, 1404, 1833] | 2.6339 / 4.3251 | 7 | 2e-12 | True |
+| dupflux | U4 2x4 B0 HD L=2 | [1405, 889, 1509] | [1355, 876, 1308] | 1.7873 / 2.9355 | 2 | 3.67e-12 | True |
+| dupflux | U4 2x4 B0 HD L=3 | [2484, 1358, 2727] | [2396, 1338, 2360] | 3.1753 / 5.2205 | 2 | 2.76e-12 | True |
+| dupflux | U4 2x4 B0 HPD L=2 | [2000, 1181, 2115] | [1916, 1174, 1828] | 2.5315 / 4.1579 | 4 | 9.44e-12 | True |
+| dupflux | U4 2x4 B0 HPD L=3 | [3369, 2084, 3656] | [3251, 2075, 3160] | 4.3030 / 7.0779 | 7 | 3.45e-12 | True |
+| dupflux | U4 2x4 B1 HD L=2 | [1503, 952, 1567] | [1437, 924, 1350] | 1.9036 / 3.1233 | 2 | 1.55e-12 | True |
+| dupflux | U4 2x4 B1 HD L=3 | [2582, 1421, 2785] | [2478, 1386, 2402] | 3.2863 / 5.4032 | 2 | 2.93e-12 | True |
+| dupflux | U4 2x4 B1 HPD L=2 | [2098, 1269, 2173] | [1998, 1247, 1869] | 2.6450 / 4.3431 | 4 | 4.43e-12 | True |
+| dupflux | U4 2x4 B1 HPD L=3 | [3467, 2172, 3714] | [3333, 2148, 3201] | 4.4143 / 7.2609 | 7 | 3.58e-12 | True |
+| spinnet | U1 2x3 HD | [294, 197, 529] | [294, 197, 529] | 0.3881 / 0.6394 | 1 | 5.94e-13 | True |
+| spinnet | U1 2x3 HPD | [445, 300, 801] | [421, 279, 697] | 0.5534 / 0.9070 | 3 | 7.71e-13 | True |
+| spinnet | U1 2x4 HD | [489, 312, 878] | [489, 312, 878] | 0.6440 / 1.0538 | 1 | 9.82e-13 | True |
+| spinnet | U1 2x4 HPD | [758, 464, 1361] | [749, 458, 1243] | 0.9912 / 1.6549 | 3 | 4.85e-12 | True |
+| spinnet | U2 2x3 HD | [588, 392, 1058] | [588, 392, 1058] | 0.7802 / 1.2827 | 1 | 1.2e-12 | True |
+| spinnet | U2 2x3 HPD | [890, 598, 1602] | [842, 556, 1394] | 1.1058 / 1.8213 | 6 | 1.59e-12 | True |
+| spinnet | U2 2x4 HD | [978, 618, 1756] | [978, 618, 1756] | 1.2962 / 2.1245 | 1 | 2.64e-12 | True |
+| spinnet | U2 2x4 HPD | [1516, 921, 2722] | [1498, 909, 2486] | 1.9815 / 3.3090 | 10 | 3.14e-12 | True |
+| spinnet | U3 2x3 B0 HD L=1 | [179, 127, 295] | [156, 116, 286] | 0.2002 / 0.3321 | 1 | 3.52e-13 | True |
+| spinnet | U3 2x3 B0 HPD L=1 | [358, 271, 563] | [272, 198, 438] | 0.3533 / 0.6017 | 1 | 4.9e-13 | True |
+| spinnet | U3 2x3 B1 HD L=1 | [201, 144, 408] | [190, 135, 404] | 0.2478 / 0.4095 | 1 | 4.63e-13 | True |
+| spinnet | U3 2x3 B1 HPD L=1 | [383, 293, 682] | [308, 218, 552] | 0.3992 / 0.6765 | 1 | 6.25e-13 | True |
+| spinnet | U3 2x4 B0 HD L=1 | [276, 186, 433] | [260, 180, 424] | 0.3371 / 0.5652 | 1 | 5.05e-13 | True |
+| spinnet | U3 2x4 B0 HPD L=1 | [602, 409, 1112] | [482, 313, 746] | 0.6294 / 1.0582 | 1 | 1.69e-12 | True |
+| spinnet | U3 2x4 B1 HD L=1 | [323, 214, 638] | [307, 208, 630] | 0.3965 / 0.6530 | 1 | 7.29e-13 | True |
+| spinnet | U3 2x4 B1 HPD L=1 | [649, 437, 1317] | [527, 333, 954] | 0.6859 / 1.1465 | 1 | 2.63e-12 | True |
+| spinnet | U4 2x3 B0 HD L=2 | [473, 322, 824] | [450, 312, 815] | 0.5905 / 0.9735 | 2 | 9.19e-13 | True |
+| spinnet | U4 2x3 B0 HD L=3 | [767, 517, 1353] | [744, 507, 1344] | 0.9811 / 1.6154 | 2 | 1.52e-12 | True |
+| spinnet | U4 2x3 B0 HPD L=2 | [803, 569, 1364] | [693, 475, 1135] | 0.9054 / 1.4983 | 4 | 1.25e-12 | True |
+| spinnet | U4 2x3 B0 HPD L=3 | [1248, 867, 2165] | [1114, 752, 1832] | 1.4540 / 2.4006 | 7 | 2.34e-12 | True |
+| spinnet | U4 2x3 B1 HD L=2 | [495, 339, 937] | [484, 331, 933] | 0.6381 / 1.0510 | 2 | 1.04e-12 | True |
+| spinnet | U4 2x3 B1 HD L=3 | [789, 534, 1466] | [778, 526, 1462] | 1.0298 / 1.6939 | 2 | 1.64e-12 | True |
+| spinnet | U4 2x3 B1 HPD L=2 | [828, 591, 1483] | [729, 495, 1249] | 0.9490 / 1.5728 | 4 | 1.38e-12 | True |
+| spinnet | U4 2x3 B1 HPD L=3 | [1273, 889, 2284] | [1150, 772, 1946] | 1.5055 / 2.4827 | 7 | 2.12e-12 | True |
+| spinnet | U4 2x4 B0 HD L=2 | [765, 492, 1311] | [749, 491, 1302] | 0.9805 / 1.6129 | 2 | 2.5e-12 | True |
+| spinnet | U4 2x4 B0 HD L=3 | [1254, 798, 2189] | [1238, 797, 2180] | 1.6299 / 2.6810 | 2 | 2.44e-12 | True |
+| spinnet | U4 2x4 B0 HPD L=2 | [1360, 866, 2473] | [1231, 767, 1989] | 1.6185 / 2.7111 | 4 | 4.75e-12 | True |
+| spinnet | U4 2x4 B0 HPD L=3 | [2118, 1323, 3834] | [1980, 1218, 3232] | 2.6132 / 4.3806 | 11 | 3.52e-12 | True |
+| spinnet | U4 2x4 B1 HD L=2 | [812, 520, 1516] | [796, 519, 1508] | 1.0459 / 1.7211 | 2 | 1.69e-12 | True |
+| spinnet | U4 2x4 B1 HD L=3 | [1301, 826, 2394] | [1285, 825, 2386] | 1.6914 / 2.7854 | 2 | 2.81e-12 | True |
+| spinnet | U4 2x4 B1 HPD L=2 | [1407, 894, 2678] | [1276, 790, 2197] | 1.6814 / 2.8168 | 4 | 3.79e-12 | True |
+| spinnet | U4 2x4 B1 HPD L=3 | [2165, 1351, 4039] | [2025, 1241, 3440] | 2.6703 / 4.4695 | 11 | 3.75e-12 | True |
+
+Proven lower bounds (plan section 1): start circuit of the B=1 start only; layers have only trivial bounds.
+
+| cell | B=1 start bound (two-qubit gates) | best B=1 start key | proof |
+|---|---|---|---|
+| dupflux 2x3 | [2] | [3, 3, 8] | argument on paper, not Lean (product_over_components) |
+| spinnet 2x3 | [2] | [3, 3, 8] | argument on paper, not Lean (product_over_components) |
+| dupflux 2x4 | [3] | [5, 5, 12] | argument on paper, not Lean (product_over_components) |
+| spinnet 2x4 | [3] | [5, 5, 12] | argument on paper, not Lean (product_over_components) |
+
+## 2. Adopted candidates
+
+### `r02-diagfold-002` (dupflux-bulk, family diagfold, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "the diag factor becomes one diagonal block per vertex (corner: phase on its flux parity; interior: phases on P, P*iw and iw together) plus single-wire phases; every block crosses whole terms whose generator commutes with it on both sectors, may swap any wire for a duplicated-flux copy at a term boundary, and then slides into a neighbouring term circuit (plaquettes = termresynth 001's construction, verbatim; hops = H3) by exact moves only: CX and X relabel its phase function, diagonal gates and gates off its wires commute, any other gate is crossed only inside a window that commutes with the block as a whole (dense check on at most 9 wires at three reference angles); at the reached point the block is synthesised by a breadth-first optimal CX/rzz phase-polynomial circuit, the cheapest points are kept and a coordinate descent on the pp2-finished key at fixed reference angles picks among them."; segments ['pair:*', 'layer:HPD', 'layer2:HPD']
+- (b) WHY (proposer's words): "each block equals its part of exp(-i theta H_diag) on every valid code (checked), it crosses whole terms only where it commutes with their generator on both sectors and swaps duplicated wires only at term boundaries where the state is valid, and inside a term every move is an exact operator identity on the whole register (relabelling through CX/X, commuting gates, commuting windows), so the segment equals the ordered product on the valid states up to one global phase; all choices read gate counts at fixed angles, so the gate list is one skeleton with angles -theta a_m (affine)."
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `diag_cx_invariant`: Compress2x4.diag_cx_invariant (`lean/Compress2x4/Peephole.lean`): R2: a phase function that ignores the target bit is invariant under the CNOT relabelling.; stays numerical: ['(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `comm_on_invariant`: CompressVqe.comm_on_invariant (`lean/CompressVqe/Seed.lean`): `comm_on_invariant`: circuits C1, C2 that equal commuting operators A1, A2 on a set V that both A1 and A2 map into itself commute on V.; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = A1 *ᵥ v)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = A2 *ᵥ v)', '(hA1 : ∀ v ∈ V, A1 *ᵥ v ∈ V)', '(hA2 : ∀ v ∈ V, A2 *ᵥ v ∈ V)', '(hcomm : A1 * A2 = A2 * A1)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+  - rule `xt_comm_zd`: Compress2x4.xt_comm_zd (`lean/Compress2x4/Ucr.lean`): theorem xt_comm_zd (t i : Fin n) (h : i ≠ t) : xt t * zd i = zd i * xt t; stays numerical: ['(h : i ≠ t)']
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `ucr_comm_ctrl_phase`: Compress2x4.ucr_comm_ctrl_phase (`lean/Compress2x4/Conj.lean`): Flags (linsynth._flag_gates): a uniformly controlled rotation commutes with any phase that is diagonal in its control labels (here: the relative phase of a Margolus/RC3X AND whose inputs and output are all controls of the multiplexor), so a relative-phase compute ... uncompute pair around it cancels (with `relphase_cancel`).; stays numerical: none
+  - rule `exp_agree_mulVec`: Compress2x4.exp_agree_mulVec (`lean/Compress2x4/Exp.lean`): Vector form: the exponentials agree on every vector fixed by the projector.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)', '(hv : P *ᵥ v = v)']
+  - rule `xorLinear_conj_flip`: Compress2x4.xorLinear_conj_flip (`lean/Compress2x4/Bits.lean`): Conjugating an X-string by a CNOT network gives the X-string of the transformed flip vector.; stays numerical: ['(hL : XorLinear L)']
+  - rule `ccz_phase`: Compress2x4.ccz_phase (`lean/Compress2x4/Bits.lean`): The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.; stays numerical: none
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [835, 591, 865] | [827, 612, 885] | 9.35e-13 | 4 | 4412 | 1.61e-14 / 8.85e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop6>diag` | term boundary | [62, 39, 51] | [62, 39, 49] | 9.95e-14 | 4 | 4412 | 2.97e-16 / 7.2e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:plaq1>diag` | term boundary | [104, 61, 107] | [86, 40, 87] | 1.45e-13 | 4 | 4412 | 8.61e-16 / 1.09e-13 | 0 | 1.78e-15 | n/a |
+| `2x4:diag|hop0` | layer boundary | [146, 116, 168] | [145, 119, 165] | 2.25e-13 | 4 | 4016 | 3.57e-14 / 1.85e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [1440, 924, 1550] | [1383, 928, 1579] | 6.26e-12 | 4 | 4016 | 4.12e-12 / 1.54e-12 | 3.22e-27 | 8.88e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [2826, 1788, 3020] | [2766, 1848, 3158] | 5.13e-12 | 4 | 4016 | 1.95e-12 / 3.09e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:plaq2>diag` | term boundary | [114, 60, 114] | [96, 39, 92] | 1.57e-13 | 4 | 4016 | 8.4e-16 / 1.21e-13 | 0 | 4.44e-16 | n/a |
+
+### `r02-finish-002` (dupflux-bulk, family finish, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "a pass on the best circuit of each case that, to a fixed point, (a) slides every Z-type one-qubit gate (p, rz, s, sdg, diagonal constant) across cx controls and diagonal two-qubit gates and every X-type one (x, X-type constant) across cx targets when that joins it to another one-qubit gate on the wire, (b) rewrites every maximal one-qubit run as rotations pushed through its Clifford constants (h p h -> rx, x x -> nothing, p h h p -> one rz, same-axis rotations added, a final R(k pi/2) constant absorbed) when that is shorter, (c) re-runs pp2, the round-1 zy-fuse (cx R cx -> rzz) and the archived native2q same-pair c-diagonal fusion (cz cz -> nothing, cx ry x cx -> rzz in a Y frame), merges diagonal two-qubit gates on one pair across commuting gates, and cancels cx pairs across diagonal / X-type constants."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "every move is an operator identity for all angles decided from gate names, wires and constant matrices only (a Z-type gate commutes with a cx control and with diagonals, an X-type gate with a cx target; K^dag R_P(t) K = R_{P'}(+-t) for a Clifford constant K; cz cz = 1, cp/rzz products are one diagonal), every new parameter is a signed sum of old ones plus a constant, and each run and each fused 4x4 block is checked as a matrix at build time."
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+  - rule `xt_mul_xt`: Compress2x4.xt_mul_xt (`lean/Compress2x4/Pair.lean`): theorem xt_mul_xt (t : Fin n) : xt t * xt t = 1; stays numerical: none
+  - rule `ht_diag_ht`: Compress2x4.ht_diag_ht (`lean/Compress2x4/Pair.lean`): theorem ht_diag_ht (t : Fin n) (D : Q n → ℂ) (hD : ∀ s, D ((flipE (unitVec t)) s) = D s) : ht t * diagonal D * ht t = diagonal D; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `z_ry_z`: Compress2x4.z_ry_z (`lean/Compress2x4/Conj.lean`): theorem z_ry_z (φ : ℝ) : pz * Ry φ * pz = Ry (-φ); stays numerical: none
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `exp_conj_cx_yt`: Compress2x4.exp_conj_cx_yt (`lean/Compress2x4/Ucr.lean`): The exponential form used by the circuits: exp(c Z_i Y_t) = CX exp(c Y_t) CX.; stays numerical: ['(hit : i ≠ t)']
+  - rule `cx_conj_yt`: Compress2x4.cx_conj_yt (`lean/Compress2x4/Ucr.lean`): W1: one CNOT from control i into the target turns Y_t into Z_i Y_t.; stays numerical: ['(hit : i ≠ t)']
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `RZZ_mul_RZZ`: Compress2x4.RZZ_mul_RZZ (`lean/Compress2x4/Sanity.lean`): Two ZZ rotations on the same pair merge by adding their angles (rewrite: RZZ a RZZ b = RZZ (a + b)); in particular they commute.; stays numerical: none
+  - rule `RZZ_comm`: Compress2x4.RZZ_comm (`lean/Compress2x4/Sanity.lean`): theorem RZZ_comm (a b : ℝ) : RZZ a * RZZ b = RZZ b * RZZ a; stays numerical: none
+  - rule `CZ_mul_CZ`: Compress2x4.CZ_mul_CZ (`lean/Compress2x4/Sanity.lean`): Two adjacent CZ gates on the same pair cancel (template: CZ CZ = I).; stays numerical: none
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag|hop0` | layer boundary | [136, 116, 161] | [136, 116, 144] | 1.89e-13 | 4 | 4412 | 3.12e-15 / 1.6e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0` | inside a term | [126, 114, 142] | [126, 114, 126] | 1.36e-13 | 4 | 4412 | 2.41e-15 / 1.29e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1` | term boundary | [174, 142, 182] | [174, 142, 161] | 1.75e-13 | 4 | 4412 | 2.3e-15 / 1.67e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | [653, 524, 692] | [651, 523, 611] | 6.62e-13 | 4 | 4412 | 1.48e-14 / 6.32e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [671, 525, 711] | [664, 523, 624] | 6.92e-13 | 4 | 4412 | 1.42e-14 / 6.54e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [1342, 918, 1422] | [1326, 915, 1248] | 1.53e-12 | 4 | 4412 | 1.96e-13 / 1.31e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [827, 612, 885] | [821, 607, 785] | 8.71e-13 | 4 | 4412 | 1.6e-14 / 8.21e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1643, 1171, 1690] | [1632, 1168, 1524] | 1.77e-12 | 4 | 4412 | 1.33e-13 / 1.59e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop1` | inside a term | [48, 38, 36] | [48, 38, 32] | 3.62e-14 | 4 | 4412 | 3.58e-16 / 3.4e-14 | 0 | 0 | n/a |
+| `2x3:hop1>hop2` | term boundary | [148, 118, 114] | [148, 118, 107] | 1.21e-13 | 4 | 4412 | 2.2e-15 / 1.13e-13 | 0 | 0 | n/a |
+| `2x3:hop2` | inside a term | [100, 90, 78] | [100, 90, 75] | 8.44e-14 | 4 | 4412 | 1.56e-15 / 7.91e-14 | 0 | 0 | n/a |
+| `2x3:hop2>hop3` | term boundary | [220, 189, 184] | [218, 188, 178] | 2.07e-13 | 4 | 4412 | 9.54e-15 / 1.92e-13 | 0 | 0 | n/a |
+| `2x3:hop3` | inside a term | [123, 109, 102] | [121, 108, 99] | 1.18e-13 | 4 | 4412 | 7.81e-15 / 1.09e-13 | 0 | 0 | n/a |
+| `2x3:hop3>hop4` | term boundary | [240, 198, 266] | [238, 197, 236] | 2.6e-13 | 4 | 4412 | 8.52e-15 / 2.47e-13 | 0 | 0 | n/a |
+| `2x3:hop4` | inside a term | [121, 97, 160] | [121, 97, 137] | 1.4e-13 | 4 | 4412 | 1.54e-15 / 1.36e-13 | 0 | 0 | n/a |
+| `2x3:hop4>hop5` | term boundary | [231, 183, 310] | [231, 183, 264] | 2.71e-13 | 4 | 4412 | 3.17e-15 / 2.62e-13 | 0 | 0 | n/a |
+| `2x3:hop5` | inside a term | [110, 88, 150] | [110, 88, 127] | 1.32e-13 | 4 | 4412 | 2e-15 / 1.26e-13 | 0 | 0 | n/a |
+| `2x3:hop5>hop6` | term boundary | [158, 127, 186] | [158, 127, 158] | 1.65e-13 | 4 | 4412 | 2.2e-15 / 1.59e-13 | 0 | 0 | n/a |
+| `2x3:hop6` | inside a term | [48, 39, 36] | [48, 39, 31] | 3.49e-14 | 4 | 4412 | 3e-16 / 3.29e-14 | 0 | 0 | n/a |
+| `2x3:hop6>diag` | term boundary | [62, 39, 49] | [62, 39, 43] | 9.52e-14 | 4 | 4412 | 2.74e-16 / 6.52e-14 | 0 | 4.44e-16 | n/a |
+| `2x3:hop6>plaq0` | term boundary | [136, 55, 110] | [136, 55, 105] | 1.19e-13 | 4 | 4412 | 1.29e-15 / 1.13e-13 | 0 | 0 | n/a |
+| `2x3:plaq0` | inside a term | [74, 38, 80] | [74, 38, 76] | 7.32e-14 | 4 | 4412 | 1.53e-15 / 6.94e-14 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [156, 78, 152] | [155, 76, 143] | 1.5e-13 | 4 | 4412 | 1.95e-15 / 1.43e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | [82, 40, 72] | [82, 40, 68] | 7.69e-14 | 4 | 4412 | 7.26e-16 / 7.35e-14 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | [86, 40, 87] | [86, 40, 83] | 1.41e-13 | 4 | 4412 | 8.02e-16 / 1.05e-13 | 0 | 1.78e-15 | n/a |
+| `2x4:diag|hop0` | layer boundary | [145, 119, 165] | [145, 119, 147] | 4.02e-13 | 4 | 4016 | 2.23e-13 / 1.76e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:hop0` | inside a term | [126, 114, 142] | [126, 114, 126] | 1.51e-13 | 4 | 4016 | 1.95e-14 / 1.29e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1` | term boundary | [174, 142, 182] | [174, 142, 161] | 4.05e-13 | 4 | 4016 | 2.34e-13 / 1.67e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9` | term boundary | [1055, 789, 1196] | [1045, 788, 1038] | 1.99e-12 | 4 | 4016 | 9.02e-13 / 1.06e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [1083, 790, 1222] | [1068, 788, 1056] | 2.78e-12 | 4 | 4016 | 1.67e-12 / 1.09e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [2166, 1259, 2444] | [2134, 1256, 2111] | 5.52e-12 | 4 | 4016 | 3.29e-12 / 2.19e-12 | 3.25e-28 | 1.78e-15 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [1383, 928, 1579] | [1366, 920, 1371] | 6.5e-12 | 4 | 4016 | 4.47e-12 / 1.42e-12 | 7.34e-27 | 8.88e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [2766, 1848, 3158] | [2727, 1832, 2733] | 1.15e-11 | 4 | 4016 | 8.56e-12 / 2.83e-12 | 0 | 1.78e-15 | n/a |
+| `2x4:hop1` | inside a term | [48, 38, 36] | [48, 38, 32] | 6.55e-14 | 4 | 4016 | 3e-14 / 3.4e-14 | 0 | 0 | n/a |
+| `2x4:hop1>hop2` | term boundary | [148, 118, 114] | [148, 118, 107] | 3.79e-13 | 4 | 4016 | 2.62e-13 / 1.13e-13 | 0 | 0 | n/a |
+| `2x4:hop2` | inside a term | [100, 90, 78] | [100, 90, 75] | 2.4e-13 | 4 | 4016 | 1.59e-13 / 7.91e-14 | 0 | 0 | n/a |
+| `2x4:hop2>hop3` | term boundary | [261, 195, 272] | [257, 195, 240] | 4.31e-13 | 4 | 4016 | 1.75e-13 / 2.49e-13 | 0 | 0 | n/a |
+| `2x4:hop3` | inside a term | [164, 128, 190] | [160, 128, 161] | 2.62e-13 | 4 | 4016 | 9.31e-14 / 1.66e-13 | 0 | 0 | n/a |
+| `2x4:hop3>hop4` | term boundary | [281, 208, 354] | [277, 208, 300] | 3.88e-13 | 4 | 4016 | 7.75e-14 / 3.05e-13 | 0 | 0 | n/a |
+| `2x4:hop4` | inside a term | [121, 97, 160] | [121, 97, 137] | 1.88e-13 | 4 | 4016 | 5.08e-14 / 1.36e-13 | 0 | 0 | n/a |
+| `2x4:hop4>hop5` | term boundary | [250, 179, 318] | [246, 179, 271] | 4.31e-13 | 4 | 4016 | 1.55e-13 / 2.71e-13 | 0 | 0 | n/a |
+| `2x4:hop5` | inside a term | [129, 92, 158] | [125, 92, 134] | 2.11e-13 | 4 | 4016 | 7.23e-14 / 1.35e-13 | 0 | 0 | n/a |
+| `2x4:hop5>hop6` | term boundary | [252, 194, 256] | [246, 193, 229] | 5.91e-13 | 4 | 4016 | 3.48e-13 / 2.39e-13 | 0 | 0 | n/a |
+| `2x4:hop6` | inside a term | [123, 109, 102] | [121, 108, 99] | 3.51e-13 | 4 | 4016 | 2.4e-13 / 1.09e-13 | 0 | 0 | n/a |
+| `2x4:hop6>hop7` | term boundary | [240, 198, 266] | [238, 197, 237] | 5.85e-13 | 4 | 4016 | 3.32e-13 / 2.48e-13 | 0 | 0 | n/a |
+| `2x4:hop7` | inside a term | [121, 97, 160] | [121, 97, 138] | 2.07e-13 | 4 | 4016 | 6.85e-14 / 1.37e-13 | 0 | 0 | n/a |
+| `2x4:hop7>hop8` | term boundary | [231, 183, 310] | [231, 183, 265] | 6.16e-13 | 4 | 4016 | 3.48e-13 / 2.63e-13 | 0 | 0 | n/a |
+| `2x4:hop8` | inside a term | [110, 88, 150] | [110, 88, 127] | 2.01e-13 | 4 | 4016 | 7.16e-14 / 1.26e-13 | 0 | 0 | n/a |
+| `2x4:hop8>hop9` | term boundary | [158, 127, 186] | [158, 127, 161] | 3.55e-13 | 4 | 4016 | 1.86e-13 / 1.63e-13 | 0 | 0 | n/a |
+| `2x4:hop9` | inside a term | [48, 39, 36] | [48, 39, 34] | 1.16e-13 | 4 | 4016 | 7.76e-14 / 3.66e-14 | 0 | 0 | n/a |
+| `2x4:hop9>diag` | term boundary | [72, 39, 58] | [72, 39, 55] | 1.53e-13 | 4 | 4016 | 7.9e-14 / 7.2e-14 | 0 | 8.88e-16 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [136, 55, 110] | [136, 55, 108] | 7.33e-13 | 4 | 4016 | 5.25e-13 / 1.17e-13 | 7.54e-27 | 0 | n/a |
+| `2x4:plaq0` | inside a term | [74, 38, 80] | [74, 38, 76] | 7.34e-14 | 4 | 4016 | 1.15e-15 / 6.94e-14 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [281, 176, 248] | [281, 176, 247] | 2.49e-12 | 4 | 4016 | 1.93e-12 / 2.64e-13 | 8.54e-26 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [302, 131, 326] | [296, 126, 293] | 3.06e-13 | 4 | 4016 | 4.15e-15 / 2.93e-13 | 0 | 0 | n/a |
+| `2x4:plaq1` | inside a term | [146, 57, 174] | [144, 55, 152] | 1.58e-13 | 4 | 4016 | 2.21e-15 / 1.51e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [289, 175, 264] | [289, 175, 259] | 2.62e-12 | 4 | 4016 | 2.07e-12 / 2.76e-13 | 7.18e-26 | 0 | n/a |
+| `2x4:plaq2` | inside a term | [82, 39, 72] | [82, 39, 68] | 7.7e-14 | 4 | 4016 | 7.26e-16 / 7.35e-14 | 0 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | [96, 39, 92] | [96, 39, 88] | 1.62e-13 | 4 | 4016 | 1.02e-15 / 1.16e-13 | 0 | 4.44e-16 | n/a |
+
+### `r02-flagflow-002` (dupflux-bulk, family flagflow, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "pass over the parent circuit: every adjacent pair "uncompute relative-phase 3-control AND on flag wire t, CX/X-only middle avoiding t, recompute a different AND on t" is rebuilt with both ANDs' outer literal (the control of their H-T-CX-Tdg-H halves) chosen so that the halves commute through the middle and cancel, the two diagonal cores and the middle re-synthesised as one exact CX+phase circuit (cached per region, angle-independent), the literal choices minimised exactly by dynamic programming along each chain of transitions on one flag wire instead of 001's product over all pairs of the case; then pp2."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "a 3-control relative-phase AND is X_t^f times a phase diagonal on its own wires, so re-choosing its outer literal multiplies compute and uncompute by the same diagonal, which commutes with everything between them (checked structurally) and cancels (relphase_cancel); in a transition A(o) A(o) = 1 once the constant middle commutes with A(o), and the remaining CX+phase circuit is replaced by one with the same phase polynomial and affine map, each replacement checked as an exact identity on its local wires (global phase emitted as gphase), so the pass is the same operator at every angle."
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `ucr_comm_ctrl_phase`: Compress2x4.ucr_comm_ctrl_phase (`lean/Compress2x4/Conj.lean`): Flags (linsynth._flag_gates): a uniformly controlled rotation commutes with any phase that is diagonal in its control labels (here: the relative phase of a Margolus/RC3X AND whose inputs and output are all controls of the multiplexor), so a relative-phase compute ... uncompute pair around it cancels (with `relphase_cancel`).; stays numerical: none
+  - rule `ht_mul_ht`: Compress2x4.ht_mul_ht (`lean/Compress2x4/Pair.lean`): theorem ht_mul_ht (t : Fin n) : ht t * ht t = 1; stays numerical: none
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `diag_cx_invariant`: Compress2x4.diag_cx_invariant (`lean/Compress2x4/Peephole.lean`): R2: a phase function that ignores the target bit is invariant under the CNOT relabelling.; stays numerical: ['(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag|hop0` | layer boundary | [136, 116, 144] | [135, 114, 144] | 1.89e-13 | 4 | 4412 | 3.1e-15 / 1.6e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0` | inside a term | [126, 114, 126] | [125, 112, 126] | 1.36e-13 | 4 | 4412 | 2.41e-15 / 1.29e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1` | term boundary | [174, 142, 161] | [173, 140, 161] | 1.75e-13 | 4 | 4412 | 2.18e-15 / 1.67e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | [651, 523, 611] | [650, 521, 611] | 6.63e-13 | 4 | 4412 | 1.58e-14 / 6.32e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [664, 523, 624] | [663, 521, 624] | 6.9e-13 | 4 | 4412 | 1.25e-14 / 6.54e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [1326, 915, 1248] | [1324, 911, 1248] | 1.5e-12 | 4 | 4412 | 1.68e-13 / 1.31e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [821, 607, 785] | [820, 605, 785] | 8.7e-13 | 4 | 4412 | 1.56e-14 / 8.21e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1632, 1168, 1524] | [1630, 1164, 1524] | 1.79e-12 | 4 | 4412 | 1.52e-13 / 1.59e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:diag|hop0` | layer boundary | [145, 119, 147] | [144, 117, 147] | 4.52e-13 | 4 | 4016 | 2.73e-13 / 1.76e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:hop0` | inside a term | [126, 114, 126] | [125, 112, 126] | 1.51e-13 | 4 | 4016 | 1.93e-14 / 1.29e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1` | term boundary | [174, 142, 161] | [173, 140, 161] | 5.34e-13 | 4 | 4016 | 3.62e-13 / 1.67e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9` | term boundary | [1045, 788, 1038] | [1044, 786, 1038] | 2.27e-12 | 4 | 4016 | 1.18e-12 / 1.06e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [1068, 788, 1056] | [1067, 786, 1056] | 2.48e-12 | 4 | 4016 | 1.36e-12 / 1.09e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [2134, 1256, 2111] | [2132, 1254, 2111] | 4.58e-12 | 4 | 4016 | 2.34e-12 / 2.19e-12 | 4.18e-28 | 1.78e-15 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [1366, 920, 1371] | [1365, 918, 1371] | 6.91e-12 | 4 | 4016 | 4.83e-12 / 1.42e-12 | 3.99e-27 | 8.88e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [2727, 1832, 2733] | [2725, 1828, 2733] | 1.57e-11 | 4 | 4016 | 1.28e-11 / 2.83e-12 | 0 | 1.78e-15 | n/a |
+
+### `r02-frameshare-002` (dupflux-bulk, family frameshare, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "001's coupling-basis carry, plus the diag moved into its neighbours' parity frames: every parity term of the H3 diag's phase polynomial (per wire-connected diag component, moved or kept by one coordinate-descent sweep) slides gate by gate backward and forward from the diag (CX relabels its mask, X flips its sign, diagonal gates and gates off its wires commute) to the reachable point where its mask is one wire (one p) or two wires (one rzz); the finish adds a pass that gathers CX gates across commuting gates into blocks of at most 4 wires and replaces each by an optimal CNOT circuit (breadth-first over GL(4,2))."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "the carry is 001's (exact on every valid state); every diag move is an exact identity on the whole register (a phase on parity m after CX(c,t) is the phase on m with bit c toggled when m holds t before it, X turns [m.x] into 1-[m.x], diagonal and disjoint gates commute), so the circuit is 001's operator; a regrouped CX block crosses only gates that commute with it by pp2's rules and keeps its GF(2) map (checked on all labels); all choices read gate counts only, so the gate list is one skeleton."
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `conj_merge`: CompressVqe.conj_merge (`lean/CompressVqe/Seed.lean`): `conj_merge`: two terms in the same frame W (W W' = 1) share it: (W' A W)(W' B W) = W' (A B) W.; stays numerical: ["(hW : W * W' = 1)"]
+  - rule `conj_merge_through`: CompressVqe.conj_merge_through (`lean/CompressVqe/Seed.lean`): `conj_merge_through`: an operator M that commutes with the frame W can sit between the two terms: (W' A W) M (W' B W) = W' (A M B) W.; stays numerical: ["(hW : W * W' = 1)", '(hM : W * M = M * W)']
+  - rule `exp_comm_indep_angles`: CompressVqe.exp_comm_indep_angles (`lean/CompressVqe/Seed.lean`): `exp_comm_indep_angles`: if A B = B A, then e^{aA} e^{bB} = e^{bB} e^{aA} for all a, b (independent angles): commuting terms may be reordered whatever their angles.; stays numerical: ['(h : A * B = B * A)']
+  - rule `ccz_phase`: Compress2x4.ccz_phase (`lean/Compress2x4/Bits.lean`): The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `diag_cx_invariant`: Compress2x4.diag_cx_invariant (`lean/Compress2x4/Peephole.lean`): R2: a phase function that ignores the target bit is invariant under the CNOT relabelling.; stays numerical: ['(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:diag|hop0` | layer boundary | [135, 114, 144] | [134, 114, 162] | 1.78e-13 | 4 | 4412 | 3.16e-15 / 1.69e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1` | term boundary | [173, 140, 161] | [172, 138, 182] | 1.9e-13 | 4 | 4412 | 2.63e-15 / 1.8e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6` | term boundary | [650, 521, 611] | [647, 510, 692] | 7.2e-13 | 4 | 4412 | 1.51e-14 / 6.83e-13 | 0 | 0 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | term boundary | [663, 521, 624] | [652, 514, 708] | 7.49e-13 | 4 | 4412 | 1.26e-14 / 7.11e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | layer boundary | [1324, 911, 1248] | [1301, 893, 1419] | 1.71e-12 | 4 | 4412 | 2.49e-13 / 1.42e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [1630, 1164, 1524] | [1627, 1145, 1690] | 1.94e-12 | 4 | 4412 | 1.79e-13 / 1.7e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop1` | inside a term | [48, 38, 32] | [47, 36, 36] | 4.17e-14 | 4 | 4412 | 2.96e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x3:hop1>hop2` | term boundary | [148, 118, 107] | [146, 113, 114] | 1.3e-13 | 4 | 4412 | 1.95e-15 / 1.21e-13 | 0 | 0 | n/a |
+| `2x3:hop2` | inside a term | [100, 90, 75] | [99, 87, 78] | 8.82e-14 | 4 | 4412 | 1.58e-15 / 8.25e-14 | 0 | 0 | n/a |
+| `2x3:hop2>hop3` | term boundary | [218, 188, 178] | [218, 183, 184] | 2.18e-13 | 4 | 4412 | 1.09e-14 / 2.01e-13 | 0 | 0 | n/a |
+| `2x3:hop4>hop5` | term boundary | [231, 183, 264] | [230, 181, 310] | 2.95e-13 | 4 | 4412 | 3.24e-15 / 2.84e-13 | 0 | 0 | n/a |
+| `2x3:hop5` | inside a term | [110, 88, 127] | [109, 86, 150] | 1.44e-13 | 4 | 4412 | 1.92e-15 / 1.37e-13 | 0 | 0 | n/a |
+| `2x3:hop5>hop6` | term boundary | [158, 127, 158] | [156, 123, 186] | 1.85e-13 | 4 | 4412 | 2.19e-15 / 1.75e-13 | 0 | 0 | n/a |
+| `2x3:hop6` | inside a term | [48, 39, 31] | [47, 37, 36] | 4.17e-14 | 4 | 4412 | 3.1e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x3:hop6>plaq0` | term boundary | [136, 55, 105] | [135, 55, 110] | 1.26e-13 | 4 | 4412 | 1.37e-15 / 1.19e-13 | 0 | 0 | n/a |
+| `2x4:diag|hop0` | layer boundary | [144, 117, 147] | [144, 114, 169] | 3.63e-13 | 4 | 4016 | 1.81e-13 / 1.78e-13 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1` | term boundary | [173, 140, 161] | [172, 138, 182] | 6.57e-13 | 4 | 4016 | 4.71e-13 / 1.8e-13 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | term boundary | [1067, 786, 1056] | [1055, 781, 1219] | 3.06e-12 | 4 | 4016 | 1.83e-12 / 1.2e-12 | 0 | 4.44e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | layer boundary | [2132, 1254, 2111] | [2107, 1243, 2441] | 5.64e-12 | 4 | 4016 | 3.16e-12 / 2.4e-12 | 6.11e-28 | 4.44e-16 | n/a |
+| `2x4:hop1` | inside a term | [48, 38, 32] | [47, 36, 36] | 4.19e-14 | 4 | 4016 | 2.79e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x4:hop1>hop2` | term boundary | [148, 118, 107] | [146, 113, 114] | 4.54e-13 | 4 | 4016 | 3.28e-13 / 1.21e-13 | 0 | 0 | n/a |
+| `2x4:hop2` | inside a term | [100, 90, 75] | [99, 87, 78] | 2.44e-13 | 4 | 4016 | 1.59e-13 / 8.25e-14 | 0 | 0 | n/a |
+| `2x4:hop7>hop8` | term boundary | [231, 183, 265] | [230, 181, 310] | 9.32e-13 | 4 | 4016 | 6.41e-13 / 2.84e-13 | 0 | 0 | n/a |
+| `2x4:hop8` | inside a term | [110, 88, 127] | [109, 86, 150] | 2.68e-13 | 4 | 4016 | 1.27e-13 / 1.37e-13 | 0 | 0 | n/a |
+| `2x4:hop8>hop9` | term boundary | [158, 127, 161] | [156, 123, 186] | 4.69e-13 | 4 | 4016 | 2.88e-13 / 1.75e-13 | 0 | 0 | n/a |
+| `2x4:hop9` | inside a term | [48, 39, 34] | [47, 37, 36] | 4.22e-14 | 4 | 4016 | 2.91e-16 / 3.86e-14 | 0 | 0 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [136, 55, 108] | [135, 55, 110] | 4.31e-13 | 4 | 4016 | 2.66e-13 / 1.19e-13 | 1.78e-27 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [281, 176, 247] | [280, 175, 248] | 2.68e-12 | 4 | 4016 | 2.24e-12 / 2.65e-13 | 2.87e-26 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [289, 175, 259] | [288, 174, 264] | 2.53e-12 | 4 | 4016 | 2.13e-12 / 2.82e-13 | 1.25e-26 | 0 | n/a |
+
+### `r02-termresynth-002` (dupflux-bulk, family termresynth, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "every plaquette is the 001 construction (exact dark flags OR'd into one flag, CCZ signs moved into the rotation), emitted per factor with term-boundary markers; then (i) each interior-vertex edge block (a constant single-label 3-control Ry on an intertwiner wire, 8 CX) is carried forward through the gates it commutes with exactly (CX inside its control set relabel the label, CX from a control to another wire, diagonal gates, gates on other wires) and merged with the next block on the same wire and controls into one 8-CX block (none if the product is the identity); (ii) neighbouring plaquettes take each other's duplicated-link spare copies first, so the restore/clear CX pairs at the boundary meet; (iii) CX pairs that meet across gates on other wires cancel; (iv) the CX gates next to each boundary are gathered and re-synthesised by a deterministic IDA* on the affine hull of the codewords (a wire crossed by a moved block is a free variable of that hull); hops and the diagonal are the H3 term circuits."; segments ['group:plaqs', 'pair:*']
+- (b) WHY (proposer's words): "the plaquettes are 001's exact circuits and each later step is an exact identity on the states that can occur there: the merged block equals the product of the two blocks label by label (matrix-checked at build) and only passes gates that commute with it, a cancelled CX pair passes only gates on other wires, and a re-synthesised CX run maps every point of the boundary's affine hull (which contains the support, because each term circuit maps the valid states into their span) to the same point as the original run (checked at build); no term is reordered."
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `ucr_comm_ctrl_phase`: Compress2x4.ucr_comm_ctrl_phase (`lean/Compress2x4/Conj.lean`): Flags (linsynth._flag_gates): a uniformly controlled rotation commutes with any phase that is diagonal in its control labels (here: the relative phase of a Margolus/RC3X AND whose inputs and output are all controls of the multiplexor), so a relative-phase compute ... uncompute pair around it cancels (with `relphase_cancel`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `exp_agree_mulVec`: Compress2x4.exp_agree_mulVec (`lean/Compress2x4/Exp.lean`): Vector form: the exponentials agree on every vector fixed by the projector.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)', '(hv : P *ᵥ v = v)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `xorLinear_conj_flip`: Compress2x4.xorLinear_conj_flip (`lean/Compress2x4/Bits.lean`): Conjugating an X-string by a CNOT network gives the X-string of the transformed flip vector.; stays numerical: ['(hL : XorLinear L)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+  - rule `ccz_phase`: Compress2x4.ccz_phase (`lean/Compress2x4/Bits.lean`): The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.; stays numerical: none
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+  - rule `exact_on_span`: CompressVqe.exact_on_span (`lean/CompressVqe/Seed.lean`): `exact_on_span`: a circuit that equals e^{i phi} U (one common phase) on every reference state equals it on every superposition of the references.; stays numerical: ['(h : ∀ r ∈ s, C *ᵥ v r = Complex.exp (φ * Complex.I) • (U *ᵥ v r))']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:hop6>plaq0` | term boundary | [135, 55, 110] | [124, 77, 116] | 1.15e-13 | 4 | 4412 | 2.04e-15 / 1.08e-13 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [155, 76, 143] | [147, 72, 142] | 1.44e-13 | 4 | 4412 | 2.24e-15 / 1.37e-13 | 0 | 0 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [135, 55, 110] | [124, 68, 116] | 1.59e-13 | 4 | 4016 | 4.69e-14 / 1.08e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [280, 175, 248] | [208, 90, 244] | 2.24e-13 | 4 | 4016 | 2.86e-15 / 2.14e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [296, 126, 293] | [279, 128, 306] | 2.94e-13 | 4 | 4016 | 3.55e-15 / 2.82e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [288, 174, 264] | [217, 95, 236] | 2.33e-13 | 4 | 4016 | 2.38e-15 / 2.23e-13 | 0 | 0 | n/a |
+
+### `r02-startreach-002` (dupflux-start, family startreach, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "the round-1 startreach circuit (one-hot B=1 start; layer-1 terms synthesised on the reachable set; support-constant reduction; pp2) with four changes: the diagonal group becomes a phase polynomial exp(-i theta sum_S x_S Z_S) fitted on the codewords reachable before it, parities S inside the wire blocks of the H3 diagonal circuit, minimum-cost support (rzz for two wires, CX ladder around an rzz for more) by MILP and exact least-squares coefficients; each plaquette may use the termresynth-001 dark-flag construction with its Walsh table fixed only on the slots that the frame image of the reachable strings occupies (or on all slots); each hop may use the restricted block synthesis with the set of strings that must be acted on tracked round by round from the reachable strings (two-level ops on two empty strings dropped); then termresynth-002's edge-block merge across all terms; constant 2x2 unitaries are emitted as named rz/ry/rz gates."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "every factor circuit equals exp(-i theta H_gamma) on each vector supported on the strings reachable before it (diag: H_diag = c0 + sum x_S Z_S on every reachable codeword, so the phases agree up to the one global phase exp(-i theta c0); plaquette: the multiplexor agrees with the frame generator on every slot the frame image of those strings touches; hop: a two-level op on two empty strings acts on zero amplitude and every occupied string stays a must-act string), so by induction the state stays exact (circuit_exact_on_reachable, agree_on_reachable_n), and the edge-block merge, the support-constant reduction, the ZYZ rewrite and pp2 are identities on the states that occur."
+  - rule `agree_on_reachable_n`: Compress2x4.agree_on_reachable_n (`lean/Compress2x4/Reach.lean`): theorem agree_on_reachable_n (U V : ℕ → M → M) (S : ℕ → Set M) (hagree : ∀ i, ∀ x ∈ S i, V i x = U i x) (hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1)) : ∀ k, ∀ x ∈ S 0, run V k x = run U k x ∧ run U k x ∈ S k; stays numerical: ['(hagree : ∀ i, ∀ x ∈ S i, V i x = U i x)', '(hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1))']
+  - rule `circuit_exact_on_reachable`: Compress2x4.circuit_exact_on_reachable (`lean/Compress2x4/Glue.lean`): G3: per-step agreement on vectors supported on S_i and the reachability map S_i -> S_{i+1} of the exact steps give: the candidate circuit equals the exact one on the reference basis vector (and every vector supported on S_0).; stays numerical: ['(hagree : ∀ i v, (∀ p, p ∉ S i → v p = 0) → V i v = U i v)', '(hmap : ∀ i v, (∀ p, p ∉ S i → v p = 0) → ∀ p, p ∉ S (i + 1) → U i v p = 0)', '(hv : ∀ p, p ∉ S 0 → v p = 0)']
+  - rule `exp_step_maps`: Compress2x4.exp_step_maps (`lean/Compress2x4/Glue.lean`): G2 in the form G3 needs: an exact step exp(M) with M block diagonal for C = S_{i+1} ⊇ S_i maps vectors supported on S_i to vectors supported on S_{i+1}.; stays numerical: ['(hsub : Si ⊆ Sj)', '(hM : ∀ i j, (i ∈ Sj ∧ j ∉ Sj) ∨ (i ∉ Sj ∧ j ∈ Sj) → M i j = 0)', '(hv : ∀ p, p ∉ Si → v p = 0)']
+  - rule `exp_mulVec_supported`: Compress2x4.exp_mulVec_supported (`lean/Compress2x4/Glue.lean`): theorem exp_mulVec_supported (M : Matrix ι ι ℂ) (C : Set ι) [DecidablePred (· ∈ C)] (hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0) (v : ι → ℂ) (hv : ∀ i, i ∉ C → v i = 0) : ∀ i, i ∉ C → (exp M *ᵥ v) i = 0; stays numerical: ['(hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0)', '(hv : ∀ i, i ∉ C → v i = 0)']
+  - rule `kron_agree_of_support`: Compress2x4.kron_agree_of_support (`lean/Compress2x4/Glue.lean`): theorem kron_agree_of_support (W U : Matrix σ σ ℂ) (T : Set σ) (hcol : ∀ i, ∀ j ∈ T, W i j = U i j) (v : σ × τ → ℂ) (hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0) : (W ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v = (U ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v; stays numerical: ['(hcol : ∀ i, ∀ j ∈ T, W i j = U i j)', '(hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0)']
+  - rule `projOn_mulVec_of_support`: Compress2x4.projOn_mulVec_of_support (`lean/Compress2x4/Glue.lean`): theorem projOn_mulVec_of_support (C : Set ι) [DecidablePred (· ∈ C)] (v : ι → ℂ) (hv : ∀ i, i ∉ C → v i = 0) : projOn C *ᵥ v = v; stays numerical: ['(hv : ∀ i, i ∉ C → v i = 0)']
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `cx_xorLinear`: Compress2x4.cx_xorLinear (`lean/Compress2x4/Bits.lean`): theorem cx_xorLinear {n : ℕ} (c t : Fin n) (hct : c ≠ t) : XorLinear (cxE c t hct); stays numerical: ['(hct : c ≠ t)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `diagonal_mulVec_single`: Compress2x4.diagonal_mulVec_single (`lean/Compress2x4/Sanity.lean`): A diagonal operator acting on a computational-basis vector returns that vector times one phase. This is the fact behind dropping the diagonal term group of the coarse step when it acts first on the reference basis state: its effect is a global phase.; stays numerical: none
+  - rule `phase_invariance`: CompressVqe.phase_invariance (`lean/CompressVqe/Seed.lean`): `phase_invariance` (energy): a global phase c with conj(c) c = 1 does not change <psi|H|psi>.; stays numerical: ['(hc : (starRingEnd ℂ) c * c = 1)']
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `ucr_comm_ctrl_phase`: Compress2x4.ucr_comm_ctrl_phase (`lean/Compress2x4/Conj.lean`): Flags (linsynth._flag_gates): a uniformly controlled rotation commutes with any phase that is diagonal in its control labels (here: the relative phase of a Margolus/RC3X AND whose inputs and output are all controls of the multiplexor), so a relative-phase compute ... uncompute pair around it cancels (with `relphase_cancel`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `ccz_phase`: Compress2x4.ccz_phase (`lean/Compress2x4/Bits.lean`): The phase identity behind the doubly-controlled Z built from three controlled phases and two CNOTs: pi/2 (b c - (a xor b) c + a c) = pi a b c for bits a, b, c.; stays numerical: none
+  - rule `walk_factors_comm`: Compress2x4.walk_factors_comm (`lean/Compress2x4/Pair.lean`): The factors Z_i Y_t and Z_j Y_t of the parity walk commute (i, j != t), the premise of W2.; stays numerical: ['(hi : i ≠ t)', '(hj : j ≠ t)']
+  - rule `exp_conj_cx_yt`: Compress2x4.exp_conj_cx_yt (`lean/Compress2x4/Ucr.lean`): The exponential form used by the circuits: exp(c Z_i Y_t) = CX exp(c Y_t) CX.; stays numerical: ['(hit : i ≠ t)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [232, 168, 190] | [219, 167, 163] | 2.03e-13 | 4 | 4 | 1.97e-14 / 1.71e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [378, 222, 327] | [356, 203, 276] | 3.07e-13 | 4 | 4 | 1.64e-15 / 2.93e-13 | 0 | 1.78e-15 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [297, 230, 241] | [270, 214, 198] | 2.29e-13 | 8 | 8 | 1e-15 / 2.08e-13 | 0 | 3.55e-15 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [443, 284, 378] | [407, 250, 311] | 3.79e-13 | 8 | 8 | 1.66e-15 / 3.29e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [355, 245, 278] | [336, 242, 244] | 3.11e-13 | 4 | 4 | 2.86e-14 / 2.56e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [655, 340, 554] | [603, 288, 479] | 2.7e-12 | 11 | 11 | 1.82e-12 / 5.03e-13 | 2.15e-27 | 1.78e-15 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [445, 329, 344] | [411, 312, 292] | 3.67e-13 | 16 | 16 | 2.33e-15 / 3.07e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [745, 426, 620] | [678, 358, 527] | 2.91e-12 | 24 | 24 | 2.01e-12 / 5.54e-13 | 4.94e-28 | 1.78e-15 | n/a |
+
+### `r02-finish-002` (spinnet-bulk, family finish, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "a pass on the best circuit of each case that walks forward from the segment start and backward from the segment end, where every ancilla is |0> on every valid state, keeps for each ancilla wire a known computational value while it only meets x (flip), phases (dropped as a global phase) and gates that use it through its Z basis (cx control -> identity or x on the target, cz / cp -> identity or a phase on the partner, rzz -> rz on the partner), stops the knowledge at any other gate, cancels x.x on one wire, and then re-runs the archived native2q same-pair c-diagonal fusion (code copied from r01-native2q-001) on the shorter list, repeated to a fixed point."; segments ['term:*', 'pair:*', 'group:*', 'layer:*', 'layer2:*']
+- (b) WHY (proposer's words): "the parent is exact with ancillas |0> at both ends, so on every valid input an ancilla wire untouched by non-Z-type gates between an end and a gate holds a fixed basis value at that gate, where a controlled gate acts as identity or as its target gate and a phase as a global phase; the decisions read only gate names and wires (never a parameter value), every new parameter is an old one or its negative, and the native2q fusion is an operator identity for every angle checked as a 4x4 matrix at build time."
+  - rule `diagonal_mulVec_single`: Compress2x4.diagonal_mulVec_single (`lean/Compress2x4/Sanity.lean`): A diagonal operator acting on a computational-basis vector returns that vector times one phase. This is the fact behind dropping the diagonal term group of the coarse step when it acts first on the reference basis state: its effect is a global phase.; stays numerical: none
+  - rule `kron_agree_of_support`: Compress2x4.kron_agree_of_support (`lean/Compress2x4/Glue.lean`): theorem kron_agree_of_support (W U : Matrix σ σ ℂ) (T : Set σ) (hcol : ∀ i, ∀ j ∈ T, W i j = U i j) (v : σ × τ → ℂ) (hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0) : (W ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v = (U ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v; stays numerical: ['(hcol : ∀ i, ∀ j ∈ T, W i j = U i j)', '(hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0)']
+  - rule `agree_on_reachable_n`: Compress2x4.agree_on_reachable_n (`lean/Compress2x4/Reach.lean`): theorem agree_on_reachable_n (U V : ℕ → M → M) (S : ℕ → Set M) (hagree : ∀ i, ∀ x ∈ S i, V i x = U i x) (hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1)) : ∀ k, ∀ x ∈ S 0, run V k x = run U k x ∧ run U k x ∈ S k; stays numerical: ['(hagree : ∀ i, ∀ x ∈ S i, V i x = U i x)', '(hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1))']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+  - rule `xt_mul_xt`: Compress2x4.xt_mul_xt (`lean/Compress2x4/Pair.lean`): theorem xt_mul_xt (t : Fin n) : xt t * xt t = 1; stays numerical: none
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `z_ry_z`: Compress2x4.z_ry_z (`lean/Compress2x4/Conj.lean`): theorem z_ry_z (φ : ℝ) : pz * Ry φ * pz = Ry (-φ); stays numerical: none
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `RZZ_mul_RZZ`: Compress2x4.RZZ_mul_RZZ (`lean/Compress2x4/Sanity.lean`): Two ZZ rotations on the same pair merge by adding their angles (rewrite: RZZ a RZZ b = RZZ (a + b)); in particular they commute.; stays numerical: none
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:hop6>plaq0` | term boundary | [117, 84, 220] | [111, 82, 214] | 2.33e-13 | 4 | 4412 | 3.27e-15 / 2.24e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:plaq0` | inside a term | [77, 63, 82] | [76, 62, 81] | 8.38e-14 | 4 | 4412 | 1.48e-15 / 8.05e-14 | 0 | 0 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [151, 104, 271] | [139, 100, 267] | 2.79e-13 | 4 | 4412 | 2.7e-15 / 2.7e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | [86, 72, 91] | [86, 72, 89] | 9.9e-14 | 4 | 4412 | 1.11e-15 / 9.51e-14 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | [112, 81, 207] | [106, 79, 209] | 2.29e-13 | 4 | 4412 | 2.23e-15 / 2.21e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | term boundary | [758, 464, 1361] | [750, 460, 1363] | 4.67e-12 | 4 | 4016 | 2.74e-12 / 1.43e-12 | 0 | 0 | n/a |
+| `2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | layer boundary | [1516, 921, 2722] | [1508, 917, 2724] | 3.22e-12 | 4 | 4016 | 2.62e-13 / 2.86e-12 | 0 | 8.88e-16 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [117, 68, 221] | [111, 66, 215] | 2.34e-13 | 4 | 4016 | 3.32e-15 / 2.24e-13 | 0 | 0 | n/a |
+| `2x4:plaq0` | inside a term | [77, 63, 82] | [76, 62, 81] | 8.34e-14 | 4 | 4016 | 8.74e-16 / 8.05e-14 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [213, 147, 396] | [209, 145, 393] | 4.2e-13 | 4 | 4016 | 5.33e-15 / 4.05e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [269, 180, 482] | [259, 176, 481] | 5.05e-13 | 4 | 4016 | 5.11e-15 / 4.89e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [216, 154, 399] | [210, 152, 401] | 4.28e-13 | 4 | 4016 | 4.05e-15 / 4.12e-13 | 0 | 0 | n/a |
+| `2x4:plaq2` | inside a term | [98, 71, 188] | [92, 69, 190] | 2.02e-13 | 4 | 4016 | 2.01e-15 / 1.95e-13 | 0 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | [122, 83, 218] | [116, 81, 220] | 2.44e-13 | 4 | 4016 | 1.96e-15 / 2.34e-13 | 0 | 4.44e-16 | n/a |
+
+### `r02-frameshare-002` (spinnet-bulk, family frameshare, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "every run of consecutive spin-network plaquettes is built from the termresynth 002 pivot frames (W, H . sparse Walsh walk . H, W^dag; construction reused from compress_h/programs/spinnet-bulk/termresynth/002-corner-flag-mux.py) and each junction W_Q W_P^dag is compressed: a controlled recoupling Ry of Q is moved back onto P's inverse Ry on the same vertex bit when both conditions agree on the support (2x3 / 2x4: the shared corner, 3-AND of its links) and the angles are added, then every ancilla that P uncomputes is paired (assignment over a relabelling of Q's ancillas) with a flag Q computes and the uncompute/compute pair is replaced by one relative-phase Toffoli t ^= f_P ^ f_Q (on a CX-made link parity) with one-qubit phase fixes, and 3-literal flags may be split into two kept 2-literal ANDs when that helps; hops and diag are the continued H3 term circuits."; segments ['pair:*', 'group:plaqs', 'layer:HPD', 'layer2:HPD']
+- (b) WHY (proposer's words): "on the support of the junction input (the frame image Vp of P's valid states, closed under the pivot pairing of M_P) the moved Ry commutes with every op in between (none touches its target; their diagonals do not involve it) and its condition, replayed classically, equals the earlier one state by state, and each transition block reproduces the classical map and the phase (rccx phase table, checked per state up to one constant) of the pair it replaces, so the new junction equals W_Q W_P^dag on that support up to a global phase, while each single frame W stays a permutation times a pivot-free diagonal so W^dag M W is the term exponential as in termresynth 002."
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_agree_on_invariant`: Compress2x4.exp_agree_on_invariant (`lean/Compress2x4/Exp.lean`): Projector form: if P is idempotent, A and B agree on the range of P, and B maps the range of P into itself, then exp A and exp B agree on the range of P.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `comm_on_invariant`: CompressVqe.comm_on_invariant (`lean/CompressVqe/Seed.lean`): `comm_on_invariant`: circuits C1, C2 that equal commuting operators A1, A2 on a set V that both A1 and A2 map into itself commute on V.; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = A1 *ᵥ v)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = A2 *ᵥ v)', '(hA1 : ∀ v ∈ V, A1 *ᵥ v ∈ V)', '(hA2 : ∀ v ∈ V, A2 *ᵥ v ∈ V)', '(hcomm : A1 * A2 = A2 * A1)']
+  - rule `agree_on_reachable`: Compress2x4.agree_on_reachable (`lean/Compress2x4/Sanity.lean`): Restriction to reachable states, two steps: if the candidate step V1 agrees with the exact step U1 on a set S1 of inputs, U1 maps S1 into S2, and V2 agrees with U2 on S2, then the two-step products agree on S1. A circuit only has to be exact on the states it can actually receive.; stays numerical: ['(h1 : ∀ x ∈ S1, V1 x = U1 x)', '(hmap : ∀ x ∈ S1, U1 x ∈ S2)', '(h2 : ∀ y ∈ S2, V2 y = U2 y)']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | term boundary | [445, 300, 801] | [427, 282, 703] | 7.71e-13 | 4 | 4412 | 2.41e-14 / 7.32e-13 | 0 | 4.44e-16 | n/a |
+| `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | layer boundary | [890, 598, 1602] | [854, 561, 1406] | 1.6e-12 | 4 | 4412 | 8.87e-14 / 1.46e-12 | 0 | 8.88e-16 | n/a |
+| `2x3:hop6>plaq0` | term boundary | [111, 82, 214] | [90, 58, 144] | 1.47e-13 | 4 | 4412 | 2.39e-15 / 1.41e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:plaq0>plaq1` | term boundary | [139, 100, 267] | [126, 82, 169] | 1.72e-13 | 4 | 4412 | 1.96e-15 / 1.66e-13 | 0 | 0 | n/a |
+| `2x3:plaq1>diag` | term boundary | [106, 79, 209] | [85, 53, 119] | 1.24e-13 | 4 | 4412 | 1.39e-15 / 1.19e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:hop9>plaq0` | term boundary | [111, 66, 215] | [88, 40, 141] | 1.45e-13 | 4 | 4016 | 2.23e-15 / 1.39e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1` | term boundary | [209, 145, 393] | [199, 129, 296] | 2.9e-13 | 4 | 4016 | 3.17e-15 / 2.8e-13 | 0 | 0 | n/a |
+| `2x4:plaq0>plaq1>plaq2` | term boundary | [259, 176, 481] | [259, 164, 366] | 3.6e-13 | 4 | 4016 | 4.01e-15 / 3.48e-13 | 0 | 0 | n/a |
+| `2x4:plaq1>plaq2` | term boundary | [210, 152, 401] | [199, 131, 293] | 2.88e-13 | 4 | 4016 | 3.22e-15 / 2.79e-13 | 0 | 0 | n/a |
+| `2x4:plaq2>diag` | term boundary | [116, 81, 220] | [97, 56, 132] | 1.38e-13 | 4 | 4016 | 1.36e-15 / 1.33e-13 | 0 | 4.44e-16 | n/a |
+
+### `r02-termresynth-002` (spinnet-bulk, family termresynth, parent n/a, certificate level N)
+
+- (a) SUMMARY (proposer's words): "each spin-network plaquette is re-synthesised from ctx.term_matrix in a pivot frame built from its corners: CX fan-out from a pivot link (at a corner away from the pivot the link parity is formed and the recoupling done before the fan-out), per 3-valent corner an rccx flag r = e AND (a == b) (e the outside link, a, b the corner's plaquette links), the recoupling Givens rotation as Ry on the vertex bit controlled by r and one link (2-control Gray walk, 4 CX; or a 3-control walk without r when ancillas are short; r may be uncomputed at once to free its wire), the dark flag T = r AND v (rccx; rc3x at a corner without recoupling), optionally N = AND of the NOT T, then H . (sparse Walsh phase polynomial of the pivot amplitude on frame bits plus flags, rz/rzz on a TSP-ordered parity walk, angles 2 theta w_S) . H and the inverse frame; the variant (pivot, flag set) with the fewest two-qubit gates is kept (2x3 plaq0 77 -> 67, plaq1 86 -> 65; 2x4 plaq0 77 -> 65, plaq1 160 -> 139, plaq2 98 -> 65); hops and diag are the continued H3 term circuits."; segments ['term:*', 'pair:*', 'group:plaqs']
+- (b) WHY (proposer's words): "in the theta-free frame W (fan-out, corner rotations, flags; each relative-phase Toffoli is a permutation times a diagonal that never involves the pivot, because every pivot-controlled CX comes first) the generator on the valid image equals X_pivot (x) diag(D) (checked at build time by transporting every coupling through the full op list to 1e-11), D = sum_S w_S Z_S exactly on every constrained entry, so W^dag H_p exp(-i theta sum_S w_S Z_S Z_p) H_p W = exp(-i theta H_gamma) on every valid state of both sectors and every theta, the diagonals cancelling between W and W^dag."
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_agree_on_invariant`: Compress2x4.exp_agree_on_invariant (`lean/Compress2x4/Exp.lean`): Projector form: if P is idempotent, A and B agree on the range of P, and B maps the range of P into itself, then exp A and exp B agree on the range of P.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:plaq0` | inside a term | [76, 62, 81] | [67, 43, 105] | 1.04e-13 | 4 | 4412 | 1.13e-15 / 1e-13 | 0 | 0 | n/a |
+| `2x3:plaq1` | inside a term | [86, 72, 89] | [65, 40, 94] | 9.67e-14 | 4 | 4412 | 1.48e-15 / 9.3e-14 | 0 | 0 | n/a |
+| `2x4:plaq0` | inside a term | [76, 62, 81] | [65, 40, 101] | 1.02e-13 | 4 | 4016 | 1.11e-15 / 9.82e-14 | 0 | 0 | n/a |
+| `2x4:plaq1` | inside a term | [160, 121, 313] | [139, 96, 223] | 2.18e-13 | 4 | 4016 | 2.56e-15 / 2.11e-13 | 0 | 0 | n/a |
+| `2x4:plaq2` | inside a term | [92, 69, 190] | [65, 40, 94] | 9.62e-14 | 4 | 4016 | 1.25e-15 / 9.3e-14 | 0 | 0 | n/a |
+
+### `r02-startreach-002` (spinnet-start, family startreach, parent best, certificate level N)
+
+- (a) SUMMARY (proposer's words): "the round-1 construction (one-hot B=1 start; per hop the continued H3 term or the LinRot block synthesis on the touched components; support-constant reduction; pp2) with two new term options chosen at the fixed reference angle 0.37: every plaquette may be the termresynth-002 pivot-frame circuit (fan-out, corner AND flags, Gray-walk recoupling, sparse Walsh multiplexor) synthesised either on all valid codes or only on the sector strings of the term-graph components the reachable set touches, and the diagonal factor becomes exp(-i theta sum_S w_S Z_S) with a minimum-cost Walsh support (columns: sub-masks of the H3 diagonal's parity masks; greedy and cost-weighted reweighted-L1 pruning, exact least-squares re-solve) fitted only on the reachable codewords before it (rz / rzz / CX ladder around one rzz); every synthesised option must also reproduce exp(-i theta H_gamma) on a fixed pseudo-random vector over the reachable set at two fixed check angles (sparse simulation against expm_multiply, 1e-9) or it is dropped; at 2x3 the per-term options (H3, LinRot, both pivot frames, diagonal) are then re-chosen by coordinate-descent sweeps on the finished key at the fixed reference points."; segments ['start', 'start+layer:*']
+- (b) WHY (proposer's words): "each term option equals exp(-i theta H_gamma) on the span of the codewords it is synthesised for (pivot frame: the generator transported through the theta-free frame is X_pivot (x) diag(D) on that invariant span and D is matched exactly by the Walsh sum; diagonal: sum_S w_S Z_S equals H_diag minus one constant on every reachable codeword, checked to 1e-12), that span contains the reachable set before the term, so by induction over the factors the state stays exact (agree_on_reachable_n, circuit_exact_on_reachable, exp_agree_on_invariant), and the support reduction and pp2 are the round-1 argument unchanged."
+  - rule `agree_on_reachable_n`: Compress2x4.agree_on_reachable_n (`lean/Compress2x4/Reach.lean`): theorem agree_on_reachable_n (U V : ℕ → M → M) (S : ℕ → Set M) (hagree : ∀ i, ∀ x ∈ S i, V i x = U i x) (hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1)) : ∀ k, ∀ x ∈ S 0, run V k x = run U k x ∧ run U k x ∈ S k; stays numerical: ['(hagree : ∀ i, ∀ x ∈ S i, V i x = U i x)', '(hmap : ∀ i, ∀ x ∈ S i, U i x ∈ S (i + 1))']
+  - rule `circuit_exact_on_reachable`: Compress2x4.circuit_exact_on_reachable (`lean/Compress2x4/Glue.lean`): G3: per-step agreement on vectors supported on S_i and the reachability map S_i -> S_{i+1} of the exact steps give: the candidate circuit equals the exact one on the reference basis vector (and every vector supported on S_0).; stays numerical: ['(hagree : ∀ i v, (∀ p, p ∉ S i → v p = 0) → V i v = U i v)', '(hmap : ∀ i v, (∀ p, p ∉ S i → v p = 0) → ∀ p, p ∉ S (i + 1) → U i v p = 0)', '(hv : ∀ p, p ∉ S 0 → v p = 0)']
+  - rule `exp_step_maps`: Compress2x4.exp_step_maps (`lean/Compress2x4/Glue.lean`): G2 in the form G3 needs: an exact step exp(M) with M block diagonal for C = S_{i+1} ⊇ S_i maps vectors supported on S_i to vectors supported on S_{i+1}.; stays numerical: ['(hsub : Si ⊆ Sj)', '(hM : ∀ i j, (i ∈ Sj ∧ j ∉ Sj) ∨ (i ∉ Sj ∧ j ∈ Sj) → M i j = 0)', '(hv : ∀ p, p ∉ Si → v p = 0)']
+  - rule `exp_mulVec_supported`: Compress2x4.exp_mulVec_supported (`lean/Compress2x4/Glue.lean`): theorem exp_mulVec_supported (M : Matrix ι ι ℂ) (C : Set ι) [DecidablePred (· ∈ C)] (hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0) (v : ι → ℂ) (hv : ∀ i, i ∉ C → v i = 0) : ∀ i, i ∉ C → (exp M *ᵥ v) i = 0; stays numerical: ['(hM : ∀ i j, (i ∈ C ∧ j ∉ C) ∨ (i ∉ C ∧ j ∈ C) → M i j = 0)', '(hv : ∀ i, i ∉ C → v i = 0)']
+  - rule `kron_agree_of_support`: Compress2x4.kron_agree_of_support (`lean/Compress2x4/Glue.lean`): theorem kron_agree_of_support (W U : Matrix σ σ ℂ) (T : Set σ) (hcol : ∀ i, ∀ j ∈ T, W i j = U i j) (v : σ × τ → ℂ) (hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0) : (W ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v = (U ⊗ₖ (1 : Matrix τ τ ℂ)) *ᵥ v; stays numerical: ['(hcol : ∀ i, ∀ j ∈ T, W i j = U i j)', '(hv : ∀ p : σ × τ, p.1 ∉ T → v p = 0)']
+  - rule `cry_as_rzz`: CompressVqe.cry_as_rzz (`lean/CompressVqe/Seed.lean`): `cry_as_rzz`: a controlled Ry(phi) equals Ry(phi/2) on the target times one two-qubit rotation exp(i (phi/4) Z (x) Y) (`RZY (phi/4)`). A controlled rotation is one parametrised two-qubit gate.; stays numerical: none
+  - rule `cx_xorLinear`: Compress2x4.cx_xorLinear (`lean/Compress2x4/Bits.lean`): theorem cx_xorLinear {n : ℕ} (c t : Fin n) (hct : c ≠ t) : XorLinear (cxE c t hct); stays numerical: ['(hct : c ≠ t)']
+  - rule `kron_disjoint_comm`: Compress2x4.kron_disjoint_comm (`lean/Compress2x4/Sanity.lean`): Operators on disjoint tensor factors commute: (A (x) 1)(1 (x) B) = (1 (x) B)(A (x) 1). This is the fact behind reordering coarse-step terms whose qubit supports are disjoint.; stays numerical: none
+  - rule `cx_comm_diagonal_of_indep`: Compress2x4.cx_comm_diagonal_of_indep (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_diagonal_of_indep (c t : Fin n) (hct : c ≠ t) (d : Q n → ℂ) (hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s) : perm (cxE c t hct) * diagonal d = diagonal d * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', '(hd : ∀ s : Q n, ∀ b : Bool, d (Function.update s t b) = d s)']
+  - rule `cx_comm_cx`: Compress2x4.cx_comm_cx (`lean/Compress2x4/Peephole.lean`): theorem cx_comm_cx (c t c' t' : Fin n) (hct : c ≠ t) (hc't' : c' ≠ t') (h1 : c ≠ t') (h2 : c' ≠ t) : perm (cxE c t hct) * perm (cxE c' t' hc't') = perm (cxE c' t' hc't') * perm (cxE c t hct); stays numerical: ['(hct : c ≠ t)', "(hc't' : c' ≠ t')", "(h1 : c ≠ t')", "(h2 : c' ≠ t)"]
+  - rule `cx_comm_flip_target`: Compress2x4.cx_comm_flip_target (`lean/Compress2x4/Peephole.lean`): R4: X on the target commutes with the CNOT.; stays numerical: ['(hct : c ≠ t)']
+  - rule `cx_involutive`: Compress2x4.cx_involutive (`lean/Compress2x4/Bits.lean`): theorem cx_involutive {n : ℕ} (c t : Fin n) (hct : c ≠ t) : perm (cxE c t hct) * perm (cxE c t hct) = 1; stays numerical: ['(hct : c ≠ t)']
+  - rule `perm_eq_of_fun_eq`: Compress2x4.perm_eq_of_fun_eq (`lean/Compress2x4/Conj.lean`): CNOT-run resynthesis (peephole.resynth_cx_runs): two CNOT lists that are the same relabelling of the basis labels (checked exhaustively by the code) are the same operator.; stays numerical: ['(h : ∀ s, σ s = τ s)']
+  - rule `exp_conj_frame`: Compress2x4.exp_conj_frame (`lean/Compress2x4/Exp.lean`): Changing frame: the exponential of a conjugated generator is the conjugated exponential.; stays numerical: ['(hU : IsUnit U)']
+  - rule `exp_agree_on_invariant`: Compress2x4.exp_agree_on_invariant (`lean/Compress2x4/Exp.lean`): Projector form: if P is idempotent, A and B agree on the range of P, and B maps the range of P into itself, then exp A and exp B agree on the range of P.; stays numerical: ['(hP : P * P = P)', '(hAB : A * P = B * P)', '(hinv : B * P = P * B * P)']
+  - rule `exp_xt_diag`: Compress2x4.exp_xt_diag (`lean/Compress2x4/Pair.lean`): G5: exp(c X_t diag D) = H_t exp(c Z_t diag D) H_t for D ignoring bit t.; stays numerical: ['(hD : ∀ s, D ((flipE (unitVec t)) s) = D s)']
+  - rule `exp_sum_commuting`: Compress2x4.exp_sum_commuting (`lean/Compress2x4/Ucr.lean`): W2: the exponential of a sum of pairwise commuting generators is the product of the exponentials.; stays numerical: ['(h : (s : Set ι).Pairwise (fun a b => Commute (f a) (f b)))']
+  - rule `zz_on_parity_wire`: CompressVqe.zz_on_parity_wire (`lean/CompressVqe/Seed.lean`): `zz_on_parity_wire`: a phase f on wire t, sandwiched between two CNOTs with control c and target t, is the phase f(x_t xor x_c) on the parity of the two wires: a ZZ-type phase is a one-qubit phase on a wire that carries the parity inside a CNOT network (corollary of `perm_conj_diagonal`).; stays numerical: ['(h : c ≠ t)']
+  - rule `rzz_as_cx_rz_cx`: CompressVqe.rzz_as_cx_rz_cx (`lean/CompressVqe/Seed.lean`): `rzz_as_cx_rz_cx`: CNOT, Rz(theta) on the target, CNOT equals one ZZ rotation by theta (`RZZ`).; stays numerical: none
+  - rule `perm_conj_diagonal`: Compress2x4.perm_conj_diagonal (`lean/Compress2x4/Bits.lean`): Moving a diagonal (phase) operator through a permutation (a CNOT network).; stays numerical: none
+  - rule `relphase_cancel`: Compress2x4.relphase_cancel (`lean/Compress2x4/Reach.lean`): Relative-phase compute/uncompute: with R = D T (T the exact gate, D a phase that commutes with the middle block B), R^-1 B R = T^-1 B T. Stated with explicit inverses.; stays numerical: ['(hD : Dinv * D = 1)', '(hcomm : D * B = B * D)']
+  - rule `compose_exact_on_invariant`: CompressVqe.compose_exact_on_invariant (`lean/CompressVqe/Seed.lean`): `compose_exact_on_invariant`: if the circuit C1 equals e^{i phi1} U1 on a set V of states, U1 maps V into V, and C2 equals e^{i phi2} U2 on V, then C2 C1 equals e^{i (phi1 + phi2)} U2 U1 on V. Segments that are exact on the valid states compose to an exact unit (the assembler).; stays numerical: ['(h1 : ∀ v ∈ V, C1 *ᵥ v = Complex.exp (φ1 * Complex.I) • (U1 *ᵥ v))', '(hinv : ∀ v ∈ V, U1 *ᵥ v ∈ V)', '(h2 : ∀ v ∈ V, C2 *ᵥ v = Complex.exp (φ2 * Complex.I) • (U2 *ᵥ v))']
+- (c) cases:
+
+| case | where | key before | key after | X1 | sets | columns | prune / rounding bound | X5 | affine | coverage min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [197, 137, 301] | [170, 125, 289] | 3.41e-13 | 4 | 4 | 1.85e-14 / 3.06e-13 | 0 | 8.88e-16 | n/a |
+| `2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [382, 286, 566] | [285, 206, 440] | 4.79e-13 | 4 | 4 | 3.3e-15 / 4.59e-13 | 0 | 1.78e-15 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag` | start | [218, 154, 429] | [202, 143, 420] | 4.73e-13 | 8 | 8 | 4.84e-15 / 4.45e-13 | 0 | 3.55e-15 | n/a |
+| `2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` | start | [405, 308, 699] | [319, 225, 569] | 6.33e-13 | 8 | 8 | 6.65e-15 / 5.97e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [304, 202, 443] | [279, 192, 427] | 4.9e-13 | 4 | 4 | 2.1e-14 / 4.5e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [663, 451, 1139] | [501, 325, 749] | 1.67e-12 | 11 | 11 | 6.84e-13 / 7.68e-13 | 0 | 8.88e-16 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag` | start | [350, 229, 674] | [325, 219, 659] | 7.42e-13 | 16 | 16 | 6.82e-15 / 7e-13 | 0 | 1.78e-15 | n/a |
+| `2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag` | start | [709, 478, 1370] | [546, 344, 982] | 2.4e-12 | 24 | 24 | 1.11e-12 / 1.02e-12 | 0 | 3.55e-15 | n/a |
+
+## 3. Rejected candidates
+
+- `r02-native2q-002` (spinnet-bulk, native2q): reason `build_error`, decisions ['rejected: build_error'], worst case `2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag` error 1.46e-12
+
+## 4. Loop state
+
+- dupflux-bulk: verdict n/a; runs used 10; live families ['seed', 'diagfold', 'finish', 'flagflow', 'frameshare', 'termresynth']; retired []
+- dupflux-start: verdict n/a; runs used 2; live families ['seed', 'startreach']; retired []
+- spinnet-bulk: verdict n/a; runs used 7; live families ['seed', 'frameshare', 'native2q', 'termresynth', 'finish']; retired []
+- spinnet-start: verdict n/a; runs used 2; live families ['seed', 'startreach']; retired []

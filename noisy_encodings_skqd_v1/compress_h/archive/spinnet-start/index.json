@@ -1,0 +1,227 @@
+[
+ {
+  "id": "r00-seed-000",
+  "round": 0,
+  "family": "seed",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-start/seed/000-h3-start.py",
+  "program_sha256": "20aa4ba8a1b89ba8f23a5e31d2f8d614867524be33e1ab09aea4ba6380658b49",
+  "summary": "the start state is prepared by the H3 start circuit (X gates for B0, h_circuits.sparse_prep_ir for the B1 fixed-symmetry start) followed by the H3 term circuits of the first n factors, with no finishing pass.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    4,
+    4,
+    9
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    511,
+    354,
+    905
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    515,
+    354,
+    911
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    301,
+    201,
+    537
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    305,
+    201,
+    543
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    7,
+    4,
+    10
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    883,
+    576,
+    1569
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    890,
+    576,
+    1575
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    498,
+    316,
+    889
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    505,
+    316,
+    895
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-start/entries/r00-seed-000.json"
+ },
+ {
+  "id": "r01-startreach-001",
+  "round": 1,
+  "family": "startreach",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-start/startreach/001-reach-onehot.py",
+  "program_sha256": "46e3d1b1b350e9c216549517f9bf3815d9c9a151d3bcb250844b8c72934ab8fa",
+  "summary": "B=1 start as a one-hot preparation (ry(2a) on the sin pivot, one rzz-form controlled-ry per extra branch, parity fan-out; 3 two-qubit gates at 2x3, 5 at 2x4 against 4 and 7); every layer-1 hop and plaquette either as the continued H3 term or, where cheaper at the fixed reference angle 0.37, as the c2x4 block synthesis (reach.synth_on, LP linear-reversible stage) on the sector strings of the components that the reachable set touches only; diagonal group as in H3; then every two-qubit gate with a qubit constant on the structural support (sparse simulations at two fixed generic reference angle sets, every sign pattern) is replaced by its one-qubit reduct, then the pp2 finishing pass.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    3,
+    3,
+    8
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    382,
+    286,
+    566
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    405,
+    308,
+    699
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    197,
+    137,
+    301
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    218,
+    154,
+    429
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    5,
+    5,
+    12
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    663,
+    451,
+    1139
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    709,
+    478,
+    1370
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    304,
+    202,
+    443
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    350,
+    229,
+    674
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-start/entries/r01-startreach-001.json"
+ },
+ {
+  "id": "r02-startreach-002",
+  "round": 2,
+  "family": "startreach",
+  "parent": "best",
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-start/startreach/002-reach-frame-walsh.py",
+  "program_sha256": "eeb3b9b456a14551a45a975648936f186c5c7ff170bf4331ce8f713a4f9e190f",
+  "summary": "the round-1 construction (one-hot B=1 start; per hop the continued H3 term or the LinRot block synthesis on the touched components; support-constant reduction; pp2) with two new term options chosen at the fixed reference angle 0.37: every plaquette may be the termresynth-002 pivot-frame circuit (fan-out, corner AND flags, Gray-walk recoupling, sparse Walsh multiplexor) synthesised either on all valid codes or only on the sector strings of the term-graph components the reachable set touches, and the diagonal factor becomes exp(-i theta sum_S w_S Z_S) with a minimum-cost Walsh support (columns: sub-masks of the H3 diagonal's parity masks; greedy and cost-weighted reweighted-L1 pruning, exact least-squares re-solve) fitted only on the reachable codewords before it (rz / rzz / CX ladder around one rzz); every synthesised option must also reproduce exp(-i theta H_gamma) on a fixed pseudo-random vector over the reachable set at two fixed check angles (sparse simulation against expm_multiply, 1e-9) or it is dropped; at 2x3 the per-term options (H3, LinRot, both pivot frames, diagonal) are then re-chosen by coordinate-descent sweeps on the finished key at the fixed reference points.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    3,
+    3,
+    8
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    285,
+    206,
+    440
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    319,
+    225,
+    569
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    170,
+    125,
+    289
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    202,
+    143,
+    420
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    5,
+    5,
+    12
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    501,
+    325,
+    749
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    546,
+    344,
+    982
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    279,
+    192,
+    427
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    325,
+    219,
+    659
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-start/entries/r02-startreach-002.json"
+ }
+]

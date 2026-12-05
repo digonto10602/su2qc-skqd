@@ -1,0 +1,1479 @@
+{
+ "step": "HC1 (HC1c, Amendment A1.4)",
+ "plan": "notes/PLAN-HC-vqe-compression.md",
+ "status": "PASS",
+ "zero_policy_in_force": "continued",
+ "checks": {
+  "i_a_counts": {
+   "status": "PASS",
+   "gate_counts": "results/h/circuits/gate_counts.json",
+   "parts": {
+    "counts_dupflux": {
+     "status": "PASS",
+     "2x3": {
+      "compared": 145,
+      "mismatch": 0,
+      "skipped": [
+       {
+        "start": "ref",
+        "why": "not an HC case (plan section 1: HC starts are vac and the fixed-symmetry B1 starts)"
+       }
+      ]
+     },
+     "2x4": {
+      "compared": 151,
+      "mismatch": 0,
+      "skipped": [
+       {
+        "start": "ref",
+        "why": "not an HC case (plan section 1: HC starts are vac and the fixed-symmetry B1 starts)"
+       }
+      ]
+     }
+    },
+    "counts_spinnet": {
+     "status": "PASS",
+     "2x3": {
+      "compared": 145,
+      "mismatch": 0,
+      "skipped": [
+       {
+        "start": "ref",
+        "why": "not an HC case (plan section 1: HC starts are vac and the fixed-symmetry B1 starts)"
+       }
+      ]
+     },
+     "2x4": {
+      "compared": 151,
+      "mismatch": 0,
+      "skipped": [
+       {
+        "start": "ref",
+        "why": "not an HC case (plan section 1: HC starts are vac and the fixed-symmetry B1 starts)"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "i_b_continuation": {
+   "status": "PASS",
+   "part": "continuation",
+   "laws": {
+    "2x3": {
+     "pass": true,
+     "terms": 10,
+     "max_param_mismatch": 8.881784197001252e-16
+    },
+    "2x4": {
+     "pass": true,
+     "terms": 14,
+     "max_param_mismatch": 8.881784197001252e-16
+    }
+   },
+   "windows": {
+    "2x3": {
+     "pass": true,
+     "mismatches": 0,
+     "terms_changing_at_zero": [
+      "hop0",
+      "hop1",
+      "hop2",
+      "hop3",
+      "hop4",
+      "hop5",
+      "hop6"
+     ]
+    },
+    "2x4": {
+     "pass": true,
+     "mismatches": 0,
+     "terms_changing_at_zero": [
+      "hop0",
+      "hop1",
+      "hop2",
+      "hop3",
+      "hop4",
+      "hop5",
+      "hop6",
+      "hop7",
+      "hop8",
+      "hop9"
+     ]
+    }
+   },
+   "continued_encodings": {
+    "from_zero_scan": [
+     "spinnet"
+    ],
+    "in_force": [
+     "spinnet"
+    ],
+    "equal": true
+   },
+   "term_ir": {
+    "dupflux 2x3": {
+     "continued": false,
+     "same_gate_list": true,
+     "bitwise_equal_raw": true,
+     "max_param_diff_mod_period": 0.0,
+     "pass": true
+    },
+    "dupflux 2x4": {
+     "continued": false,
+     "same_gate_list": true,
+     "bitwise_equal_raw": true,
+     "max_param_diff_mod_period": 0.0,
+     "pass": true
+    },
+    "spinnet 2x3": {
+     "continued": true,
+     "same_gate_list": true,
+     "bitwise_equal_raw": false,
+     "max_param_diff_mod_period": 8.881784197001252e-16,
+     "pass": true
+    },
+    "spinnet 2x4": {
+     "continued": true,
+     "same_gate_list": true,
+     "bitwise_equal_raw": false,
+     "max_param_diff_mod_period": 8.881784197001252e-16,
+     "pass": true
+    }
+   }
+  },
+  "i_c_seeds": {
+   "status": "PASS",
+   "zero_policy": "continued",
+   "tasks": {
+    "dupflux-bulk": {
+     "part": "seed_dupflux-bulk_full",
+     "programs": {
+      "segment": {
+       "valid": true,
+       "reason": "ok",
+       "n_cases": 61,
+       "n_cases_2x4_two_layer": 3,
+       "x1_at_s10_everywhere": true,
+       "max_X1_error": 1.1590785207904904e-11,
+       "max_X5": 7.799040479462756e-26,
+       "max_affine_residual": 1.7763568394002505e-15,
+       "core_s": 7390.402021000001,
+       "wall_s": 3775.1117622852325,
+       "pass": true
+      },
+      "pass": {
+       "valid": true,
+       "reason": "ok",
+       "n_cases": 61,
+       "n_cases_2x4_two_layer": 3,
+       "x1_at_s10_everywhere": true,
+       "max_X1_error": 1.2175424048344944e-11,
+       "max_X5": 5.792739696419458e-26,
+       "max_affine_residual": 1.7763568394002505e-15,
+       "core_s": 6473.710961999997,
+       "wall_s": 3274.7452108860016,
+       "pass": true
+      }
+     },
+     "max_job_wall_s": 798.7186317443848,
+     "jobs": 2,
+     "cores": [
+      13,
+      14
+     ],
+     "no_job_reached_30_min": true
+    },
+    "dupflux-start": {
+     "part": "seed_dupflux-start_full",
+     "programs": {
+      "segment": {
+       "valid": true,
+       "reason": "ok",
+       "n_cases": 12,
+       "n_cases_2x4_two_layer": 0,
+       "x1_at_s10_everywhere": true,
+       "max_X1_error": 4.2776819976322124e-12,
+       "max_X5": 2.389912091368182e-28,
+       "max_affine_residual": 1.7763568394002505e-15,
+       "core_s": 529.988513,
+       "wall_s": 218.8789370059967,
+       "pass": true
+      },
+      "pass": {
+       "valid": true,
+       "reason": "ok",
+       "n_cases": 12,
+       "n_cases_2x4_two_layer": 0,
+       "x1_at_s10_everywhere": true,
+       "max_X1_error": 4.3735289651187816e-12,
+       "max_X5": 1.112524971115561e-27,
+       "max_affine_residual": 1.7763568394002505e-15,
+       "core_s": 517.3478409999998,
+       "wall_s": 207.6018524169922,
+       "pass": true
+      }
+     },
+     "max_job_wall_s": 0.9883792400360107,
+     "jobs": 3,
+     "cores": [
+      10,
+      11,
+      12
+     ],
+     "no_job_reached_30_min": true
+    },
+    "spinnet-bulk": {
+     "part": "seed_spinnet-bulk_full",
+     "programs": {
+      "segment": {
+       "valid": true,
+       "reason": "ok",
+       "n_cases": 61,
+       "n_cases_2x4_two_layer": 3,
+       "x1_at_s10_everywhere": true,
+       "max_X1_error": 4.981326903652635e-12,
+       "max_X5": 0.0,
+       "max_affine_residual": 8.881784197001252e-16,
+       "core_s": 22220.527562,
+       "wall_s": 6069.983115434647,
+       "pass": true
+      }
+     },
+     "max_job_wall_s": 676.4100058078766,
+     "jobs": 4,
+     "cores": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "no_job_reached_30_min": true
+    },
+    "spinnet-start": {
+     "part": "seed_spinnet-start_full",
+     "programs": {
+      "segment": {
+       "valid": true,
+       "reason": "ok",
+       "n_cases": 12,
+       "n_cases_2x4_two_layer": 0,
+       "x1_at_s10_everywhere": true,
+       "max_X1_error": 3.3512840170528487e-12,
+       "max_X5": 0.0,
+       "max_affine_residual": 8.881784197001252e-16,
+       "core_s": 311.5966419999999,
+       "wall_s": 138.01529240608215,
+       "pass": true
+      }
+     },
+     "max_job_wall_s": 0.0,
+     "jobs": 3,
+     "cores": [
+      10,
+      11,
+      12
+     ],
+     "no_job_reached_30_min": true
+    }
+   }
+  },
+  "ii_faults": {
+   "status": "PASS",
+   "faults": {
+    "F1_wrong_column": {
+     "task": "dupflux-bulk",
+     "expected": "inexact",
+     "got": "inexact",
+     "ok": true,
+     "message": "2x3:hop1: error 3.302e-01 > 1e-10 (set 0, signs [], failing columns 1103, first ['B=0 s=0', 'B=0 s=1', 'B=0 s=2', 'B=0 s=3', 'B=0 s=4'])",
+     "X1_max_error": 0.33024224064146235,
+     "X1_error_with_per_sector_phases": 0.3300654208291909,
+     "X1_error_with_one_phase_per_job": 0.3303852901800241,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F2_one_sector": {
+     "task": "dupflux-bulk",
+     "expected": "inexact",
+     "got": "inexact",
+     "ok": true,
+     "message": "2x3:hop1: error 4.931e-01 > 1e-10 (set 0, signs [], failing columns 1103, first ['B=0 s=0', 'B=0 s=1', 'B=0 s=2', 'B=0 s=3', 'B=0 s=4'])",
+     "X1_max_error": 0.49312241081644964,
+     "X1_error_with_per_sector_phases": 0.49043997322219945,
+     "X1_error_with_one_phase_per_job": 0.49284457713319213,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F3_sector_phase": {
+     "task": "dupflux-bulk",
+     "expected": "inexact",
+     "got": "inexact",
+     "ok": true,
+     "message": "2x3:hop1: error 9.669e-01 > 1e-10 (set 0, signs [], failing columns 1103, first ['B=0 s=0', 'B=0 s=1', 'B=0 s=2', 'B=0 s=3', 'B=0 s=4'])",
+     "X1_max_error": 0.9668700620151747,
+     "X1_error_with_per_sector_phases": 8.840267049742893e-14,
+     "X1_error_with_one_phase_per_job": 0.9475098685259488,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F4_dirty_ancilla": {
+     "task": "spinnet-bulk",
+     "expected": "inexact",
+     "got": "inexact",
+     "ok": true,
+     "message": "2x3:hop1: error 2.000e+00 > 1e-10 (set 0, signs [], failing columns 603, first ['B=0 s=306', 'B=0 s=307', 'B=0 s=308', 'B=0 s=309', 'B=0 s=310'])",
+     "X1_max_error": 2.0000000000000386,
+     "X1_error_with_per_sector_phases": 2.0000000000000386,
+     "X1_error_with_one_phase_per_job": 2.0000000000000386,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F5_small_angle_drop": {
+     "task": "dupflux-bulk",
+     "expected": "skeleton",
+     "got": "skeleton",
+     "ok": true,
+     "message": "2x3:hop1: gate skeleton differs between angle sets (sets differing from x: ['s10', 's12', 's4', 's6', 's8', 'zero'])",
+     "X1_max_error": null,
+     "X1_error_with_per_sector_phases": null,
+     "X1_error_with_one_phase_per_job": null,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F6_nonaffine": {
+     "task": "dupflux-bulk",
+     "expected": "nonaffine",
+     "got": "nonaffine",
+     "ok": true,
+     "message": "2x3:hop1: sets x+y + zero - x - y: gate 88: rz on [0] residual 5.587e+00",
+     "X1_max_error": null,
+     "X1_error_with_per_sector_phases": null,
+     "X1_error_with_one_phase_per_job": null,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F7_three_qubit_gate": {
+     "task": "dupflux-bulk",
+     "expected": "gate_set",
+     "got": "gate_set",
+     "ok": true,
+     "message": "2x3:hop1: gate 88: ccx on [0, 1, 2] with parameter None",
+     "X1_max_error": null,
+     "X1_error_with_per_sector_phases": null,
+     "X1_error_with_one_phase_per_job": null,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F8_extra_wire": {
+     "task": "dupflux-bulk",
+     "expected": "wires",
+     "got": "wires",
+     "ok": true,
+     "message": "2x3:hop1: wires [20] outside 0..19",
+     "X1_max_error": null,
+     "X1_error_with_per_sector_phases": null,
+     "X1_error_with_one_phase_per_job": null,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F9_one_angle_set": {
+     "task": "dupflux-start",
+     "expected": "inexact",
+     "got": "inexact",
+     "ok": true,
+     "message": "2x3:B0:start+hop0>hop1: error 2.818e-01 > 1e-10 (set 1, signs [], failing columns 1, first ['start signs=[]'])",
+     "X1_max_error": 0.2817990972189863,
+     "X1_error_with_per_sector_phases": 0.2817990972189863,
+     "X1_error_with_one_phase_per_job": 0.2817990972189863,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F10_raw_spinnet": {
+     "task": "spinnet-bulk",
+     "expected": "skeleton",
+     "got": "skeleton",
+     "ok": true,
+     "message": "2x3:hop1: gate skeleton differs between angle sets (sets differing from x: ['s10', 's12', 'zero'])",
+     "X1_max_error": null,
+     "X1_error_with_per_sector_phases": null,
+     "X1_error_with_one_phase_per_job": null,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    },
+    "F11_phase_between_jobs": {
+     "task": "dupflux-bulk",
+     "expected": "inexact",
+     "got": "inexact",
+     "ok": true,
+     "message": "2x3:hop1: error 2.730e-01 > 1e-10 (set 0, signs [], failing columns 1103, first ['B=0 s=0', 'B=0 s=1', 'B=0 s=2', 'B=0 s=3', 'B=0 s=4'])",
+     "X1_max_error": 0.2729849289071143,
+     "X1_error_with_per_sector_phases": 0.27364982205631383,
+     "X1_error_with_one_phase_per_job": 4.2054247989867145e-14,
+     "evaluated_with": {
+      "jobs": 3,
+      "cores": [
+       14
+      ],
+      "block_columns": 1,
+      "block_batches": 1
+     }
+    },
+    "F12_zeroed_small_angle": {
+     "task": "dupflux-bulk",
+     "expected": "nonaffine",
+     "got": "nonaffine",
+     "ok": true,
+     "message": "2x3:hop1: sets x+y + zero - x - y: gate 0: p on [3] residual 1.571e+00",
+     "X1_max_error": null,
+     "X1_error_with_per_sector_phases": null,
+     "X1_error_with_one_phase_per_job": null,
+     "evaluated_with": {
+      "jobs": 1,
+      "cores": [
+       14
+      ]
+     }
+    }
+   },
+   "F11_only_the_merged_phase_rejects_it": true
+  },
+  "iii_a_parallel": {
+   "status": "PASS",
+   "runs": {
+    "dupflux-bulk 2x3": {
+     "n_cases": 26,
+     "n_x1_units": 104,
+     "verdicts_equal": true,
+     "same_units": true,
+     "max_abs_diff_max_error": 1.717156825081055e-21,
+     "max_abs_diff_global_phase": 5.032742632030372e-20,
+     "serial_valid": true,
+     "parallel_valid": true,
+     "parallel_jobs_per_unit_max": 4,
+     "parallel_jobs_per_unit_min": 1,
+     "serial_wall_s": 292.5384895801544,
+     "parallel_wall_s": 162.69412112236023,
+     "serial_core_s": 291.76157,
+     "parallel_core_s": 403.27441799999997,
+     "pass": true
+    },
+    "dupflux-bulk 2x4 layer:HD": {
+     "n_cases": 1,
+     "n_x1_units": 4,
+     "verdicts_equal": true,
+     "same_units": true,
+     "max_abs_diff_max_error": 0.0,
+     "max_abs_diff_global_phase": 0.0,
+     "serial_valid": true,
+     "parallel_valid": true,
+     "parallel_jobs_per_unit_max": 4,
+     "parallel_jobs_per_unit_min": 4,
+     "serial_wall_s": 105.753977060318,
+     "parallel_wall_s": 80.6678159236908,
+     "serial_core_s": 105.31859699999995,
+     "parallel_core_s": 133.14273500000002,
+     "pass": true
+    },
+    "dupflux-start 2x3": {
+     "n_cases": 6,
+     "n_x1_units": 36,
+     "verdicts_equal": true,
+     "same_units": true,
+     "max_abs_diff_max_error": 0.0,
+     "max_abs_diff_global_phase": 0.0,
+     "serial_valid": true,
+     "parallel_valid": true,
+     "parallel_jobs_per_unit_max": 1,
+     "parallel_jobs_per_unit_min": 1,
+     "serial_wall_s": 52.877875328063965,
+     "parallel_wall_s": 74.39635396003723,
+     "serial_core_s": 52.58141999999998,
+     "parallel_core_s": 100.6761600000001,
+     "pass": true
+    },
+    "spinnet-bulk 2x3": {
+     "n_cases": 26,
+     "n_x1_units": 104,
+     "verdicts_equal": true,
+     "same_units": true,
+     "max_abs_diff_max_error": 4.851177588913553e-20,
+     "max_abs_diff_global_phase": 5.0327426320402327e-20,
+     "serial_valid": true,
+     "parallel_valid": true,
+     "parallel_jobs_per_unit_max": 4,
+     "parallel_jobs_per_unit_min": 1,
+     "serial_wall_s": 332.010507106781,
+     "parallel_wall_s": 209.96500062942505,
+     "serial_core_s": 329.6867020000002,
+     "parallel_core_s": 566.2480999999998,
+     "pass": true
+    },
+    "spinnet-bulk 2x4 layer:HD": {
+     "n_cases": 1,
+     "n_x1_units": 4,
+     "verdicts_equal": true,
+     "same_units": true,
+     "max_abs_diff_max_error": 0.0,
+     "max_abs_diff_global_phase": 0.0,
+     "serial_valid": true,
+     "parallel_valid": true,
+     "parallel_jobs_per_unit_max": 4,
+     "parallel_jobs_per_unit_min": 4,
+     "serial_wall_s": 154.88517045974731,
+     "parallel_wall_s": 102.25019478797913,
+     "serial_core_s": 153.9253819999999,
+     "parallel_core_s": 209.31920900000023,
+     "pass": true
+    },
+    "spinnet-start 2x3": {
+     "n_cases": 6,
+     "n_x1_units": 36,
+     "verdicts_equal": true,
+     "same_units": true,
+     "max_abs_diff_max_error": 0.0,
+     "max_abs_diff_global_phase": 0.0,
+     "serial_valid": true,
+     "parallel_valid": true,
+     "parallel_jobs_per_unit_max": 1,
+     "parallel_jobs_per_unit_min": 1,
+     "serial_wall_s": 18.68631672859192,
+     "parallel_wall_s": 28.75510025024414,
+     "serial_core_s": 18.47131600000057,
+     "parallel_core_s": 82.99383799999987,
+     "pass": true
+    }
+   }
+  },
+  "iii_b_time": {
+   "status": "PASS",
+   "timing_part": {
+    "dupflux-bulk": {
+     "program": "compress_h/programs/dupflux-bulk/seed/000-h3-terms.py",
+     "valid": true,
+     "wall_s": 112.4634838104248,
+     "core_s": 301.884562,
+     "build_wall_s": 81.61900591850281,
+     "x1_wall_s": 28.90005087852478,
+     "n_cases": 26,
+     "n_build_jobs": 494,
+     "pass": true
+    },
+    "dupflux-start": {
+     "program": "compress_h/programs/dupflux-start/seed/000-h3-start.py",
+     "valid": true,
+     "wall_s": 48.64551067352295,
+     "core_s": 99.34264200000007,
+     "build_wall_s": 47.89746832847595,
+     "x1_wall_s": 0.14889097213745117,
+     "n_cases": 6,
+     "n_build_jobs": 129,
+     "pass": true
+    },
+    "spinnet-bulk": {
+     "program": "compress_h/programs/spinnet-bulk/seed/000-h3-terms.py",
+     "valid": true,
+     "wall_s": 83.97916579246521,
+     "core_s": 223.29496799999998,
+     "build_wall_s": 33.26987266540527,
+     "x1_wall_s": 49.95645594596863,
+     "n_cases": 26,
+     "n_build_jobs": 494,
+     "pass": true
+    },
+    "spinnet-start": {
+     "program": "compress_h/programs/spinnet-start/seed/000-h3-start.py",
+     "valid": true,
+     "wall_s": 25.854783296585083,
+     "core_s": 74.94519000000003,
+     "build_wall_s": 25.086090087890625,
+     "x1_wall_s": 0.15702152252197266,
+     "n_cases": 6,
+     "n_build_jobs": 129,
+     "pass": true
+    }
+   },
+   "small_programs": {
+    "dupflux-bulk one_term": {
+     "program": "results/hc/selftest/timing_programs/dupflux-bulk_one_term.py",
+     "segments": [
+      "term:hop1"
+     ],
+     "valid": true,
+     "wall_s": 3.16849946975708,
+     "core_s": 3.0643569999999727,
+     "build_wall_s": 2.810173988342285,
+     "pass": true
+    },
+    "dupflux-bulk one_pair": {
+     "program": "results/hc/selftest/timing_programs/dupflux-bulk_one_pair.py",
+     "segments": [
+      "pair:hop0,hop1"
+     ],
+     "valid": true,
+     "wall_s": 6.481238842010498,
+     "core_s": 6.458345999999892,
+     "build_wall_s": 6.113821983337402,
+     "pass": true
+    },
+    "spinnet-bulk one_term": {
+     "program": "results/hc/selftest/timing_programs/spinnet-bulk_one_term.py",
+     "segments": [
+      "term:hop1"
+     ],
+     "valid": true,
+     "wall_s": 13.825751304626465,
+     "core_s": 13.74610899999982,
+     "build_wall_s": 13.412721157073975,
+     "pass": true
+    },
+    "spinnet-bulk one_pair": {
+     "program": "results/hc/selftest/timing_programs/spinnet-bulk_one_pair.py",
+     "segments": [
+      "pair:hop0,hop1"
+     ],
+     "valid": true,
+     "wall_s": 13.766206979751587,
+     "core_s": 13.63256200000012,
+     "build_wall_s": 13.41347885131836,
+     "pass": true
+    }
+   },
+   "load_average": [
+    9.5283203125,
+    9.81005859375,
+    8.61767578125
+   ],
+   "timing_table": "results/hc/selftest/timing_table.json",
+   "C0_core_h": 7.84339746763139,
+   "C0_complete": true,
+   "C0_cores": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "heavy_units_core_h_all_programs": 8.996550579639445,
+   "max_job_wall_s": 798.7186317443848,
+   "job_limit_s": 1800.0
+  },
+  "iii_c_cache": {
+   "status": "PASS",
+   "task": "spinnet-bulk",
+   "first_core_s": 22220.527562,
+   "second_core_s": 361.219365,
+   "fraction": 0.016256111111319076,
+   "limit_fraction": 0.05,
+   "same_verdicts_errors_keys": true,
+   "x1_units": 244,
+   "x1_units_from_cache": 244
+  },
+  "iv_coverage": {
+   "status": "PASS",
+   "probe": "results/hc/probe/p1_x4_coverage.json",
+   "compared": [
+    {
+     "task": "dupflux-start",
+     "program": "segment",
+     "case": "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1
+       ],
+       "mine": [
+        1739,
+        0,
+        0
+       ],
+       "probe": [
+        1739,
+        0,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1
+       ],
+       "mine": [
+        1739,
+        0,
+        0
+       ],
+       "probe": [
+        1739,
+        0,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "segment",
+     "case": "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1
+       ],
+       "mine": [
+        837,
+        0,
+        0
+       ],
+       "probe": [
+        837,
+        0,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1
+       ],
+       "mine": [
+        837,
+        0,
+        0
+       ],
+       "probe": [
+        837,
+        0,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "segment",
+     "case": "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag",
+     "n_sets_used": 5,
+     "probe_entry_n_sets": "10",
+     "patterns": [
+      {
+       "signs": [
+        1,
+        1
+       ],
+       "mine": [
+        36986,
+        6,
+        0
+       ],
+       "probe": [
+        36986,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        1,
+        -1
+       ],
+       "mine": [
+        36914,
+        78,
+        0
+       ],
+       "probe": [
+        36914,
+        78,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        1
+       ],
+       "mine": [
+        36986,
+        6,
+        0
+       ],
+       "probe": [
+        36986,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        -1
+       ],
+       "mine": [
+        36914,
+        78,
+        0
+       ],
+       "probe": [
+        36914,
+        78,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "segment",
+     "case": "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1,
+        1
+       ],
+       "mine": [
+        11401,
+        6,
+        0
+       ],
+       "probe": [
+        11401,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        1,
+        -1
+       ],
+       "mine": [
+        11285,
+        122,
+        0
+       ],
+       "probe": [
+        11285,
+        122,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        1
+       ],
+       "mine": [
+        11401,
+        6,
+        0
+       ],
+       "probe": [
+        11401,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        -1
+       ],
+       "mine": [
+        11285,
+        122,
+        0
+       ],
+       "probe": [
+        11285,
+        122,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "pass",
+     "case": "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1
+       ],
+       "mine": [
+        1739,
+        0,
+        0
+       ],
+       "probe": [
+        1739,
+        0,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1
+       ],
+       "mine": [
+        1739,
+        0,
+        0
+       ],
+       "probe": [
+        1739,
+        0,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "pass",
+     "case": "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1
+       ],
+       "mine": [
+        837,
+        0,
+        0
+       ],
+       "probe": [
+        837,
+        0,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1
+       ],
+       "mine": [
+        837,
+        0,
+        0
+       ],
+       "probe": [
+        837,
+        0,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "pass",
+     "case": "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag",
+     "n_sets_used": 5,
+     "probe_entry_n_sets": "10",
+     "patterns": [
+      {
+       "signs": [
+        1,
+        1
+       ],
+       "mine": [
+        36986,
+        6,
+        0
+       ],
+       "probe": [
+        36986,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        1,
+        -1
+       ],
+       "mine": [
+        36914,
+        78,
+        0
+       ],
+       "probe": [
+        36914,
+        78,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        1
+       ],
+       "mine": [
+        36986,
+        6,
+        0
+       ],
+       "probe": [
+        36986,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        -1
+       ],
+       "mine": [
+        36914,
+        78,
+        0
+       ],
+       "probe": [
+        36914,
+        78,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "dupflux-start",
+     "program": "pass",
+     "case": "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1,
+        1
+       ],
+       "mine": [
+        11401,
+        6,
+        0
+       ],
+       "probe": [
+        11401,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        1,
+        -1
+       ],
+       "mine": [
+        11285,
+        122,
+        0
+       ],
+       "probe": [
+        11285,
+        122,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        1
+       ],
+       "mine": [
+        11401,
+        6,
+        0
+       ],
+       "probe": [
+        11401,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        -1
+       ],
+       "mine": [
+        11285,
+        122,
+        0
+       ],
+       "probe": [
+        11285,
+        122,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "spinnet-start",
+     "program": "segment",
+     "case": "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1
+       ],
+       "mine": [
+        1739,
+        0,
+        0
+       ],
+       "probe": [
+        1739,
+        0,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1
+       ],
+       "mine": [
+        1739,
+        0,
+        0
+       ],
+       "probe": [
+        1739,
+        0,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "spinnet-start",
+     "program": "segment",
+     "case": "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1
+       ],
+       "mine": [
+        837,
+        0,
+        0
+       ],
+       "probe": [
+        837,
+        0,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1
+       ],
+       "mine": [
+        837,
+        0,
+        0
+       ],
+       "probe": [
+        837,
+        0,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "spinnet-start",
+     "program": "segment",
+     "case": "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag",
+     "n_sets_used": 5,
+     "probe_entry_n_sets": "10",
+     "patterns": [
+      {
+       "signs": [
+        1,
+        1
+       ],
+       "mine": [
+        36986,
+        6,
+        0
+       ],
+       "probe": [
+        36986,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        1,
+        -1
+       ],
+       "mine": [
+        36914,
+        78,
+        0
+       ],
+       "probe": [
+        36914,
+        78,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        1
+       ],
+       "mine": [
+        36986,
+        6,
+        0
+       ],
+       "probe": [
+        36986,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        -1
+       ],
+       "mine": [
+        36914,
+        78,
+        0
+       ],
+       "probe": [
+        36914,
+        78,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    },
+    {
+     "task": "spinnet-start",
+     "program": "segment",
+     "case": "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag",
+     "n_sets_used": 3,
+     "probe_entry_n_sets": "3",
+     "patterns": [
+      {
+       "signs": [
+        1,
+        1
+       ],
+       "mine": [
+        11401,
+        6,
+        0
+       ],
+       "probe": [
+        11401,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        1,
+        -1
+       ],
+       "mine": [
+        11285,
+        122,
+        0
+       ],
+       "probe": [
+        11285,
+        122,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        1
+       ],
+       "mine": [
+        11401,
+        6,
+        0
+       ],
+       "probe": [
+        11401,
+        6,
+        0
+       ],
+       "equal": true
+      },
+      {
+       "signs": [
+        -1,
+        -1
+       ],
+       "mine": [
+        11285,
+        122,
+        0
+       ],
+       "probe": [
+        11285,
+        122,
+        0
+       ],
+       "equal": true
+      }
+     ]
+    }
+   ]
+  },
+  "v_p0check": {
+   "status": "PASS"
+  }
+ },
+ "issues": [],
+ "parts": [
+  "c0probe",
+  "cache",
+  "continuation",
+  "counts_dupflux",
+  "counts_spinnet",
+  "faults",
+  "p0check",
+  "parallel",
+  "seed_dupflux-bulk_full",
+  "seed_dupflux-start_full",
+  "seed_spinnet-bulk_full",
+  "seed_spinnet-start_full",
+  "timing",
+  "timing_table"
+ ],
+ "interpretations": [
+  "Angles at zero (Amendment A1.1, owner decision HC-D10 = A): the spin-network term circuit under test is the affine continuation of the H3 circuit (hc_context.Ctx.term_ir): one gate list for every angle, parameters a_j + b_j theta fitted from the raw builder output at 0.37 / 0.38 / 1.37 and verified at five further ordinary angles to 1e-12 modulo the period; duplicated flux keeps the raw builder output bit for bit.  X2 compares the skeleton over every built set (the X1 sets and the 18 sets x, y, z, 0, x+y, x+y-z, s_k, s_k+x-z for k = 2, 4, ..., 12; the zero set counts).  X3 tests the quads (x+y, 0, x, y), (x, y, z, x+y-z) and (s_k, x, z, s_k+x-z).  X1 is not evaluated at the zero set; in full mode it is also evaluated at s_10.  The raw H3 spin-network circuits equal the continued ones at ordinary angles and differ from the exact operator by up to 9.3e-10 for hop angles below 1.0e-9 in magnitude (results/hc/probe/p1_zero_2x3.json, p1_cont_2x3.json).",
+  "X3 is tested over the layer angles (the tied angles of the segment).  For B1 starts the start angle a is held fixed in the X3 sets; affinity in a is reported as a diagnostic (affine_in_start_angle) and not required, because the H3 start circuit (h_circuits.sparse_prep_ir) sets its ry angles by atan2 of the amplitudes; exactness in a then rests on the X1 sets (each has its own a) unless affine_in_start_angle holds.",
+  "Start-exact: one global phase per circuit (one sign pattern at one angle set); each sign pattern is its own circuit.  X2 is required within a sign pattern; equality across sign patterns is reported.",
+  "Operator-exact X1 error uses the 2-norm of the column difference on the valid states plus the 2-norm of the part outside the valid states (non-codeword strings and nonzero ancillas, summed directly); this bounds the plan's 'distance to the target + norm on non-zero ancillas' from above.",
+  "X4 coverage (Amendment A1.2, owner decision HC-D11): per start-exact case, (1) every slot (reachable state before a factor) reaches amplitude >= 1e-6 in at least one (angle set, sign pattern), and (2) for every sign pattern every slot is covered (>= 1e-6 in at least one set) or a structural zero (<= ZERO_MAX = 1e-12 in every set used, at least 3 sets); a slot in between flags the case.  Sets are added up to 10 while (1) or (2) fails.  The per-pattern class counts are reported.",
+  "Case index for the angle seed: position in hc_units.task_cases (task, lattice); seeds of different lattices can coincide for case indices >= 100 (plan formula 20261203 + 100000 Lx + 1000 case_index + set_index).",
+  "Jobs (Amendment A1.3): one X1 unit = (case, sign pattern, angle set); its simulated columns are cut into blocks of column batches that run as independent jobs; every job writes, per column, the output and the target on the valid states, and the merge computes the ONE global phase of the unit from the sum of all overlaps and then every error with the single-process arithmetic.  Light / heavy (one set above 300 core-s, estimated from the first column batch) steers scheduling only."
+ ],
+ "provenance": {
+  "git": {
+   "commit": "b720efca",
+   "hc_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/hc_selftest.py merge",
+  "utc": "2026-12-03T20:46:00Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   15
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null
+  }
+ },
+ "nonfinite_fields": []
+}

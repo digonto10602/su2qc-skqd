@@ -1,0 +1,120 @@
+{
+ "task": "dupflux-bulk",
+ "mode": "full",
+ "program": "compress_h/programs/dupflux-bulk/flagflow/001-flag-transition.py",
+ "program_sha256": "b52f2ee9e921da866ec2eca137e5f7280fddf53a8367d9bf852fa437b0afc008",
+ "valid": false,
+ "reason": "timeout",
+ "message": "build exceeded 6354 s",
+ "cases": [],
+ "summary": "pass over the parent circuit: every adjacent pair \"uncompute relative-phase 3-control AND on flag wire t, CX/X-only middle avoiding t, recompute a different AND on t\" is rebuilt with both ANDs' outer literal (the control of their H-T-CX-Tdg-H halves) chosen so that the halves commute through the middle and cancel; the two diagonal cores D1^-1, D2 and the middle then form one CX+phase circuit, re-synthesised exactly (Gray walk into t, or a breadth-first-optimal CX circuit in which any wire may carry a phase, pi/2 parities optionally as CZ); each AND's compute and uncompute get the same outer literal; then pp2.",
+ "zero_policy": "continued",
+ "only_segments": null,
+ "only_lattices": null,
+ "why": "a 3-control relative-phase AND is X_t^f times a phase diagonal on its own wires, so re-choosing its outer literal multiplies it by a diagonal on those wires, which commutes with everything between its compute and uncompute (checked structurally: those gates avoid the wires, act on them diagonally or as CX controls, or are X pairs) and cancels (relphase_cancel); in the transition A(o) A(o) = 1 once the constant middle commutes with A(o), and the remaining CX+phase circuit is replaced by one with the same phase polynomial and the same affine map, each replacement checked as an exact identity on its local wires (a global phase emitted as gphase), so the pass is the same operator at every angle.",
+ "discoveries": [
+  "every flag chain of the duplicated-flux cb1 hops (2x3: hop0, hop4, hop5; 2x4: hop0, hop3, hop4, hop5, hop7, hop8) holds exactly one uncompute/recompute pair with a CX/X-only middle; taking as shared outer control the AND literal that the middle does not touch cancels both outer halves, and the merged core (4 pi/4 parities, 1 pi/2 parity, the middle's CX) needs 5 CX + 1 CZ, so the pair plus its middle costs 8 instead of 13 two-qubit gates (5 per such hop).",
+  "the optimal circuit for the merged core walks the phases on an inner control wire, not on the flag wire t; the walk restricted to t needs 7 (6 CX into t plus the middle's CX).",
+  "the other flag pairs have a constant multiplexed Ry on an inner control in the middle; there the outer halves can cancel only with the third literal as outer, which conflicts with the classical pair's choice on the shared AND, and the cores cannot merge, so at most 2 would be saved; not taken."
+ ],
+ "family": "flagflow",
+ "parent": "best",
+ "kind": "pass",
+ "segments": [
+  "term:*",
+  "pair:*",
+  "group:*",
+  "layer:*",
+  "layer2:*"
+ ],
+ "rules": [
+  "relphase_cancel",
+  "ucr_comm_ctrl_phase",
+  "ht_mul_ht",
+  "cx_involutive",
+  "cx_comm_cx",
+  "kron_disjoint_comm",
+  "cx_comm_diagonal_of_indep",
+  "perm_conj_diagonal",
+  "zz_on_parity_wire",
+  "diag_cx_invariant",
+  "perm_eq_of_fun_eq"
+ ],
+ "interpretations": [
+  "Angles at zero (Amendment A1.1, owner decision HC-D10 = A): the spin-network term circuit under test is the affine continuation of the H3 circuit (hc_context.Ctx.term_ir): one gate list for every angle, parameters a_j + b_j theta fitted from the raw builder output at 0.37 / 0.38 / 1.37 and verified at five further ordinary angles to 1e-12 modulo the period; duplicated flux keeps the raw builder output bit for bit.  X2 compares the skeleton over every built set (the X1 sets and the 18 sets x, y, z, 0, x+y, x+y-z, s_k, s_k+x-z for k = 2, 4, ..., 12; the zero set counts).  X3 tests the quads (x+y, 0, x, y), (x, y, z, x+y-z) and (s_k, x, z, s_k+x-z).  X1 is not evaluated at the zero set; in full mode it is also evaluated at s_10.  The raw H3 spin-network circuits equal the continued ones at ordinary angles and differ from the exact operator by up to 9.3e-10 for hop angles below 1.0e-9 in magnitude (results/hc/probe/p1_zero_2x3.json, p1_cont_2x3.json).",
+  "X3 is tested over the layer angles (the tied angles of the segment).  For B1 starts the start angle a is held fixed in the X3 sets; affinity in a is reported as a diagnostic (affine_in_start_angle) and not required, because the H3 start circuit (h_circuits.sparse_prep_ir) sets its ry angles by atan2 of the amplitudes; exactness in a then rests on the X1 sets (each has its own a) unless affine_in_start_angle holds.",
+  "Start-exact: one global phase per circuit (one sign pattern at one angle set); each sign pattern is its own circuit.  X2 is required within a sign pattern; equality across sign patterns is reported.",
+  "Operator-exact X1 error uses the 2-norm of the column difference on the valid states plus the 2-norm of the part outside the valid states (non-codeword strings and nonzero ancillas, summed directly); this bounds the plan's 'distance to the target + norm on non-zero ancillas' from above.",
+  "X4 coverage (Amendment A1.2, owner decision HC-D11): per start-exact case, (1) every slot (reachable state before a factor) reaches amplitude >= 1e-6 in at least one (angle set, sign pattern), and (2) for every sign pattern every slot is covered (>= 1e-6 in at least one set) or a structural zero (<= ZERO_MAX = 1e-12 in every set used, at least 3 sets); a slot in between flags the case.  Sets are added up to 10 while (1) or (2) fails.  The per-pattern class counts are reported.",
+  "Case index for the angle seed: position in hc_units.task_cases (task, lattice); seeds of different lattices can coincide for case indices >= 100 (plan formula 20261203 + 100000 Lx + 1000 case_index + set_index).",
+  "Jobs (Amendment A1.3): one X1 unit = (case, sign pattern, angle set); its simulated columns are cut into blocks of column batches that run as independent jobs; every job writes, per column, the output and the target on the valid states, and the merge computes the ONE global phase of the unit from the sum of all overlaps and then every error with the single-process arithmetic.  Light / heavy (one set above 300 core-s, estimated from the first column batch) steers scheduling only."
+ ],
+ "tolerances": {
+  "X1": 1e-10,
+  "X3": 1e-09,
+  "X4": 1e-06,
+  "X4_zero_max": 1e-12,
+  "tau_col": 1e-14
+ },
+ "wall_s": 4198.08194732666,
+ "build_timeout_s": [
+  4198.0,
+  4594.0,
+  4836.0,
+  5562.0,
+  5738.0,
+  6310.0,
+  5298.0,
+  6354.0
+ ],
+ "n_build_jobs": 1342,
+ "jobs": 8,
+ "cores": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "heavy_mode": "run",
+ "block_batches": null,
+ "block_columns": null,
+ "count_gate": true,
+ "id": "r01-flagflow-001",
+ "round": 1,
+ "provenance": {
+  "git": {
+   "commit": "b720efca",
+   "hc_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/hc_round.py --round 1 --jobs 8 --cores 10 11 12 13 14 15 16 17",
+  "utc": "2026-12-04T03:42:45Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "round": 1,
+  "mode": "full"
+ },
+ "nonfinite_fields": []
+}

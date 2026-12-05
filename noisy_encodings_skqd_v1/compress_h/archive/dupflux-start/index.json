@@ -1,0 +1,302 @@
+[
+ {
+  "id": "r00-seed-000",
+  "round": 0,
+  "family": "seed",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-start/seed/000-h3-start.py",
+  "program_sha256": "20aa4ba8a1b89ba8f23a5e31d2f8d614867524be33e1ab09aea4ba6380658b49",
+  "summary": "the start state is prepared by the H3 start circuit (X gates for B0, h_circuits.sparse_prep_ir for the B1 fixed-symmetry start) followed by the H3 term circuits of the first n factors, with no finishing pass.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    4,
+    4,
+    9
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    914,
+    626,
+    902
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    918,
+    626,
+    908
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    730,
+    554,
+    738
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    734,
+    554,
+    744
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    7,
+    4,
+    10
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1558,
+    972,
+    1610
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1565,
+    972,
+    1616
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    1172,
+    833,
+    1262
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    1179,
+    833,
+    1268
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-start/entries/r00-seed-000.json"
+ },
+ {
+  "id": "r00-seed-001",
+  "round": 0,
+  "family": "seed",
+  "parent": "best",
+  "kind": "pass",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-start/seed/001-pp2-finish.py",
+  "program_sha256": "787e61bad0b96affe7eb3e483d5943870b1a3a11d10731eb8879bb06af7d4f20",
+  "summary": "c2x4 peephole pass pp2 (merge equal-axis rotations and cancel CX pairs across commuting gates, then CNOT-run resynthesis, then the peephole again), applied to the parent circuit.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    4,
+    4,
+    9
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    859,
+    610,
+    902
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    863,
+    610,
+    908
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    687,
+    537,
+    738
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    691,
+    537,
+    744
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    7,
+    4,
+    10
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1480,
+    947,
+    1610
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1487,
+    947,
+    1616
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    1107,
+    809,
+    1262
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    1114,
+    809,
+    1268
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-start/entries/r00-seed-001.json"
+ },
+ {
+  "id": "r01-startreach-001",
+  "round": 1,
+  "family": "startreach",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-start/startreach/001-reach-onehot.py",
+  "program_sha256": "ed72d91697106dc1e50f41b309838691ae19a63a9b56293591ca5695804ef39a",
+  "summary": "B=1 start as a one-hot (W-type) preparation with one rzz-form controlled-ry per extra branch (3 two-qubit gates at 2x3, 5 at 2x4, against 4 and 7); every layer-1 hop (c2x4 rpkg_lin) and plaquette (cfg_t_lin) synthesised only on the blocks of its term graph touched by the sign-independent reachable set (where cheaper than the H3 term at the fixed reference angle 0.37), diagonal group as in H3; then every two-qubit gate with a qubit constant on the state's support (or a diagonal gate seeing at most 3 of its 4 pair values), read from sparse simulations at two fixed generic reference angle sets and all sign patterns, is replaced by its one-qubit reduct; then the pp2 finishing pass.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    3,
+    3,
+    8
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    378,
+    222,
+    327
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    443,
+    284,
+    378
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    232,
+    168,
+    190
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    297,
+    230,
+    241
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    5,
+    5,
+    12
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    655,
+    340,
+    554
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    745,
+    426,
+    620
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    355,
+    245,
+    278
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    445,
+    329,
+    344
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-start/entries/r01-startreach-001.json"
+ },
+ {
+  "id": "r02-startreach-002",
+  "round": 2,
+  "family": "startreach",
+  "parent": "best",
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-start/startreach/002-reach-phasepoly.py",
+  "program_sha256": "8e221fea0ca8a89206d3d16365719f67c04c2cea7c43a1f614b064b4da5ab46d",
+  "summary": "the round-1 startreach circuit (one-hot B=1 start; layer-1 terms synthesised on the reachable set; support-constant reduction; pp2) with four changes: the diagonal group becomes a phase polynomial exp(-i theta sum_S x_S Z_S) fitted on the codewords reachable before it, parities S inside the wire blocks of the H3 diagonal circuit, minimum-cost support (rzz for two wires, CX ladder around an rzz for more) by MILP and exact least-squares coefficients; each plaquette may use the termresynth-001 dark-flag construction with its Walsh table fixed only on the slots that the frame image of the reachable strings occupies (or on all slots); each hop may use the restricted block synthesis with the set of strings that must be acted on tracked round by round from the reachable strings (two-level ops on two empty strings dropped); then termresynth-002's edge-block merge across all terms; constant 2x2 unitaries are emitted as named rz/ry/rz gates.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    3,
+    3,
+    8
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    356,
+    203,
+    276
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    407,
+    250,
+    311
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    219,
+    167,
+    163
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    270,
+    214,
+    198
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    5,
+    5,
+    12
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    603,
+    288,
+    479
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    678,
+    358,
+    527
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    336,
+    242,
+    244
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    411,
+    312,
+    292
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-start/entries/r02-startreach-002.json"
+ }
+]
