@@ -1,0 +1,159 @@
+{
+ "what": "H6 proposed request entry for perlmutter/auto/requests.json (NOT applied; enabled false)",
+ "label": "OPTIMISTIC FOR VQE: ideal measurement of hop/plaquette sets (no basis-rotation circuits, no readout error)",
+ "entry": {
+  "id": "h_vqe_dupflux_2x4_hd_l3",
+  "enabled": false,
+  "mode": "submit",
+  "commit": "b720efca0719d79e42c024d13d9d332f53c976d8",
+  "runner": "noisy_encodings_skqd_v1/scripts/h_run_chunks.py",
+  "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/h_vqe_cpu.sbatch",
+  "parts": [
+   "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_h2_2__p02.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_helios_1__p02.json"
+  ],
+  "out": "$SCRATCH/h_vqe_out",
+  "walltime": "03:00:00",
+  "max_followups": 2,
+  "followup_mode": "reactive",
+  "export_name": "h_vqe_dupflux_2x4_hd_l3_out",
+  "note": "Workstream H step H6 (PLAN-H-vqe.md): noisy VQE, dupflux 2x4 class A v2 B0_HD_L3, B1_HD_L3 on H2-2 and Helios-1, 26 chunks, 571 faulty trajectories; predicted 2.0 desktop thread-hours; node-hours only after the canary (plan section 5).  OPTIMISTIC FOR VQE.  Disabled until the owner enables it. Group dupflux__4__HD__3 stopped on the desktop at 6 core-hours (coordinator rule)."
+ },
+ "validation": {
+  "cfg_used": {
+   "SCRATCH": "/pscratch/sd/d/digonto",
+   "OUT_PREFIX": "/pscratch/sd/d/digonto",
+   "note": "SCRATCH / OUT_PREFIX placeholders for the owner's Perlmutter values"
+  },
+  "with_installed_driver": {
+   "valid": false,
+   "error": "runner 'noisy_encodings_skqd_v1/scripts/h_run_chunks.py' is not one of ('noisy_encodings_skqd_v1/perlmutter/run_chunks.py', 'noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py')"
+  },
+  "with_runner_allowed": {
+   "valid": true,
+   "ALLOWED_RUNNERS": [
+    "noisy_encodings_skqd_v1/perlmutter/run_chunks.py",
+    "noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py",
+    "noisy_encodings_skqd_v1/scripts/h_run_chunks.py"
+   ]
+  },
+  "planned_chunks": 26,
+  "sbatch_names_runner": true,
+  "sbatch_nodes": 1,
+  "sbatch_walltime_matches_entry": true,
+  "id_unique_in_current_requests": true,
+  "fields_used_by_existing_entries": [
+   "adopt_jobs",
+   "commit",
+   "depends_on",
+   "enabled",
+   "export_name",
+   "followup_mode",
+   "id",
+   "max_followups",
+   "mode",
+   "note",
+   "out",
+   "parts",
+   "resume_token",
+   "runner",
+   "sbatch",
+   "walltime"
+  ],
+  "fields_of_entry_not_in_existing": [],
+  "valid_after_runner_allowlisted": true
+ },
+ "node_hour_estimate": {
+  "desktop_thread_h": 2.0377680735676376,
+  "chunks": 26,
+  "longest_chunk_desktop_s": 305.83901143074036,
+  "per_rate": {
+   "rate_1.0": {
+    "rate": 1.0,
+    "ideal_parallel_h": 0.01592006307474717,
+    "longest_chunk_h": 0.08495528095298344,
+    "node_hours_estimate": 0.25162194761965007,
+    "rule": "max(total desktop thread-s x rate / (128 x 3600), longest chunk x rate / 3600) + 10 min (pool start, canary, stragglers)"
+   },
+   "rate_dupflux_2x4_measured": {
+    "rate": 0.42974203287139184,
+    "ideal_parallel_h": 0.0068415202691826296,
+    "longest_chunk_h": 0.03650885513989534,
+    "node_hours_estimate": 0.203175521806562,
+    "rule": "max(total desktop thread-s x rate / (128 x 3600), longest chunk x rate / 3600) + 10 min (pool start, canary, stragglers)"
+   },
+   "rate_twelve_p90": {
+    "rate": 2.9,
+    "ideal_parallel_h": 0.04616818291676679,
+    "longest_chunk_h": 0.24637031476365195,
+    "node_hours_estimate": 0.41303698143031864,
+    "rule": "max(total desktop thread-s x rate / (128 x 3600), longest chunk x rate / 3600) + 10 min (pool start, canary, stragglers)"
+   }
+  },
+  "desktop_canary_scaled": {
+   "factor": 4.244527540718929,
+   "canary_s_per_trajectory_desktop": [
+    26.23014146089554,
+    27.63551151752472
+   ],
+   "timing_json_s_per_trajectory": 6.345306098461151,
+   "timing_json_trajectories_timed": 4,
+   "canary_trajectories": 4,
+   "note": "the desktop canary's trajectories (same cell, other seed) took this factor times the H4 timing mean; both rest on 4 trajectories, so it says only that the prediction can be several times too low",
+   "per_rate_scaled": {
+    "rate_1.0": {
+     "node_hours_estimate": 0.5272616964011191
+    },
+    "rate_dupflux_2x4_measured": {
+     "node_hours_estimate": 0.32162950778807026
+    },
+    "rate_twelve_p90": {
+     "node_hours_estimate": 1.2123922528965787
+    }
+   }
+  },
+  "rate_sources": {
+   "rate_dupflux_2x4_measured": "results/g/perlmutter_status.json requests.dupflux_2x4.rate_ratio_latest (A's dupflux class A/B 2x4 chunks, Perlmutter thread-s over A's own desktop prediction; another prediction model)",
+   "rate_twelve_p90": "twelve block engine p90 (parts/twelve...p01)"
+  },
+  "caveat": "the desktop seconds rest on 2 to 4 timed trajectories per (sector, device) (results/h/noisy/timing.json, heavy-tailed: up to 132 s for one L=3 trajectory); plan section 5: the canary's measured rate replaces this before the main request is enabled"
+ },
+ "proposed_sbatch": {
+  "file": "results/h/perlmutter/h_vqe_cpu.sbatch",
+  "sha256": "09f514bd833cfd733225db80556ad9c4f93238a98a444f5e6db5ea2e55b1e363",
+  "must_be_copied_to": "noisy_encodings_skqd_v1/perlmutter/sbatch/h_vqe_cpu.sbatch"
+ },
+ "actions_before_enabling": [
+  "commit the H files (src/h_chunk.py, scripts/h_run_chunks.py, scripts/h_perlmutter.py, results/h/export/h_vqe_dupflux_2x4/, perlmutter/parts/h_vqe_*.json) and set entry.commit to that full sha (the current value is HEAD at writing, which does not contain them)",
+  "copy results/h/perlmutter/h_vqe_cpu.sbatch to noisy_encodings_skqd_v1/perlmutter/sbatch/h_vqe_cpu.sbatch (sha256 09f514bd833cfd733225db80556ad9c4f93238a98a444f5e6db5ea2e55b1e363) and have the owner append that sha256 to ALLOWED_SBATCH_SHA256 in ~/skqd-auto/config on Perlmutter",
+  "the installed driver allows only the runners noisy_encodings_skqd_v1/perlmutter/run_chunks.py, noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py: add noisy_encodings_skqd_v1/scripts/h_run_chunks.py to ALLOWED_RUNNERS in perlmutter/auto/g_autopilot.py and re-run install_autopilot.sh (owner); until then validate_request refuses the entry (validation.with_installed_driver)",
+  "owner sets enabled true and pushes; the canary on Perlmutter must be identical (stopped_canary otherwise); its measured rate replaces the node-hour prediction"
+ ],
+ "provenance": {
+  "git": {
+   "commit": "b720efca",
+   "h_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python /home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/h_perlmutter.py remaining --group dupflux__4__HD__3",
+  "utc": "2026-12-03T05:42:47Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ }
+}

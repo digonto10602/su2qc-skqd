@@ -39,7 +39,8 @@ TERMINAL = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "NODE_FAIL", "PREEMPT
 ACTIVE = ("PENDING", "RUNNING", "CONFIGURING", "COMPLETING", "SUSPENDED", "REQUEUED", "RESIZING", "SIGNALING",
           "STAGE_OUT", "REQUEUE_HOLD", "REQUEUE_FED", "SPECIAL_EXIT", "STOPPED")
 ALLOWED_RUNNERS = ("noisy_encodings_skqd_v1/perlmutter/run_chunks.py",
-                   "noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py")
+                   "noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py",
+                   "noisy_encodings_skqd_v1/scripts/h_run_chunks.py")
 STOP_PHASES = ("stopped_failure", "stopped_canary", "stopped_followups_exhausted", "stopped_cancelled")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,63}$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
