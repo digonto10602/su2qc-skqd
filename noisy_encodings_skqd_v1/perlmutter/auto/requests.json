@@ -134,6 +134,42 @@
    "depends_on": "twelve_m7_2x4_h2_2",
    "export_name": "twelve_h2_optional_out",
    "note": "N_sim padding of twelve_m7_2x4 H2-2 (321 chunks, 1.1 node-hours predicted). Disabled until the owner sets enabled to true."
+  },
+  {
+   "id": "h_vqe_dupflux_2x4",
+   "enabled": false,
+   "mode": "submit",
+   "commit": "eb30c6dfe38a60b79916ca9728d330c6b52fed33",
+   "runner": "noisy_encodings_skqd_v1/scripts/h_run_chunks.py",
+   "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/h_vqe_cpu.sbatch",
+   "parts": [
+    "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_h2_2__p01.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_helios_1__p01.json"
+   ],
+   "out": "$SCRATCH/h_vqe_out",
+   "walltime": "03:00:00",
+   "max_followups": 2,
+   "followup_mode": "reactive",
+   "export_name": "h_vqe_dupflux_2x4_out",
+   "note": "Workstream H step H6 (PLAN-H-vqe.md): noisy VQE, dupflux 2x4 class A v2 B0_HPD_L2, B0_HPD_L3, B1_HPD_L2, B1_HPD_L3 on H2-2 and Helios-1, 480 chunks, 3200 faulty trajectories; predicted 28.8 desktop thread-hours; node-hours only after the canary (plan section 5).  OPTIMISTIC FOR VQE.  Disabled until the owner enables it."
+  },
+  {
+   "id": "h_vqe_dupflux_2x4_hd_l3",
+   "enabled": false,
+   "mode": "submit",
+   "commit": "eb30c6dfe38a60b79916ca9728d330c6b52fed33",
+   "runner": "noisy_encodings_skqd_v1/scripts/h_run_chunks.py",
+   "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/h_vqe_cpu.sbatch",
+   "parts": [
+    "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_h2_2__p02.json",
+    "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_helios_1__p02.json"
+   ],
+   "out": "$SCRATCH/h_vqe_out",
+   "walltime": "03:00:00",
+   "max_followups": 2,
+   "followup_mode": "reactive",
+   "export_name": "h_vqe_dupflux_2x4_hd_l3_out",
+   "note": "Workstream H step H6 (PLAN-H-vqe.md): noisy VQE, dupflux 2x4 class A v2 B0_HD_L3, B1_HD_L3 on H2-2 and Helios-1, 26 chunks, 571 faulty trajectories; predicted 2.0 desktop thread-hours; node-hours only after the canary (plan section 5).  OPTIMISTIC FOR VQE.  Disabled until the owner enables it. Group dupflux__4__HD__3 stopped on the desktop at 6 core-hours (coordinator rule)."
   }
  ]
 }
