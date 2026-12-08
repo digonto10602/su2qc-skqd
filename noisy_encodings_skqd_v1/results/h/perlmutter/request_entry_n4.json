@@ -1,0 +1,154 @@
+{
+ "what": "N4 doubling: proposed request entry for perlmutter/auto/requests.json (NOT applied; enabled false)",
+ "label": "OPTIMISTIC FOR VQE: ideal measurement of hop/plaquette sets (no basis-rotation circuits, no readout error)",
+ "entry": {
+  "id": "h_vqe_dupflux_2x4_n4",
+  "enabled": false,
+  "mode": "submit",
+  "commit": "TO_FILL",
+  "runner": "noisy_encodings_skqd_v1/scripts/h_run_chunks.py",
+  "sbatch": "noisy_encodings_skqd_v1/perlmutter/sbatch/h_vqe_cpu.sbatch",
+  "parts": [
+   "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_h2_2__p03.json",
+   "noisy_encodings_skqd_v1/perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_helios_1__p03.json"
+  ],
+  "out": "$SCRATCH/h_vqe_out",
+  "walltime": "01:30:00",
+  "max_followups": 2,
+  "followup_mode": "reactive",
+  "export_name": "h_vqe_dupflux_2x4_n4_out",
+  "note": "Workstream H, N4 doubling (PLAN-H-vqe.md section 4; owner decision 'Double on Perlmutter'): noisy VQE dupflux 2x4 class A v2, 400 more faulty trajectories per cell for the 11 cells with se(E_PS) > 0.2 at N_f = 400 (HPD L2, L3 and HD L3, both devices; Helios-1 B0 HD L3 was doubled earlier), 541 chunks, 4400 trajectories; chunk indices continue the existing ones, same export and manifest as h_vqe_dupflux_2x4.  Predicted 0.68 node-hours from jobs 62826485 / 62826486 (walltime cap 1.5).  OPTIMISTIC FOR VQE.  Disabled until the owner enables it."
+ },
+ "validation": {
+  "with_commit_standing_in_for_TO_FILL": {
+   "cfg_used": {
+    "SCRATCH": "/pscratch/sd/d/digonto",
+    "OUT_PREFIX": "/pscratch/sd/d/digonto",
+    "note": "SCRATCH / OUT_PREFIX placeholders for the owner's Perlmutter values"
+   },
+   "with_installed_driver": {
+    "valid": true
+   },
+   "with_runner_allowed": {
+    "valid": true,
+    "ALLOWED_RUNNERS": [
+     "noisy_encodings_skqd_v1/perlmutter/run_chunks.py",
+     "noisy_encodings_skqd_v1/perlmutter/e_run_chunks.py",
+     "noisy_encodings_skqd_v1/scripts/h_run_chunks.py",
+     "noisy_encodings_skqd_v1/scripts/h_run_chunks.py"
+    ]
+   },
+   "planned_chunks": 541,
+   "sbatch_names_runner": true,
+   "sbatch_nodes": 1,
+   "sbatch_walltime_matches_entry": false,
+   "id_unique_in_current_requests": true,
+   "fields_used_by_existing_entries": [
+    "adopt_jobs",
+    "commit",
+    "depends_on",
+    "enabled",
+    "export_name",
+    "followup_mode",
+    "id",
+    "max_followups",
+    "mode",
+    "note",
+    "out",
+    "parts",
+    "resume_token",
+    "runner",
+    "sbatch",
+    "walltime"
+   ],
+   "fields_of_entry_not_in_existing": [],
+   "valid_after_runner_allowlisted": false
+  },
+  "with_commit_literally_TO_FILL": {
+   "valid": false,
+   "error": "commit must be a full 40-hex sha (pinned), got 'TO_FILL'"
+  },
+  "note": "validate_request demands a full 40-hex commit, so TO_FILL fails exactly that check and nothing else; the stand-in run uses the current HEAD for the commit",
+  "planned_chunks": 541,
+  "collisions_with_existing_chunk_ids": [],
+  "sbatch_sha256_committed": "09f514bd833cfd733225db80556ad9c4f93238a98a444f5e6db5ea2e55b1e363",
+  "sbatch_walltime_note": "the sbatch header says -t 03:00:00; the autopilot submits with -t <entry.walltime> (g_autopilot.py), so 01:30:00 overrides it; h_perlmutter's sbatch_walltime_matches_entry is therefore false by design here"
+ },
+ "node_hour_estimate": {
+  "rule": "node-hours of the two finished jobs scaled by predicted desktop thread-seconds of each family (HPD: job 62826485, HD L3: job 62826486); one job packs both families, so this is an upper-ish figure for the tail, and the cross-check ideal = thread-s / (128 x 3600 x parallel efficiency of job 62826485)",
+  "desktop_predicted_thread_h": {
+   "HPD": 28.839220503966015,
+   "HD_L3": 4.971523690223694
+  },
+  "measured_rates_perlmutter_over_desktop_prediction": {
+   "62826485_HPD": 1.2826180080816745,
+   "62826486_HD_L3": 0.5463187059942601
+  },
+  "parallel_efficiency_job_62826485": 0.7158213625782116,
+  "node_hours_scaled_from_jobs": 0.6800780264969981,
+  "node_hours_ideal_cross_check": 0.4333498684870643,
+  "longest_chunk_desktop_s": 406.8124318122864,
+  "node_hours_estimate": 0.6800780264969981,
+  "walltime_cap_h": 1.5,
+  "caveat": "heavy-tailed trajectory times: other seeds can move one job's wall time by tens of percent; the walltime 01:30:00 caps the spend at 1.5 node-hours (the runner starts no chunk predicted to end later than walltime - 600 s)",
+  "finished_jobs": {
+   "62826485": {
+    "node_hours": 0.4191666666666667,
+    "wall_s": 1453.3450200557709
+   },
+   "62826486": {
+    "node_hours": 0.10694444444444444,
+    "wall_s": 357.4356346130371
+   }
+  }
+ },
+ "canary": {
+  "file": "results/h/perlmutter/canary_n4.json",
+  "status": "PASS"
+ },
+ "parts": {
+  "quantinuum_h2_2": {
+   "file": "perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_h2_2__p03.json",
+   "sha256": "48edb2344dc12f470cf432162152710a39c8226302f170d62de6ef178864f541",
+   "chunks": 278,
+   "trajectories": 2400
+  },
+  "quantinuum_helios_1": {
+   "file": "perlmutter/parts/h_vqe_dupflux_2x4__quantinuum_helios_1__p03.json",
+   "sha256": "4efe3e0cf5bec2f0caf6cdfa533aedafe8414bdd4793f2a547bd7d96b5a931a7",
+   "chunks": 263,
+   "trajectories": 2000
+  }
+ },
+ "actions_before_enabling": [
+  "commit the new files (perlmutter/parts/h_vqe_dupflux_2x4__*__p03.json, scripts/h_n4_package.py, scripts/h_import_perlmutter.py) and set entry.commit to that full sha (TO_FILL now)",
+  "the sbatch is unchanged: perlmutter/sbatch/h_vqe_cpu.sbatch sha256 09f514bd833cfd733225db80556ad9c4f93238a98a444f5e6db5ea2e55b1e363 (already allowlisted for the earlier h_vqe requests)",
+  "owner sets enabled true and pushes; after the export lands on origin/perlmutter-results run scripts/h_import_perlmutter.py n4-verify / n4-merge (see its docstring)"
+ ],
+ "provenance": {
+  "git": {
+   "commit": "0f15a546",
+   "h_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python /home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/h_n4_package.py all",
+  "utc": "2026-12-08T02:05:35Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ }
+}
