@@ -70,3 +70,33 @@ def test_assembly_job_relabels_angles():
     assert j4["pieces"][0]["angles"]["a"] == a4["a"] and j4["pieces"][0]["signs"] == [1]
     assert j4["pieces"][1]["signs"] == [] and "a" not in j4["pieces"][1]["angles"]
     assert len([u for u in A.unit_cases("spinnet")]) == 2 * (4 + 2 * 2 * 3)
+
+
+def test_assembly_passes_never_see_gphase_and_total_phase_is_kept():
+    import hc_evaluate as E
+
+    def crashy(ir):                                    # reads qs[-1] of every gate, like find_blocks
+        for g in ir:
+            _ = g[1][-1]
+        return ir + [("gphase", [], 0.25)]             # a pass may itself emit a gphase
+
+    def second(ir):
+        for g in ir:
+            _ = g[1][-1]
+        return [g for g in ir if g[0] != "x"]
+
+    ir = [("gphase", [], 0.5), ("h", [0], None), ("gphase", [], -0.125), ("cx", [0, 1], None), ("x", [1], None)]
+    out = E.apply_passes_keeping_gphase(ir, [crashy, second])
+    assert [g[0] for g in out] == ["h", "cx", "gphase"] and out[-1] == ("gphase", [], 0.5 - 0.125 + 0.25)
+    assert sum(1 for g in out if g[0] == "gphase") == 1
+    assert E.cost_key(E.counts(out)) == E.cost_key(E.counts([g for g in ir if g[0] not in ('gphase', 'x')]))
+    # no gphase anywhere: nothing appended; no rewrites: untouched
+    assert E.apply_passes_keeping_gphase([("h", [0], None)], [lambda x: x]) == [("h", [0], None)]
+    assert E.apply_passes_keeping_gphase(ir, []) == ir
+
+
+def test_assembly_gphase_total_is_exact():
+    import hc_evaluate as E
+    ir = [("gphase", [], 0.7), ("rz", [0], 0.3), ("gphase", [], 0.2)]
+    out = E.apply_passes_keeping_gphase(ir, [lambda x: x, lambda x: x])
+    assert out == [("rz", [0], 0.3), ("gphase", [], 0.7 + 0.2)]

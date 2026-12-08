@@ -1,0 +1,49 @@
+dupflux-bulk: 0 submitted: 
+dupflux-start: 0 submitted: 
+spinnet-bulk: 0 submitted: 
+spinnet-start: 0 submitted: 
+Traceback (most recent call last):
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_round.py", line 258, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_round.py", line 200, in main
+    specs = AS.choose(enc, units)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_assemble.py", line 197, in choose
+    irs, _ = E.run_assembly(jobs)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_evaluate.py", line 1384, in run_assembly
+    raise RuntimeError(f"assembly failed: {failure['reason']}: {failure['message']}")
+RuntimeError: assembly failed: build_error: 2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag assemble U1 2x4 HPD covering 0: IndexError: list index out of range
+(ir)
+             ^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/compress_h/programs/dupflux-bulk/flagflow/002-flag-transition-local.py", line 114, in find_blocks
+    if all(int(x[1][-1]) == t for x in seg) and seg[2][0] == "cx":
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/compress_h/programs/dupflux-bulk/flagflow/002-flag-transition-local.py", line 114, in <genexpr>
+    if all(int(x[1][-1]) == t for x in seg) and seg[2][0] == "cx":
+               ~~~~^^^^
+IndexError: list index out of range
+
+EXIT round3 1
+Traceback (most recent call last):
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 282, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 261, in main
+    d = build(a.round)
+        ^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 87, in build
+    rec = _load(LEVELS / f"assembly-r{rnd:02d}.json")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 41, in _load
+    return json.loads(pathlib.Path(p).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/compress_h/levels/assembly-r03.json'
+EXIT report3 1

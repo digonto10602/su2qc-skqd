@@ -2907,5 +2907,709 @@
    ]
   },
   "entry": "compress_h/archive/dupflux-bulk/entries/r02-termresynth-002.json"
+ },
+ {
+  "id": "r03-diagfold-003",
+  "round": 3,
+  "family": "diagfold",
+  "parent": "best",
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-bulk/diagfold/003-hpd-tail-frames.py",
+  "program_sha256": "842a3c0dd9c676d6c3a4a8f498ff47c1baa041dbcfbbe83d1567b86ff38372ca",
+  "summary": "one HPD layer is built from two exact runs: the hop run is frameshare 002's carried-basis circuit (copied verbatim, its winning variant cached), and the tail (plaquettes, then diag) is termresynth 002's plaquette group in which, before its junction steps, every per-vertex diag block of diagfold 002 (corner: phase on the flux parity; interior: P, P*iw and iw phases together) is moved by diagfold 002's exact moves (whole commuting terms, duplicated-copy swaps at term boundaries, CX/X relabelling, commuting windows) into the plaquette frame where its phase function is cheapest and synthesised there by the optimal CX/rzz phase-polynomial search; then the edge-block merge, CX cancel, gather and hull re-synthesis of termresynth 002 and one pp2 pass.",
+  "keys": {
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    794,
+    579,
+    850
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1329,
+    893,
+    1523
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-bulk/entries/r03-diagfold-003.json"
+ },
+ {
+  "id": "r03-finish-003",
+  "round": 3,
+  "family": "finish",
+  "parent": "best",
+  "kind": "pass",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-bulk/finish/003-phase-region-resynth.py",
+  "program_sha256": "1277bdfe90fb2809805a4fe83d64db3a0659c9e358bf4253dd6a68f079d73fb8",
+  "summary": "a pass on the best circuit of each case that runs the round-2 finish (finish-002: pp2, one-qubit Clifford-run merging and slides, zy-fuse, native2q same-pair fusion, diagonal-pair merge, extended cx cancellation) and frameshare-002's optimal 4-wire CX-block regrouping, then, to a fixed point, gathers every run of cx / p / rz / rzz / cp / cz gates (and ry on wires that are only cx targets, treated in the rx(pi/2) frame) on at most 4 wires across commuting gates and replaces it by a shortest equivalent CNOT + phase circuit (A* over the GF(2) wire map and the set of phase parities already applied: a parity on one wire costs 0, on two wires one rzz, every cx 1), each followed by the round-2 finish again.",
+  "keys": {
+   "2x3:diag": [
+    14,
+    5,
+    15
+   ],
+   "2x3:hop0": [
+    122,
+    107,
+    130
+   ],
+   "2x3:hop1": [
+    47,
+    36,
+    32
+   ],
+   "2x3:hop2": [
+    99,
+    87,
+    75
+   ],
+   "2x3:hop3": [
+    120,
+    106,
+    99
+   ],
+   "2x3:hop4": [
+    119,
+    96,
+    139
+   ],
+   "2x3:hop5": [
+    109,
+    86,
+    127
+   ],
+   "2x3:hop6": [
+    47,
+    37,
+    31
+   ],
+   "2x3:plaq0": [
+    74,
+    38,
+    76
+   ],
+   "2x3:plaq1": [
+    82,
+    40,
+    68
+   ],
+   "2x3:hop0>hop1": [
+    170,
+    135,
+    161
+   ],
+   "2x3:hop1>hop2": [
+    146,
+    113,
+    107
+   ],
+   "2x3:hop2>hop3": [
+    215,
+    183,
+    177
+   ],
+   "2x3:hop3>hop4": [
+    236,
+    194,
+    236
+   ],
+   "2x3:hop4>hop5": [
+    228,
+    180,
+    265
+   ],
+   "2x3:hop5>hop6": [
+    156,
+    123,
+    158
+   ],
+   "2x3:hop6>plaq0": [
+    121,
+    73,
+    107
+   ],
+   "2x3:plaq0>plaq1": [
+    145,
+    71,
+    135
+   ],
+   "2x3:plaq1>diag": [
+    86,
+    40,
+    83
+   ],
+   "2x3:diag|hop0": [
+    132,
+    111,
+    145
+   ],
+   "2x3:hop6>diag": [
+    61,
+    37,
+    43
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6": [
+    641,
+    507,
+    611
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    786,
+    576,
+    760
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    646,
+    513,
+    622
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    1598,
+    1130,
+    1547
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    1290,
+    891,
+    1245
+   ],
+   "2x4:diag": [
+    24,
+    5,
+    22
+   ],
+   "2x4:hop0": [
+    122,
+    107,
+    130
+   ],
+   "2x4:hop1": [
+    47,
+    36,
+    32
+   ],
+   "2x4:hop2": [
+    99,
+    87,
+    75
+   ],
+   "2x4:hop3": [
+    156,
+    124,
+    164
+   ],
+   "2x4:hop4": [
+    119,
+    96,
+    139
+   ],
+   "2x4:hop5": [
+    123,
+    89,
+    137
+   ],
+   "2x4:hop6": [
+    120,
+    106,
+    99
+   ],
+   "2x4:hop7": [
+    119,
+    96,
+    140
+   ],
+   "2x4:hop8": [
+    109,
+    86,
+    127
+   ],
+   "2x4:hop9": [
+    47,
+    37,
+    34
+   ],
+   "2x4:plaq0": [
+    74,
+    38,
+    76
+   ],
+   "2x4:plaq1": [
+    144,
+    55,
+    152
+   ],
+   "2x4:plaq2": [
+    82,
+    39,
+    68
+   ],
+   "2x4:hop0>hop1": [
+    170,
+    135,
+    161
+   ],
+   "2x4:hop1>hop2": [
+    146,
+    113,
+    107
+   ],
+   "2x4:hop2>hop3": [
+    251,
+    189,
+    241
+   ],
+   "2x4:hop3>hop4": [
+    273,
+    202,
+    303
+   ],
+   "2x4:hop4>hop5": [
+    242,
+    179,
+    274
+   ],
+   "2x4:hop5>hop6": [
+    242,
+    189,
+    233
+   ],
+   "2x4:hop6>hop7": [
+    236,
+    194,
+    237
+   ],
+   "2x4:hop7>hop8": [
+    228,
+    180,
+    266
+   ],
+   "2x4:hop8>hop9": [
+    156,
+    123,
+    161
+   ],
+   "2x4:hop9>plaq0": [
+    121,
+    64,
+    110
+   ],
+   "2x4:plaq0>plaq1": [
+    205,
+    87,
+    220
+   ],
+   "2x4:plaq1>plaq2": [
+    213,
+    92,
+    211
+   ],
+   "2x4:plaq2>diag": [
+    96,
+    39,
+    88
+   ],
+   "2x4:diag|hop0": [
+    142,
+    111,
+    152
+   ],
+   "2x4:hop9>diag": [
+    71,
+    37,
+    55
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9": [
+    1030,
+    765,
+    1044
+   ],
+   "2x4:plaq0>plaq1>plaq2": [
+    274,
+    124,
+    279
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1308,
+    886,
+    1334
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    1040,
+    781,
+    1054
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    2698,
+    1786,
+    2750
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    2078,
+    1244,
+    2109
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-bulk/entries/r03-finish-003.json"
+ },
+ {
+  "id": "r03-flagflow-003",
+  "round": 3,
+  "family": "flagflow",
+  "parent": "best",
+  "kind": "pass",
+  "valid": false,
+  "reason": "build_error",
+  "program": "compress_h/programs/dupflux-bulk/flagflow/003-loose-block-transition.py",
+  "program_sha256": "10a0df23aa5bad7f10389d277e7384b4ade2be0703d4daf960af2af2bbb8a3b0",
+  "summary": "pass over the parent circuit: every relative-phase 3-control AND block on a flag wire t is found by its CX skeleton on t (cx(c,t) . cx(a,t) cx(b,t) cx(a,t) cx(b,t) . cx(c,t), an h on t in both outer gaps), its window is rewritten as (gates moved before) + p(-pi/4) h + the canonical 18-gate block + h p(pi/4) + (gates moved after) when that is the same operator on the window's wires, the pairs and the uncompute/recompute transitions are then found with constant one-qubit runs on t taken by their product (diagonal in a pair middle, a phase in a transition middle) and middle gates off the flag and literal wires moved out of the region, 002's per-chain dynamic program picks the outer literals and re-synthesises each merged core, every changed chain window is checked old == new on seeded random states of its wires, then pp2; the parent is returned unchanged where no two-qubit gate is saved.",
+  "keys": null,
+  "entry": "compress_h/archive/dupflux-bulk/entries/r03-flagflow-003.json"
+ },
+ {
+  "id": "r03-frameshare-003",
+  "round": 3,
+  "family": "frameshare",
+  "parent": "best",
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-bulk/frameshare/003-layer-seam-carry.py",
+  "program_sha256": "d90a063234fc599f598d0e897a047055a36a929eb7440da8bb4e578b745725cb",
+  "summary": "two HPD layers, each built as frameshare 002's carried hop run followed by termresynth 002's plaquette group with the diag blocks in its frames (diagfold 003's layer construction, copied verbatim), except that the last closing edge block of every interior vertex in layer 1's plaquette group is pushed by exact pass-through to the end of layer 1, removed there, and handed to layer 2's frameshare carry as a pending raw-frame single-label block, which merges it with the first opening block at that vertex in layer 2's hop run; then pp2.",
+  "keys": {
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    1561,
+    1149,
+    1660
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    2604,
+    1769,
+    2966
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-bulk/entries/r03-frameshare-003.json"
+ },
+ {
+  "id": "r03-termresynth-003",
+  "round": 3,
+  "family": "termresynth",
+  "parent": "best",
+  "kind": "pass",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-bulk/termresynth/003-walk-tour.py",
+  "program_sha256": "6a45e86399c076036a1f14ce6863c3e23e4f98af8b9d005ad674e81cc5d141e0",
+  "summary": "a pass on the best circuit of each case: every multiplexed-Ry parity walk (a maximal run of cx(c, t) and ry(t) on one target t, extended across gates that avoid t and commute with every later cx of the run, which are moved behind it) is rewritten as the shortest CX walk that visits the same parity masks with the same angles (rotations on equal masks merged) and ends with the same target parity, found by an exact Held-Karp travelling-salesman programme in the Hamming metric (at most 16 distinct masks; skipped when the walk already meets the lower bound), followed by the c2x4 peephole; each case keeps the smaller key of parent and rewrite.",
+  "keys": {
+   "2x3:diag": [
+    14,
+    5,
+    15
+   ],
+   "2x3:hop0": [
+    122,
+    107,
+    130
+   ],
+   "2x3:hop1": [
+    47,
+    36,
+    32
+   ],
+   "2x3:hop2": [
+    97,
+    85,
+    75
+   ],
+   "2x3:hop3": [
+    120,
+    106,
+    99
+   ],
+   "2x3:hop4": [
+    119,
+    96,
+    139
+   ],
+   "2x3:hop5": [
+    109,
+    86,
+    127
+   ],
+   "2x3:hop6": [
+    47,
+    37,
+    31
+   ],
+   "2x3:plaq0": [
+    74,
+    38,
+    76
+   ],
+   "2x3:plaq1": [
+    82,
+    40,
+    68
+   ],
+   "2x3:hop0>hop1": [
+    170,
+    135,
+    161
+   ],
+   "2x3:hop1>hop2": [
+    144,
+    111,
+    107
+   ],
+   "2x3:hop2>hop3": [
+    213,
+    181,
+    177
+   ],
+   "2x3:hop3>hop4": [
+    236,
+    194,
+    236
+   ],
+   "2x3:hop4>hop5": [
+    228,
+    180,
+    265
+   ],
+   "2x3:hop5>hop6": [
+    156,
+    123,
+    158
+   ],
+   "2x3:hop6>plaq0": [
+    121,
+    73,
+    107
+   ],
+   "2x3:plaq0>plaq1": [
+    145,
+    71,
+    135
+   ],
+   "2x3:plaq1>diag": [
+    86,
+    40,
+    83
+   ],
+   "2x3:diag|hop0": [
+    132,
+    111,
+    145
+   ],
+   "2x3:hop6>diag": [
+    61,
+    37,
+    43
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6": [
+    639,
+    505,
+    611
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    784,
+    574,
+    760
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    644,
+    511,
+    622
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    1557,
+    1145,
+    1660
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    1286,
+    887,
+    1245
+   ],
+   "2x4:diag": [
+    24,
+    5,
+    22
+   ],
+   "2x4:hop0": [
+    122,
+    107,
+    130
+   ],
+   "2x4:hop1": [
+    47,
+    36,
+    32
+   ],
+   "2x4:hop2": [
+    97,
+    85,
+    75
+   ],
+   "2x4:hop3": [
+    156,
+    124,
+    164
+   ],
+   "2x4:hop4": [
+    119,
+    96,
+    139
+   ],
+   "2x4:hop5": [
+    123,
+    89,
+    137
+   ],
+   "2x4:hop6": [
+    120,
+    106,
+    99
+   ],
+   "2x4:hop7": [
+    119,
+    96,
+    140
+   ],
+   "2x4:hop8": [
+    109,
+    86,
+    127
+   ],
+   "2x4:hop9": [
+    47,
+    37,
+    34
+   ],
+   "2x4:plaq0": [
+    74,
+    38,
+    76
+   ],
+   "2x4:plaq1": [
+    144,
+    55,
+    152
+   ],
+   "2x4:plaq2": [
+    82,
+    39,
+    68
+   ],
+   "2x4:hop0>hop1": [
+    170,
+    135,
+    161
+   ],
+   "2x4:hop1>hop2": [
+    144,
+    111,
+    107
+   ],
+   "2x4:hop2>hop3": [
+    249,
+    187,
+    241
+   ],
+   "2x4:hop3>hop4": [
+    273,
+    202,
+    303
+   ],
+   "2x4:hop4>hop5": [
+    242,
+    179,
+    274
+   ],
+   "2x4:hop5>hop6": [
+    242,
+    189,
+    233
+   ],
+   "2x4:hop6>hop7": [
+    236,
+    194,
+    237
+   ],
+   "2x4:hop7>hop8": [
+    228,
+    180,
+    266
+   ],
+   "2x4:hop8>hop9": [
+    156,
+    123,
+    161
+   ],
+   "2x4:hop9>plaq0": [
+    121,
+    64,
+    110
+   ],
+   "2x4:plaq0>plaq1": [
+    205,
+    87,
+    220
+   ],
+   "2x4:plaq1>plaq2": [
+    213,
+    92,
+    211
+   ],
+   "2x4:plaq2>diag": [
+    96,
+    39,
+    88
+   ],
+   "2x4:diag|hop0": [
+    142,
+    111,
+    152
+   ],
+   "2x4:hop9>diag": [
+    71,
+    37,
+    55
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9": [
+    1028,
+    764,
+    1044
+   ],
+   "2x4:plaq0>plaq1>plaq2": [
+    274,
+    124,
+    279
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1306,
+    885,
+    1334
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    1038,
+    780,
+    1054
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    2600,
+    1767,
+    2966
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    2074,
+    1243,
+    2109
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-bulk/entries/r03-termresynth-003.json"
  }
 ]

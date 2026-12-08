@@ -290,6 +290,37 @@ def counts(ir) -> dict:
     return {"n_2q": n2, "depth_2q": depth2, "n_1q": n1, "n_gates": len(ir), "gate_hist": dict(sorted(hist.items()))}
 
 
+def strip_gphase(ir):
+    """(ir without the zero-qubit gphase gates, sum of their phases, number of gphase gates removed)."""
+    out, total, n = [], 0.0, 0
+    for g in ir:
+        if g[0] == "gphase":
+            total += float(g[2])
+            n += 1
+        else:
+            out.append(g)
+    return out, total, n
+
+
+def apply_passes_keeping_gphase(ir, rewrites) -> list:
+    """Assembly path only.  Apply each rewrite (callable ir -> ir) in turn to a list that carries NO zero-qubit
+    gphase gate (the programs' scanners read qs[-1] of every gate): the gphase gates are removed before every pass
+    (a pass may itself emit some), their phases are accumulated, and ONE ("gphase", [], total) is appended after
+    the last pass iff any gphase was seen, so the circuit stays exactly equal, global phase included.  With no
+    rewrites the list is returned untouched.  counts() / cost_key() ignore gphase (only n_gates and the histogram
+    see it), so no cost key changes."""
+    ir = list(ir)
+    total, seen = 0.0, 0
+    for rw in rewrites:
+        ir, ph, n = strip_gphase(ir)
+        total, seen = total + ph, seen + n
+        ir, ph, n = strip_gphase(list(rw(ir)))
+        total, seen = total + ph, seen + n
+    if seen:
+        ir.append(("gphase", [], total))
+    return ir
+
+
 def cost_key(c: dict) -> list:
     return [c["n_2q"], c["depth_2q"], c["n_1q"]]
 
@@ -1280,9 +1311,23 @@ def _install_guard(write_prefixes, read_deny_prefixes):
 
 
 class _Failure(Exception):
-    def __init__(self, reason, message, index):
+    def __init__(self, reason, message, index, program=None):
         super().__init__(message)
-        self.reason, self.index = reason, index
+        self.reason, self.index, self.program = reason, index, program
+
+
+def raising_element(exc, elements):
+    """The chain element (dict with 'path', 'sha256', 'kind') whose program file holds the INNERMOST frame of exc's
+    traceback, or None when no frame lies in one of `elements` (the raise came from the framework, not a program).
+    Programs are loaded from their path (_load_module), so a frame's co_filename is the element's path."""
+    by_path = {os.path.abspath(str(el["path"])): el for el in elements}
+    hit, tb = None, exc.__traceback__
+    while tb is not None:
+        el = by_path.get(os.path.abspath(tb.tb_frame.f_code.co_filename))
+        if el is not None:
+            hit = el
+        tb = tb.tb_next
+    return None if hit is None else {"path": str(hit["path"]), "sha256": hit["sha256"], "kind": hit.get("kind")}
 
 
 def _load_module(path, name):
@@ -1330,8 +1375,8 @@ def _worker(prog, spec_path, out_path, meta_path):
                     ir = []
                     for c in ctxs:
                         ir += c.parent_ir()
-                    for el in j["passes"]:
-                        ir = list(ctxs[0]._module(el).rewrite(ir, ctxs[0]))
+                    ir = apply_passes_keeping_gphase(
+                        ir, [(lambda x, el=el: ctxs[0]._module(el).rewrite(x, ctxs[0])) for el in j["passes"]])
                 elif job["kind"] == "segment":
                     ir = mod.build(HCX.Ctx(job["task"], j, chains, _load_module))
                 else:
@@ -1342,10 +1387,15 @@ def _worker(prog, spec_path, out_path, meta_path):
                 oom = (f" (out of memory: build worker address-space limit "
                        f"{int(os.environ.get('HC_BUILD_MEM_LIMIT_BYTES', 0)) / 2 ** 30:g} GiB, env {BUILD_MEM_ENV})"
                        if isinstance(exc, MemoryError) else "")
+                culprit = None
+                if j.get("type") == "assemble":       # which chain element of the pieces / which pass raised
+                    culprit = raising_element(exc, [e for pc in j["pieces"] for e in pc["chain"]] + list(j["passes"]))
                 raise _Failure("build_error", f"{j['case']} {j['tag']}: {type(exc).__name__}: {exc}{oom}\n"
-                                              f"{traceback.format_exc()[-600:]}", i) from exc
+                                              f"{traceback.format_exc()[-600:]}", i, culprit) from exc
     except _Failure as exc:
         failure = {"index": len(irs), "reason": exc.reason, "message": str(exc)}
+        if exc.program is not None:
+            failure["program"] = exc.program
     except BaseException as exc:  # noqa: BLE001  (a failure of the worker itself)
         failure = {"index": len(irs), "reason": "build_error",
                    "message": f"worker: {type(exc).__name__}: {exc}\n{traceback.format_exc()[-800:]}"}
@@ -1365,6 +1415,16 @@ def chain_element(path, kind=None) -> dict:
     return {"path": path, "sha256": hashlib.sha256(data).hexdigest(), "kind": kind}
 
 
+class AssemblyError(RuntimeError):
+    """run_assembly's failure; `.failure` is the worker's failure record ({'index', 'reason', 'message'} and, when
+    the raise came from a chain element or pass program, 'program': {'path', 'sha256', 'kind'}).  The text is the
+    one RuntimeError carried before, so callers that only read the message are unaffected."""
+
+    def __init__(self, failure):
+        super().__init__(f"assembly failed: {failure['reason']}: {failure['message']}")
+        self.failure = failure
+
+
 def run_assembly(jobs, timeout=None):
     """Build assembled circuits in a worker: jobs = [{'type': 'assemble', 'tag', 'pieces': [{'task', 'case',
     'angles', 'signs', 'chain'}], 'passes': [chain elements of KIND pass]}] -> list of IR lists.  Each piece is the
@@ -1381,7 +1441,7 @@ def run_assembly(jobs, timeout=None):
     finally:
         os.unlink(dummy)
     if failure is not None:
-        raise RuntimeError(f"assembly failed: {failure['reason']}: {failure['message']}")
+        raise AssemblyError(failure)
     return [ir_from_json(js) for js in irs], stats
 
 

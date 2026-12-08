@@ -28,6 +28,11 @@ Steps, in the fixed order task, family, number:
      where it stopped).  A failing unit revokes the NEWEST entry of this round that it contains, the units are
      re-assembled and re-verified, until every unit passes; each revocation is recorded.  A failing unit that
      contains no entry of this round is a planner matter: the round stops with exit code 3 and no level record.
+     A program that RAISES while the final circuits are combined (src/hc_assemble.choose -> E.run_assembly; owner
+     decision 2026-12-07) is withdrawn the same way when it is an entry of this round: the worker names the chain
+     element / pass that raised, the entry is revoked ("assembly build_error", record["revocations"], kind
+     "assembly_build_error") and the units are assembled again; a raiser that is not an entry of this round (or cannot
+     be identified, or was already revoked) is a planner matter: assembly-rNN-FAILED.json, exit code 3.
   6. families (loop.json): a family with no adopted entry in two consecutive rounds is retired; verdict FIXED_POINT
      when every non-seed family of the task is retired, BUDGET_REACHED at round 5 or after 60 proposer runs in all.
 Writes compress_h/archive/<task>/loop.json and compress_h/levels/assembly-r<NN>.json (the level record that
@@ -120,7 +125,9 @@ def save_loop(task, loop):
     C.dump(loop, A.archive_dir(task) / "loop.json")
 
 
-def revoke(task_loops, eid, reason, rnd):
+def revoke(task_loops, eid, reason, rnd) -> bool:
+    """Remove entry eid from every case it is adopted on, record the revocation; True iff it was adopted anywhere."""
+    any_hit = False
     for task, loop in task_loops.items():
         hit = False
         for k, ids in loop.get("adopted", {}).items():
@@ -130,6 +137,39 @@ def revoke(task_loops, eid, reason, rnd):
         if hit:
             loop.setdefault("revoked", []).append({"id": eid, "round": rnd, "reason": reason})
             save_loop(task, loop)
+            any_hit = True
+    return any_hit
+
+
+def entry_of_program(enc, program) -> str | None:
+    """Archive entry id (any task of encoding enc) of a program element {'path', 'sha256', ...}, or None."""
+    sha = (program or {}).get("sha256")
+    for t in sorted(U.TASKS):
+        if t.startswith(enc):
+            for r in A._read_index(t):
+                if r["program_sha256"] == sha:
+                    return r["id"]
+    return None
+
+
+def withdraw_assembly_crasher(enc, err, rnd, loops, record, say) -> str | None:
+    """A program raised while the final circuits of encoding enc were combined (E.AssemblyError).  If the failure
+    names an entry of THIS round that is still adopted somewhere, revoke it, record it and return its id (the caller
+    assembles again; every call revokes an entry not revoked before, so the loop is finite).  Otherwise return None:
+    a planner matter."""
+    f = err.failure
+    if f.get("reason") != "build_error":
+        return None
+    eid = entry_of_program(enc, f.get("program"))
+    if eid is None or not eid.startswith(f"r{rnd:02d}-") or any(r["entry"] == eid for r in record["revocations"]):
+        return None
+    first = str(f.get("message", "")).split("\n", 1)[0]
+    unit = first.split(": ", 1)[0]
+    if not revoke({t: loops[t] for t in U.TASKS if t.startswith(enc)}, eid, f"assembly build_error: {first}", rnd):
+        return None
+    say(f"A6: assembly build error in {unit}; revoking {eid}")
+    record["revocations"].append({"entry": eid, "kind": "assembly_build_error", "unit": unit, "message": first})
+    return eid
 
 
 def main(argv=None) -> int:
@@ -197,7 +237,16 @@ def main(argv=None) -> int:
             say(f"[{enc}] no adoption this round: units carried over")
             continue
         while True:
-            specs = AS.choose(enc, units)
+            try:
+                specs = AS.choose(enc, units)
+            except E.AssemblyError as err:
+                if withdraw_assembly_crasher(enc, err, rnd, loops, record, say) is not None:
+                    continue
+                C.dump({"round": rnd, "assembly_failure": err.failure, "provenance": C.provenance()},
+                       LEVELS / f"assembly-r{rnd:02d}-FAILED.json")
+                print(f"A6: assembly of {enc} fails and the raising program is not an unrevoked entry of round "
+                      f"{rnd}: planner matter ({str(err)[:300]})", file=sys.stderr)
+                return 3
             todo = {}
             res = {}
             for uid, sp in specs.items():

@@ -242,7 +242,9 @@ def render(d) -> str:
         L.append(f"- `{r['entry']}` ({r['task']}, {r['family']}): reason `{r['reason']}`, decisions "
                  f"{r['decisions']}, worst case `{_f(r['worst_case'])}` error {_f(r['worst_error'])}")
     if d["revocations"]:
-        L += ["", "Revoked by A6:"] + [f"- `{v['entry']}`: units {v['failing_units']}" for v in d["revocations"]]
+        L += ["", "Revoked by A6:"] + [f"- `{v['entry']}`: units {v['failing_units']}" if "failing_units" in v
+                                          else f"- `{v['entry']}`: {v['kind']} in {v['unit']}: {v['message']}"
+                                          for v in d["revocations"]]
     L += ["", "## 4. Loop state", ""]
     for t, s in (d["loop"] or {}).items():
         live = [f for f, x in s["families"].items() if not x["retired"]]
