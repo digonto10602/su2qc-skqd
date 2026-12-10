@@ -277,3 +277,28 @@ Kept by the coordinator session.  Facts only; every number is from the file name
 - Before round 5 (HC-D14): ask the owner about the compute envelope; round-5 briefs must state fresh modules per job,
   the 1800 s/job and 48 worker-h limits, and that heavy 2x4 X1 blocks need up to ~2 GiB per worker (round runs at
   4-5 workers in a 13 GiB + swap scope, not 14).
+
+## Round 5
+
+- Owner decision 2026-12-10 (HC-D14): run round 5.  Envelope used so far at least ~199 core-h (74.7 before round 4;
+  round 4 at least 124.5 recorded: final run 366909 core-s + OOM re-run 81062 core-s; earlier parts not summed);
+  round 5 estimated 100-130 core-h, run at 4-5 workers in a 13 GiB + swap scope.
+- Briefs `compress_h/briefs/r05-*.md` (9: dupflux-bulk diagfold/finish/frameshare/termresynth, dupflux-start startreach,
+  spinnet-bulk finish/frameshare/termresynth, spinnet-start startreach; flagflow and native2q retired).
+- 2026-12-10: proposers launched in two waves, one core each, 3 GiB cap per test (wave 1: the five dupflux ones on cores
+  4-8; wave 2: the four spinnet ones on cores 0-3 (cores 10-17 go to the su2qc-encoding session, 2026-12-10)).  Prompts add: parents contain rzz and gphase (carry unknown gates,
+  never raise: flagflow-004's ValueError: rzz), fresh modules per job, 1800 s/job and 48 worker-h limits, and keep
+  heavy 2x4 X1 memory low (1.2-2.0 GiB per worker in round 4).
+- 2026-12-10 PAUSED for a reboot (kernel update, owner request).  State at the pause:
+  - Wave 1 proposers (dupflux) were mid-work; each had a DRAFT program on disk, not yet reported as submitted:
+    `compress_h/programs/dupflux-bulk/diagfold/005-axis-run-fold.py`, `.../finish/005-f3-t4-alternate.py`,
+    `.../frameshare/005-merge-resynth-fixpoint.py`, `.../termresynth/005-cover-walk.py`,
+    `compress_h/programs/dupflux-start/startreach/005-ctx3-vertex-frame-hop.py`; working notes in
+    `scratch/proposer/r05-<task>-<family>/`.  The drafts are NOT committed and NOT validated.
+  - Wave 2 (spinnet-bulk finish/frameshare/termresynth, spinnet-start startreach, cores 0-3) not started.
+  - Proposer prompt files: `results/hc/logs/r05_proposer_prompts/<task>-<family>.txt` (cores: dupflux 4-8, spinnet 0-3).
+  - RESUME: relaunch each wave-1 proposer with its prompt file plus "a draft from your interrupted run is at <path>;
+    re-check it in trial and counts mode and submit or replace it"; then wave 2; then the round
+    (`hc_round.py --round 5`, 4-5 workers on cores 0-5, scope MemoryMax=13G + MemorySwapMax=20G, like
+    `results/hc/logs/run_round04_resume3.sh`), messaging the su2qc-encoding session (su2qc-encoding-a5, cores 10-17,
+    9 GiB slice) at the start and the end of the evaluation.

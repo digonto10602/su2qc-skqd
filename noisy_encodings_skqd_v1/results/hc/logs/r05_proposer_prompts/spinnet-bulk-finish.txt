@@ -1,0 +1,48 @@
+Proposer task for round 5 of the VQE circuit-compression loop: task `spinnet-bulk`, family `finish`. Work in /home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1.
+
+Read these first:
+- your brief: `compress_h/briefs/r05-spinnet-bulk-finish.md`. It holds the contract, the spec, the parent (the best level after round 4) and the last attempts;
+- `compress_h/ideation/spinnet-bulk.md` (if present) and `compress_h/ideation/FAMILIES.md`;
+- `compress_h/levels/round-04.md` (level table, adopted and rejected candidates) and the round-4 part of `notes/HC-ROUND-LOG.md`;
+- `compress_h/lean_rules.json`.
+
+Round 4, your family: finish/004-commute-depth-schedule.py was adopted on 44 cases at evaluation (after an OOM re-run; see the round log).
+
+Round-4 outcome for the whole loop (from `compress_h/levels/round-04.md` and `notes/HC-ROUND-LOG.md`): 64 of 64 units valid end to end.  Lessons that bind you:
+- Parent ("best") circuits now contain `rzz` gates (from frameshare/termresynth cx.p.cx -> rzz fusions) and zero-qubit `gphase` gates.  Every pass must accept every named gate in the parent, carry gates it does not understand unchanged, and never raise on a legal input: `r04-flagflow-004` was revoked at assembly by `ValueError: rzz` (assemble U2 2x3 HD), and flagflow is now retired.  Prefer leaving a region unchanged when a check fails.
+- The evaluator now builds every job with fresh program modules (no state carried between jobs; module-level caches do not persist), each build job has a wall limit of 1800 s, and a candidate's whole evaluation is limited to 48 worker-hours (Amendment A2 in `notes/PLAN-HC-vqe-compression.md`).  Fresh modules made builds 4-7x slower than in round 3: keep your build cheap.
+- Memory of the exactness check X1 is the round's bottleneck: the heavy 2x4 two-layer HPD X1 blocks reached 1.2-2.0 GiB per worker and ~1080 core-s per batch after round-4 depth re-ordering, and 14 workers were OOM-killed in a 17 GiB scope.  Do not widen the simulator support (do not move one-qubit non-diagonal gates across long idle stretches; do not entangle extra wires early); a program whose heavy units are cheaper is better for everyone.
+- Cost is lexicographic (n_2q, depth_2q, n_1q).
+
+Submit exactly ONE program: `compress_h/programs/spinnet-bulk/finish/005-<slug>.py`.
+- Docstring: one SUMMARY: line, one WHY: line, at most 3 DISCOVERY: lines.
+- FAMILY = "finish"; PARENT as the brief says.
+- RULES must use ids that exist in lean_rules.json. A new lemma goes in `005-<slug>.lean` and makes the entry pending-proof.
+
+Test locally, always inside a memory cap:
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 taskset -c 0 ~/miniforge3/envs/coding/bin/python scripts/hc_run_candidate.py <program> --task spinnet-bulk --trial --heavy defer`
+Use `--heavy defer` while you iterate: the heavy two-layer X1 units can take hours inline. Also check with `--counts`. Trial WITHOUT `--no-archive` so that PARENT "best" resolves to the round-4 best (with `--no-archive` it resolves to the plain baseline).  If you add `--no-cache`, expect slower X1.  Name in your report any heavy X1 entries a trial queues under `results/hc/queue/pending/`.
+
+Limits:
+- peak build memory below about 2 GB (`/usr/bin/time` is not installed; use `resource.getrusage`);
+- each build job well inside 1800 s (fresh modules per job), no exponential search;
+- named gates only, never dense `unitary` gates; keep the number of wires touched together small;
+- emit `p(±π/2)` instead of `s`/`sdg`;
+- at most 0.75 core-hours, core 0 only.
+
+Submit only a program that is valid in trial mode and strictly improves at least one case over the round-4 best. Otherwise say plainly that you have nothing; that is an acceptable answer.
+
+Hard rules:
+- Write only under compress_h/programs/spinnet-bulk/finish/, compress_h/ideation/ and scratch/proposer/r05-spinnet-bulk-finish/.
+- Never edit source, tests, specs, plans, reports, results or the archive. Never run hc_round.py. No git commands that write.
+- No approximations. Do not read exact amplitudes, energies or H2 angles. Do not branch on angle values. Do not reorder non-commuting terms.
+- Never use pkill or pgrep in any form, not even read-only `pgrep -f` or `pgrep -n`. To wait on your own run, use `wait` or `kill -0 <your pid>`. Never kill processes you did not start.
+- Cores 18-19 belong to the owner; use only core 9.
+- If graphify-out/graph.json exists at the repo root, you may orient with `graphify query "<question>"` before reading many files.
+
+Return:
+- the program path (or "nothing submitted");
+- the SUMMARY and WHY lines;
+- the trial result per improved case (key before and after, X1, valid; say which X1 values were deferred);
+- the peak memory and the build time against the limit;
+- the core-time you used.
