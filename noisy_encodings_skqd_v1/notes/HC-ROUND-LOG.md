@@ -306,3 +306,7 @@ Kept by the coordinator session.  Facts only; every number is from the file name
     `005-ctx3-vertex-frame-hop.py` (trial valid; 2x3 B0 HPD [297, 175, 293] -> [245, 130, 292], B1 HPD
     [315, 194, 310] -> [256, 141, 301], X1 <= 3.65e-13; 2x4 not counted by the evaluator; ~0.71 core-h).  Do NOT
     relaunch it.  The other four wave-1 drafts still need their proposers relaunched.
+  - Also finished before the reboot: dupflux-bulk diagfold proposer submitted `005-axis-run-fold.py` (pass; trial valid,
+    X1 <= 1.65e-12; n_1q only, 21/26 2x3 cases, e.g. HPD two-layer (1527, 1092, 1540) -> (1527, 1092, 1435); 2x4 by
+    its scratch script only; ~0.78 core-h, slightly over 0.75).  Do NOT relaunch it.  Still to relaunch from drafts:
+    dupflux-bulk finish, frameshare, termresynth.
