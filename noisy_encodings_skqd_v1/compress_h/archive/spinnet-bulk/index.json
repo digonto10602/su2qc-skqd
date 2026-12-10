@@ -2888,5 +2888,565 @@
    ]
   },
   "entry": "compress_h/archive/spinnet-bulk/entries/r03-termresynth-003.json"
+ },
+ {
+  "id": "r04-finish-004",
+  "round": 4,
+  "family": "finish",
+  "parent": "best",
+  "kind": "pass",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-bulk/finish/004-commute-depth-schedule.py",
+  "program_sha256": "1e71e52f6e8ad3d43d1e39d274ef4b713b5ebf4464f56bde3db6883739ed6d61",
+  "summary": "a pass on the best circuit of each case that runs spinnet finish-003 unchanged (known-ancilla sweeps alternating with the support-neutral pp2 / zy-fuse / native2q fusion / diagonal-merge / cx-cancellation steps, s / sdg as p(+-pi/2)) and then re-orders the gate list by a list schedule on its commutation DAG (an edge only between two gates that share a wire on which one acts through {I, Z} and the other through {I, X}, or either acts with another one-qubit operator: rz / p / cz / cp / rzz and a cx control are Z-type, x / rx and a cx target X-type, h / ry / unitary other; per-wire runs of one type give the exact transitive reduction) plus a chain that keeps the relative order of all non-monomial one-qubit gates (h, ry, rx, unitary), choosing among the ready two-qubit gates the lowest start level (ties: longest remaining two-qubit chain), forward and on the reversed list in two priority orders, iterated while the two-qubit depth falls; zero-qubit gphase gates are taken out first and one gphase with their sum is appended, and free gphase(0) pads keep the matched non-monomial gates at their parent list index.",
+  "keys": {
+   "2x3:diag": [
+    14,
+    10,
+    15
+   ],
+   "2x3:hop0": [
+    46,
+    32,
+    90
+   ],
+   "2x3:hop1": [
+    23,
+    18,
+    38
+   ],
+   "2x3:hop2": [
+    48,
+    32,
+    90
+   ],
+   "2x3:hop3": [
+    50,
+    32,
+    90
+   ],
+   "2x3:hop4": [
+    55,
+    37,
+    99
+   ],
+   "2x3:hop5": [
+    36,
+    24,
+    57
+   ],
+   "2x3:hop6": [
+    23,
+    18,
+    39
+   ],
+   "2x3:plaq0": [
+    65,
+    40,
+    107
+   ],
+   "2x3:plaq1": [
+    61,
+    38,
+    98
+   ],
+   "2x3:hop0>hop1": [
+    69,
+    44,
+    127
+   ],
+   "2x3:hop1>hop2": [
+    71,
+    47,
+    128
+   ],
+   "2x3:hop2>hop3": [
+    98,
+    64,
+    180
+   ],
+   "2x3:hop3>hop4": [
+    105,
+    69,
+    189
+   ],
+   "2x3:hop4>hop5": [
+    91,
+    60,
+    156
+   ],
+   "2x3:hop5>hop6": [
+    59,
+    40,
+    95
+   ],
+   "2x3:hop6>plaq0": [
+    88,
+    55,
+    146
+   ],
+   "2x3:plaq0>plaq1": [
+    121,
+    76,
+    175
+   ],
+   "2x3:plaq1>diag": [
+    75,
+    48,
+    113
+   ],
+   "2x3:diag|hop0": [
+    60,
+    37,
+    103
+   ],
+   "2x3:hop6>diag": [
+    36,
+    26,
+    53
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6": [
+    269,
+    165,
+    438
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    416,
+    264,
+    688
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    281,
+    173,
+    445
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    832,
+    523,
+    1370
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    562,
+    341,
+    884
+   ],
+   "2x4:diag": [
+    24,
+    14,
+    22
+   ],
+   "2x4:hop0": [
+    46,
+    32,
+    90
+   ],
+   "2x4:hop1": [
+    23,
+    18,
+    38
+   ],
+   "2x4:hop2": [
+    48,
+    32,
+    90
+   ],
+   "2x4:hop3": [
+    71,
+    39,
+    133
+   ],
+   "2x4:hop4": [
+    55,
+    37,
+    99
+   ],
+   "2x4:hop5": [
+    59,
+    37,
+    100
+   ],
+   "2x4:hop6": [
+    50,
+    32,
+    90
+   ],
+   "2x4:hop7": [
+    55,
+    37,
+    98
+   ],
+   "2x4:hop8": [
+    36,
+    24,
+    57
+   ],
+   "2x4:hop9": [
+    23,
+    18,
+    40
+   ],
+   "2x4:plaq0": [
+    63,
+    38,
+    103
+   ],
+   "2x4:plaq1": [
+    133,
+    88,
+    225
+   ],
+   "2x4:plaq2": [
+    61,
+    38,
+    98
+   ],
+   "2x4:hop0>hop1": [
+    69,
+    44,
+    127
+   ],
+   "2x4:hop1>hop2": [
+    71,
+    47,
+    128
+   ],
+   "2x4:hop2>hop3": [
+    119,
+    70,
+    223
+   ],
+   "2x4:hop3>hop4": [
+    126,
+    75,
+    232
+   ],
+   "2x4:hop4>hop5": [
+    114,
+    74,
+    199
+   ],
+   "2x4:hop5>hop6": [
+    109,
+    69,
+    190
+   ],
+   "2x4:hop6>hop7": [
+    105,
+    69,
+    188
+   ],
+   "2x4:hop7>hop8": [
+    91,
+    60,
+    155
+   ],
+   "2x4:hop8>hop9": [
+    59,
+    40,
+    96
+   ],
+   "2x4:hop9>plaq0": [
+    86,
+    38,
+    143
+   ],
+   "2x4:plaq0>plaq1": [
+    193,
+    114,
+    300
+   ],
+   "2x4:plaq1>plaq2": [
+    191,
+    121,
+    297
+   ],
+   "2x4:plaq2>diag": [
+    85,
+    48,
+    120
+   ],
+   "2x4:diag|hop0": [
+    70,
+    37,
+    110
+   ],
+   "2x4:hop9>diag": [
+    46,
+    26,
+    61
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9": [
+    442,
+    255,
+    707
+   ],
+   "2x4:plaq0>plaq1>plaq2": [
+    251,
+    147,
+    372
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    741,
+    431,
+    1224
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    464,
+    263,
+    717
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1482,
+    849,
+    2442
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    928,
+    500,
+    1428
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-bulk/entries/r04-finish-004.json"
+ },
+ {
+  "id": "r04-frameshare-004",
+  "round": 4,
+  "family": "frameshare",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-bulk/frameshare/004-carry-commute-schedule.py",
+  "program_sha256": "6e58a66498d80f3d404b0f2d1a530248efd40803631b95aa60efc7c857fdd95f",
+  "summary": "every hop run of the segment is built exactly as frameshare 003 builds it (continued H3 hop circuits; each hop's closing vertex cone carried across the hops that do not touch the vertex and fused with the next hop's opening cone there; merges never cross the diag), the diag is the continued H3 term; then, in lock-step on the list at the case angles and at two fixed reference angle sets of the same skeleton, (i) consecutive one-qubit Z-diagonal gates on one wire (p, rz, s, sdg, z with nothing else on that wire in between) become one p, dropped when its angle is 0 mod 2 pi at all three sets, (ii) cx(a,b) . p(phi)_b . cx(a,b) with nothing else on b and only Z-diagonal gates on a in between becomes rzz(phi) at the second cx (the diag: 20 -> 14 at 2x3, 32 -> 24 at 2x4), and (iii) the list is re-ordered by list scheduling on its commutation DAG (two gates keep their order iff they share a wire on which their actions are not both Z-diagonal or both X-diagonal), two-qubit gates chosen by ASAP level and longest remaining two-qubit chain, one-qubit gates re-inserted at their original list time as far as the DAG allows, the order of least two-qubit depth kept (2x3 hop run (269, 181, 465) -> (269, 167, 439), HD layer 294 -> 283, two-layer HD 588 -> 566; 2x4 hop run (442, 292, 757) -> (442, 258, 708), HD layer 489 -> 466, two-layer HD 978 -> 932).",
+  "keys": {
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6": [
+    269,
+    167,
+    439
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    283,
+    175,
+    450
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    566,
+    345,
+    895
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9": [
+    442,
+    258,
+    708
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    466,
+    266,
+    724
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    932,
+    506,
+    1443
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-bulk/entries/r04-frameshare-004.json"
+ },
+ {
+  "id": "r04-termresynth-004",
+  "round": 4,
+  "family": "termresynth",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-bulk/termresynth/004-diag-phase-fold.py",
+  "program_sha256": "60012796d997c9572bb6e1f1436bfa233e8c9a8f5f6ee00998a589a99c2fd9d5",
+  "summary": "the diag term is no longer emitted as its own CX ladder: every wire of the segment circuit is tracked as an affine function of path variables (inputs, ancilla zeros, one fresh variable per non-diagonal one-qubit gate), and each Walsh term of the diag's phase polynomial (a 4-body site term first re-expressed through the don't-care patterns of the valid codes on its wires when that is cheaper) is placed as one rz wherever some wire holds its parity, else as one rzz wherever two wires do, else as cx.rzz.cx on three wires, else as the original ladder at the diag's slot; plaquette runs are termresynth 003's pivot frames with junctions, the full hop run is frameshare 003's carried hop run (code copied, names prefixed _fs_), every other term is the continued H3 circuit, and 003's cx.diag.cx -> rzz fusion runs last (2x3 HPD layer 417 -> 396, HD layer 294 -> 274, two layers 834 -> 792 and 588 -> 548; 2x4 HPD 741 -> 702, HD 489 -> 452, two layers 1482 -> 1404 and 978 -> 904).",
+  "keys": {
+   "2x3:diag": [
+    14,
+    8,
+    13
+   ],
+   "2x3:hop0>hop1": [
+    69,
+    48,
+    128
+   ],
+   "2x3:hop1>hop2": [
+    71,
+    47,
+    128
+   ],
+   "2x3:hop2>hop3": [
+    98,
+    65,
+    180
+   ],
+   "2x3:hop3>hop4": [
+    105,
+    71,
+    192
+   ],
+   "2x3:hop4>hop5": [
+    91,
+    62,
+    162
+   ],
+   "2x3:hop5>hop6": [
+    59,
+    42,
+    99
+   ],
+   "2x3:hop6>plaq0": [
+    88,
+    57,
+    146
+   ],
+   "2x3:plaq0>plaq1": [
+    122,
+    78,
+    175
+   ],
+   "2x3:plaq1>diag": [
+    71,
+    43,
+    111
+   ],
+   "2x3:diag|hop0": [
+    59,
+    39,
+    104
+   ],
+   "2x3:hop6>diag": [
+    36,
+    24,
+    53
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    396,
+    258,
+    660
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    274,
+    183,
+    485
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    792,
+    516,
+    1320
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    548,
+    365,
+    970
+   ],
+   "2x4:diag": [
+    24,
+    12,
+    18
+   ],
+   "2x4:hop0>hop1": [
+    69,
+    48,
+    128
+   ],
+   "2x4:hop1>hop2": [
+    71,
+    47,
+    128
+   ],
+   "2x4:hop2>hop3": [
+    119,
+    71,
+    223
+   ],
+   "2x4:hop3>hop4": [
+    126,
+    77,
+    235
+   ],
+   "2x4:hop4>hop5": [
+    114,
+    76,
+    206
+   ],
+   "2x4:hop5>hop6": [
+    109,
+    71,
+    194
+   ],
+   "2x4:hop6>hop7": [
+    105,
+    71,
+    190
+   ],
+   "2x4:hop7>hop8": [
+    91,
+    62,
+    160
+   ],
+   "2x4:hop8>hop9": [
+    59,
+    42,
+    100
+   ],
+   "2x4:hop9>plaq0": [
+    86,
+    40,
+    143
+   ],
+   "2x4:plaq0>plaq1": [
+    193,
+    121,
+    304
+   ],
+   "2x4:plaq1>plaq2": [
+    191,
+    123,
+    303
+   ],
+   "2x4:plaq2>diag": [
+    81,
+    46,
+    116
+   ],
+   "2x4:diag|hop0": [
+    69,
+    41,
+    109
+   ],
+   "2x4:hop9>diag": [
+    46,
+    24,
+    59
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    702,
+    427,
+    1164
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    452,
+    298,
+    784
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1404,
+    853,
+    2328
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    904,
+    595,
+    1568
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-bulk/entries/r04-termresynth-004.json"
  }
 ]

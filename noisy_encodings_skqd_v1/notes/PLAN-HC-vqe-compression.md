@@ -886,3 +886,321 @@ number of random angle sets (3; trial 1) and their seeds; the objective and the 
 A2-A6; the families; the stop rule (5 rounds, 60 proposer calls); section 4 (Lean, physics checks P1-P6); the freeze;
 the order of steps; the escalation list (extended in A1.4).  The H3 circuits, `src/h_*.py`, the two earlier compression
 studies and `~/Projects/su2qc-encoding` are not touched.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## Amendment A2: build and assembly wall limits after the per-job isolation fix (2026-12-08)
+
+Planner (Fable 5.2), written 2026-12-08 on commit `0ec27650` plus the uncommitted evaluator changes of that day (the
+fixer's per-job module isolation, the builder's parallel assembly).  Asked by the coordinator before round 4 of 5; the
+owner was not available.  This amendment changes **time limits and scheduling only**.  No tolerance, checked state,
+angle set, seed, acceptance rule A1-A5 or convention moves (A2.11).  It adds one owner decision, HC-D14 (cost).
+
+Words used below.  *Build job*: one call of a program's `build` / `rewrite` (or of an assembled chain of them) for
+one case, one sign pattern and one angle set, inside a worker process.  *Cold build* (planner's label): a build job
+that starts from freshly loaded program modules, so nothing computed for an earlier job can be reused; since the fix
+every build job is cold.  *Worker-second* (planner's label): one second of wall-clock time of one worker process.
+*Pooled limit* (planner's label): the rule in force until now, one wall limit per worker for all of its jobs together,
+`150 + sum over its jobs of (5 + 3 * n_factors * (1 + chain length))` seconds in evaluation (`build_timeout_s`) and
+`150 + 6 * n_factors + 5 * n_jobs` in assembly (`assembly_timeout_s`).  *Runaway guard*: a limit whose only purpose
+is to stop a program that never finishes.
+
+### A2.0 What was measured for these rulings
+
+Machine for every row: omnicommander, i7-12700KF, one thread per process.  Logical CPUs 0-15 are the two threads of
+8 performance cores, 16-19 are 4 efficiency cores (`lscpu -e`); the round uses 0-13.
+
+| # | measurement | result | source |
+|---|---|---|---|
+| 1 | cost of the isolation fix, one worker, counts mode | evaluation 44 jobs 361 s -> 1553 s (4.3x); assembly 59 jobs 437 s -> 3147 s (7.2x) | `scratch/fixer/hc-worker-state/REPORT.md` |
+| 2 | every archived evaluation of rounds 0-3 (38 entries: 35 `ok`, 2 `build_error`, 1 `timeout`), old regime | largest ratio of a worker's wall time to its pooled limit 0.27 (`spinnet-bulk/r01-termresynth-001`, 135 s of 502 s); largest worker wall time 869 s (`dupflux-bulk/r03-flagflow-003`, a whole worker with all its jobs) | fields `worker`, `build_timeout_s` of `compress_h/archive/*/entries/*.json` |
+| 3 | the one `timeout` entry, `dupflux-bulk/r01-flagflow-001` | stopped after 4198 s of wall time (the smallest of its 8 worker limits; the message prints the largest, 6354 s); the other all-segment candidates of that round built the same 1342 jobs in 227 and 252 s | same entry; `r01-finish-001`, `r01-frameshare-001` |
+| 4 | spin-network assembly, fixed evaluator, 14 workers | `TimeoutExpired` at 3060 s; limits of the 14 chunks 3060 to 3125 s | `scratch/builder/choose_spin_j14.log` |
+| 5 | the same jobs timed one by one (coverings 0 and 7 of all 32 units, 64 of 256 jobs, 12 processes at once on CPUs 0-11) | sum 10403 s against a summed allowance of 10082 s; single job 0.1 s to 704.0 s (U4 2x4 B0 HPD L=2, covering 0); job time over its own allowance from below 0.01 to 4.73 (U3 2x4 B0 HPD L=1: 449.3 s against 95 s) | `scratch/builder/asmt_spin_*.json`, `asm_time.py` |
+| 6 | duplicated-flux assembly, fixed evaluator, 14 workers, 256 jobs | 940.8 s of wall time; worker wall times 676 to 939 s, 11361 worker-seconds in all; startup 53 to 57 s per worker; chunk limits 3000 to 3065 s | `scratch/builder/choose_dup_j14.log` |
+| 7 | three round-4 bulk candidates, two cold builds of every case | spin-network `termresynth/004`: 3970 s for all 792 jobs (mean x number of jobs) against 16038 s of summed allowance (0.25), largest job 37.2 s, job over allowance up to 3.38 (2x4 `plaq1>plaq2`, allowance 11 s); duplicated-flux `termresynth/004` 7662 s against 101750 s (0.08), largest job 54.3 s; `finish/004` 5666 s (0.06), largest job 27.3 s | `scratch/builder/out_sweep_*.json`, `time_build.py` |
+| 8 | the same build job at two machine loads (spin-network `termresynth/004`, 2x4 HPD layer) | 30.3 and 30.6 s in the sweep; 44.8 to 49.5 s (8 builds) in the run with eight timing processes on CPUs 0-7: a factor 1.5 to 1.6 | `out_sweep_spin_*.json`, `out_spin_nf14.json` |
+| 9 | planner, 2026-12-08: the two round-4 start candidates, which the builder had not timed; two cold builds per case, six processes at once on CPUs 12-17 | spin-network `startreach/004`: 2x4 B0 HPD 293.3 and 226.9 s, 2x4 B1 HPD 272.0 and 228.6 s (allowance 173 s each); 2x4 B0 HD 186.7 and 115.4 s (allowance 137 s); 2x3 B1 HPD 87.9 and 93.5 s (allowance 125 s).  Duplicated-flux `startreach/004`: 2x4 B0 HPD 95.5 and 94.2 s, 2x4 B1 HPD 190.1 and 178.4 s (allowance 173 s; both on efficiency cores 16 and 17, so slower than the round will see) | `results/hc/probe/p2_time_build_*.json` (run with `scratch/builder/time_build.py`), job counts `p2_cases_start.json` |
+| 10 | planner: number of build jobs of the end-to-end verification of the 32 spin-network units, times row 5 | 887 jobs; **extrapolation, not a measurement**: 174951 worker-seconds (48.6 worker-hours) if every unit keeps covering 0, 138074 (38.4) with covering 7; the largest single case 19041 s | `results/hc/probe/p2_verify_est.py`, `p2_verify_est.json` |
+| 11 | planner: the pooled limit applied to row 10 with today's chunking (whole cases, 14 workers) | **simulation on the covering-0 times**: 1 of 14 workers at 2.09 times its limit (U3 2x4 B1 HPD + U3 2x4 B0 HPD), a second at 0.98; longest worker 27395 s | `results/hc/probe/p2_sim_verify.py`, `p2_sim_verify.txt` |
+
+### A2.1 Findings
+
+1. **The pooled limit is not a property of the program.**  It is a sum over whatever jobs share a worker, so the
+   verdict depends on `--jobs` and on which cheap cases happen to sit next to an expensive one.  The spin-network
+   `termresynth/004` uses a quarter of its summed allowance (row 7) and still reaches 0.76 to 1.05 of the limit of one
+   worker in the builder's replay (`scratch/builder/simulate_chunks.py`, figures as entered in
+   `notes/HC-ROUND-LOG.md`), because that worker holds the 2x4 plaquette pairs.
+2. **For the round-4 candidates the pooled limit lies inside the timing noise of the machine.**  The same build takes
+   1.5 to 1.6 times longer under load (row 8); 0.76 to 1.05 is narrower than that.  A `timeout` verdict would be a
+   coin flip, and a rejected candidate counts against its family's retirement (section 1) with two rounds left.
+3. **The allowance per job does not track cost.**  Job time over allowance spans below 0.01 to 4.73 within one run
+   (row 5).  The allowance charges 3 s per factor and chain element; the real cost sits in a few programs that redo
+   angle-independent work in every cold build (the start-exact chains at 2x4, the 2x4 plaquette pairs).  No multiplier
+   fixes that: one large enough for the start units (3 x 4.73, about 14) is meaningless for everything else.
+4. **A candidate is charged for its parents.**  `PARENT = "best"` candidates fold the adopted chain in every build.
+   Both round-4 start candidates are at or over the pooled limit for that reason (row 9): taking each case alone on a
+   worker, the spin-network one needs 1.07, 1.43 and 1.47 times the pooled limit on its three 2x4 cases measured, the
+   duplicated-flux one 1.05 times on 2x4 B1 HPD (efficiency core).  The chain programs they inherit were accepted in
+   rounds 1-3, when their cost was paid once per worker.
+5. **The largest exposure is a path the question did not name: the end-to-end verification (rule A6).**  It builds
+   through `evaluate_program(assembly=...)` under `build_timeout_s`.  With the measured times one worker of the
+   spin-network start units needs about twice its pooled limit (row 11).  `evaluate_program` then returns `timeout`
+   with no case rows, `hc_assemble.verify` marks every unit of the call `valid: False`, and `hc_round.py` treats that
+   as an A6 failure and revokes `max(mine)`, an entry of round 4 (whenever the units contain one), re-assembles, times
+   out again, and so on through every round-4 entry of the encoding.  A time limit would be read as "inexact circuit"
+   and the innocent would be revoked, which is the round-3 false positive in a new place.
+6. **Start-up is framework time.**  The first seconds of a worker (imports, `warm_up`, audit guard; up to 57 s
+   measured) run before any program is loaded.  Under the pooled limit an overrun there would be reported as the
+   candidate's `timeout`.
+
+### A2.2 Ruling 1 -- the isolation stays; no cheaper build in rounds 4 and 5
+
+Every build job keeps its own fresh program modules (`JobModules`, fixer 2026-12-08).  Sharing modules again within
+a case, a lattice or a unit is **not** signed.  Reason: which module-level caches of the archived programs are
+keyed completely is not known and was not measured; the ones the fixer examined (`frameshare/003`, `diagfold/002`,
+`diagfold/003`) were not.  With per-job isolation a
+build is a function of the job and the program files alone, and that is what makes two things true that the loop
+relies on: the circuit verified in A6 is the circuit the freeze will rebuild, and a failure can be pinned on a
+program.  The price is machine time on the owner's desktop (A2.9), not correctness.  Two ideas are recorded and not
+adopted now: a disk cache of build results keyed by program hashes and job (sound in principle now that a build is a
+pure function, but an incomplete key is the very class of fault just repaired; it would need a tester-verified key),
+and a framework-provided memo for round-5 programs (the cost sits in programs already adopted, which are immutable).
+
+### A2.3 Ruling 2 -- the limits
+
+The pooled limits decide nothing any more.  They are replaced, for **all three build paths** (candidate evaluation,
+assembly in `hc_assemble.choose`, end-to-end verification), by limits per phase of a worker and per job.
+
+**Phases of a build worker** (planner's labels): *startup* = process start until its first job begins; *job i* =
+everything `_build_one` does for job `i`, the loading of the program modules included; *end* = after its last job
+(writing `out.json` and `meta.json`, exit).
+
+**Progress file.**  `_start_worker` passes one more path, `<worker temp dir>/progress.jsonl`.  `_worker` opens it
+before `_install_guard` (next to `out.json` and `meta.json`, so the guard does not apply and a program cannot open
+it) and writes one JSON line, flushed at once, when a phase begins: `{"phase": "job", "index": i, "t": T}`
+immediately before `JobModules()` of job `i`, and `{"phase": "end", "t": T}` immediately before it writes `out.json`
+(so also after a failure); `T = time.time()`.  The parent reads the last complete line (a last line without its
+newline is ignored).  Parent and worker are on one host, so `now = time.time()` of the parent is on the same clock.
+The decision is one pure function of (the parent's start time of the worker, the last line or none, now), so that
+it can be tested without processes (T13).  A limit is hit only when the elapsed time is strictly greater.
+
+| id | applies to | a limit is hit when | constant |
+|---|---|---|---|
+| L1 | every worker, every path | there is no line yet and $\mathrm{now} - s_k > T_{\mathrm{fw}}$, $s_k$ = the parent's start time of worker $k$ (the interpreter start is inside the limit) | $T_{\mathrm{fw}}$ = `BUILD_STARTUP_S` = 150 s (value unchanged) |
+| L2 | every worker, every path | the last line is `job i` and $\mathrm{now} - t_i > T_{\mathrm{job}}$ | $T_{\mathrm{job}}$ = `BUILD_JOB_LIMIT_S` := `JOB_LIMIT_S` = 1800 s (new name, existing constant) |
+| L3 | every worker, every path | the last line is `end`, the process is still alive and $\mathrm{now} - t_{\mathrm{end}} > T_{\mathrm{fw}}$ | 150 s |
+| L4 | candidate evaluations only: `evaluate_program` called with `assembly=None` (round candidates, seeds, proposer trials through `hc_run_candidate.py`) | $\sum_k \left(e_k - s_k\right) > T_{\mathrm{tot}}$, the sum over the workers of the run, $s_k$ = the parent's start time of worker $k$, $e_k$ = the time the parent first saw it finished, or now while it runs | $T_{\mathrm{tot}}$ = `BUILD_TOTAL_LIMIT_S` := 172800 s (48 worker-hours; new constant) |
+
+The polling interval stays 0.1 s.  On any hit every worker of the run is killed, as today.  The limits are read from
+the module constants at call time (so a test can patch them).  There is **no** command-line flag, environment
+variable or per-round argument for them: a limit that decides a verdict is changed by a plan amendment, not by the
+person who launches a round.  The `timeout` argument of `run_assembly` and of `_run_worker` and the `timeouts`
+argument of `run_builds` are removed (no caller passes one: `hc_assemble.py`, `hc_selftest.py` and the tests call
+`run_assembly` without it).  `build_timeout_s` and `assembly_timeout_s` stay as pure functions with a corrected
+docstring ("reference figure of the retired pooled limit; decides nothing"); `BUILD_PER_JOB_S` = 5 and
+`BUILD_PER_FACTOR_S` = 3 keep their values and remain as chunk weights (A2.5) and in that reference figure.
+
+**Why these numbers.**
+- $T_{\mathrm{job}}$ = 1800 s is not new: it is the 30-minute rule that Amendment A1.3 item 1 already applies to
+  every job of the loop ("a seed job that reaches 30 minutes is a planner matter, not a verdict").  A build job is a
+  job.  The largest cold build measured is 704.0 s (row 5), 0.39 of the limit, taken with 12 processes running at
+  once; with the load factor 1.6 of row 8 applied on top it would be 1130 s.  Every worker of rounds 0-3 finished
+  *all* of its jobs in at most 869 s (row 2), so no archived program had a build job near 1800 s.  The limit is the
+  same number for every encoding, task, lattice and unit: it cannot favour one of them.
+- A hung job is therefore stopped after 1800 s plus one polling interval, wherever it sits; a hung start-up or exit
+  after 150 s.  Nothing can block a round without bound: a run of $W$ workers and $n$ jobs uses at most
+  $300\,W + 1800\,n$ worker-seconds, and a real hang ends the run at its first hit.
+- $T_{\mathrm{tot}}$ exists because L2 alone would let a candidate that is slow but not hung use up to
+  $1800\,n$ worker-seconds (671 worker-hours for the 1342 jobs of an all-segment bulk candidate).  48 worker-hours is
+  3.4 hours of wall time on the round's 14 workers.  The largest need extrapolated for a round-4 candidate is
+  7.0 worker-hours for the four cases measured of the spin-network `startreach/004` (127 of its 351 jobs; row 9 times
+  the job counts of `p2_cases_start.json`; its other eight cases, not timed, are the 2x3 and start-only ones and the
+  2x4 B1 HD layer); the bulk candidates of row 7 need 1.1 to 2.1 worker-hours.  It is a sum over workers and so does
+  not depend on how the jobs are split (the start-up of each worker, at most 57 s measured, is inside it and is below
+  0.5 % of the limit for 14 workers).
+- L4 does not apply to assembly and verification.  They rebuild programs that already passed their own evaluation;
+  their total is bounded by L2; and nothing can be "rejected" there (A2.4).  The spin-network verification alone is
+  extrapolated at 38 to 49 worker-hours (row 10).
+
+**The coordinator's options, for the record.**  A larger multiplier on the pooled limit: rejected (findings 1 and 3).
+An explicit timeout per round passed through `choose`: rejected (a verdict-deciding number set at launch).  Chunks
+weighted by each program's measured build time: not needed for the limit any more, because with L2 the split affects
+wall time only; and cold build times do not exist for the entries of rounds 1-3.  A cheaper isolated build: A2.2.
+
+### A2.4 Ruling 3 -- what a hit means on each path
+
+A time limit carries no information about exactness.  It may reject the candidate that was being built.  It may
+never revoke an entry.
+
+| path | L2 or L4 hit | L1 or L3 hit |
+|---|---|---|
+| candidate evaluation | `valid: False`, reason `timeout`, message `build job <case> <tag> exceeded 1800 s` or `build total exceeded 172800 worker-s`, new field `timeout` (A2.7); archived as invalid, as today | `BuildFrameworkTimeout` propagates; nothing is archived; the round stops.  The coordinator runs the round again once (it resumes); a second occurrence goes to the planner |
+| assembly (`run_assembly` inside `choose`) | `AssemblyTimeout`.  `hc_round.main` catches it beside `AssemblyError`, writes `compress_h/levels/assembly-rNN-FAILED.json` with `{"round", "assembly_timeout": <the record>, "provenance"}`, prints one line and returns 3.  `withdraw_assembly_crasher` is **not** called (the owner's crasher rule of 2026-12-07 is for a program that raises, and names it; a timeout names a job, not a guilty program) | as above |
+| end-to-end verification (`hc_assemble.verify`) | `evaluate_program` returns reason `timeout`; `verify` reports the units with `evaluated: False`.  `hc_round.main` must test for this **before** it forms `bad`: if any unit of `todo` has `evaluated` false and reason `timeout`, it writes `assembly-rNN-FAILED.json` with `{"round", "verification_timeout": {"units": [...], "message": ...}, "provenance"}` and returns 3.  **No revocation.** | as above |
+
+Exit code 3 is a planner matter, as it already is for the other A6 stops: the coordinator sends the FAILED file to
+the planner and does not raise a limit, revoke an entry or drop a unit on its own.
+
+New exception types in `src/hc_evaluate.py`:
+- `BuildTimeout(Exception)` with `.kind` (`"job"` or `"total"`), `.index` (index in the run's job list; for
+  `"total"` the lowest index among the jobs running at the hit), `.elapsed_s`, `.limit_s`.  Raised by `run_builds`
+  and `_run_worker` in place of `subprocess.TimeoutExpired`.
+- `BuildFrameworkTimeout(RuntimeError)` with `.phase` (`"startup"` or `"end"`), `.worker` (chunk number),
+  `.elapsed_s`, `.limit_s`.  `evaluate_program` and `run_assembly` do not catch it.
+- `AssemblyTimeout(RuntimeError)`, which must **not** derive from `AssemblyError`, with
+  `.timeout = {"kind", "index", "case", "tag", "elapsed_s", "limit_s"}`.
+
+### A2.5 Ruling 4 -- scheduling
+
+1. **Evaluation chunks are formed from single jobs, not whole cases.**  `_chunks` gives each job the weight
+   $w_j = 5 + 3\,\max(1, n_f)\,(1 + \text{chain length})$ (`BUILD_PER_JOB_S`, `BUILD_PER_FACTOR_S`; for an assembled
+   job the chain is the concatenation of its pieces' chains, as `assembly_job` already sets it), takes the jobs by
+   decreasing weight (ties: lower job index first), puts each on the chunk with the smallest load so far (ties:
+   lowest chunk), and lists the job indices of a chunk in ascending order; at most `jobs` chunks, none empty.
+   Whole cases were kept together for a memoisation that no longer exists.  Because the jobs of one case have equal
+   weight they are dealt round the workers, so the split is even whatever the true cost per case is.  Extrapolated
+   effect on the spin-network verification: the longest worker falls from 27395 s (row 11) towards
+   174951 / 14, about 12500 s.  Safe because a build depends on the job alone (A2.2); test T10 checks it.
+2. `assembly_chunks` is unchanged.
+3. No cost-weighted chunks in rounds 4 and 5.  The per-job times are recorded from now on (A2.7).
+4. Every evaluation worker may now warm up both lattices, as assembly workers already do.  Before round 4 the builder
+   runs one 14-worker evaluation inside the round's scope (`MemoryMax=17G`) and records its `MemoryPeak`; if it does
+   not fit, the number of workers is reduced, not a limit.
+
+### A2.6 Ruling 5 -- rounds 1 to 3: nothing is re-evaluated
+
+- **The one `timeout` verdict stands.**  `dupflux-bulk/r01-flagflow-001` (row 3) was stopped under the old, faster
+   regime after 4198 s where two sister candidates needed 227 and 252 s for the same jobs.  Its own successor states
+   the cause (`flagflow/002-flag-transition-local.py`, `DISCOVERY`): the choice of literals was a product over
+   $3^{\text{pairs}}$, $3^{12}$ at 3.6 s per build for one layer and $3^{24}$ for a 2x4 two-layer case.  By the
+   proposer's own figures that is $3.6 \times 3^{12}$ = 1.9e6 s (22 days) for one build job (a figure computed here
+   from the docstring, not measured by the evaluator), a thousand times L2.  It fails the new rule as it failed the
+   old one.  Its idea was resubmitted as 002 with a dynamic program and adopted in round 2, so nothing was lost.
+- **No candidate of rounds 1-3 was disadvantaged by time.**  Their builds were faster than they would be now and
+   were judged against the same formula; apart from the one above, the largest use of a worker's limit was 0.27
+   (row 2).
+- **No candidate of rounds 1-3 would fail the new limits either.**  Every worker finished all its jobs in at most
+   869 s, so no single cold build can have needed 1800 s (a cold build of a job does a part of what its worker did);
+   the caveat is a build that a wrongly keyed cache cut short, and the fixer's rebuild of all 64 kept units (112 of
+   112 builds identical) found no such case.  The round-4 candidates face the same L2 and L4 as anything evaluated
+   from now on, and no build measured so far uses more than 0.39 of L2.  The archived verdicts of validity rest on X1-X5
+   of the built circuits, not on build time, and are not touched by this ruling.
+- The archived entries keep their old fields (`build_timeout_s`); nothing in the archive is rewritten.
+
+### A2.7 Records (machine-readable; a report line is generated from them, never typed)
+
+- Worker `meta.json`: new key `job_s`, the wall seconds of each finished job (`_collect_worker`'s exact key check
+  is extended by it).  `run_builds` returns it per chunk together with the chunk's job indices.
+- Evaluation result: `build_limits` = `{"startup_s", "job_s", "total_s" (null when L4 is off)}`; `build_job_s` =
+  `{case key: {"n", "sum_s", "max_s"}}`; `build_worker_s` (the L4 sum at the end); `build_pooled_reference_s`
+  (150 x number of chunks + the sum of the $w_j$) in place of `build_timeout_s`, which is no longer written (no code
+  outside `hc_evaluate.py` reads it); on a hit `timeout` = `{"kind", "case", "tag", "index", "elapsed_s",
+  "limit_s"}`.
+- `choose`: every candidate record gains `build_s`; `run_assembly`'s stats carry `job_s` per chunk.
+- `hc_report.py`: the round page prints the `timeout` record of a rejected candidate and, per evaluated candidate,
+  `build_worker_s` and the largest `max_s`.
+
+### A2.8 Tests that must exist before round 4 is launched
+
+New files `tests_hc/test_hc_build_limits.py` and `tests_hc/test_hc_round_timeouts.py`; limits are patched to a few
+seconds on the module constants; a test program may wait either through a busy loop or by adding `time` to
+`E.IMPORT_WHITELIST` in the test (test-only, the production whitelist is not changed).  Fixed seeds where anything
+is random.  T8 must be shown to **fail on the code before this change** (there a `revoked` record appears) and pass
+after it; it is run against a copy of the pre-change files, as the fixer did under
+`scratch/fixer/hc-worker-state/head/`, never through `git stash` (the working tree holds other uncommitted work).
+
+| id | test |
+|---|---|
+| T1 | a candidate whose build never returns in one job: reason `timeout`, `timeout["kind"] == "job"`, the case and tag of that job named, returned within the patched job limit plus 5 s, no worker process left alive |
+| T2 | the retired rule is gone: with `build_timeout_s` and `assembly_timeout_s` patched to return 0.0, an ordinary 2x3 evaluation still ends with reason `ok` and an ordinary `run_assembly` still returns its IRs; `run_builds` has no `timeouts` parameter and `run_assembly` no `timeout` parameter |
+| T3 | independence of the split: the programs of T1 and T2 give the same `valid` and `reason` with `jobs=1` and `jobs=3` |
+| T4 | L4: with the total limit patched below the sum of the job times, reason `timeout`, kind `"total"`; the same jobs through `evaluate_program(assembly=...)` or `run_assembly` (L4 off) are not stopped |
+| T5 | L1 / L3: with `BUILD_STARTUP_S` patched to 0.01 s `evaluate_program` raises `BuildFrameworkTimeout` (it does not return a result with reason `timeout`), and `hc_archive.add` on that program leaves the archive without a new entry |
+| T6 | `run_assembly` with a pass that never returns, `n_workers=2`: `AssemblyTimeout`, not an `AssemblyError`; `.timeout["tag"]` is the job's tag; both workers gone |
+| T7 | `hc_round.main` when `choose` raises `AssemblyTimeout`: returns 3, `assembly-rNN-FAILED.json` holds `assembly_timeout`, `withdraw_assembly_crasher` was not called, every `loop.json` is byte-identical before and after |
+| T8 | `hc_round.main` when `verify` returns units with `evaluated: False`, reason `timeout`, in a round that has an adopted entry of its own: returns 3, the FAILED file holds `verification_timeout`, no `revoked` record, every `loop.json` byte-identical |
+| T9 | records: `job_s` has one non-negative number per finished job and its sum is at most `worker_wall_s`; the result carries `build_limits`, `build_job_s`, `build_worker_s`, `build_pooled_reference_s` and no `build_timeout_s` |
+| T10 | job-level chunks: for a plan of one case with 6 jobs and `n = 3`, three chunks of two jobs each, every job index once, each chunk ascending; for `n = 20`, six chunks of one job; a 2x3 case evaluated with `jobs=1` and `jobs=3` gives the same `ir_sha256`, skeleton hash and cost key for every build |
+| T11 | unchanged and passing: `tests_hc/test_hc_worker_state.py` (isolation), `test_hc_assembly_parallel.py`, `test_hc_assembly_crasher.py`, `test_hc_worker_death.py`; the whole of `pytest -q tests_hc` (49 tests before this change) |
+| T12 | constants: `BUILD_JOB_LIMIT_S == JOB_LIMIT_S == 1800.0`, `BUILD_STARTUP_S == 150.0`, `BUILD_TOTAL_LIMIT_S == 172800.0`, `BUILD_PER_JOB_S == 5.0`, `BUILD_PER_FACTOR_S == 3.0`, and the tolerances `TOL_X1 == 1e-10`, `TOL_X3 == 1e-9`, `COVER_MIN == 1e-6`, `ZERO_MAX == 1e-12` |
+| T13 | the pure decision function of A2.3 at its boundaries, without processes: no line and elapsed exactly 150 s is no hit, 150.001 s is `("startup", ...)`; a `job` line at exactly 1800 s no hit, 1800.001 s `("job", ...)`; an `end` line likewise at 150 s; the L4 sum exactly at the limit no hit, above it a hit; L4 off (`None`) never hits |
+
+No existing assertion is edited, removed or skipped.  The planted-fault checks of `scripts/hc_selftest.py` (F1-F12)
+are not touched by this change and are not re-run for it; the parallel-equals-serial check (iii-a) of A1.4 is re-run
+on the 2x3 cases of one task after T10 passes (it is the same statement on real programs).
+
+### A2.9 Cost, and owner decision HC-D14
+
+The fix makes every round dearer, and the round-4 figure below is an **ESTIMATE** assembled from the rows of A2.0,
+not a result.
+
+| part of round 4 | worker-hours | basis |
+|---|---|---|
+| spin-network assembly (`choose`, 256 jobs), per call | 11.6 | builder: 64 jobs timed, times 4 (row 5) |
+| spin-network verification builds, if every unit is re-verified | 38 to 49 | row 10 |
+| duplicated-flux assembly, per call | 3.2 | measured (row 6) |
+| duplicated-flux verification builds | about 11 | 887 jobs at the mean of row 6; not measured |
+| builds of the 10 candidates | about 25 | 14.9 from the five candidates timed, two of them only in part (rows 7 and 9); the other five assumed to cost what the timed bulk candidates cost |
+| X1 simulation | not estimated here; the last resume of round 3, old regime, used 19.9 core-hours in all | `assembly-r03.json` |
+
+That is roughly 90 to 100 worker-hours of builds, 7 hours of wall time on 14 workers if the split were perfect, plus
+the simulation, plus another `choose` and verification for every revocation.  The level records of rounds 0-3 hold
+74.7 core-hours (`assembly-r00..r03.json`, 268905 core-s); the stopped attempts of round 1, resumes 1 to 3 of
+round 3 and the seed checks of HC1 are not in them, so the true total so far is higher and was not summed here.
+Owner decision HC-D13 accepted 120 to 190 core-hours for all of HC, 220 at the caps, in a 5-day time box that began
+on 2026-12-03.  Round 4 is expected to reach or pass the 190 and may reach the 220; round 5, the freeze and check P4
+go beyond it, and the time box has run out.
+
+| id | decision | planner's recommendation |
+|---|---|---|
+| HC-D14 | Cost after the isolation fix.  A: accept about 100 more core-hours per remaining round on the desktop (cores 0-13).  B: close the loop after round 4 with the verdict `BUDGET_REACHED`.  C: commission a tester-verified cache of build results before round 5 (A2.2) | **Round 4 runs now** under A: it is desktop time on the cores the owner released on 2026-12-07 ("use more resources, keep 2 threads free"), a round can be stopped and resumed at no loss, and waiting costs a night of idle machine.  This is a recommendation, not an owner decision: if the coordinator reads the 220 of HC-D13 as a hard cap, it holds round 4 and asks.  The choice between A, B and C is put to the owner **before round 5**, with the measured cost of round 4 |
+
+**For the owner, in plain words.**  A proposed circuit program is run in a separate process with a stopwatch, so
+that a program that never finishes cannot hold up a round.  Until now the stopwatch ran over a whole batch of builds
+at once.  After yesterday's fix every build starts from scratch, builds take 4 to 7 times longer, and the batch
+stopwatch would have stopped correct programs, and in one place would have made the round throw out this round's
+improvements one after another for being "wrong" when they were only slow.  The new rule times each single build
+(30 minutes at most; the slowest real one measured takes under 12 minutes), caps one candidate at 48 hours of
+summed process time, and says that running out of time can reject the candidate being tested but can never remove
+an already accepted improvement: in that case the round stops and asks.  No accuracy requirement changes.
+
+### A2.10 Next executor step, and what the coordinator does
+
+**Builder (executor-opus at high effort), one step.**  Orient with graphify first (`graphify explain
+"noisy_encodings_skqd_v1/src/hc_evaluate.py::run_builds"`, `graphify affected "run_builds"`), run `graphify update .`
+after the change if it fits in memory (it did not on 2026-12-05; say so if it still does not).  Files:
+`src/hc_evaluate.py` (`_worker`, `_start_worker`, `_collect_worker`, `_run_worker`, `run_builds`, `run_assembly`,
+`_chunks`, `evaluate_program`, the constants and three exception types), `src/hc_assemble.py` (`choose`: `build_s`),
+`scripts/hc_round.py` (the two stops of A2.4), `scripts/hc_report.py` (A2.7), `tests_hc/` (A2.8).  Not `src/h_*.py`
+(in particular not `src/h_chunk.py`), not `compress_h/programs/`, not the archive.  No commit by the builder.
+Done-check: `pytest -q tests_hc` green with T1-T13; T8 shown red on a copy of the pre-change code; the
+`MemoryPeak` of A2.5 item 4 recorded in `scratch/builder/`.
+
+**Tester**, independently: reruns `pytest -q tests_hc`; reruns check (iii-a) on the 2x3 cases of `spinnet-start`;
+confirms by `git diff` that no tolerance constant and no existing assertion changed.
+
+**Coordinator.**  Round 4 is launched only after the tester's PASS, in the scope used for the last resume of
+round 3 (14 workers, cores 0-13, `MemoryMax=17G`, `OOMPolicy=continue`; cores 18-19 stay free).  Exit code 3 with a
+`*_timeout` record: to the planner, no manual revocation.  A revocation printed with reason `build_error` (below):
+report it to the planner before the level record is used.  The round-5 prompts tell every proposer: each build job
+starts from freshly loaded modules, so module-level caches do not survive from one build to the next; the limits are
+1800 s per build job and 48 worker-hours per program; `hc_run_candidate.py` applies the same limits.
+
+Escalation back to the planner: any L2 hit in assembly or verification; an L4 hit; a second
+`BuildFrameworkTimeout`; T8 not red on the old code (then finding 5 is wrong and this amendment is to be
+re-read); `MemoryPeak` above 17 GiB at fewer than 8 workers.
+
+### A2.11 Not changed, and not decided here
+
+Not changed: tolerances X1 1e-10, X3 1e-9, X4 1e-6, the structural zero 1e-12; the checked states, angle sets and
+seeds; the objective, the guard of section 1 and acceptance rules A1-A5; rule A6 for a unit that **was evaluated**
+and failed a check; the crasher rule of 2026-12-07 for a program that raises in `choose`; the stop rule (5 rounds, 60
+proposer calls, retirement after two rounds); the memory limit of a build worker; the X1 job limits of A1.3; the
+per-job isolation; `src/h_chunk.py`; the archive.
+
+Not decided here (open planner items): (1) the choice of the entry to revoke in A6 (`max(mine)` is not evidence; a
+search that tests which entry makes the unit fail is still to be specified); (2) a unit that could not be verified
+because a build raised or its worker was killed (`evaluated: False`, reason `build_error`) still goes to A6 as a
+failure, with the same risk of revoking an innocent entry as finding 5; this amendment closes that path for
+`timeout` only, because the crasher rule is an owner decision; (3) the two ideas of A2.2.

@@ -307,7 +307,9 @@ class Ctx:
         key = (self.encoding, self.Lx, str(name), float(theta))
         if key not in _TERM_CACHE:
             _TERM_CACHE[key] = [tuple(g) for g in builder(self.encoding, self.Lx).term_ir(str(name), float(theta))]
-        return [(nm, list(qs), p) for nm, qs, p in _TERM_CACHE[key]]
+        # matrix parameters are copied: a program that edits a returned matrix in place cannot change the cached term
+        # circuit seen by later jobs of the same build worker
+        return [(nm, list(qs), p.copy() if isinstance(p, np.ndarray) else p) for nm, qs, p in _TERM_CACHE[key]]
 
     def affine_continuation(self, fn):
         """fn(angles {label: angle}) -> IR, continued to this case's angles: fn is evaluated at a reference point, at

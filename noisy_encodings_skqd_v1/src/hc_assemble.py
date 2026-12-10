@@ -172,15 +172,17 @@ def spec_signature(spec: dict) -> str:
     return hashlib.sha256(json.dumps(sig).encode()).hexdigest()
 
 
-def choose(enc: str, units=None, root=None, k: int = K_COVERINGS) -> dict:
+def choose(enc: str, units=None, root=None, k: int = K_COVERINGS, jobs: int = 1, cores=None) -> dict:
     """{unit id: spec} of the kept assembled circuit of every unit: the k cheapest coverings by summed piece n_2q,
     each finished with the adopted passes and built at angle set 0 (first sign pattern), the cheapest by cost key
-    (n_2q, two-qubit depth, n_1q; ties: fewer pieces, then covering order) kept.  The candidates are recorded."""
+    (n_2q, two-qubit depth, n_1q; ties: fewer pieces, then covering order) kept.  The candidates are recorded.
+    The assembly jobs are built by `jobs` worker processes (cores: the round's core list, as for evaluation); the
+    result does not depend on `jobs` (every job has fresh program modules)."""
     import hc_evaluate as E
     pieces = archive_pieces(enc, root)
     costs = {k_: v["cost_key"] for k_, v in pieces.items()}
     units = units or unit_cases(enc)
-    jobs, meta = [], []
+    ajobs, meta = [], []
     for u in units:
         case = u["case"]
         passes = adopted_passes(enc, u["start"] is not None, root)
@@ -192,14 +194,16 @@ def choose(enc: str, units=None, root=None, k: int = K_COVERINGS) -> dict:
         for ci, cov in enumerate(covs):
             spec = spec_of(u, cov, pieces, passes)
             job = {"case": case.key, "tag": f"assemble {u['id']} covering {ci}", "signs": sp, "angles": ang}
-            jobs.append(E.assembly_job(job, case, spec))
+            ajobs.append(E.assembly_job(job, case, spec))
             meta.append((u["id"], ci, spec, cov))
-    irs, _ = E.run_assembly(jobs)
+    irs, stats = E.run_assembly(ajobs, n_workers=jobs, cores=cores)
+    build_s = E.job_seconds(stats, len(ajobs))
     out = {}
-    for (uid, ci, spec, cov), ir in zip(meta, irs):
+    for (uid, ci, spec, cov), ir, bs in zip(meta, irs, build_s):
         c = E.counts(ir)
         cand = {"covering": ci, "pieces": [[p["case"], p["entry"]] for p in spec["pieces"]],
-                "sum_piece_n_2q": cov["n_2q"], "finished_cost_key": E.cost_key(c), "n_pieces": cov["n_pieces"]}
+                "sum_piece_n_2q": cov["n_2q"], "finished_cost_key": E.cost_key(c), "n_pieces": cov["n_pieces"],
+                "build_s": bs}
         cur = out.get(uid)
         if cur is None:
             out[uid] = dict(spec, cost_key_set0=E.cost_key(c), candidates=[cand], signature=spec_signature(spec))
@@ -230,6 +234,8 @@ def verify(enc: str, specs: dict, units: list, jobs: int = 1, cores=None, log=No
             row = rows.get(by_id[i]["case"].key)
             if row is None:
                 out[i] = {"valid": False, "reason": r["reason"], "message": r["message"][:600], "evaluated": False}
+                if r.get("timeout") is not None:
+                    out[i]["timeout"] = r["timeout"]                # Amendment A2.4: the record of the L2 hit
                 continue
             x1 = row["checks"].get("X1", {})
             out[i] = {"valid": bool(row.get("valid")) and x1.get("pass", False), "reason": row["reason"],

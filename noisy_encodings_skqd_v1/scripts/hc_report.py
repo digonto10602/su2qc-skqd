@@ -90,7 +90,8 @@ def build(rnd: int) -> dict:
     out = {"round": rnd, "sources": {"level_record": C.rel(LEVELS / f"assembly-r{rnd:02d}.json"),
                                      "rule_registry": C.rel(RULES_FILE),
                                      "build_log_sha256": reg.get("build_log_sha256")},
-           "level": {}, "adopted": [], "rejected": [], "loop": rec.get("loop"), "revocations": rec["revocations"]}
+           "level": {}, "adopted": [], "rejected": [], "build_times": [], "loop": rec.get("loop"),
+           "revocations": rec["revocations"]}
     # 1. level table
     for enc, units in rec["units"].items():
         rows = {}
@@ -122,6 +123,10 @@ def build(rnd: int) -> dict:
         for eid in tr["entries"]:
             e = ents[eid]
             dec = tr["decisions"][eid]
+            if e.get("build_worker_s") is not None:           # Amendment A2.7 records (entries of round 4 on)
+                out["build_times"].append({"entry": eid, "task": task, "build_worker_s": e["build_worker_s"],
+                                           "max_job_s": max((v["max_s"] for v in (e.get("build_job_s") or {}).values()),
+                                                            default=None)})
             ad = [d for d in dec if d["decision"] == "adopted"]
             if not ad:
                 worst = max((r for r in e["cases"] if r["checks"].get("X1")),
@@ -130,7 +135,7 @@ def build(rnd: int) -> dict:
                 out["rejected"].append({"entry": eid, "task": task, "family": e["family"], "reason": e["reason"],
                                         "decisions": kinds, "worst_case": worst["key"] if worst else None,
                                         "worst_error": worst["checks"]["X1"].get("max_error") if worst else None,
-                                        "message": (e.get("message") or "")[:300]})
+                                        "message": (e.get("message") or "")[:300], "timeout": e.get("timeout")})
                 continue
             rules = []
             for rid in e.get("rules") or []:
@@ -240,7 +245,12 @@ def render(d) -> str:
         L.append("None.")
     for r in d["rejected"]:
         L.append(f"- `{r['entry']}` ({r['task']}, {r['family']}): reason `{r['reason']}`, decisions "
-                 f"{r['decisions']}, worst case `{_f(r['worst_case'])}` error {_f(r['worst_error'])}")
+                 f"{r['decisions']}, worst case `{_f(r['worst_case'])}` error {_f(r['worst_error'])}"
+                 + (f", build time limit hit: {json.dumps(r['timeout'])}" if r.get("timeout") else ""))
+    if d["build_times"]:
+        L += ["", "Build time of the candidates (worker-seconds in all; longest single build job):"]
+        L += [f"- `{b['entry']}`: {_f(b['build_worker_s'])} worker-s, longest job {_f(b['max_job_s'])} s"
+              for b in d["build_times"]]
     if d["revocations"]:
         L += ["", "Revoked by A6:"] + [f"- `{v['entry']}`: units {v['failing_units']}" if "failing_units" in v
                                           else f"- `{v['entry']}`: {v['kind']} in {v['unit']}: {v['message']}"

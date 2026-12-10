@@ -11,10 +11,13 @@ evaluate_program(path, task, mode) ->
      KIND ("segment" | "pass"), SEGMENTS (non-empty list of str, hc_units aliases), RULES (list of str);
      `def build(ctx)` (segment) or `def rewrite(ir, ctx)` (pass); imports only from IMPORT_WHITELIST; no name in
      FORBIDDEN_NAMES.  Every SEGMENTS entry must be a segment of the task (hc_units.cases_for).
-  2. build: in a worker subprocess (`python hc_evaluate.py --worker ...`), wall limit build_timeout_s(jobs), after an
+  2. build: in a worker subprocess (`python hc_evaluate.py --worker ...`), wall limits per phase and per job (plan
+     Amendment A2.3: L1 start-up, L2 one build job, L3 exit, L4 the candidate's total worker-seconds; no pooled limit),
+     after an
      audit guard is installed (no file writes outside the worker's temp/cache dirs, no process spawning, no sockets,
      no reading of results/h/ or results/hc/ -- the H2 angles and energies stay out of reach).  A program exception is
-     `build_error`; an over-long build `timeout`; a worker that dies without a report (killed by the system, normally
+     `build_error`; an over-long build job (L2) or an over-long candidate (L4) `timeout`; a start-up or exit that
+     takes too long (L1, L3) raises BuildFrameworkTimeout (never a verdict); a worker that dies without a report (killed by the system, normally
      out of memory; address-space limit HC_BUILD_MEM_GIB, default 4 GiB) and an X1 pool worker that dies are
      `build_error` with "worker killed (signal N), likely out of memory".  Only data (JSON gate lists) comes back;
      the parent never imports a program.
@@ -104,9 +107,9 @@ CASE_REASON_ORDER = ("gate_set", "wires", "skeleton", "nonaffine", "inexact", "c
 IMPORT_WHITELIST = {"numpy", "scipy", "math", "cmath", "itertools", "functools", "collections", "fractions", "typing",
                     "dataclasses", "operator", "heapq", "bisect", "__future__"}
 FORBIDDEN_NAMES = {"open", "exec", "eval", "compile", "__import__", "input", "breakpoint", "globals", "vars"}
-BUILD_STARTUP_S = 150.0           # worker start-up allowance: imports, H3 builders (measured 8-15 s each), sectors
-BUILD_PER_JOB_S = 5.0
-BUILD_PER_FACTOR_S = 3.0          # per factor of the segment (measured H3 term builds: 0.02-1.2 s)
+BUILD_STARTUP_S = 150.0           # Amendment A2.3 L1 (first progress line) and L3 (exit after the last): framework time
+BUILD_PER_JOB_S = 5.0             # chunk weight (A2.5) and reference figure of the retired pooled limit
+BUILD_PER_FACTOR_S = 3.0          # per factor of the segment (measured H3 term builds: 0.02-1.2 s); chunk weight
 BUILD_MEM_ENV = "HC_BUILD_MEM_GIB"  # address-space limit (RLIMIT_AS) of a build worker, GiB; "0" / "none" = off
 BUILD_MEM_GIB_DEFAULT = 4.0       # an over-large build then fails inside its worker (MemoryError -> build_error);
                                   # measured 2026-12-05: round-1 / seed build workers peak at 2.8 GiB virtual
@@ -117,6 +120,9 @@ ZERO_MIN_SETS = 3                 # Amendment A1.2: a structural zero needs at l
 HEAVY_S = 300.0                   # Amendment A1.3 item 5: a case is heavy when one X1 angle set costs more (core-s)
 BLOCK_TARGET_S = 600.0            # Amendment A1.3 item 1: a block of column batches is sized to about 10 minutes
 JOB_LIMIT_S = 1800.0              # the 30-minute rule, per job (Amendment A1.3 item 1)
+BUILD_JOB_LIMIT_S = JOB_LIMIT_S   # Amendment A2.3 L2: one build job (the loading of its program modules included)
+BUILD_TOTAL_LIMIT_S = 172800.0    # Amendment A2.3 L4: worker-seconds of ONE candidate evaluation (48 worker-hours)
+BUILD_POLL_S = 0.1                # polling interval of the parent while build workers run
 CACHE_DIR = os.path.join(STUDY, "results", "hc", "cache", "x1")
 SCRATCH_DIR = os.path.join(STUDY, "results", "hc", "scratch")
 QUEUE_DIR = os.path.join(STUDY, "results", "hc", "queue")
@@ -1156,10 +1162,83 @@ def coverage(case: U.Case, n_random: int) -> dict:
 
 
 # ================================================================================================ worker
+class BuildTimeout(Exception):
+    """A build limit that may reject the candidate being built (Amendment A2.3 / A2.4): kind "job" = L2 (one build job
+    ran longer than BUILD_JOB_LIMIT_S), kind "total" = L4 (the worker-seconds of the evaluation exceeded
+    BUILD_TOTAL_LIMIT_S).  `.index` is the index in the run's job list (for "total": the lowest index among the jobs
+    running at the hit, a worker still in start-up counting as about to run the first job of its chunk), `.elapsed_s`
+    the time that exceeded `.limit_s` (for "total": the sum of worker-seconds), `.worker_s` the L4 sum at the hit."""
+
+    def __init__(self, kind, index, elapsed_s, limit_s, worker_s=None):
+        super().__init__(f"build {kind} limit: {elapsed_s:.1f} s > {limit_s:g} s (job index {index})")
+        self.kind, self.index, self.elapsed_s, self.limit_s, self.worker_s = kind, index, elapsed_s, limit_s, worker_s
+
+
+class BuildFrameworkTimeout(RuntimeError):
+    """L1 / L3: a build worker's start-up (phase "startup") or its exit after the last job (phase "end") took longer
+    than BUILD_STARTUP_S.  Framework time, not the candidate's: evaluate_program and run_assembly do not catch it, so
+    nothing is archived and no verdict is formed (Amendment A2.4)."""
+
+    def __init__(self, phase, worker, elapsed_s, limit_s):
+        super().__init__(f"build worker {worker}: {phase} took {elapsed_s:.1f} s > {limit_s:g} s")
+        self.phase, self.worker, self.elapsed_s, self.limit_s = phase, worker, elapsed_s, limit_s
+
+
+def _job_weight(n_factors, chain_len) -> float:
+    """Chunk weight of a build job and the term of the retired pooled limit's reference figure (Amendment A2.5)."""
+    return float(BUILD_PER_JOB_S + BUILD_PER_FACTOR_S * max(1, int(n_factors)) * (1 + int(chain_len)))
+
+
 def build_timeout_s(jobs, cases_by_key) -> float:
-    f = sum(BUILD_PER_JOB_S + BUILD_PER_FACTOR_S * max(1, len(cases_by_key[j["case"]].factors)) *
-            (1 + len(j["chain"])) for j in jobs)
-    return float(BUILD_STARTUP_S + f)
+    """Reference figure of the RETIRED pooled limit (150 s plus the weights of the jobs); it decides nothing since
+    Amendment A2.3 (the limits are L1-L4, see worker_limit_hit / total_limit_hit)."""
+    return float(BUILD_STARTUP_S + sum(_job_weight(len(cases_by_key[j["case"]].factors), len(j["chain"]))
+                                       for j in jobs))
+
+
+def read_progress(path):
+    """The last COMPLETE line of a worker's progress file as a dict ({"phase": "job", "index", "t"} or {"phase": "end",
+    "t"}), None if there is none (a last line without its newline is ignored)."""
+    try:
+        data = pathlib.Path(path).read_bytes()
+    except OSError:
+        return None
+    end = data.rfind(b"\n")
+    if end < 0:
+        return None
+    for line in reversed(data[:end].split(b"\n")):
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(rec, dict) and rec.get("phase") in ("job", "end"):
+            return rec
+    return None
+
+
+def worker_limit_hit(start, last, now):
+    """Amendment A2.3 L1-L3, one pure decision for one RUNNING worker: `start` = the parent's start time of the worker,
+    `last` = its last progress line or None, `now` = the parent's clock.  Returns None, or (phase, elapsed_s,
+    limit_s) with phase "startup" (L1: no line yet, limit BUILD_STARTUP_S), "job" (L2: last line `job`, limit
+    BUILD_JOB_LIMIT_S) or "end" (L3: last line `end`, limit BUILD_STARTUP_S).  A limit is hit only when the elapsed
+    time is strictly greater."""
+    if last is None:
+        phase, el, lim = "startup", now - start, BUILD_STARTUP_S
+    elif last["phase"] == "job":
+        phase, el, lim = "job", now - last["t"], BUILD_JOB_LIMIT_S
+    else:
+        phase, el, lim = "end", now - last["t"], BUILD_STARTUP_S
+    return (phase, el, lim) if el > lim else None
+
+
+def total_limit_hit(spans, now, limit):
+    """Amendment A2.3 L4, one pure decision: `spans` = [(s_k, e_k or None)] (s_k the parent's start time of worker k,
+    e_k the time the parent first saw it finished, None while it runs), `limit` = the limit in worker-seconds or None
+    (L4 off: never hits).  Returns None or ("total", worker-seconds, limit) when the sum is strictly above it."""
+    if limit is None:
+        return None
+    tot = sum((now if e is None else e) - s for s, e in spans)
+    return ("total", tot, limit) if tot > limit else None
 
 
 def build_mem_limit_bytes():
@@ -1174,6 +1253,7 @@ def _start_worker(source_path, header, task, jobs, core=None):
     td = tempfile.TemporaryDirectory(prefix="hc-build-")
     d = pathlib.Path(td.name)
     prog, spec, out, meta, work = d / "program.py", d / "jobs.json", d / "out.json", d / "meta.json", d / "cwd"
+    progress = d / "progress.jsonl"
     prog.write_bytes(pathlib.Path(source_path).read_bytes())
     spec.write_text(json.dumps({"task": task, "kind": header["kind"], "jobs": jobs}))
     work.mkdir()
@@ -1190,10 +1270,12 @@ def _start_worker(source_path, header, task, jobs, core=None):
             _, hard = resource.getrlimit(resource.RLIMIT_AS)
             resource.setrlimit(resource.RLIMIT_AS, (lim if hard == resource.RLIM_INFINITY else min(lim, hard), hard))
 
+    t0 = time.time()                                           # s_k of Amendment A2.3: the interpreter start is inside
     p = subprocess.Popen([sys.executable, os.path.abspath(__file__), "--worker", str(prog), str(spec), str(out),
-                          str(meta)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
-                         cwd=str(work), preexec_fn=pre)
-    return {"td": td, "p": p, "out": out, "meta": meta, "n_jobs": len(jobs), "t0": time.time()}
+                          str(meta), str(progress)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         env=env, cwd=str(work), preexec_fn=pre)
+    return {"td": td, "p": p, "out": out, "meta": meta, "progress": progress, "n_jobs": len(jobs), "t0": t0,
+            "e": None}
 
 
 def _collect_worker(h):
@@ -1208,54 +1290,86 @@ def _collect_worker(h):
         try:
             m = json.loads(meta.read_text())
             irs = json.loads(out.read_text()) if out.exists() and out.stat().st_size else []
-            if set(m) != {"n_ok", "failure", "worker_wall_s", "startup_s"} or len(irs) != m["n_ok"]:
+            if (set(m) != {"n_ok", "failure", "worker_wall_s", "startup_s", "job_s"} or len(irs) != m["n_ok"]
+                    or len(m["job_s"]) != m["n_ok"]):
                 raise ValueError("inconsistent worker report")
             if m["failure"] is None and m["n_ok"] != h["n_jobs"]:
                 raise ValueError("no failure reported but jobs are missing")
         except Exception as exc:  # noqa: BLE001  (a malformed worker report is a build_error, reported with its text)
             return [], {"index": 0, "reason": "build_error", "message": f"malformed worker report: {exc}"}, {}
-        return irs, m["failure"], {"worker_wall_s": m["worker_wall_s"], "startup_s": m["startup_s"]}
+        return irs, m["failure"], {"worker_wall_s": m["worker_wall_s"], "startup_s": m["startup_s"],
+                                   "job_s": m["job_s"]}
     finally:
         h["td"].cleanup()
 
 
-def _run_worker(source_path, header, task, jobs, timeout, core=None):
-    """One build worker, waited for.  Raises subprocess.TimeoutExpired."""
-    h = _start_worker(source_path, header, task, jobs, core)
-    try:
-        h["p"].wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        h["p"].kill()
+def _kill_workers(hs):
+    for h in hs:
+        if h["p"].poll() is None:
+            h["p"].kill()
         h["p"].communicate()
         h["td"].cleanup()
-        raise
-    return _collect_worker(h)
 
 
-def run_builds(source_path, header, task, jobs, chunks, timeouts, cores=None, while_waiting=None):
-    """Build `jobs` in parallel workers: chunks = lists of job indices (all jobs of a case in one chunk, in order).
+def _lowest_running_index(hs, chunks) -> int:
+    """Lowest run-level job index among the jobs running now (a worker in start-up counts as about to run the first job
+    of its chunk, one in its end phase runs none); 0 if nothing is running."""
+    idx = []
+    for k, h in enumerate(hs):
+        if h["p"].poll() is not None or not chunks[k]:
+            continue
+        last = read_progress(h["progress"])
+        if last is None:
+            idx.append(chunks[k][0])
+        elif last["phase"] == "job":
+            idx.append(chunks[k][min(int(last["index"]), len(chunks[k]) - 1)])
+    return min(idx) if idx else 0
+
+
+def _wait_workers(hs, chunks, total_limit, while_waiting=None):
+    """Wait for every worker of `hs`, applying the limits L1-L3 (each worker) and, when `total_limit`, L4 (the sum over
+    the workers; BUILD_TOTAL_LIMIT_S).  The module constants are read at call time.  Raises BuildTimeout (L2, L4) or
+    BuildFrameworkTimeout (L1, L3) WITHOUT killing anything (the caller does)."""
+    pending = set(range(len(hs)))
+    if while_waiting is not None:
+        while_waiting()
+    while pending:
+        now = time.time()
+        for k in sorted(pending):
+            h = hs[k]
+            if h["p"].poll() is not None:
+                h["e"] = time.time()
+                pending.discard(k)
+                continue
+            last = read_progress(h["progress"])
+            hit = worker_limit_hit(h["t0"], last, now)
+            if hit is not None:
+                phase, el, lim = hit
+                if phase == "job":
+                    raise BuildTimeout("job", chunks[k][min(int(last["index"]), len(chunks[k]) - 1)], el, lim,
+                                       sum((now if g["e"] is None else g["e"]) - g["t0"] for g in hs))
+                raise BuildFrameworkTimeout(phase, k, el, lim)
+        hit = total_limit_hit([(g["t0"], g["e"]) for g in hs], now, BUILD_TOTAL_LIMIT_S if total_limit else None)
+        if hit is not None:
+            _, tot, lim = hit
+            raise BuildTimeout("total", _lowest_running_index(hs, chunks), tot, lim, tot)
+        if pending:
+            time.sleep(BUILD_POLL_S)
+
+
+def run_builds(source_path, header, task, jobs, chunks, cores=None, while_waiting=None, total_limit=False):
+    """Build `jobs` in parallel workers: chunks = lists of job indices (ascending within a chunk; one worker each).
     Returns (irs per job (json, None where not built), failure (the one with the smallest job index) or None,
-    stats per chunk).  Raises subprocess.TimeoutExpired if a chunk exceeds its timeout (all workers are killed)."""
+    stats per chunk: worker_wall_s, startup_s, job_s (wall seconds of each finished job, in chunk order), n_jobs,
+    job_index (the chunk's job indices), worker_s (the parent's start of the worker to the time it first saw it
+    finished)).  Limits (Amendment A2.3): L1-L3 per worker; L4 (the total over the workers) only when `total_limit`.
+    Raises BuildTimeout (L2 / L4) or BuildFrameworkTimeout (L1 / L3); all workers are killed first."""
     hs = [_start_worker(source_path, header, task, [jobs[i] for i in ch],
                         None if not cores else cores[k % len(cores)]) for k, ch in enumerate(chunks)]
-    pending = set(range(len(hs)))
     try:
-        if while_waiting is not None:
-            while_waiting()
-        while pending:
-            for k in list(pending):
-                if hs[k]["p"].poll() is not None:
-                    pending.discard(k)
-                elif time.time() - hs[k]["t0"] > timeouts[k]:
-                    raise subprocess.TimeoutExpired(cmd="hc build worker", timeout=timeouts[k])
-            if pending:
-                time.sleep(0.1)
+        _wait_workers(hs, chunks, total_limit, while_waiting)
     except BaseException:
-        for h in hs:
-            if h["p"].poll() is None:
-                h["p"].kill()
-            h["p"].communicate()
-            h["td"].cleanup()
+        _kill_workers(hs)
         raise
     irs, fails, stats = [None] * len(jobs), [], []
     for ch, h in zip(chunks, hs):
@@ -1264,9 +1378,26 @@ def run_builds(source_path, header, task, jobs, chunks, timeouts, cores=None, wh
             irs[i] = js
         if fail is not None:
             fails.append({**fail, "index": ch[min(fail["index"], len(ch) - 1)]})
-        stats.append({**stt, "n_jobs": len(ch)})
+        stats.append({**stt, "n_jobs": len(ch), "job_index": list(ch), "worker_s": h["e"] - h["t0"]})
     failure = min(fails, key=lambda f: f["index"]) if fails else None
     return irs, failure, stats
+
+
+def _run_worker(source_path, header, task, jobs, core=None, total_limit=False):
+    """One build worker, waited for: run_builds on one chunk.  Returns (irs, failure, stats of the worker)."""
+    irs, failure, stats = run_builds(source_path, header, task, jobs, [list(range(len(jobs)))],
+                                     None if core is None else [core], total_limit=total_limit)
+    return irs, failure, stats[0]
+
+
+def job_seconds(stats, n) -> list:
+    """Wall seconds per build job, by run-level job index (None where unknown), from the stats of run_builds (a list
+    of chunk stats) or of _run_worker / run_assembly (one dict)."""
+    out = [None] * n
+    for s in ([stats] if isinstance(stats, dict) else stats):
+        for i, t in zip(s.get("job_index", []), s.get("job_s", [])):
+            out[i] = t
+    return out
 
 
 _DENY_PREFIXES = ("shutil.", "socket.", "subprocess.", "os.exec", "os.spawn", "os.posix_spawn", "os.fork", "pty.",
@@ -1339,12 +1470,93 @@ def _load_module(path, name):
     return mod
 
 
-def _worker(prog, spec_path, out_path, meta_path):
-    """Entry point of the build worker.  Heavy imports and the report files are opened BEFORE the guard."""
+class JobModules:
+    """The program modules of ONE build job.  Every load executes the file into a NEW module object (the compiled code
+    object is reused within the worker, keyed by path and file content; code objects are immutable), so module-level
+    state of a program -- caches such as `_PLANS`, `_DC`, `_RED`, keyed or not by lattice, sign pattern or angles --
+    never carries from one job to the next.  `release()` removes the job's module names from sys.modules.
+
+    Why: the build worker used to load the program under test and every chain program ONCE and reuse them for all its
+    jobs; a chain cache keyed without the lattice (frameshare-003 / diagfold-002/003 `("slide", name, pos, ...)` in
+    `_DC`) then handed a 2x3 result to a later 2x4 build, and the round-3 end-to-end check of U4 2x4 B1 HPD L=3 built
+    (and X1-rejected) a different circuit than a clean build (scratch/fixer/hc-worker-state/REPORT.md)."""
+
+    _code = {}                                       # (abs path, sha256 of the source) -> code object (per process)
+
+    def __init__(self):
+        self.names = []
+
+    def load(self, path, name):
+        import importlib.util
+        data = pathlib.Path(path).read_bytes()
+        ck = (os.path.abspath(str(path)), hashlib.sha256(data).hexdigest())
+        spec = importlib.util.spec_from_file_location(name, path)
+        code = self._code.get(ck)
+        if code is None:
+            code = compile(data, spec.origin, "exec", dont_inherit=True)   # co_filename = path (raising_element)
+            self._code[ck] = code
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        self.names.append(name)
+        exec(code, mod.__dict__)
+        return mod
+
+    def release(self):
+        for n in self.names:
+            sys.modules.pop(n, None)
+        self.names = []
+
+
+def _build_one(job, prog, i, j, jm, HCX, irs):
+    """Build job j (index i) of a worker's job list with the module objects of `jm` (fresh for this job) and append its
+    IR (json) to irs; a failure raises _Failure (index i)."""
+    import traceback
+    mod = None
+    if job["kind"] != "assemble":
+        try:
+            mod = jm.load(prog, "hc_program_under_test")
+        except BaseException as exc:  # noqa: BLE001  (module-level code of a program may raise anything)
+            raise _Failure("build_error", f"import: {type(exc).__name__}: {exc}", i) from exc
+    chains = {}                                       # chain modules of THIS job (Ctx._module fills it via jm.load)
+    try:
+        if j.get("type") == "assemble":
+            ctxs = [HCX.Ctx(pc["task"], pc, chains, jm.load) for pc in j["pieces"]]
+            ir = []
+            for c in ctxs:
+                ir += c.parent_ir()
+            ir = apply_passes_keeping_gphase(
+                ir, [(lambda x, el=el: ctxs[0]._module(el).rewrite(x, ctxs[0])) for el in j["passes"]])
+        elif job["kind"] == "segment":
+            ir = mod.build(HCX.Ctx(job["task"], j, chains, jm.load))
+        else:
+            ctx = HCX.Ctx(job["task"], j, chains, jm.load)
+            ir = mod.rewrite(ctx.parent_ir(), ctx)
+        irs.append(ir_to_json(list(ir)))
+    except BaseException as exc:  # noqa: BLE001  (reported, never hidden)
+        oom = (f" (out of memory: build worker address-space limit "
+               f"{int(os.environ.get('HC_BUILD_MEM_LIMIT_BYTES', 0)) / 2 ** 30:g} GiB, env {BUILD_MEM_ENV})"
+               if isinstance(exc, MemoryError) else "")
+        culprit = None
+        if j.get("type") == "assemble":       # which chain element of the pieces / which pass raised
+            culprit = raising_element(exc, [e for pc in j["pieces"] for e in pc["chain"]] + list(j["passes"]))
+        raise _Failure("build_error", f"{j['case']} {j['tag']}: {type(exc).__name__}: {exc}{oom}\n"
+                                      f"{traceback.format_exc()[-600:]}", i, culprit) from exc
+
+
+def _worker(prog, spec_path, out_path, meta_path, progress_path):
+    """Entry point of the build worker.  Heavy imports and the report files (out, meta, progress) are opened BEFORE the
+    guard.  The progress file gets one flushed JSON line when a phase begins (Amendment A2.3): {"phase": "job",
+    "index": i, "t": time.time()} immediately before the program modules of job i are loaded, {"phase": "end", "t"}
+    immediately before out.json is written (also after a failure); the parent applies the limits L1-L3 to it."""
     import traceback
     t0 = time.time()
-    out_fh, meta_fh = open(out_path, "w"), open(meta_path, "w")
-    irs, failure = [], None
+    out_fh, meta_fh, prog_fh = open(out_path, "w"), open(meta_path, "w"), open(progress_path, "w")
+
+    def note(rec):
+        prog_fh.write(json.dumps(rec) + "\n")
+        prog_fh.flush()
+
+    irs, failure, job_s = [], None, []
     startup = None
     try:
         job = json.loads(pathlib.Path(spec_path).read_text())
@@ -1361,37 +1573,17 @@ def _worker(prog, spec_path, out_path, meta_path):
         priv = HC._C2X4.get("private_cache") if HC._C2X4 else None
         _install_guard([os.environ.get("TMPDIR", tempfile.gettempdir())] + ([priv] if priv else []),
                        [os.path.join(STUDY, "results"), os.path.join(STUDY, "compress_h", "archive")])
-        mod = None
-        if job["kind"] != "assemble":
-            try:
-                mod = _load_module(prog, "hc_program_under_test")
-            except BaseException as exc:  # noqa: BLE001  (module-level code of a program may raise anything)
-                raise _Failure("build_error", f"import: {type(exc).__name__}: {exc}", 0) from exc
-        chains = {}
         for i, j in enumerate(job["jobs"]):
+            # every job gets fresh module objects of the program and of every chain program (JobModules): its build
+            # depends on the job alone, never on the jobs built before it in this worker
+            tj = time.time()
+            note({"phase": "job", "index": i, "t": tj})
+            jm = JobModules()
             try:
-                if j.get("type") == "assemble":
-                    ctxs = [HCX.Ctx(pc["task"], pc, chains, _load_module) for pc in j["pieces"]]
-                    ir = []
-                    for c in ctxs:
-                        ir += c.parent_ir()
-                    ir = apply_passes_keeping_gphase(
-                        ir, [(lambda x, el=el: ctxs[0]._module(el).rewrite(x, ctxs[0])) for el in j["passes"]])
-                elif job["kind"] == "segment":
-                    ir = mod.build(HCX.Ctx(job["task"], j, chains, _load_module))
-                else:
-                    ctx = HCX.Ctx(job["task"], j, chains, _load_module)
-                    ir = mod.rewrite(ctx.parent_ir(), ctx)
-                irs.append(ir_to_json(list(ir)))
-            except BaseException as exc:  # noqa: BLE001  (reported, never hidden)
-                oom = (f" (out of memory: build worker address-space limit "
-                       f"{int(os.environ.get('HC_BUILD_MEM_LIMIT_BYTES', 0)) / 2 ** 30:g} GiB, env {BUILD_MEM_ENV})"
-                       if isinstance(exc, MemoryError) else "")
-                culprit = None
-                if j.get("type") == "assemble":       # which chain element of the pieces / which pass raised
-                    culprit = raising_element(exc, [e for pc in j["pieces"] for e in pc["chain"]] + list(j["passes"]))
-                raise _Failure("build_error", f"{j['case']} {j['tag']}: {type(exc).__name__}: {exc}{oom}\n"
-                                              f"{traceback.format_exc()[-600:]}", i, culprit) from exc
+                _build_one(job, prog, i, j, jm, HCX, irs)
+            finally:
+                jm.release()
+            job_s.append(time.time() - tj)
     except _Failure as exc:
         failure = {"index": len(irs), "reason": exc.reason, "message": str(exc)}
         if exc.program is not None:
@@ -1399,11 +1591,13 @@ def _worker(prog, spec_path, out_path, meta_path):
     except BaseException as exc:  # noqa: BLE001  (a failure of the worker itself)
         failure = {"index": len(irs), "reason": "build_error",
                    "message": f"worker: {type(exc).__name__}: {exc}\n{traceback.format_exc()[-800:]}"}
+    note({"phase": "end", "t": time.time()})
     out_fh.write(json.dumps(irs))
     out_fh.close()
     meta_fh.write(json.dumps({"n_ok": len(irs), "failure": failure, "worker_wall_s": time.time() - t0,
-                              "startup_s": startup}))
+                              "startup_s": startup, "job_s": job_s}))
     meta_fh.close()
+    prog_fh.close()
 
 
 def chain_element(path, kind=None) -> dict:
@@ -1425,19 +1619,78 @@ class AssemblyError(RuntimeError):
         self.failure = failure
 
 
-def run_assembly(jobs, timeout=None):
-    """Build assembled circuits in a worker: jobs = [{'type': 'assemble', 'tag', 'pieces': [{'task', 'case',
-    'angles', 'signs', 'chain'}], 'passes': [chain elements of KIND pass]}] -> list of IR lists.  Each piece is the
-    fold of its chain (ctx.parent_ir of hc_context), the pieces are concatenated in order, then the passes rewrite the
-    whole list (their ctx is the first piece's).  Used by the self-test to reproduce the H3 counts; step HC3's
-    assembler is built on it."""
+class AssemblyTimeout(RuntimeError):
+    """An assembly build job exceeded BUILD_JOB_LIMIT_S (L2).  Deliberately NOT an AssemblyError: a time limit names a
+    job, not a guilty program, so the crasher rule of scripts/hc_round.py must not see it (Amendment A2.4).
+    `.timeout` = {"kind", "index", "case", "tag", "elapsed_s", "limit_s"}."""
+
+    def __init__(self, timeout):
+        super().__init__(f"assembly build job {timeout['case']} {timeout['tag']} exceeded "
+                         f"{_fmt_s(timeout['limit_s'])} s")
+        self.timeout = timeout
+
+
+def _fmt_s(x) -> str:
+    return f"{x:.0f}" if x >= 1 else f"{x:g}"
+
+
+def _assembly_n_factors(j) -> int:
+    return sum(len(U.get_case(pc["task"], pc["case"]).factors) + 1 for pc in j["pieces"])
+
+
+def assembly_timeout_s(jobs) -> float:
+    """Reference figure of the RETIRED pooled limit of one assembly worker; it decides nothing since Amendment A2.3
+    (BUILD_STARTUP_S / BUILD_JOB_LIMIT_S apply, see worker_limit_hit)."""
+    n_f = sum(_assembly_n_factors(j) for j in jobs)
+    return float(BUILD_STARTUP_S + BUILD_PER_FACTOR_S * 2 * n_f + BUILD_PER_JOB_S * len(jobs))
+
+
+def assembly_chunks(jobs, n):
+    """Split the assembly jobs into at most n chunks (lists of job indices, each ascending), balanced by the
+    number of factors (largest job first onto the lightest chunk; ties: lowest chunk).  n <= 1 -> one chunk."""
+    n = max(1, min(int(n), len(jobs)))
+    if n == 1:
+        return [list(range(len(jobs)))]
+    w = [(_assembly_n_factors(j) + 1, i) for i, j in enumerate(jobs)]
+    chunks, load = [[] for _ in range(n)], [0] * n
+    for wt, i in sorted(w, key=lambda t: (-t[0], t[1])):
+        k = min(range(n), key=lambda q: (load[q], q))
+        chunks[k].append(i)
+        load[k] += wt
+    return [sorted(c) for c in chunks if c]
+
+
+def run_assembly(jobs, n_workers=1, cores=None):
+    """Build assembled circuits in worker processes: jobs = [{'type': 'assemble', 'tag', 'pieces': [{'task', 'case',
+    'angles', 'signs', 'chain'}], 'passes': [chain elements of KIND pass]}] -> (list of IR lists in the order of
+    `jobs`, stats).  Each piece is the fold of its chain (ctx.parent_ir of hc_context), the pieces are concatenated in
+    order, then the passes rewrite the whole list (their ctx is the first piece's).  Used by the self-test to reproduce
+    the H3 counts; step HC3's assembler is built on it.
+
+    n_workers > 1 splits the jobs over that many worker processes (assembly_chunks), worker k on core
+    cores[k % len(cores)] when `cores` is given.  The wall limits are those of Amendment A2.3 (L1-L3 per worker and
+    per job; L4 does not apply here), read from the module constants; there is no argument to change them.  A job over
+    BUILD_JOB_LIMIT_S raises AssemblyTimeout (not an AssemblyError), a start-up / exit over BUILD_STARTUP_S raises
+    BuildFrameworkTimeout.  Every job is built from fresh program modules (JobModules), so the IRs do not depend on the
+    split.  A failure in any chunk raises AssemblyError with the failure of the smallest failing job index (same
+    record as the one-worker run).  stats: one dict (one worker) or a list of dicts (see run_builds), each with
+    `job_s` and `job_index`."""
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as fh:
         fh.write('"""assembly-only worker run\n\nSUMMARY: none\nWHY: none\n"""\n')
         dummy = fh.name
     try:
-        n_f = sum(len(U.get_case(pc["task"], pc["case"]).factors) + 1 for j in jobs for pc in j["pieces"])
-        limit = timeout or (BUILD_STARTUP_S + BUILD_PER_FACTOR_S * 2 * n_f + BUILD_PER_JOB_S * len(jobs))
-        irs, failure, stats = _run_worker(dummy, {"kind": "assemble"}, jobs[0]["pieces"][0]["task"], jobs, limit)
+        task = jobs[0]["pieces"][0]["task"]
+        chunks = assembly_chunks(jobs, n_workers)
+        try:
+            if len(chunks) == 1:
+                core = cores[0] if cores else None
+                irs, failure, stats = _run_worker(dummy, {"kind": "assemble"}, task, jobs, core)
+            else:
+                irs, failure, stats = run_builds(dummy, {"kind": "assemble"}, task, jobs, chunks, cores)
+        except BuildTimeout as exc:
+            j = jobs[exc.index]
+            raise AssemblyTimeout({"kind": exc.kind, "index": exc.index, "case": j["case"], "tag": j["tag"],
+                                   "elapsed_s": exc.elapsed_s, "limit_s": exc.limit_s}) from exc
     finally:
         os.unlink(dummy)
     if failure is not None:
@@ -1503,17 +1756,38 @@ def assembly_job(job: dict, case, spec: dict) -> dict:
             "passes": [dict(e) for e in spec["passes"]]}
 
 
-def _chunks(plan, n):
-    """Split the build jobs into n chunks, whole cases only, balanced by (jobs x factors), order kept per chunk."""
+def _chunks(plan, n, all_jobs=None):
+    """Split the build jobs into at most n chunks, from SINGLE jobs (Amendment A2.5 item 1).  Job j weighs
+    w_j = BUILD_PER_JOB_S + BUILD_PER_FACTOR_S * max(1, n_factors) * (1 + chain length) (the chain length from
+    `all_jobs[j]["chain"]`, 0 when all_jobs is not given); the jobs are taken by decreasing weight (ties: lower job
+    index first) and each goes to the chunk with the smallest load so far (ties: lowest chunk); the indices of a chunk
+    are listed in ascending order; none is empty.  plan = [(case, cov, first job index, number of jobs, roles)]."""
+    n_all = sum(p[3] for p in plan)
     if n <= 1:
-        return [list(range(sum(p[3] for p in plan)))]
-    w = [(p[3] * max(1, len(p[0].factors)), p[2], p[3]) for p in plan]
+        return [list(range(n_all))]
+    w = []
+    for case, _cov, j0, nj, _roles in plan:
+        for i in range(j0, j0 + nj):
+            w.append((_job_weight(len(case.factors), 0 if all_jobs is None else len(all_jobs[i]["chain"])), i))
     load, out = [0.0] * n, [[] for _ in range(n)]
-    for wt, j0, nj in sorted(w, key=lambda t: -t[0]):
-        k = int(np.argmin(load))
+    for wt, i in sorted(w, key=lambda t: (-t[0], t[1])):
+        k = min(range(n), key=lambda q: (load[q], q))
         load[k] += wt
-        out[k].append((j0, nj))
-    return [[i for j0, nj in sorted(ch) for i in range(j0, j0 + nj)] for ch in out if ch]
+        out[k].append(i)
+    return [sorted(c) for c in out if c]
+
+
+def _build_job_stats(stats, all_jobs) -> dict:
+    """{case key: {"n", "sum_s", "max_s"}} of the finished build jobs of an evaluation (stats of run_builds)."""
+    out = {}
+    for i, t in enumerate(job_seconds(stats, len(all_jobs))):
+        if t is None:
+            continue
+        r = out.setdefault(all_jobs[i]["case"], {"n": 0, "sum_s": 0.0, "max_s": 0.0})
+        r["n"] += 1
+        r["sum_s"] += t
+        r["max_s"] = max(r["max_s"], t)
+    return out
 
 
 def _cpu_now():
@@ -1591,8 +1865,11 @@ def evaluate_program(path, task: str, mode: str = "trial", chains=None, fail_fas
         plan.append((case, cov, len(all_jobs), len(jr), [r for _, r in jr]))
         all_jobs += [j for j, _ in jr]
     by_key = {c.key: c for c in cases}
-    chunks = _chunks(plan, max(1, jobs))
-    timeouts = [build_timeout_s([all_jobs[i] for i in ch], by_key) for ch in chunks]
+    chunks = _chunks(plan, max(1, jobs), all_jobs)
+    weights = [_job_weight(len(by_key[j["case"]].factors), len(j["chain"])) for j in all_jobs]
+    limits = {"startup_s": BUILD_STARTUP_S, "job_s": BUILD_JOB_LIMIT_S,
+              "total_s": BUILD_TOTAL_LIMIT_S if assembly is None else None}   # L4 only for candidate evaluations
+    pooled_ref = BUILD_STARTUP_S * len(chunks) + sum(weights)
     t_b = time.time()
     say(f"{task} {mode} {path.name}: {len(cases)} cases, {len(all_jobs)} builds in {len(chunks)} workers")
     try:
@@ -1601,16 +1878,24 @@ def evaluate_program(path, task: str, mode: str = "trial", chains=None, fail_fas
                 problem(enc, Lx)
                 if U.TASKS[task][1] == "operator" and mode != "counts":
                     operator_inputs(by_key[next(c.key for c in cases if c.Lx == Lx)])
-        irs_js, failure, wstats = run_builds(path, head, task, all_jobs, chunks, timeouts, cores, while_waiting=prep)
-    except subprocess.TimeoutExpired:
-        return _result(task, mode, path, sha, False, "timeout", f"build exceeded {max(timeouts):.0f} s",
-                       wall_s=time.time() - t0, build_timeout_s=timeouts, n_build_jobs=len(all_jobs), **common)
+        irs_js, failure, wstats = run_builds(path, head, task, all_jobs, chunks, cores, while_waiting=prep,
+                                             total_limit=assembly is None)
+    except BuildTimeout as exc:
+        fj = all_jobs[exc.index]
+        msg = (f"build job {fj['case']} {fj['tag']} exceeded {_fmt_s(exc.limit_s)} s" if exc.kind == "job" else
+               f"build total exceeded {_fmt_s(exc.limit_s)} worker-s")
+        return _result(task, mode, path, sha, False, "timeout", msg, wall_s=time.time() - t0, build_limits=limits,
+                       build_worker_s=exc.worker_s, build_pooled_reference_s=pooled_ref, n_build_jobs=len(all_jobs),
+                       timeout={"kind": exc.kind, "case": fj["case"], "tag": fj["tag"], "index": exc.index,
+                                "elapsed_s": exc.elapsed_s, "limit_s": exc.limit_s}, **common)
     build_wall = time.time() - t_b
+    bt = dict(build_limits=limits, build_job_s=_build_job_stats(wstats, all_jobs),
+              build_worker_s=sum(s["worker_s"] for s in wstats), build_pooled_reference_s=pooled_ref)
     say(f"  builds done in {build_wall:.1f} s")
     if failure is not None:
         fj = all_jobs[failure["index"]] if failure["index"] < len(all_jobs) else None
         return _result(task, mode, path, sha, False, failure["reason"], failure["message"], wall_s=time.time() - t0,
-                       build_timeout_s=timeouts, n_build_jobs=len(all_jobs), build_wall_s=build_wall, worker=wstats,
+                       n_build_jobs=len(all_jobs), build_wall_s=build_wall, worker=wstats, **bt,
                        failing_job=None if fj is None else {"case": fj["case"], "tag": fj["tag"]},
                        core_s=_cpu_now() - cpu0, **common)
     irs = [ir_from_json(js) for js in irs_js]
@@ -1784,7 +2069,7 @@ def evaluate_program(path, task: str, mode: str = "trial", chains=None, fail_fas
         program_reason, program_msg = "build_error", killed[0]
     valid = program_reason is None
     return _result(task, mode, path, sha, valid, "ok" if valid else program_reason, program_msg, cases=rows,
-                   n_cases=len(cases), n_cases_evaluated=len(rows), build_timeout_s=timeouts,
+                   n_cases=len(cases), n_cases_evaluated=len(rows), **bt,
                    n_build_jobs=len(all_jobs), build_wall_s=build_wall, checks_wall_s=t_x - t_c, x1_wall_s=x1_wall,
                    worker=wstats, wall_s=time.time() - t0, core_s=_cpu_now() - cpu0, x1_units=x1timing,
                    x1_pending=pending, tentative=bool(pending), **({"x1_worker_killed": killed} if killed else {}),
@@ -1829,7 +2114,8 @@ if not _CODE_HASH:                     # at import: a later edit of the source f
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 6 and sys.argv[1] == "--worker":
+    if len(sys.argv) == 7 and sys.argv[1] == "--worker":
         _worker(*sys.argv[2:])
     else:
-        raise SystemExit("usage: python hc_evaluate.py --worker <program> <jobs.json> <out.json> <meta.json>")
+        raise SystemExit("usage: python hc_evaluate.py --worker <program> <jobs.json> <out.json> <meta.json> "
+                         "<progress.jsonl>")

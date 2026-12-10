@@ -56,7 +56,7 @@ def _run_builds(tmp_path, body, cores=(12, 13)):
     jd, jo = _jobs(c_dead), _jobs(c_ok)
     jobs = jd + jo
     chunks = [list(range(len(jd))), list(range(len(jd), len(jobs)))]
-    return E.run_builds(prog, {"kind": "segment"}, TASK, jobs, chunks, [300.0, 300.0], cores=list(cores)), jd, jo
+    return E.run_builds(prog, {"kind": "segment"}, TASK, jobs, chunks, cores=list(cores)), jd, jo
 
 
 def test_killed_build_worker_is_build_error_and_other_worker_finishes(tmp_path):

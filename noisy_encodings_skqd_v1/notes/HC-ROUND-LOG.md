@@ -124,3 +124,156 @@ Kept by the coordinator session.  Facts only; every number is from the file name
 - Loop state after round 3: runs used dupflux-bulk 15, dupflux-start 3, spinnet-bulk 11, spinnet-start 3 (32 of 60).
   Retired: spinnet-bulk native2q (round 2 build_error, round 3 revoked), spinnet-bulk wrapedit (earlier).  One round
   without adoption: dupflux-bulk flagflow (round 3 build_error) and termresynth (round 3 revoked).
+
+## Round 4
+
+- Briefs `compress_h/briefs/r04-*.md` (10: dupflux-bulk diagfold/finish/flagflow/frameshare/termresynth, dupflux-start
+  startreach, spinnet-bulk finish/frameshare/termresynth, spinnet-start startreach; native2q and wrapedit retired).
+- 2026-12-07: proposers launched 6 at a time, one core each (dupflux on cores 4-9; spinnet on cores 10-13 next).
+  Prompts add: passes must tolerate zero-qubit gphase gates in parent circuits; flagflow and dupflux termresynth
+  retire if not adopted this round; the termresynth-002 `_tsp_walk` lead for the A6 failure.
+- Submitted (proposer's own numbers, not yet evaluated by the round):
+  - dupflux-start startreach `004-vertex-frame-hop.py` (PARENT best, segment): Givens-rotated vertex-pair frame per hop on
+    the reachable strings + relative-phase Toffoli; all 8 layer cases improve, e.g. 2x3 B1 HPD 389 -> 315 (trial X1 3.6e-13),
+    2x4 B1 HPD 644 -> 580 (counts only; 2x4 X1 not run).  Build-time Krylov + expm checks.  ~0.44 core-h.
+    Used `kill <pid>` on its own runaway search (allowed).
+  - dupflux-bulk frameshare `004-frame-group-schedule.py` (pass on best): per-wire commuting-frame typing, same-frame
+    cancellation/merging, then a commutation-respecting list scheduler for two-qubit depth that keeps non-diagonal
+    one-qubit gates in parent order (to keep the X1 support near the parent's).  Trial with archive valid; 18 of 26 2x3
+    cases improve, e.g. HPD|HPD [1561, 1149, 1660] -> [1551, 1128, 1588] (X1 1.7e-12), HD|HD depth 891 -> 875; 2x4 by the
+    proposer's own column check only (HPD|HPD 2604 -> 2578).  ~0.73 core-h.
+  - dupflux-bulk flagflow `004-gphase-safe-loose-transition.py` (pass on best): flagflow-003 with gphase stripped before
+    the pass and one gphase always appended (first trial failed `skeleton` when the gphase was appended only if nonzero).
+    Trial with archive valid; 13 of 26 2x3 cases improve, -5 per cb1 hop, e.g. HPD layer 786 -> 771 (X1 8.1e-13),
+    two-layer HPD 1561 -> 1531; 2x4 by the proposer's build-and-count only (HPD layer 1308 -> 1278, two-layer HPD
+    2604 -> 2544; no X1).  ~0.72 core-h.
+  - dupflux-bulk diagfold `004-commuting-role-schedule.py` (pass on best): re-orders only provably commuting gates
+    (per-wire roles Z/X/Y) to cut two-qubit depth; no gate changed.  Trial with archive valid (X1 <= 1.74e-12): 20 of 26
+    2x3 cases, depth only, e.g. HPD layer 576 -> 554, HPD|HPD 1149 -> 1116; 2x4 own measurement only (HPD layer
+    886 -> 868).  Overlaps with frameshare-004 (also a depth scheduler).  Over budget: ~0.9 core-h of 0.75 (a trial
+    started without --no-cache was killed, its worker found and killed later; both its own).  The final file
+    (sha fb6b8098) differs from the trialled one (40ee921c) by one DISCOVERY line only.
+  - dupflux-bulk finish `004-commute-depth-sched.py` (pass on best): commutation-respecting list scheduler for
+    two-qubit depth with a lookahead of 4 two-qubit gates (keeps the X1 support at or below the parent's; the
+    proposer measured 1.7x X1 time on one heavy 2x4 batch).  Trial with archive valid (X1 <= 1.73e-12) and counts valid
+    61/61; depth only, 18 2x3 + 22 2x4 cases, e.g. 2x3 HPD layer 576 -> 555, 2x4 HPD layer 886 -> 872.  Third depth
+    scheduler this round (with frameshare-004 and diagfold-004).  ~0.82 core-h of 0.75; final file differs from the
+    trialled one in docstring only.
+  - dupflux-bulk termresynth `004-walk-tour-depth.py` (pass on best): termresynth-003's walk rewrite unchanged plus a
+    commuting re-order confined to aligned 32-gate prune blocks.  Trial with archive valid (X1 <= 1.73e-12), 20 of 26
+    2x3 cases, e.g. HPD layer [786, 576, 760] -> [784, 559, 760]; 2x4 only an in-process test on the assembled
+    U4 2x4 B1 HPD L=3 unit (3175/2062 -> 3171/2014, equal to the parent to 3.9e-15).  ~0.75-0.8 core-h.
+  - FINDING (proposer, not yet confirmed): the round-3 A6 failure of termresynth-003 does NOT reproduce in a clean
+    process; the round's cached X1 for that unit was wrong by 1.0-1.5 at generic angle sets and its simulator support
+    was 1.63M vs 0.54M in the clean rebuild, i.e. the round evaluated a different circuit.  Suspected cause: state carried
+    between builds inside one worker process (module-level caches in chain programs, e.g. diagfold-003/frameshare-003
+    `_PLANS`, `_DC`, `_PREF`, `_FS`, `_SEED`; one frameshare-003 key has no lattice in it).  The `_tsp_walk` lead was
+    spinnet code only.  A6 picks `max(mine)` (newest/alphabetically largest id), which is not evidence of guilt.
+    Sent to the fixer before the round-4 evaluation.
+  - spinnet-start startreach `004-commute-fold-schedule.py` (PARENT best, segment): exact CX-pair folds around Pauli
+    rotations, cx/cz cancel and rzz/cp merge across commuting gates, one-qubit merges within 6 list positions, then
+    diagfold-004's commuting scheduler.  Trial with archive valid: 2x3 B0 HPD [277, 198, 424] -> [264, 174, 380]
+    (X1 4.2e-13), B1 HD 175 -> 169; counts 2x4 B1 HPD [507, 304, 918] -> [494, 246, 780], B1 start depth 5 -> 4 (no 2x4
+    X1).  ~0.55 core-h.
+  - spinnet-bulk frameshare `004-carry-commute-schedule.py` (PARENT None; group:hops, layer:HD, layer2:HD): frameshare-003
+    build + one-qubit Z merges + cx.p.cx -> rzz on the diag + commuting list scheduling.  Trial (no archive) valid:
+    2x3 hop run (269, 181) -> (269, 167) (X1 5.0e-13), two-layer HD (588, 392) -> (566, 345) (X1 1.0e-12); counts 2x4
+    two-layer HD (978, 618) -> (932, 506).  The HD-layer counts are 1-2 above the round-3 assembled units (finish pass
+    at seams); the expected unit gain is depth from the hop runs.  ~0.30 core-h.  One unscripted dense debug run
+    reached 2.4 GB on core 11 before the proposer stopped it by pid.
+  - spinnet-bulk finish `004-commute-depth-schedule.py` (pass on best): finish-003 unchanged, then commuting list
+    scheduling with all h/ry/rx/unitary kept in relative order (free reordering raised the X1 support ~10x through
+    parallel rccx flags); gphase summed at the end with gphase(0) padding.  Trial with archive valid (X1 <= 1.53e-12),
+    20 of 26 2x3 cases, e.g. HPD layer [417, 275, 703] -> [416, 264, 688], HPD two-layer [834, 548] -> [832, 523];
+    2x4 own rewrite only (HPD two-layer depth 891 -> 849), `--counts` not completed.  X1 support at 2x3 1.3-1.6x the
+    parent's at one batch; 2x4 HPD layer 0.67x.  ~0.68 core-h.
+  - spinnet-bulk termresynth `004-diag-phase-fold.py` (PARENT None, segment): the diag's Walsh terms are placed where a
+    wire (or XOR of 2-3 wires) of the hop/plaquette circuit already holds the parity (affine path-variable tracking);
+    4-body site terms re-expressed through don't-care codes; plaquettes termresynth-003, hop run frameshare-003.  Trial
+    (no archive) valid (X1 <= 1.43e-12): 2x3 HPD layer 417 -> 396 (level 404), HD 294 -> 274 (level 282), two-layer HPD
+    834 -> 792; 2x4 build counts only: HPD two-layer 1482 -> 1404 (level 1434).  Watch: cold 2x4 HPD build 37-43 s vs a
+    47 s per-job allowance (+150 s startup).  ~0.77 core-h of 0.75; `--counts` stopped by the proposer (own scope).
+    The proposer states the evaluator reloads the module per job (relevant to the fixer's investigation).
+- All 10 round-4 proposers submitted (2026-12-08).  Evaluation waits for the fixer's verdict on cross-job state.
+- Fixer verdict (2026-12-08): FIXED, cause confirmed.  A build worker loaded each program (and its archived chain
+  programs) once and reused the module objects for every job; frameshare-003 (and diagfold-002/003) cache
+  `("slide", name, pos, step, ws, T)` omits the lattice-dependent gate list, so a 2x3 plan was reused in a 2x4 build.
+  Worker-order replay of the round-3 chunk 0 reproduces the round's cached X1 for `2x4:B1:start+(HPD layer)x3` set 0
+  exactly (X1 1.2717308858139522, support 1625544); clean and fixed builds give [3171, 2060, 3133], X1 1.55e-13.
+  Ordinary evaluation was affected too (round-4 termresynth-004 2x4 HPD layer would have failed with X1 1.164).
+  Fix: `src/hc_evaluate.py` `JobModules` / `_build_one` (fresh module objects per job, released after), plus
+  `src/hc_context.py` `term_ir_raw` returns copies of matrix parameters; test `tests_hc/test_hc_worker_state.py`
+  (3 tests fail on HEAD, pass with the fix); `pytest -q tests_hc` 46 passed (coordinator rerun 46 passed).
+  Cost: build phases 4.3x (evaluation) and 7.2x (assembly) slower per job; uncontaminated outputs bit-identical.
+- Consequences: the round-3 A6 revocation of `r03-termresynth-003` was a FALSE POSITIVE.  Not reinstated: round-4
+  `termresynth/004-walk-tour-depth.py` contains 003's rewrite unchanged and is evaluated on the fixed evaluator.
+  No round-1..3 number found wrong: all 64 kept units of assembly-r03 rebuilt with the fix (112/112 builds, identical ir
+  sha256), all 41 2x4 cases with slide-cache programs match their archive records at set 0.  The X1 cache is keyed by
+  circuit sha256 and cannot be poisoned for a correct circuit; the 16 entries of `2x4:B1:start+(HPD layer)x3` written
+  2026-12-07T19:43Z belong to contaminated circuits (bookkeeping only, nothing deleted; prefixes in
+  `scratch/fixer/hc-worker-state/REPORT.md`).
+- A6 `max(mine)` picks the alphabetically last family's round entry, ignores chain ancestors: it revoked an innocent
+  entry here (and would have in the gphase case).  Replacing it with a test-based search is a planner matter; noted,
+  not changed.
+- Builder: parallelising `hc_assemble.choose`'s single `run_assembly` call and measuring build-timeout headroom with
+  the slower per-job builds, before round 4 is launched.
+- Builder result (2026-12-08): assembly now runs over the round's workers (`run_assembly(jobs, n_workers, cores)`,
+  `assembly_chunks` balanced by factor count, `choose(..., jobs, cores)`, test `tests_hc/test_hc_assembly_parallel.py`);
+  `pytest -q tests_hc` 49 passed.  Measured with the fixed evaluator (`scratch/builder/`): dupflux assembly 945 s wall on
+  14 workers (0.31 of the per-chunk limit); spinnet assembly TimeoutExpired at 3060 s, single-job timings extrapolate to
+  ~41,600 core-s = ~2,972 s per worker against limits 3,060-3,125 s (start-piece units U3/U4 at 2x4 take 300-704 s
+  against 77-299 s allowances).  Evaluation: dupflux candidates ~0.1-0.24 of their limit; spinnet
+  `termresynth/004-diag-phase-fold` a fixed 30-50 s per 2x4 plaq job, whole task 0.76-1.05 of its limit.  Timeout
+  constants unchanged; the wall-limit rule goes to the planner before round 4 is launched.
+- Planner ruling (2026-12-08): Amendment A2 in `notes/PLAN-HC-vqe-compression.md` (from line ~892).  Pooled per-worker
+  limits retired on all three build paths; per-job limit 1800 s, first-progress/post-end 150 s, candidate total 48
+  worker-hours; a time limit may reject a candidate but never revoke an accepted entry (assembly/verification timeout
+  -> round stops with exit 3).  Single round-1..3 `timeout` verdict (`r01-flagflow-001`) stands; nothing re-evaluated.
+  Owner envelope note HC-D14 added (74.7 core-h used; round 4 estimated ~90-100 worker-hours).  Builder implementing,
+  tester to verify before launch.
+- Tester (2026-12-08, `reports/tests/001-hc-a2-build-limits.md`): PASS, `pytest -q tests_hc` 64 passed; T8 red on the
+  pre-change copy, green now; no tolerance or existing assertion changed; A2.10 check (iii-a) on spinnet-start 2x3:
+  6 cases equal, 36/36 X1 units, error and phase differences 0.0 (`results/hc/tester_a2_iii_a_spinnet_start.json`).
+- Round 4 launched 2026-12-08 05:21 local: `results/hc/logs/run_round04.sh` in the 17 GiB scope, 14 workers on cores
+  0-13, log `results/hc/logs/round04.log`.
+- Round 4 STOPPED 2026-12-08 (~10:15 local) by Claude Code's low-memory reaper (whole desktop short of memory, not an
+  error of the round), during the X1 phase of `dupflux-bulk/frameshare/004-frame-group-schedule.py` (builds done in
+  900.7 s).  Archived before the stop: r04-diagfold-004 (valid, adopted on 41 cases), r04-finish-004 (valid, 3 cases),
+  r04-flagflow-004 (valid, 33 cases).  Not restarted: waiting for the owner's go (resume reuses the X1 cache and the
+  archived entries, as in round 3).
+- Round 4 resumed 2026-12-08 10:23 on the owner's request: `results/hc/logs/run_round04_resume.sh`, log `results/hc/logs/round04_resume.log` (first part kept as `round04_part1.log`).
+- Round 4 resume results (`results/hc/logs/round04_resume.log`, copied to `round04_part2.log`): r04-frameshare-004
+  dupflux-bulk valid (28 cases), r04-termresynth-004 dupflux-bulk valid (17), r04-startreach-004 dupflux-start valid (8),
+  r04-frameshare-004 spinnet-bulk valid (6), r04-startreach-004 spinnet-start valid (9).  Two spinnet-bulk programs,
+  `finish/004-commute-depth-schedule.py` and `termresynth/004-diag-phase-fold.py`, were rejected as `build_error` ONLY
+  because an X1 worker on the heavy unit 2x4 HPD|HPD set 0 (32 blocks) was OOM-killed (signal 9; journal: "kernel OOM
+  killer killed some processes" in the round scope at 16:07 and 17:42), lines 345 and 431 of the log.  Not a wrong circuit.
+- 2026-12-08 ~19:40, owner request "restart those cases and make sure it does not crash": round stopped after
+  spinnet-start was archived (before assembly); the two OOM entries removed from the spinnet-bulk archive by
+  `results/hc/logs/unarchive_oom_r04.py` (backup `results/hc/archive_backup/spinnet-bulk-pre-oom-rerun-20261208T194001/`,
+  runs_used 14 -> 12, `hc_archive.check` clean); X1 of both re-run with 4 workers in a 12 GiB scope
+  (`results/hc/logs/run_round04_oom_rerun.sh`, log `round04_oom_rerun.log`) to fill the X1 cache, then the round
+  resumes with fewer workers so the heavy assembly/A6 units also fit.  The desktop alone held ~15 GiB at the stop.
+- OOM re-run done 2026-12-09 01:21 (`round04_oom_rerun.log`): finish-004 valid (14284 s wall), termresynth-004 valid
+  (6164 s), no OOM kill; heavy 2x4 HPD|HPD X1 workers measured at 1.2-2.0 GiB RSS each (14 x that > 17 GiB: the cause).
+- Resume 2 (`run_round04_resume2.sh`, 5 workers, 12 GiB, no swap; log `round04_resume2.log` = `round04_part3.log`):
+  r04-finish-004 spinnet-bulk valid, adopted on 44 cases; r04-termresynth-004 spinnet-bulk valid, adopted on 16.
+  Assembly-crasher rule revoked r04-flagflow-004 (dupflux-bulk): "assemble U2 2x3 HD covering 0: ValueError: rzz"
+  (the pass cannot handle rzz in an assembled parent; a program limit, not memory).  dupflux assembled 32 units; during
+  A6 verification an X1 worker on the dupflux 2x4 HPD|HPD set 0 block 0 was OOM-killed -> round STOPPED by the
+  coordinator before any A6 revocation (round-4 revocations: only r04-flagflow-004).
+- Resume 3 (2026-12-09): `run_round04_resume3.sh`, 4 workers, scope MemoryMax=13G + MemorySwapMax=20G (disk swapfile
+  31 GiB) so an oversized block slows down instead of being killed.  Log `round04_resume3.log`.
+- Round 4 DONE 2026-12-10 (resume 3, `round04_resume3.log`): EXIT round4 0, EXIT report4 0; no worker killed (the scope
+  touched its 13 GiB cap and used ~0.9 GiB of swap instead).  Level record `compress_h/levels/assembly-r04.json`
+  (this last run: 92665 s wall, 366909 core-s), report `compress_h/levels/round-04.md`: 64/64 units valid end to end,
+  largest X1 2.53e-11 (dupflux U2 2x4 HPD).  Examples: dupflux U2 2x4 HPD [2557, 1751, 2603] -> [2476, 1637, 2517];
+  spinnet U2 2x4 HPD [1434, 867, 2256] -> [1404, 798, 2282].
+- Round-4 revocations: r04-flagflow-004 (assembly-crasher rule, resume 2, `ValueError: rzz`); not in
+  `assembly-r04.json` `revocations` (that run's in-memory list was lost at the stop, as in round 3) but recorded in
+  `compress_h/archive/dupflux-bulk/loop.json` `revoked`.  flagflow is now retired (dupflux-bulk), native2q stays retired.
+- Runs used after round 4: dupflux-bulk 20, dupflux-start 4, spinnet-bulk 14, spinnet-start 4 (42 of 60).
+- Not committed: `results/hc/scratch/`, `results/hc/cache/` (X1 working files), `results/hc/archive_backup/`.
+- Before round 5 (HC-D14): ask the owner about the compute envelope; round-5 briefs must state fresh modules per job,
+  the 1800 s/job and 48 worker-h limits, and that heavy 2x4 X1 blocks need up to ~2 GiB per worker (round runs at
+  4-5 workers in a 13 GiB + swap scope, not 14).

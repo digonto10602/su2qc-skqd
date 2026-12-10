@@ -298,5 +298,80 @@
    ]
   },
   "entry": "compress_h/archive/spinnet-start/entries/r03-startreach-003.json"
+ },
+ {
+  "id": "r04-startreach-004",
+  "round": 4,
+  "family": "startreach",
+  "parent": "best",
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-start/startreach/004-commute-fold-schedule.py",
+  "program_sha256": "7c8948f58bd5bc246b922e4e5ad50c556ac898cd51ab0c0e20b25360973ce20d",
+  "summary": "a segment on the best circuit of each start case (ctx.parent_ir(), zero-qubit gphase gates dropped) that applies, to a fixed point, only exact identities chosen from gate names and wires: same-kind two-qubit gates across commuting gates (per-wire roles Z / X / Y / O, a two-qubit Pauli rotation having the role of its letter on each wire) cancel (cx, cz) or merge (rzz, cp, Pauli rotations); a pair cx(c,t) M cx(c,t) whose gates on c and t either commute with the CX (Z-role on c, X-role on t) or are Pauli rotations / x on {c, t} (p, rz, rx, ry, rzz, cp, cz, earlier folded rotations) is replaced by M with each such rotation conjugated by the CX (a Pauli rotation again, sign tracked), when that lowers the two-qubit count; weight-two rotations are emitted as one rzz between constant basis changes (h, or a constant rx(+-pi/2) unitary); one-qubit Z-role runs merge into one p / rz across Z-role gates, X-role runs into one rx / x across X-role gates, h h and h Z h within 6 list positions cancel / become rx, adjacent constant gates become one constant (dropped if a multiple of 1, a p if diagonal); then a commutation-respecting list scheduler (diagfold-004's) re-orders for two-qubit depth; the case keeps the parent when its key does not fall.",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    3,
+    3,
+    8
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    264,
+    174,
+    380
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    285,
+    177,
+    470
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    149,
+    103,
+    224
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    169,
+    106,
+    308
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    5,
+    4,
+    12
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    449,
+    227,
+    659
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    494,
+    246,
+    780
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    232,
+    144,
+    341
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    277,
+    165,
+    461
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-start/entries/r04-startreach-004.json"
  }
 ]

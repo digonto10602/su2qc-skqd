@@ -28,6 +28,10 @@ Steps, in the fixed order task, family, number:
      where it stopped).  A failing unit revokes the NEWEST entry of this round that it contains, the units are
      re-assembled and re-verified, until every unit passes; each revocation is recorded.  A failing unit that
      contains no entry of this round is a planner matter: the round stops with exit code 3 and no level record.
+     A build TIME LIMIT (Amendment A2.4: 1800 s per build job; L2) in assembly (E.AssemblyTimeout) or in the
+     verification (a unit not evaluated, reason "timeout") revokes nothing: assembly-rNN-FAILED.json
+     ("assembly_timeout" / "verification_timeout"), exit code 3, planner matter.  A start-up / exit limit
+     (E.BuildFrameworkTimeout) propagates: the round stops, the coordinator runs it again once.
      A program that RAISES while the final circuits are combined (src/hc_assemble.choose -> E.run_assembly; owner
      decision 2026-12-07) is withdrawn the same way when it is an entry of this round: the worker names the chain
      element / pass that raised, the entry is revoked ("assembly build_error", record["revocations"], kind
@@ -238,7 +242,7 @@ def main(argv=None) -> int:
             continue
         while True:
             try:
-                specs = AS.choose(enc, units)
+                specs = AS.choose(enc, units, jobs=a.jobs, cores=a.cores)
             except E.AssemblyError as err:
                 if withdraw_assembly_crasher(enc, err, rnd, loops, record, say) is not None:
                     continue
@@ -246,6 +250,12 @@ def main(argv=None) -> int:
                        LEVELS / f"assembly-r{rnd:02d}-FAILED.json")
                 print(f"A6: assembly of {enc} fails and the raising program is not an unrevoked entry of round "
                       f"{rnd}: planner matter ({str(err)[:300]})", file=sys.stderr)
+                return 3
+            except E.AssemblyTimeout as err:      # a time limit names a job, not a guilty program: no revocation
+                C.dump({"round": rnd, "assembly_timeout": err.timeout, "provenance": C.provenance()},
+                       LEVELS / f"assembly-r{rnd:02d}-FAILED.json")
+                print(f"A6: assembly of {enc} hit a build time limit (Amendment A2.4): planner matter, nothing "
+                      f"revoked ({str(err)[:300]})", file=sys.stderr)
                 return 3
             todo = {}
             res = {}
@@ -260,6 +270,17 @@ def main(argv=None) -> int:
             ver = AS.verify(enc, todo, units, jobs=a.jobs, cores=a.cores, log=say) if todo else {}
             for uid, sp in todo.items():
                 res[uid] = {"spec": sp, "verification": ver[uid], "verified_in_round": rnd}
+            slow = [uid for uid in todo if not ver[uid].get("evaluated", True) and ver[uid]["reason"] == "timeout"]
+            if slow:                              # Amendment A2.4: a time limit is not an inexact circuit; no A6 revocation
+                first = ver[slow[0]]
+                vt = {"units": slow, "message": first["message"]}
+                if first.get("timeout") is not None:
+                    vt["timeout"] = first["timeout"]
+                C.dump({"round": rnd, "verification_timeout": vt, "provenance": C.provenance()},
+                       LEVELS / f"assembly-r{rnd:02d}-FAILED.json")
+                print(f"A6: verification of {enc} hit a build time limit in {len(slow)} unit(s) (Amendment A2.4): "
+                      f"planner matter, nothing revoked ({first['message'][:300]})", file=sys.stderr)
+                return 3
             bad = [uid for uid in todo if not ver[uid]["valid"]]
             if not bad:
                 break

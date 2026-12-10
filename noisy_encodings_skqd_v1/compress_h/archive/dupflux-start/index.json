@@ -373,5 +373,80 @@
    ]
   },
   "entry": "compress_h/archive/dupflux-start/entries/r03-startreach-003.json"
+ },
+ {
+  "id": "r04-startreach-004",
+  "round": 4,
+  "family": "startreach",
+  "parent": "best",
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/dupflux-start/startreach/004-vertex-frame-hop.py",
+  "program_sha256": "0bb04ab03d594e752395e2180056e9baf6d8f4cd6093e5e48e5b2b558a587cbb",
+  "summary": "startreach 003 (one-hot B=1 start, layer-1 terms synthesised on the reachable set, support-constant reduction, support-span CNOT blocks, diagonal folding, pp2) with one more hop candidate, the vertex-frame hop: on the reachable local strings of a hop (closed over the FB = 0 strings of every touched component) every coupling sets the same bits FB and changes at most one vertex pair (c, f), so the hop is Post . exp(-i theta sum_x g(x) Y_b |x><x|) . Pre with Pre = a CX parity frame on <= 2 context bits and a fixed Givens(+-pi/4) on (c, f) (bright and dark vertex strings apart), Post = a fixed phase on b, a relative-phase Toffoli c ^= b AND [parity == v], CX(b -> the other FB bits), the inverse Givens and frame; g is read from Post^-1 H |s> = G Pre |s>, its Walsh support is the cheapest closed parity walk (Held-Karp) with don't-cares on strings that never occur; a design is searched over a small finite set (no angle), checked on the G-Krylov space of every occupied string and against expm at three fixed angles; at 2x3 it replaces hop1, hop2, hop3, hop6 (28, 24-44, 24-44, 52 -> 12, 14-16, 14-16, 18 two-qubit gates), at 2x4 the hops it beats likewise (layer cases B0 HD 314 -> 263, B1 HD 376 -> 312, B0 HPD 581 -> 531, B1 HPD 644 -> 580).",
+  "keys": {
+   "2x3:B0:start": [
+    0,
+    0,
+    3
+   ],
+   "2x3:B1:start": [
+    3,
+    3,
+    8
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    297,
+    175,
+    293
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    315,
+    194,
+    310
+   ],
+   "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    159,
+    115,
+    180
+   ],
+   "2x3:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    177,
+    134,
+    197
+   ],
+   "2x4:B0:start": [
+    0,
+    0,
+    4
+   ],
+   "2x4:B1:start": [
+    5,
+    5,
+    12
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    531,
+    257,
+    489
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    580,
+    308,
+    526
+   ],
+   "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    263,
+    184,
+    251
+   ],
+   "2x4:B1:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    312,
+    235,
+    290
+   ]
+  },
+  "entry": "compress_h/archive/dupflux-start/entries/r04-startreach-004.json"
  }
 ]
