@@ -344,3 +344,8 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   5 workers.  RESUME: wait for (or relaunch with its prompt file and a draft note) the frameshare proposer, then
   `systemd-run --user --scope -q -p MemoryMax=10G -p MemorySwapMax=20G -p OOMPolicy=continue bash
   results/hc/logs/run_round05.sh > results/hc/logs/round05.log 2>&1`, message the su2qc-encoding session at start/end.
+- spinnet-bulk frameshare submitted `005-diag-slide-merge.py` (pass; trial valid, 17/26 2x3 cases better in depth/n_1q
+  only, no n_2q change, e.g. HPD|HPD (792, 516, 1320) -> (792, 491, 1251); X1 <= 1.44e-12; ~1.5 core-h, OVER 0.75 (2x);
+  its `--counts` run stopped by itself).  All proposers done: 8 programs submitted for round 5.
+- Round 5 launched (`results/hc/logs/run_round05.sh`, 5 workers on cores 0-4, round process on 0-5, scope
+  MemoryMax=10G + MemorySwapMax=20G), log `results/hc/logs/round05.log`.
