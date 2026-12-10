@@ -346,6 +346,16 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   results/hc/logs/run_round05.sh > results/hc/logs/round05.log 2>&1`, message the su2qc-encoding session at start/end.
 - spinnet-bulk frameshare submitted `005-diag-slide-merge.py` (pass; trial valid, 17/26 2x3 cases better in depth/n_1q
   only, no n_2q change, e.g. HPD|HPD (792, 516, 1320) -> (792, 491, 1251); X1 <= 1.44e-12; ~1.5 core-h, OVER 0.75 (2x);
-  its `--counts` run stopped by itself).  All proposers done: 8 programs submitted for round 5.
+  its `--counts` run was ended by SIGTERM, EXIT 143, and its build worker pid 58741 was ORPHANED and kept CPU 1 busy until 12:32 (fixer, reports/fixes/001-hc-round5-startup.md); the earlier wording "stopped by itself" was wrong).  All proposers done: 8 programs submitted for round 5.
 - Round 5 launched (`results/hc/logs/run_round05.sh`, 5 workers on cores 0-4, round process on 0-5, scope
   MemoryMax=10G + MemorySwapMax=20G), log `results/hc/logs/round05.log`.
+- Round 5 first launch (11:58) ABORTED on its first program (dupflux-bulk diagfold-005): `BuildFrameworkTimeout:
+  build worker 1: startup took 150.1 s > 150 s` (L1).  Nothing archived.  Fixer (reports/fixes/001-hc-round5-startup.md):
+  the orphaned build worker above shared CPU 1 with round worker 1 (cross-scope CPU share gave it ~16 %); real startup
+  28 s on a free core thread, 37-54 s with a busy sibling; L1 correctly sized.  Fix: build workers die with their
+  parent (`prctl(PR_SET_PDEATHSIG, SIGKILL)` pre-exec hook in src/hc_evaluate.py) + regression test
+  tests_hc/test_hc_worker_orphan.py.  test_hc_worker_death.py run by the coordinator on cores 12-13 lent by the
+  su2qc-encoding session: 6 passed.  Tester verifying the rest.
+- Tester PASS (reports/tests/002-hc-worker-orphan-fix.md; next-num had returned a duplicate 001, renamed to 002 before
+  the first commit): tests_hc 60 passed without test_hc_worker_death.py, new test red without the fix and green with it,
+  no limit/tolerance/test changed, no thread-based caller of run_builds.  Round 5 relaunched (same script, 10 GiB).

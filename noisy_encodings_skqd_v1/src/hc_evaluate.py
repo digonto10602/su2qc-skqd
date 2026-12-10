@@ -1248,8 +1248,35 @@ def build_mem_limit_bytes():
     return int(gib * 2 ** 30) if gib > 0 else None
 
 
+_PR_SET_PDEATHSIG = 1                                           # <linux/prctl.h>
+
+
+def _libc_prctl():
+    """libc's prctl (Linux), loaded in the PARENT so that the forked child does not dlopen; None elsewhere."""
+    if not sys.platform.startswith("linux"):
+        return None
+    import ctypes
+    return ctypes.CDLL(None, use_errno=True).prctl
+
+
+def _die_with_parent(prctl, parent_pid):
+    """In the forked child, before exec (preexec_fn): the kernel sends SIGKILL to the child when its parent dies
+    (PR_SET_PDEATHSIG; it survives the exec), and the child exits at once if the parent died before the call.
+    Why: _kill_workers runs only on a Python exception in the parent; a parent ended by a signal (SIGTERM = exit 143,
+    SIGKILL, the OOM killer) left its build worker running pinned to its core.  On 2026-12-10 such an orphan (the
+    proposer's `--counts` run of spinnet-bulk frameshare/005, parent ended by SIGTERM at 11:57:20) kept core 1 busy
+    and the round-5 build worker pinned to core 1 then failed L1 (startup 150.1 s > 150 s)."""
+    if prctl is None:
+        return
+    if prctl(_PR_SET_PDEATHSIG, int(signal.SIGKILL), 0, 0, 0) != 0:
+        os._exit(70)                                             # cannot guarantee the property: do not run
+    if os.getppid() != parent_pid:
+        os._exit(70)
+
+
 def _start_worker(source_path, header, task, jobs, core=None):
-    """Start one build worker (sandboxed subprocess) on `jobs`; returns a handle for _collect_worker."""
+    """Start one build worker (sandboxed subprocess) on `jobs`; returns a handle for _collect_worker.  The worker is
+    killed by the kernel when the parent process dies (_die_with_parent), so it never outlives its round."""
     td = tempfile.TemporaryDirectory(prefix="hc-build-")
     d = pathlib.Path(td.name)
     prog, spec, out, meta, work = d / "program.py", d / "jobs.json", d / "out.json", d / "meta.json", d / "cwd"
@@ -1262,8 +1289,10 @@ def _start_worker(source_path, header, task, jobs, core=None):
     lim = build_mem_limit_bytes()
     if lim:
         env["HC_BUILD_MEM_LIMIT_BYTES"] = str(lim)
+    prctl, parent_pid = _libc_prctl(), os.getpid()
 
     def pre():
+        _die_with_parent(prctl, parent_pid)
         if core is not None:
             os.sched_setaffinity(0, {int(core)})
         if lim:
