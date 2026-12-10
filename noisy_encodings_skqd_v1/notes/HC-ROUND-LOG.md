@@ -302,3 +302,7 @@ Kept by the coordinator session.  Facts only; every number is from the file name
     (`hc_round.py --round 5`, 4-5 workers on cores 0-5, scope MemoryMax=13G + MemorySwapMax=20G, like
     `results/hc/logs/run_round04_resume3.sh`), messaging the su2qc-encoding session (su2qc-encoding-a5, cores 10-17,
     9 GiB slice) at the start and the end of the evaluation.
+  - Update just before the reboot: dupflux-start startreach proposer FINISHED and submitted
+    `005-ctx3-vertex-frame-hop.py` (trial valid; 2x3 B0 HPD [297, 175, 293] -> [245, 130, 292], B1 HPD
+    [315, 194, 310] -> [256, 141, 301], X1 <= 3.65e-13; 2x4 not counted by the evaluator; ~0.71 core-h).  Do NOT
+    relaunch it.  The other four wave-1 drafts still need their proposers relaunched.
