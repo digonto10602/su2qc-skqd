@@ -310,3 +310,9 @@ Kept by the coordinator session.  Facts only; every number is from the file name
     X1 <= 1.65e-12; n_1q only, 21/26 2x3 cases, e.g. HPD two-layer (1527, 1092, 1540) -> (1527, 1092, 1435); 2x4 by
     its scratch script only; ~0.78 core-h, slightly over 0.75).  Do NOT relaunch it.  Still to relaunch from drafts:
     dupflux-bulk finish, frameshare, termresynth.
+  - Also finished: dupflux-bulk frameshare submitted `005-merge-resynth-fixpoint.py` (trial valid, 8/26 2x3 cases
+    lower n_2q, e.g. HPD|HPD (1527, 1092, 1540) -> (1519, 1073, 1455); ~0.95 core-h, OVER 0.75; `--counts` not run)
+    and dupflux-bulk finish submitted `005-f3-t4-alternate.py` (trial valid, 8/26, HPD|HPD -> (1503, 1063, 1460);
+    2x4 segments of more than 2 factors left unchanged to protect X1 memory; ~1.12 core-h, OVER 0.75; `--counts` not
+    run).  Both re-run finish-003 on the round-4 best: overlapping gains.  Budget breaches noted for the round record.
+  - Only dupflux-bulk termresynth (draft `005-cover-walk.py`) remains of wave 1; wave 2 (spinnet) not started.
