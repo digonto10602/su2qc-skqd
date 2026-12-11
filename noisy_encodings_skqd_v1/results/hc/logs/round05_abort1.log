@@ -1,0 +1,46 @@
+dupflux-bulk: 4 submitted: compress_h/programs/dupflux-bulk/diagfold/005-axis-run-fold.py, compress_h/programs/dupflux-bulk/finish/005-f3-t4-alternate.py, compress_h/programs/dupflux-bulk/frameshare/005-merge-resynth-fixpoint.py, compress_h/programs/dupflux-bulk/termresynth/005-cover-walk.py
+dupflux-start: 1 submitted: compress_h/programs/dupflux-start/startreach/005-ctx3-vertex-frame-hop.py
+spinnet-bulk: 3 submitted: compress_h/programs/spinnet-bulk/finish/005-refinish-best.py, compress_h/programs/spinnet-bulk/frameshare/005-diag-slide-merge.py, compress_h/programs/spinnet-bulk/termresynth/005-sign-cz-absorb.py
+spinnet-start: 0 submitted: 
+[dupflux-bulk] evaluate + archive compress_h/programs/dupflux-bulk/diagfold/005-axis-run-fold.py (count gate: on)
+dupflux-bulk full 005-axis-run-fold.py: 61 cases, 1342 builds in 5 workers
+Traceback (most recent call last):
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_round.py", line 328, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_round.py", line 216, in main
+    e = A.add(task, prog, rnd, eval_kw={"jobs": a.jobs, "cores": a.cores, "best_keys": best,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_archive.py", line 153, in add
+    res = (evaluate or E.evaluate_program)(program, task, mode, chains=chains, **(eval_kw or {}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_evaluate.py", line 1881, in evaluate_program
+    irs_js, failure, wstats = run_builds(path, head, task, all_jobs, chunks, cores, while_waiting=prep,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_evaluate.py", line 1370, in run_builds
+    _wait_workers(hs, chunks, total_limit, while_waiting)
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/src/hc_evaluate.py", line 1351, in _wait_workers
+    raise BuildFrameworkTimeout(phase, k, el, lim)
+hc_evaluate.BuildFrameworkTimeout: build worker 1: startup took 150.1 s > 150 s
+EXIT round5 1
+Traceback (most recent call last):
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 294, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 273, in main
+    d = build(a.round)
+        ^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 87, in build
+    rec = _load(LEVELS / f"assembly-r{rnd:02d}.json")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/scripts/hc_report.py", line 41, in _load
+    return json.loads(pathlib.Path(p).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/digimonk/miniforge3/envs/coding/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/compress_h/levels/assembly-r05.json'
+EXIT report5 1

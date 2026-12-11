@@ -359,3 +359,8 @@ Kept by the coordinator session.  Facts only; every number is from the file name
 - Tester PASS (reports/tests/002-hc-worker-orphan-fix.md; next-num had returned a duplicate 001, renamed to 002 before
   the first commit): tests_hc 60 passed without test_hc_worker_death.py, new test red without the fix and green with it,
   no limit/tolerance/test changed, no thread-based caller of run_builds.  Round 5 relaunched (same script, 10 GiB).
+- Checkpoint 2026-12-11 09:46: round 5 relaunch running 18 h, no worker killed.  6 of 8 programs evaluated, all valid
+  and adopted: dupflux-bulk diagfold-005 (45 cases), finish-005 (27), frameshare-005 (11), termresynth-005 (10);
+  dupflux-start startreach-005 (8); spinnet-bulk finish-005 (38).  Now on spinnet-bulk frameshare-005, then
+  termresynth-005, then assembly + A6.  The first watchdog exited with code 144 at about 20:00 on 12-10 (round unaffected)
+  and was restarted.
