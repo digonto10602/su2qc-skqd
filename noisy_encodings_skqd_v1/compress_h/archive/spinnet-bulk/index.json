@@ -3448,5 +3448,840 @@
    ]
   },
   "entry": "compress_h/archive/spinnet-bulk/entries/r04-termresynth-004.json"
+ },
+ {
+  "id": "r05-finish-005",
+  "round": 5,
+  "family": "finish",
+  "parent": "best",
+  "kind": "pass",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-bulk/finish/005-refinish-best.py",
+  "program_sha256": "8012616fe192fc277f4d95d75134ccb7685e21e0af1d71ecaa0973d44e9e89fe",
+  "summary": "a pass on the best circuit of each case that folds every diagonal phase (rz, p, rzz, degenerate cz / cp) onto the affine GF(2) parity of path variables it multiplies (inputs, ancilla zeros, one fresh variable per non-monomial gate), merging the phases of one parity into one p gate (or one rzz when no single wire holds it) only where the parity stays in the span of the wire functions over the whole move, then (except on 2x4 segments of more than two factors, which keep the fold only, to hold the X1 simulator's support at the parent's) runs finish-004 unchanged (finish-003 rewrites, commutation-DAG depth schedule with the non-monomial one-qubit gates in parent order), folds once more and re-schedules; gphase gates are summed into one and free gphase(0) pads keep the non-monomial gates at their parent list index.",
+  "keys": {
+   "2x3:diag": [
+    14,
+    5,
+    13
+   ],
+   "2x3:hop0": [
+    46,
+    32,
+    82
+   ],
+   "2x3:hop1": [
+    23,
+    18,
+    38
+   ],
+   "2x3:hop2": [
+    48,
+    32,
+    82
+   ],
+   "2x3:hop3": [
+    50,
+    32,
+    81
+   ],
+   "2x3:hop4": [
+    55,
+    37,
+    91
+   ],
+   "2x3:hop5": [
+    36,
+    24,
+    57
+   ],
+   "2x3:hop6": [
+    23,
+    18,
+    39
+   ],
+   "2x3:plaq0": [
+    65,
+    40,
+    107
+   ],
+   "2x3:plaq1": [
+    61,
+    38,
+    98
+   ],
+   "2x3:hop0>hop1": [
+    69,
+    44,
+    119
+   ],
+   "2x3:hop1>hop2": [
+    71,
+    47,
+    120
+   ],
+   "2x3:hop2>hop3": [
+    98,
+    64,
+    163
+   ],
+   "2x3:hop3>hop4": [
+    105,
+    69,
+    171
+   ],
+   "2x3:hop4>hop5": [
+    91,
+    60,
+    148
+   ],
+   "2x3:hop5>hop6": [
+    59,
+    40,
+    95
+   ],
+   "2x3:hop6>plaq0": [
+    88,
+    55,
+    146
+   ],
+   "2x3:plaq0>plaq1": [
+    121,
+    76,
+    175
+   ],
+   "2x3:plaq1>diag": [
+    71,
+    42,
+    111
+   ],
+   "2x3:diag|hop0": [
+    59,
+    35,
+    92
+   ],
+   "2x3:hop6>diag": [
+    36,
+    21,
+    49
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6": [
+    269,
+    165,
+    434
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    395,
+    245,
+    623
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    274,
+    174,
+    439
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    790,
+    489,
+    1233
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    548,
+    346,
+    865
+   ],
+   "2x4:diag": [
+    24,
+    5,
+    18
+   ],
+   "2x4:hop0": [
+    46,
+    32,
+    82
+   ],
+   "2x4:hop1": [
+    23,
+    18,
+    38
+   ],
+   "2x4:hop2": [
+    48,
+    32,
+    82
+   ],
+   "2x4:hop3": [
+    71,
+    39,
+    116
+   ],
+   "2x4:hop4": [
+    55,
+    37,
+    91
+   ],
+   "2x4:hop5": [
+    59,
+    37,
+    92
+   ],
+   "2x4:hop6": [
+    50,
+    32,
+    81
+   ],
+   "2x4:hop7": [
+    55,
+    37,
+    90
+   ],
+   "2x4:hop8": [
+    36,
+    24,
+    57
+   ],
+   "2x4:hop9": [
+    23,
+    18,
+    40
+   ],
+   "2x4:plaq0": [
+    63,
+    38,
+    103
+   ],
+   "2x4:plaq1": [
+    133,
+    88,
+    225
+   ],
+   "2x4:plaq2": [
+    61,
+    38,
+    98
+   ],
+   "2x4:hop0>hop1": [
+    69,
+    44,
+    119
+   ],
+   "2x4:hop1>hop2": [
+    71,
+    47,
+    120
+   ],
+   "2x4:hop2>hop3": [
+    119,
+    70,
+    198
+   ],
+   "2x4:hop3>hop4": [
+    126,
+    75,
+    206
+   ],
+   "2x4:hop4>hop5": [
+    114,
+    74,
+    183
+   ],
+   "2x4:hop5>hop6": [
+    109,
+    69,
+    173
+   ],
+   "2x4:hop6>hop7": [
+    105,
+    69,
+    170
+   ],
+   "2x4:hop7>hop8": [
+    91,
+    60,
+    147
+   ],
+   "2x4:hop8>hop9": [
+    59,
+    40,
+    96
+   ],
+   "2x4:hop9>plaq0": [
+    86,
+    38,
+    143
+   ],
+   "2x4:plaq0>plaq1": [
+    193,
+    114,
+    300
+   ],
+   "2x4:plaq1>plaq2": [
+    191,
+    121,
+    297
+   ],
+   "2x4:plaq2>diag": [
+    81,
+    42,
+    116
+   ],
+   "2x4:diag|hop0": [
+    69,
+    35,
+    97
+   ],
+   "2x4:hop9>diag": [
+    46,
+    21,
+    55
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9": [
+    442,
+    255,
+    700
+   ],
+   "2x4:plaq0>plaq1>plaq2": [
+    251,
+    154,
+    378
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    702,
+    427,
+    1099
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    452,
+    298,
+    705
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1404,
+    853,
+    2181
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    904,
+    595,
+    1393
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-bulk/entries/r05-finish-005.json"
+ },
+ {
+  "id": "r05-frameshare-005",
+  "round": 5,
+  "family": "frameshare",
+  "parent": "best",
+  "kind": "pass",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-bulk/frameshare/005-diag-slide-merge.py",
+  "program_sha256": "8fe6bb33a795982b5cd3170dedcfa16327955ea06d9225277f124d800597a310",
+  "summary": "a pass on the best circuit of each case: (i) on each wire, every one-qubit Z-diagonal gate (p, rz, s, sdg) slides back to the earliest Z-diagonal one-qubit gate it reaches through gates that act on that wire through {I, Z} only (cx controls, cz, cp, rzz, phases) or as x (angle sign flipped, phase e^{i a} to the global phase) and merges into it as one p (rz(a) = e^{-i a/2} p(a)); (ii) two cz / cp or two rzz on one pair whose wires see only {I, Z} uses in between merge (cz cz cancels); (iii) x . x on one wire with only {I, X} uses in between cancels; (iv) the list is re-ordered by finish-004's list schedule on the commutation DAG with the non-monomial one-qubit gates (h, ry, rx, unitary) kept in parent order (code copied from compress_h/programs/spinnet-bulk/finish/004-commute-depth-schedule.py, names prefixed _f4_), kept only if the key falls, and gphase(0) pads put every matched non-monomial gate back at its parent list index; all decisions read gate names and wires only.",
+  "keys": {
+   "2x3:diag": [
+    14,
+    5,
+    13
+   ],
+   "2x3:hop0": [
+    46,
+    32,
+    82
+   ],
+   "2x3:hop1": [
+    23,
+    18,
+    38
+   ],
+   "2x3:hop2": [
+    48,
+    32,
+    82
+   ],
+   "2x3:hop3": [
+    50,
+    32,
+    81
+   ],
+   "2x3:hop4": [
+    55,
+    37,
+    91
+   ],
+   "2x3:hop5": [
+    36,
+    24,
+    57
+   ],
+   "2x3:hop6": [
+    23,
+    18,
+    39
+   ],
+   "2x3:plaq0": [
+    65,
+    40,
+    107
+   ],
+   "2x3:plaq1": [
+    61,
+    38,
+    98
+   ],
+   "2x3:hop0>hop1": [
+    69,
+    44,
+    119
+   ],
+   "2x3:hop1>hop2": [
+    71,
+    47,
+    120
+   ],
+   "2x3:hop2>hop3": [
+    98,
+    64,
+    163
+   ],
+   "2x3:hop3>hop4": [
+    105,
+    69,
+    171
+   ],
+   "2x3:hop4>hop5": [
+    91,
+    60,
+    148
+   ],
+   "2x3:hop5>hop6": [
+    59,
+    40,
+    95
+   ],
+   "2x3:hop6>plaq0": [
+    88,
+    55,
+    146
+   ],
+   "2x3:plaq0>plaq1": [
+    121,
+    76,
+    175
+   ],
+   "2x3:plaq1>diag": [
+    71,
+    42,
+    111
+   ],
+   "2x3:diag|hop0": [
+    59,
+    35,
+    92
+   ],
+   "2x3:hop6>diag": [
+    36,
+    21,
+    49
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6": [
+    269,
+    165,
+    434
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    395,
+    245,
+    623
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    274,
+    174,
+    439
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    790,
+    489,
+    1233
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    548,
+    346,
+    865
+   ],
+   "2x4:diag": [
+    24,
+    5,
+    18
+   ],
+   "2x4:hop0": [
+    46,
+    32,
+    82
+   ],
+   "2x4:hop1": [
+    23,
+    18,
+    38
+   ],
+   "2x4:hop2": [
+    48,
+    32,
+    82
+   ],
+   "2x4:hop3": [
+    71,
+    39,
+    117
+   ],
+   "2x4:hop4": [
+    55,
+    37,
+    91
+   ],
+   "2x4:hop5": [
+    59,
+    37,
+    92
+   ],
+   "2x4:hop6": [
+    50,
+    32,
+    81
+   ],
+   "2x4:hop7": [
+    55,
+    37,
+    90
+   ],
+   "2x4:hop8": [
+    36,
+    24,
+    57
+   ],
+   "2x4:hop9": [
+    23,
+    18,
+    40
+   ],
+   "2x4:plaq0": [
+    63,
+    38,
+    103
+   ],
+   "2x4:plaq1": [
+    133,
+    88,
+    225
+   ],
+   "2x4:plaq2": [
+    61,
+    38,
+    98
+   ],
+   "2x4:hop0>hop1": [
+    69,
+    44,
+    119
+   ],
+   "2x4:hop1>hop2": [
+    71,
+    47,
+    120
+   ],
+   "2x4:hop2>hop3": [
+    119,
+    70,
+    198
+   ],
+   "2x4:hop3>hop4": [
+    126,
+    75,
+    206
+   ],
+   "2x4:hop4>hop5": [
+    114,
+    74,
+    183
+   ],
+   "2x4:hop5>hop6": [
+    109,
+    69,
+    174
+   ],
+   "2x4:hop6>hop7": [
+    105,
+    69,
+    170
+   ],
+   "2x4:hop7>hop8": [
+    91,
+    60,
+    147
+   ],
+   "2x4:hop8>hop9": [
+    59,
+    40,
+    96
+   ],
+   "2x4:hop9>plaq0": [
+    86,
+    38,
+    143
+   ],
+   "2x4:plaq0>plaq1": [
+    193,
+    114,
+    300
+   ],
+   "2x4:plaq1>plaq2": [
+    191,
+    121,
+    297
+   ],
+   "2x4:plaq2>diag": [
+    81,
+    42,
+    116
+   ],
+   "2x4:diag|hop0": [
+    69,
+    35,
+    97
+   ],
+   "2x4:hop9>diag": [
+    46,
+    21,
+    55
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9": [
+    442,
+    255,
+    700
+   ],
+   "2x4:plaq0>plaq1>plaq2": [
+    251,
+    147,
+    372
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    702,
+    401,
+    1093
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    452,
+    278,
+    705
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1404,
+    798,
+    2169
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    904,
+    512,
+    1393
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-bulk/entries/r05-frameshare-005.json"
+ },
+ {
+  "id": "r05-termresynth-005",
+  "round": 5,
+  "family": "termresynth",
+  "parent": null,
+  "kind": "segment",
+  "valid": true,
+  "reason": "ok",
+  "program": "compress_h/programs/spinnet-bulk/termresynth/005-sign-cz-absorb.py",
+  "program_sha256": "8709f23a0fb3b1cbd5d22a44e97a51215c89a5f665df5a0a1357e73f206de9ef",
+  "summary": "termresynth 004 (pivot-frame plaquette runs with junctions, frameshare 003 hop runs, diag phase fold) plus three exact changes: (1) a plaquette whose pivot table D carries one wire s in every Walsh term (2x3 plaq1 and 2x4 plaq1: s = link 2) runs its walk on the terms without s between two cz(s, pivot) at the walk ends (h.cx(s,p) = cz(s,p).h), (2) every cz whose parity f_a xor f_b (affine wire tracking of the whole segment) some single wire holds somewhere becomes p(pi/2) a, p(pi/2) b and one p(-+pi/2) on that carrier, and h.cx / cx.h pairs whose cz form is absorbable that way are turned into it, (3) each plaquette keeps up to 6 near-tie frames (within 3 two-qubit gates of its best) and a run picks its frames by coordinate descent on the run key; the build emits with and without (1)-(2) and keeps the smaller key (2x3 plaq0>plaq1 122 -> 120, HPD layer 396 -> 394, two layers 792 -> 788; 2x4 plaq0>plaq1 193 -> 192, plaq1>plaq2 191 -> 190, plaq group 251 -> 250, HPD layer 702 -> 701, two layers 1404 -> 1402).",
+  "keys": {
+   "2x3:diag": [
+    14,
+    8,
+    13
+   ],
+   "2x3:hop0>hop1": [
+    69,
+    48,
+    128
+   ],
+   "2x3:hop1>hop2": [
+    71,
+    47,
+    128
+   ],
+   "2x3:hop2>hop3": [
+    98,
+    65,
+    180
+   ],
+   "2x3:hop3>hop4": [
+    105,
+    71,
+    192
+   ],
+   "2x3:hop4>hop5": [
+    91,
+    62,
+    162
+   ],
+   "2x3:hop5>hop6": [
+    59,
+    42,
+    99
+   ],
+   "2x3:hop6>plaq0": [
+    88,
+    57,
+    146
+   ],
+   "2x3:plaq0>plaq1": [
+    120,
+    80,
+    181
+   ],
+   "2x3:plaq1>diag": [
+    70,
+    45,
+    114
+   ],
+   "2x3:diag|hop0": [
+    59,
+    39,
+    104
+   ],
+   "2x3:hop6>diag": [
+    36,
+    24,
+    53
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    394,
+    260,
+    666
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    274,
+    183,
+    485
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag": [
+    788,
+    520,
+    1332
+   ],
+   "2x3:hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>diag": [
+    548,
+    365,
+    970
+   ],
+   "2x4:diag": [
+    24,
+    12,
+    18
+   ],
+   "2x4:hop0>hop1": [
+    69,
+    48,
+    128
+   ],
+   "2x4:hop1>hop2": [
+    71,
+    47,
+    128
+   ],
+   "2x4:hop2>hop3": [
+    119,
+    71,
+    223
+   ],
+   "2x4:hop3>hop4": [
+    126,
+    77,
+    235
+   ],
+   "2x4:hop4>hop5": [
+    114,
+    76,
+    206
+   ],
+   "2x4:hop5>hop6": [
+    109,
+    71,
+    194
+   ],
+   "2x4:hop6>hop7": [
+    105,
+    71,
+    190
+   ],
+   "2x4:hop7>hop8": [
+    91,
+    62,
+    160
+   ],
+   "2x4:hop8>hop9": [
+    59,
+    42,
+    100
+   ],
+   "2x4:hop9>plaq0": [
+    85,
+    40,
+    146
+   ],
+   "2x4:plaq0>plaq1": [
+    191,
+    126,
+    303
+   ],
+   "2x4:plaq1>plaq2": [
+    189,
+    124,
+    309
+   ],
+   "2x4:plaq2>diag": [
+    80,
+    48,
+    119
+   ],
+   "2x4:diag|hop0": [
+    69,
+    41,
+    109
+   ],
+   "2x4:hop9>diag": [
+    46,
+    24,
+    59
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    699,
+    428,
+    1173
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    452,
+    298,
+    784
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag": [
+    1398,
+    855,
+    2346
+   ],
+   "2x4:hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>diag": [
+    904,
+    595,
+    1568
+   ]
+  },
+  "entry": "compress_h/archive/spinnet-bulk/entries/r05-termresynth-005.json"
  }
 ]

@@ -364,3 +364,7 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   dupflux-start startreach-005 (8); spinnet-bulk finish-005 (38).  Now on spinnet-bulk frameshare-005, then
   termresynth-005, then assembly + A6.  The first watchdog exited with code 144 at about 20:00 on 12-10 (round unaffected)
   and was restarted.
+- Round 5 DONE 2026-12-12 (round05.log: EXIT round5 0, EXIT report5 0; 174555 s wall, 831050 core-s; no worker killed).
+  All 8 programs valid and adopted (spinnet-bulk frameshare-005 on 4 cases, termresynth-005 on 10).  Assembly + A6
+  end-to-end verify: 64/64 units valid, max X1 2.34e-11 (dupflux U2 2x4 HPD), no revocation.  Level table:
+  compress_h/levels/round-05.md.  This ends the approved rounds 2-5; no further round is launched without the owner.
