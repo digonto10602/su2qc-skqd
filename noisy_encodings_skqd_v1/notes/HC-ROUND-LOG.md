@@ -368,3 +368,6 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   All 8 programs valid and adopted (spinnet-bulk frameshare-005 on 4 cases, termresynth-005 on 10).  Assembly + A6
   end-to-end verify: 64/64 units valid, max X1 2.34e-11 (dupflux U2 2x4 HPD), no revocation.  Level table:
   compress_h/levels/round-05.md.  This ends the approved rounds 2-5; no further round is launched without the owner.
+- 2026-12-14: owner chose "noisy VQE on round 5": rerun H5 on the compressed circuits.  Chain per PLAN-HC section 5:
+  HC7 freeze hc_v1 (executor started, cores 0-6, 10G scope) -> HC8 physics checks P1-P5 -> HC9 re-time + N1 ->
+  H5 rerun with --circuits hc_v1 -> HC10 tester P6 -> HC11 report.  Explainer pages updated to round 5 (not committed).
