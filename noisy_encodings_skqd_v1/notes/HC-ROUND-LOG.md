@@ -381,3 +381,9 @@ Kept by the coordinator session.  Facts only; every number is from the file name
 - HC7 tester PASS (reports/tests/003-hc-freeze.md; next-num returned a duplicate 001 again, renamed): 112/112 recount,
   refusal on tampered records, 9 U4 2x3 ansatz states equal h_circuits to 1.8e-14, tests_hc 68 passed.  Open nit:
   hc_freeze.py --units silently ignores an unknown id (header shows complete:false).
+- 2026-12-15 H-side hc_v1 path READY (executor) + tester PASS (reports/tests/004-h5-hc-v1-path.md): --circuits h3|hc_v1
+  in h_noisy_eval.py / h_queue.py (default h3 bit-identical), src/h_hcv1.py (export + flat-list block rule, wmax 10),
+  tests_h 63 passed; block vs own dense statevector <= 1.2e-14; P0 from own fault count agrees to 4e-14.  Note: hc_v1
+  P0 much higher (e.g. dupflux 2x3 B0 HPD L1 0.321 -> 0.744 on H2-2) but ~2.3x more seconds per faulty trajectory;
+  traj_sparse charges some exactly-diagonal merged 1q runs (rounding), <= 0.5% of -ln P0, h3 and hc_v1 alike: planner
+  matter if ever fixed.  H6/H7 scripts not adapted.  tests_h/ is untracked in git (committed now with this step).

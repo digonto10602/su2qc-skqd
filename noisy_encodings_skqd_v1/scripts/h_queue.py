@@ -32,6 +32,20 @@ Launch (desktop rule: cores 13-17, one thread per process, capped user scope):
   systemd-run --user --scope --unit=skqd-h5 -p MemoryMax=8G -p MemorySwapMax=0 -p OOMPolicy=continue \\
      taskset -c 13-17 python -u scripts/h_queue.py run --workers 5 >> results/h/logs/h5_queue.log 2>&1
   python scripts/h_queue.py status | merge | stop
+
+Circuit source (`--circuits h3|hc_v1`, default h3; plan notes/PLAN-HC-vqe-compression.md section 6, owner decision
+2026-12-14).  h3: everything above, unchanged (same paths, same calls).  hc_v1: the frozen compressed circuits
+(src/h_hcv1.py), a separate tree that never touches the h3 files:
+  exports  results/h/export_hc_v1/   (h_hcv1.export_circuit; the h_chunk export format, so h_chunk.run_chunk runs it)
+  queue, chunks, cells, h5_summary.json, BLOCKED.json   under results/h/noisy_hc_v1/
+  timing   --timing PATH (default results/h/noisy_hc_v1/timing.json = scripts/h_noisy_eval.py --circuits hc_v1; HC9
+           may write results/hc/frozen/timing.json with H_NOISY_OUTD=results/hc/frozen and pass that path here)
+  N6       `--n6 inherit` (default for hc_v1): plan section 6 keeps the estimator checks (N1-N3, N6) on H3; the summary
+           reads results/h/noisy/n6.json (read-only) and records its path; `--n6 run` runs N6 on the hc_v1 circuit.
+  the Perlmutter hook of the last group is off (scripts/h_perlmutter.py packages h3 exports only).
+The choice reaches the spawned workers through the environment (H_CIRCUITS, H_QUEUE_TIMING, H_QUEUE_N6, H_HCV1_WMAX);
+a plan.json written for one source refuses to run under another.  H_QUEUE_SANDBOX=<dir> (hc_v1 only; tests and smoke
+runs) puts the hc_v1 queue and export trees under <dir>.
 """
 from __future__ import annotations
 
@@ -41,10 +55,59 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXP
     os.environ[_v] = "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
-NOISY = os.path.join(STUDY, "results", "h", "noisy")
-TMP = os.path.join(NOISY, "tmp")
-os.makedirs(TMP, exist_ok=True)
-os.environ["TMPDIR"] = TMP                          # c2x4's private cache dir (h_circuits) and mp files go here
+CIRCUITS_CHOICES = ("h3", "hc_v1")
+H3_NOISY = os.path.join(STUDY, "results", "h", "noisy")
+
+
+def _configure():
+    """Module paths from the environment (H_CIRCUITS default h3, H_QUEUE_TIMING, H_QUEUE_N6, H_HCV1_WMAX); h3 gives
+    exactly the paths of before."""
+    global CIRCUITS, WMAX, N6_MODE, NOISY, TMP, QDIR, PLAN, STATE, CTL, STOPF, CHUNKS, CELLS, SUMMARY, N6_JSON
+    global BLOCKED, TIMING, EXPORT
+    CIRCUITS = os.environ.get("H_CIRCUITS", "h3")
+    if CIRCUITS not in CIRCUITS_CHOICES:
+        raise ValueError(f"H_CIRCUITS={CIRCUITS!r} not in {CIRCUITS_CHOICES}")
+    WMAX = int(os.environ["H_HCV1_WMAX"]) if os.environ.get("H_HCV1_WMAX") else None
+    NOISY = H3_NOISY if CIRCUITS == "h3" else os.path.join(STUDY, "results", "h", "noisy_" + CIRCUITS)
+    N6_MODE = os.environ.get("H_QUEUE_N6") or ("run" if CIRCUITS == "h3" else "inherit")
+    if N6_MODE not in ("run", "inherit") or (CIRCUITS == "h3" and N6_MODE != "run"):
+        raise ValueError(f"N6 mode {N6_MODE!r} with circuits {CIRCUITS}")
+    TMP = os.path.join(NOISY, "tmp")
+    os.makedirs(TMP, exist_ok=True)
+    os.environ["TMPDIR"] = TMP                      # c2x4's private cache dir (h_circuits) and mp files go here
+    import tempfile
+    tempfile.tempdir = None
+    QDIR = os.path.join(NOISY, "queue")
+    PLAN = os.path.join(QDIR, "plan.json")
+    STATE = os.path.join(QDIR, "state.json")
+    CTL = os.path.join(QDIR, "ctl.json")
+    STOPF = os.path.join(QDIR, "STOP")
+    CHUNKS = os.path.join(NOISY, "chunks")
+    CELLS = os.path.join(NOISY, "cells")
+    SUMMARY = os.path.join(NOISY, "h5_summary.json")
+    N6_JSON = os.path.join(NOISY, "n6.json")
+    BLOCKED = (os.path.join(STUDY, "results", "h", "BLOCKED.json") if CIRCUITS == "h3"
+               else os.path.join(NOISY, "BLOCKED.json"))
+    TIMING = os.environ.get("H_QUEUE_TIMING") or os.path.join(NOISY, "timing.json")
+    if CIRCUITS == "h3" and os.path.abspath(TIMING) != os.path.join(H3_NOISY, "timing.json"):
+        raise ValueError("--timing applies to --circuits hc_v1 only")
+    EXPORT = os.path.join(STUDY, "results", "h", "export") if CIRCUITS == "h3" else \
+        os.path.join(STUDY, "results", "h", "export_" + CIRCUITS)
+    sandbox = os.environ.get("H_QUEUE_SANDBOX")      # tests / smoke runs only: relocate the hc_v1 trees
+    if sandbox:
+        if CIRCUITS == "h3":
+            raise ValueError("H_QUEUE_SANDBOX applies to --circuits hc_v1 only")
+        NOISY, EXPORT = os.path.join(sandbox, "noisy_" + CIRCUITS), os.path.join(sandbox, "export_" + CIRCUITS)
+        os.makedirs(os.path.join(NOISY, "tmp"), exist_ok=True)
+        TMP = os.path.join(NOISY, "tmp")
+        os.environ["TMPDIR"] = TMP
+        QDIR, CHUNKS, CELLS = (os.path.join(NOISY, x) for x in ("queue", "chunks", "cells"))
+        PLAN, STATE, CTL, STOPF = (os.path.join(QDIR, x) for x in ("plan.json", "state.json", "ctl.json", "STOP"))
+        SUMMARY, N6_JSON, BLOCKED = (os.path.join(NOISY, x) for x in ("h5_summary.json", "n6.json", "BLOCKED.json"))
+        TIMING = os.environ.get("H_QUEUE_TIMING") or os.path.join(NOISY, "timing.json")
+
+
+_configure()
 
 import argparse  # noqa: E402
 import concurrent.futures as cf  # noqa: E402
@@ -64,17 +127,8 @@ import numpy as np  # noqa: E402
 
 import h_chunk as HK  # noqa: E402
 
-QDIR = os.path.join(NOISY, "queue")
-PLAN = os.path.join(QDIR, "plan.json")
-STATE = os.path.join(QDIR, "state.json")
-CTL = os.path.join(QDIR, "ctl.json")
-STOPF = os.path.join(QDIR, "STOP")
-CHUNKS = os.path.join(NOISY, "chunks")
-CELLS = os.path.join(NOISY, "cells")
-SUMMARY = os.path.join(NOISY, "h5_summary.json")
-N6_JSON = os.path.join(NOISY, "n6.json")
-BLOCKED = os.path.join(STUDY, "results", "h", "BLOCKED.json")
-TIMING = os.path.join(NOISY, "timing.json")
+if os.path.abspath(os.path.join(STUDY, "results", "h", "export")) != os.path.abspath(HK.EXPORT_ROOT):
+    raise AssertionError("h3 export root differs from h_chunk.EXPORT_ROOT")
 
 DEVICES = ("quantinuum_h2_2", "quantinuum_helios_1")
 TARGET_CHUNK_S = 300.0                               # predicted desktop seconds per chunk (resumability granularity)
@@ -160,13 +214,18 @@ def make_plan():
     # N6
     enc, Lx, twoB, var, L, dev = N6_CELL
     N, key = HN.skqd_plan_shots(dev, twoB)
-    n6sub = next(c for c in cells if (c["enc"], c["Lx"], c["twoB"], c["var"], c["L"], c["device"]) == N6_CELL)
-    p0 = load(os.path.join(STUDY, "results", "h", "noisy", "parts",
-                           f"timing__{enc}__{Lx}__{var}__{L}__fast.json"))
-    P0 = next(s["P0"] for s in p0["subs"] if s["twoB"] == twoB and s["device"] == dev)
+    if N6_MODE == "inherit":                         # hc_v1: N6 stays on H3 (no N6 chunk is planned here)
+        N = 0
+        n6sub = {"group": "n6"}
+    else:
+        n6sub = next(c for c in cells if (c["enc"], c["Lx"], c["twoB"], c["var"], c["L"], c["device"]) == N6_CELL)
+        p0 = load(os.path.join(os.path.dirname(TIMING), "parts", f"timing__{enc}__{Lx}__{var}__{L}__fast.json"))
+        P0 = next(s["P0"] for s in p0["subs"] if s["twoB"] == twoB and s["device"] == dev)
     n6 = {"cell": HK.cell_name(enc, Lx), "cid": HK.cid_name(twoB, var, L), "device": dev, "shots": N,
           "shots_source": f"results/f/physics_E.json datasets[{key}].plan_total_shots", "chunk_shots": N6_CHUNK_SHOTS,
           "chunks": [], "group": n6sub["group"]}
+    if N6_MODE == "inherit":
+        n6.update({"mode": "inherit", "shots_source": "none: N6 inherited from results/h/noisy/n6.json"})
     start = 0
     k = 0
     while start < N:
@@ -184,7 +243,9 @@ def make_plan():
             return (0, L, 0 if var == "HPD" else 1)
         return (2, -gr["predicted_core_h_timing"], 0)
     groups.sort(key=gorder)
-    return {"what": "H5 queue plan (frozen at first run; a rerun reads it)", "label": HK.LABEL,
+    extra = {} if CIRCUITS == "h3" else {"circuits": CIRCUITS, "n6_mode": N6_MODE, "hc_v1_wmax": WMAX,
+                                          "export_root": rel(EXPORT)}
+    return {**extra, "what": "H5 queue plan (frozen at first run; a rerun reads it)", "label": HK.LABEL,
             "target_chunk_s": TARGET_CHUNK_S, "init_s_allowance": INIT_S, "cap_core_h_per_group": CAP_CORE_H,
             "N4_tol": {f"2x{k}": v for k, v in N4_TOL.items()}, "N6_cell": list(N6_CELL), "last_group": list(LAST_GROUP),
             "groups": groups, "group_order": [g["key"] for g in groups], "exports": exports, "cells": cells, "n6": n6,
@@ -199,18 +260,33 @@ def run_task(task):
     t0 = time.time()
     kind = task["kind"]
     if kind == "export":
-        r = HK.export_circuit(task["enc"], task["Lx"], task["twoB"], task["var"], task["L"], engine=task["engine"])
+        if CIRCUITS == "h3":
+            r = HK.export_circuit(task["enc"], task["Lx"], task["twoB"], task["var"], task["L"], engine=task["engine"])
+        else:
+            import h_hcv1 as HV
+            r = HV.export_circuit(task["enc"], task["Lx"], task["twoB"], task["var"], task["L"], circuits=CIRCUITS,
+                                  root=EXPORT, engine=task["engine"], wmax=WMAX)
         return {"task": task, "wall_s": time.time() - t0, "peak_rss_MiB": HK.peak_rss_mib(),
                 "export_wall_s": r.get("export_wall_s")}
     if kind == "chunk":
-        m = HK.run_chunk(task["cell"], task["device"], task["cid"], task["chunk"], task["start"], task["n"], CHUNKS)
+        m = HK.run_chunk(task["cell"], task["device"], task["cid"], task["chunk"], task["start"], task["n"], CHUNKS,
+                         **_xroot())
     elif kind == "n6":
         m = HK.run_shot_chunk(task["cell"], task["device"], task["cid"], task["chunk"], task["start"], task["n"],
-                              CHUNKS, tag="n6")
+                              CHUNKS, tag="n6", **_xroot())
     else:
         raise ValueError(kind)
     return {"task": task, "wall_s": time.time() - t0, "peak_rss_MiB": HK.peak_rss_mib(),
             "skipped": m is None}
+
+
+def _xroot():
+    """Export root keyword for h_chunk (none for h3: the calls of before)."""
+    return {} if CIRCUITS == "h3" else {"export_root": EXPORT}
+
+
+def xdir(cell, cid):
+    return HK.export_dir(cell, cid, EXPORT)
 
 
 # ------------------------------------------------------------------------------------------------ bookkeeping
@@ -234,7 +310,7 @@ def chunk_total_s(c, k):
 
 
 def export_done(e):
-    return os.path.exists(os.path.join(HK.export_dir(e["cell"], e["cid"]), "export.json"))
+    return os.path.exists(os.path.join(xdir(e["cell"], e["cid"]), "export.json"))
 
 
 def cell_chunks(c, state):
@@ -264,7 +340,7 @@ def group_used_s(plan, state, gk):
                 s += chunk_total_s(c, k)
     for e in plan["exports"]:
         if e["group"] == gk and export_done(e):
-            s += load(os.path.join(HK.export_dir(e["cell"], e["cid"]), "export.json"))["export_wall_s"]
+            s += load(os.path.join(xdir(e["cell"], e["cid"]), "export.json"))["export_wall_s"]
     return s
 
 
@@ -287,7 +363,7 @@ def merge_cell(plan, state, c, final_reason=None):
     clean = metas[0]["clean"]
     bseed = HN.seed_of("H5_bootstrap", c["cell"], c["device"], c["cid"], len(done))
     S = HN.stratified(P0, clean, cat("w"), cat("e"), cat("a"), cat("b"), seed=bseed)
-    exp = load(os.path.join(HK.export_dir(c["cell"], c["cid"]), "export.json"))
+    exp = load(os.path.join(xdir(c["cell"], c["cid"]), "export.json"))
     E0 = exp["E0"]
     nfl = S["N_f"]
     complete = len(done) == len(chs)
@@ -348,13 +424,17 @@ def merge_cell(plan, state, c, final_reason=None):
                     "peak_rss_MiB": m["peak_rss_MiB"], "host": m["host"]} for m in metas],
         "seed_rule": metas[0]["seed_rule"], "bootstrap_seed": bseed, "nboot": S["nboot"],
         "noise_spec": {"file": metas[0]["noise_spec_file"], "sha256": metas[0]["noise_spec_sha256"]},
-        "export": {"dir": rel(HK.export_dir(c["cell"], c["cid"])), "files_sha256": exp["files"]},
+        "export": {"dir": rel(xdir(c["cell"], c["cid"])), "files_sha256": exp["files"]},
         "core_hours_chunks": used / 3600, "s_per_trajectory_measured": (sum(m["timing_s"]["simulate"] for m in metas)
                                                                        / max(nfl, 1)),
         "s_per_trajectory_timing": c["s_per_trajectory_timing"],
         "peak_rss_MiB_max": max(m["peak_rss_MiB"] for m in metas),
         "flags": st.get("flags", []),
         "provenance": HA.provenance(cores_note="chunks ran in the skqd-h5 scope, taskset 13-17, one thread each")}
+    if CIRCUITS != "h3":
+        out.update({"circuits": CIRCUITS, "frozen": exp["frozen"], "block_rule": exp["block_rule"],
+                    "n_blocks": exp["n_blocks"]})
+        out["provenance"] = HA.provenance(cores_note="chunk workers' cores: see each chunk's host; queue cores here")
     dump(out, cell_path(c["enc"], c["Lx"], c["device"], c["twoB"], c["var"], c["L"]))
     return out
 
@@ -362,6 +442,8 @@ def merge_cell(plan, state, c, final_reason=None):
 def merge_n6(plan, state):
     import h_ansatz as HA
     import h_noisy as HN
+    if N6_MODE == "inherit":
+        return None
     n6 = plan["n6"]
     c6 = {"cell": n6["cell"], "device": n6["device"], "cid": n6["cid"]}
     done = [k for k, _, _, _ in n6["chunks"] if chunk_done(c6, k, "n6")]
@@ -442,7 +524,7 @@ def write_summary(plan, state, t_run=None):
         if r["status"] == "PARTIAL_DESKTOP_MOVED_TO_PERLMUTTER" and r["flags"]:
             return r["N5"] != "FAIL" and r["N7"] != "FAIL"
         return False
-    n6 = load(N6_JSON)
+    n6 = load(N6_JSON) if N6_MODE == "run" else load(os.path.join(H3_NOISY, "n6.json"))
     groups = {}
     for g in plan["groups"]:
         groups[g["key"]] = {"used_core_h": group_used_s(plan, state, g["key"]) / 3600,
@@ -458,6 +540,12 @@ def write_summary(plan, state, t_run=None):
          "cells_present": sum(r["status"] is not None for r in rows), "rows": rows, "groups": groups,
          "N6": None if n6 is None else {k: n6[k] for k in ("status", "E_shot", "E_PS_stratified", "sigma_shot_at_N",
                                                             "difference", "z_sigma_shot", "shots")},
+         **({} if CIRCUITS == "h3" else {
+             "circuits": CIRCUITS, "export_root": rel(EXPORT), "timing_source": rel(TIMING),
+             "N6_mode": N6_MODE, "N6_source": rel(N6_JSON if N6_MODE == "run" else os.path.join(H3_NOISY, "n6.json")),
+             "N6_note": ("plan notes/PLAN-HC-vqe-compression.md section 6: the estimator checks N1-N3 and N6 stay on "
+                         "the H3 circuits; N6 here is the H3 result" if N6_MODE == "inherit" else
+                         "N6 run on the hc_v1 circuit")}),
          "events": state.get("events", []), "predicted_desktop_core_h_plan": plan["predicted_desktop_core_h"],
          "core_hours_used": sum(g["used_core_h"] for g in groups.values()) + (0 if n6 is None else n6["core_hours"]),
          "provenance": HA.provenance(merge_wall_s=t_run)}
@@ -500,7 +588,7 @@ def pending_tasks(plan, state, inflight_keys):
                  "start": start, "n": n, "pred": pred, "group": c["group"], "path": c["path"]})
     n6 = plan["n6"]
     n6_tasks = []
-    if (n6["cell"], n6["cid"]) in ready:
+    if N6_MODE == "run" and (n6["cell"], n6["cid"]) in ready:
         c6 = {"cell": n6["cell"], "device": n6["device"], "cid": n6["cid"]}
         for k, start, n, pred in n6["chunks"]:
             key = f"n6|{k}"
@@ -569,7 +657,10 @@ def handle_cap(plan, state, gk, a):
                                            "event": "cap", "group": gk, "used_core_h": used, "missing": missing})
     log(f"CAP: group {gk} stopped at {used:.2f} core-hours; {sum(len(m['chunks']) for m in missing)} chunks left "
         "-> Perlmutter (h_perlmutter.py remaining)")
-    if not a.no_perlmutter_hook:
+    if CIRCUITS != "h3":
+        log("Perlmutter hook off for --circuits %s (h_perlmutter.py packages h3 exports only)" % CIRCUITS)
+        state["events"].append({"event": "perlmutter_hook_skipped", "circuits": CIRCUITS})
+    elif not a.no_perlmutter_hook:
         cmd = [sys.executable, os.path.join(HERE, "h_perlmutter.py"), "remaining", "--group", gk]
         p = subprocess.run(cmd, capture_output=True, text=True, cwd=STUDY)
         log(f"h_perlmutter remaining: rc {p.returncode}\n{p.stdout[-2000:]}\n{p.stderr[-2000:]}")
@@ -585,6 +676,7 @@ def run(a):
         dump(plan, PLAN)
         log(f"plan written: {len(plan['cells'])} cells, {sum(len(c['chunks']) for c in plan['cells'])} chunks, "
             f"{len(plan['n6']['chunks'])} N6 chunks, predicted {plan['predicted_desktop_core_h']:.2f} core-h")
+    _plan_guard(plan)
     state = load(STATE) or {"cells": {}, "groups": {}, "events": [], "worker_deaths": 0}
     if not os.path.exists(CTL):
         dump({"workers": a.workers}, CTL)
@@ -707,6 +799,13 @@ def run(a):
     return 0
 
 
+def _plan_guard(plan):
+    """A plan is run only under the circuit source (and N6 mode) it was written for."""
+    got = (plan.get("circuits", "h3"), plan.get("n6_mode", "run"))
+    if got != (CIRCUITS, N6_MODE):
+        raise RuntimeError(f"{PLAN} was written for circuits/N6 {got}, this run is {(CIRCUITS, N6_MODE)}")
+
+
 def print_status(plan, state, inflight=None):
     tot = done = 0
     rem_s = 0.0
@@ -720,7 +819,8 @@ def print_status(plan, state, inflight=None):
     n6 = plan["n6"]
     c6 = {"cell": n6["cell"], "device": n6["device"], "cid": n6["cid"]}
     d6 = sum(chunk_done(c6, k, "n6") for k, _, _, _ in n6["chunks"])
-    rem_s += sum(p for k, _, _, p in n6["chunks"] if not chunk_done(c6, k, "n6"))
+    if N6_MODE == "run":
+        rem_s += sum(p for k, _, _, p in n6["chunks"] if not chunk_done(c6, k, "n6"))
     ncell = sum(os.path.exists(os.path.join(STUDY, c["path"])) for c in plan["cells"])
     ctl = load(CTL, {}) or {}
     log(f"status: chunks {done}/{tot}, N6 chunks {d6}/{len(n6['chunks'])}, cells merged {ncell}/{len(plan['cells'])}; "
@@ -733,7 +833,19 @@ def main():
     ap.add_argument("cmd", choices=["run", "plan", "status", "merge", "stop"])
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--no-perlmutter-hook", action="store_true")
+    ap.add_argument("--circuits", choices=CIRCUITS_CHOICES, default=None,
+                    help="circuit source (default: env H_CIRCUITS, else h3)")
+    ap.add_argument("--timing", default=None, help="hc_v1: timing.json of the timing pass on the hc_v1 circuits")
+    ap.add_argument("--n6", choices=("run", "inherit"), default=None, help="hc_v1: N6 (default inherit from h3)")
+    ap.add_argument("--wmax", type=int, default=None, help="hc_v1 block width (default h_hcv1.WMAX)")
     a = ap.parse_args()
+    for opt, env in ((a.circuits, "H_CIRCUITS"), (a.timing, "H_QUEUE_TIMING"), (a.n6, "H_QUEUE_N6"),
+                     (a.wmax, "H_HCV1_WMAX")):
+        if opt is not None:
+            os.environ[env] = os.path.abspath(opt) if env == "H_QUEUE_TIMING" else str(opt)
+    _configure()                                     # the spawned workers read the same environment
+    if CIRCUITS == "h3" and WMAX is not None:
+        raise ValueError("--wmax applies to --circuits hc_v1 only")
     if a.cmd == "plan":
         os.makedirs(QDIR, exist_ok=True)
         if not os.path.exists(PLAN):
@@ -749,6 +861,7 @@ def main():
         print(f"wrote {STOPF}")
         return 0
     plan = load(PLAN)
+    _plan_guard(plan)
     state = load(STATE) or {"cells": {}, "groups": {}, "events": []}
     if a.cmd == "status":
         print_status(plan, state)

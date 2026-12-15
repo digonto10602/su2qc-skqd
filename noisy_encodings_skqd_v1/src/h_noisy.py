@@ -169,11 +169,28 @@ def start_of(sec, spec):
     return HN.start_of(sec, spec)
 
 
-class Circuit:
-    """One encoded HVA circuit: IR, wires, term blocks (spin network), sector, ansatz, angles."""
+CIRCUITS = ("h3", "hc_v1")                 # circuit source: H3 (h_circuits) or the frozen compressed family (HC7)
 
-    def __init__(self, enc, Lx, twoB, variant, L, choice, sec=None):
+
+def circuits_ir(circuits, b, ans, x):
+    """(ir, info) of the circuit source `circuits` for an h_ansatz.Ansatz at parameter vector x: 'h3' =
+    h_circuits.ansatz_ir (finished), 'hc_v1' = hc_circuits.ansatz_ir (the frozen family, src/h_hcv1.py)."""
+    if circuits == "h3":
+        return HC.ansatz_ir(b, ans, x, finish=True)
+    if circuits == "hc_v1":
+        import h_hcv1
+        return h_hcv1.ansatz_ir(b, ans, x)
+    raise ValueError(f"circuit source {circuits!r} not in {CIRCUITS}")
+
+
+class Circuit:
+    """One encoded HVA circuit: IR, wires, term blocks (spin network), sector, ansatz, angles.
+    circuits='h3' (default): the H3 circuit, spin-network term blocks (unchanged).  circuits='hc_v1': the frozen
+    compressed circuit; blocks for every encoding by h_hcv1.blocks (no term boundaries survive compression)."""
+
+    def __init__(self, enc, Lx, twoB, variant, L, choice, sec=None, circuits="h3", wmax=None):
         self.enc, self.Lx, self.twoB, self.variant, self.L = enc, int(Lx), int(twoB), variant, int(L)
+        self.circuits = circuits
         self.choice = choice
         self.b = HC.get_builder(enc, Lx)
         self.sec = sec if sec is not None else HA.Sector(Lx, twoB, eig=False)
@@ -182,9 +199,14 @@ class Circuit:
         self.x = np.asarray(choice["x"], float)
         if len(self.x) != self.ans.n_params:
             raise ValueError(f"angle vector length {len(self.x)} != n_params {self.ans.n_params}")
-        self.ir, self.info = HC.ansatz_ir(self.b, self.ans, self.x, finish=True)
+        self.ir, self.info = circuits_ir(circuits, self.b, self.ans, self.x)
         self.n_wires, self.n_data = int(self.b.n_wires), int(self.b.n_data)
-        self.blocks = self._blocks() if enc == "spinnet" else None
+        if circuits == "h3":
+            self.blocks = self._blocks() if enc == "spinnet" else None
+        else:
+            import h_hcv1
+            self.block_rule = h_hcv1.block_rule(enc, self.Lx, wmax)
+            self.blocks = h_hcv1.blocks(self.ir, self.block_rule["wmax"])
         self.E_ansatz = float(self.ans.energy(self.x))
 
     def _blocks(self):
@@ -203,11 +225,17 @@ class Circuit:
         return [(s, e) for s, e in blocks if e > s]
 
     def describe(self):
-        return {"encoding": self.enc, "lattice": f"2x{self.Lx}", "sector": f"B={self.twoB // 2}", "variant": self.variant,
-                "mode": "tied", "L": self.L, "angles": self.choice, "n_wires": self.n_wires, "n_data": self.n_data,
-                "n_2q": self.info["total_n_2q"], "n_gates": self.info["n_gates"],
-                "skeleton_sha256": self.info["skeleton_sha256"], "ir_sha256": self.info["ir_sha256"],
-                "n_blocks": None if self.blocks is None else len(self.blocks), "E_ansatz": self.E_ansatz}
+        d = {"encoding": self.enc, "lattice": f"2x{self.Lx}", "sector": f"B={self.twoB // 2}", "variant": self.variant,
+             "mode": "tied", "L": self.L, "angles": self.choice, "n_wires": self.n_wires, "n_data": self.n_data,
+             "n_2q": self.info["total_n_2q"], "n_gates": self.info["n_gates"],
+             "skeleton_sha256": self.info["skeleton_sha256"], "ir_sha256": self.info["ir_sha256"],
+             "n_blocks": None if self.blocks is None else len(self.blocks), "E_ansatz": self.E_ansatz}
+        if self.circuits != "h3":                    # h3 records stay key-for-key as before
+            d.update({"circuits": self.circuits, "block_rule": self.block_rule,
+                      "frozen": {k: self.info[k] for k in ("unit", "case", "signs", "contract", "ir_sha256_hc",
+                                                           "frozen_counts", "cached", "cache_key",
+                                                           "at_reference_angles")}})
+        return d
 
 
 # ------------------------------------------------------------------------------------------------ commuting sets

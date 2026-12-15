@@ -22,6 +22,16 @@ Run (desktop rule, cores 13-17, one thread per process):
   systemd-run --user --scope --unit=skqd-h4-<name> -p MemoryMax=6G -p MemorySwapMax=0 -p OOMPolicy=continue \\
      taskset -c 13-17 python -u scripts/h_noisy_eval.py run --workers 5 [--only <prefix>,...]
   python scripts/h_noisy_eval.py merge
+
+Circuit source (`--circuits h3|hc_v1`, default h3; plan notes/PLAN-HC-vqe-compression.md section 6, step HC9).
+h3: everything above, unchanged.  hc_v1: the frozen compressed circuits (src/h_hcv1.py), output tree
+results/h/noisy_hc_v1/ (env H_NOISY_OUTD overrides, e.g. results/hc/frozen for HC9), BLOCKED.json inside that tree;
+units = N1 and the timing pass, both with the fast AND the block engine for every encoding (the hc_v1 block rule applies
+to every circuit; on dupflux 2x3 B=0 HPD L=1 the block engine was 1.9x faster than the fast one,
+results/h/noisy_hc_v1/probe/cell_dupflux_2x3_B0_HPD_L1.json); N2, N3 and the commuting-set check test the estimator, not the
+circuit, and stay on H3 (plan section 6): the merge copies their status from results/h/noisy/validity.json with its
+path.  `--wmax W` sets the hc_v1 block width (default h_hcv1.WMAX).  The choice is passed to the spawned workers by the
+environment (H_CIRCUITS, H_HCV1_WMAX).
 """
 from __future__ import annotations
 
@@ -37,17 +47,34 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_v] = "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
-OUTD = os.environ.get("H_NOISY_OUTD", os.path.join(STUDY, "results", "h", "noisy"))
-PARTS = os.path.join(OUTD, "parts")
-TMP = os.path.join(OUTD, "tmp")
-os.makedirs(TMP, exist_ok=True)
-os.environ["TMPDIR"] = TMP                          # c2x4's private cache dir (h_circuits) goes here, not to /tmp
+CIRCUITS_CHOICES = ("h3", "hc_v1")                   # = h_noisy.CIRCUITS (not imported here: the env is set first)
+H3_OUTD = os.path.join(STUDY, "results", "h", "noisy")
+
+
+def _configure():
+    """Module paths from the environment: H_CIRCUITS (default h3), H_NOISY_OUTD, H_HCV1_WMAX."""
+    global CIRCUITS, WMAX, OUTD, PARTS, TMP, BLOCKED
+    CIRCUITS = os.environ.get("H_CIRCUITS", "h3")
+    if CIRCUITS not in CIRCUITS_CHOICES:
+        raise ValueError(f"H_CIRCUITS={CIRCUITS!r} not in {CIRCUITS_CHOICES}")
+    WMAX = int(os.environ["H_HCV1_WMAX"]) if os.environ.get("H_HCV1_WMAX") else None
+    default = H3_OUTD if CIRCUITS == "h3" else os.path.join(STUDY, "results", "h", "noisy_" + CIRCUITS)
+    OUTD = os.environ.get("H_NOISY_OUTD", default)
+    PARTS = os.path.join(OUTD, "parts")
+    TMP = os.path.join(OUTD, "tmp")
+    os.makedirs(TMP, exist_ok=True)
+    os.environ["TMPDIR"] = TMP                      # c2x4's private cache dir (h_circuits) goes here, not to /tmp
+    import tempfile
+    tempfile.tempdir = None
+    BLOCKED = (os.path.join(STUDY, "results", "h", "BLOCKED.json") if CIRCUITS == "h3"
+               else os.path.join(OUTD, "BLOCKED.json"))
+
+
+_configure()
 sys.path.insert(0, os.path.join(STUDY, "src"))
 sys.path.insert(0, HERE)
 
 import numpy as np                                  # noqa: E402
-
-BLOCKED = os.path.join(STUDY, "results", "h", "BLOCKED.json")
 N1_TOL = 1e-9                                        # PLAN section 4, N1
 SIGMA = 3.0                                          # N2, N3: within 3 (combined) standard errors
 N2_SHOTS = 20000                                     # PLAN section 4, N2
@@ -87,17 +114,28 @@ def timing_cells():
     for (enc, Lx), d in HN.N_F.items():
         for L in sorted(d):
             for var in HN.VARIANTS:
-                for eng in (("fast", "block") if enc == "spinnet" else ("fast",)):
+                for eng in (("fast", "block") if enc == "spinnet" or CIRCUITS != "h3" else ("fast",)):
                     out.append((enc, Lx, var, L, eng))
     return out
 
 
 def all_units():
+    if CIRCUITS != "h3":                             # N2, N3, commuting sets stay on H3 (module docstring)
+        u = [f"n1__{e}__{Lx}__{tb}__{v}__{L}" for e, Lx, tb, v, L in n1_cases()]
+        return u + [f"timing__{e}__{Lx}__{v}__{L}__{g}" for e, Lx, v, L, g in timing_cells()]
     u = [f"commut__{Lx}" for Lx in (3, 4)]
     u += [f"n1__{e}__{Lx}__{tb}__{v}__{L}" for e, Lx, tb, v, L in n1_cases()]
     u += [f"n2plain__{c}" for c in range(N2_PLAIN_CHUNKS)] + [f"n2strat__{c}" for c in range(N2_STRAT_CHUNKS)]
     u += [f"timing__{e}__{Lx}__{v}__{L}__{g}" for e, Lx, v, L, g in timing_cells()]
     return u
+
+
+def circuit(enc, Lx, twoB, var, L, ch):
+    """h_noisy.Circuit of the configured circuit source (h3: the call of before, unchanged)."""
+    import h_noisy as HN
+    if CIRCUITS == "h3":
+        return HN.Circuit(enc, Lx, twoB, var, L, ch)
+    return HN.Circuit(enc, Lx, twoB, var, L, ch, circuits=CIRCUITS, wmax=WMAX)
 
 
 # ------------------------------------------------------------------------------------------------ units
@@ -118,10 +156,10 @@ def unit_n1(enc, Lx, twoB, var, L):
     t0 = time.time()
     Lx, twoB, L = int(Lx), int(twoB), int(L)
     ch = HN.angles_for(Lx, twoB, var, L, allow_random=True)
-    c = HN.Circuit(enc, Lx, twoB, var, L, ch)
+    c = circuit(enc, Lx, twoB, var, L, ch)
     P = HN.Projector(c)
     dev = HN.DEVICES[0]
-    engines = ["fast"] + (["block"] if enc == "spinnet" else [])
+    engines = ["fast"] + (["block"] if enc == "spinnet" or CIRCUITS != "h3" else [])
     rows = {}
     for k in engines:
         E = HN.make_engine(k, c, dev)
@@ -159,7 +197,7 @@ def _n2_circuit():
     ch = HN.angles_for(Lx, twoB, var, L)
     if ch is None:
         raise RuntimeError("N2 needs the noiseless HPD L=1 optimum (results/h/noiseless)")
-    c = HN.Circuit(enc, Lx, twoB, var, L, ch)
+    c = circuit(enc, Lx, twoB, var, L, ch)
     return c, HN.Projector(c), dev
 
 
@@ -218,7 +256,7 @@ def unit_timing(enc, Lx, var, L, eng):
     for twoB in (0, 2):
         tb = time.time()
         ch = HN.angles_for(Lx, twoB, var, L, allow_random=True)
-        c = HN.Circuit(enc, Lx, twoB, var, L, ch)
+        c = circuit(enc, Lx, twoB, var, L, ch)
         P = HN.Projector(c)
         build_s = time.time() - tb
         first = None
@@ -250,6 +288,9 @@ def unit_timing(enc, Lx, var, L, eng):
                 sub["checkpoint_bytes"] = int(E.checkpoint_bytes())
             if eng == "block":
                 sub["block_stats"] = dict(E.stats)
+            if CIRCUITS != "h3":
+                sub.update({"circuits": CIRCUITS, "frozen": c.describe()["frozen"], "n_blocks": len(c.blocks),
+                            "block_rule": c.block_rule})
             subs.append(sub)
             del E
     return {"unit": f"timing__{enc}__{Lx}__{var}__{L}__{eng}", "encoding": enc, "lattice": f"2x{Lx}", "variant": var,
@@ -373,6 +414,18 @@ def merge(t_run=None):
     else:
         V["checks"]["N2"] = {"status": "INCOMPLETE"}
         V["checks"]["N3"] = {"status": "INCOMPLETE"}
+    if CIRCUITS != "h3":
+        h3v_p = os.path.join(H3_OUTD, "validity.json")
+        h3v = json.load(open(h3v_p)) if os.path.exists(h3v_p) else None
+        for k in ("commuting_sets", "N2", "N3"):
+            if k == "commuting_sets" or V["checks"][k]["status"] == "INCOMPLETE":
+                st = None if h3v is None else h3v["checks"][k]["status"]
+                V["checks"][k] = {"status": st if st is not None else "INCOMPLETE", "inherited_from_h3": True,
+                                  "source": os.path.relpath(h3v_p, STUDY),
+                                  "rule": "plan notes/PLAN-HC-vqe-compression.md section 6: N1-N3 test the "
+                                          "estimator, not the circuit; they stay on the H3 circuits (N1 is rerun on "
+                                          f"{CIRCUITS} here)"}
+        V["circuits"] = CIRCUITS
     n7 = {}
     for dev in HN.DEVICES:
         sha, src = HN.skqd_noise_sha(dev)
@@ -477,7 +530,18 @@ def main():
     ap.add_argument("unit", nargs="?")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--only", default=None, help="comma-separated unit-name prefixes")
+    ap.add_argument("--circuits", choices=CIRCUITS_CHOICES, default=None,
+                    help="circuit source (default: env H_CIRCUITS, else h3)")
+    ap.add_argument("--wmax", type=int, default=None, help="hc_v1 block width (default h_hcv1.WMAX)")
     a = ap.parse_args()
+    if a.circuits is not None:
+        os.environ["H_CIRCUITS"] = a.circuits         # inherited by the spawned workers
+    if a.wmax is not None:
+        os.environ["H_HCV1_WMAX"] = str(a.wmax)
+    _configure()
+    if CIRCUITS == "h3" and WMAX is not None:
+        raise ValueError("--wmax applies to --circuits hc_v1 only")
+    log(f"circuits {CIRCUITS}, output {OUTD}")
     os.makedirs(PARTS, exist_ok=True)
     t0 = time.time()
     if a.cmd == "list":
