@@ -371,3 +371,13 @@ Kept by the coordinator session.  Facts only; every number is from the file name
 - 2026-12-14: owner chose "noisy VQE on round 5": rerun H5 on the compressed circuits.  Chain per PLAN-HC section 5:
   HC7 freeze hc_v1 (executor started, cores 0-6, 10G scope) -> HC8 physics checks P1-P5 -> HC9 re-time + N1 ->
   H5 rerun with --circuits hc_v1 -> HC10 tester P6 -> HC11 report.  Explainer pages updated to round 5 (not committed).
+- 2026-12-14 HC7 DONE (executor): compress_h/frozen/hc_v1/ = 64 units / 112 circuits, all counts and IR sha256 equal to
+  round-05 (results/hc/frozen/freeze.json PASS, 1825 record checks); hc_circuits.ansatz_ir rebuilds the frozen recipe
+  at any angles and refuses on skeleton/count mismatch; 203 multiplexor tables certified (results/hc/certify/hc_v1.json,
+  4 bounds not tight after the 120 s solver limit); tests_hc 8 new + 60 old pass.  ~9.1 core-h (plan estimate 1).
+  Coordinator accepts "frozen = pinned recipe + reference circuit" (fitting an angle formula estimated 17-42 core-h).
+  For H5: h_noisy.Circuit._blocks needs a block rule for hc_v1 circuits (no term boundaries); gphase + constant 2x2
+  unitary gates must be handled by traj_sparse (only read, not run).  Tester verifying.
+- HC7 tester PASS (reports/tests/003-hc-freeze.md; next-num returned a duplicate 001 again, renamed): 112/112 recount,
+  refusal on tampered records, 9 U4 2x3 ansatz states equal h_circuits to 1.8e-14, tests_hc 68 passed.  Open nit:
+  hc_freeze.py --units silently ignores an unknown id (header shows complete:false).
