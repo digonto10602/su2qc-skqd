@@ -1,0 +1,620 @@
+{
+ "what": "HC8 physics checks P1-P5 of the frozen family hc_v1 (PLAN-HC-vqe-compression.md section 4, section 7 row HC8)",
+ "status": "PASS (P1-P3 and P5 PASS; P4 PASS on the owner's subset only, full P4 not run)",
+ "checks": {
+  "P1": {
+   "rule": "1 - w_lb <= 1e-10, w_lb = (sqrt(w) - B)^2, every frozen U3/U4 circuit at the H2 angles",
+   "n": 96,
+   "n_expected": 96,
+   "worst": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "v": 1.4856116337114145e-11,
+    "B": 7.383700008308313e-12,
+    "lattice": "2x4"
+   },
+   "status": "PASS"
+  },
+  "P2": {
+   "rule": "|E_hc - E_h3| + bound <= 1e-10 and |F0_hc - F0_h3| + bound <= 1e-10 (bounds: module docstring); crude V8-form energy bound recorded beside",
+   "n": 96,
+   "worst_dE_total": {
+    "id": "dupflux_2x4_U4_2x4_B0_HD_L3_s0",
+    "lattice": "2x4",
+    "dE_measured": 1.1546319456101628e-14,
+    "dE_bound": 1.4756704805880233e-11,
+    "dE_total": 1.4768251125336335e-11,
+    "dE_bound_crude_v8": 8.297524141928759e-10,
+    "dF0_measured": 4.440892098500626e-15,
+    "dF0_bound": 3.49600390707541e-11,
+    "dF0_total": 3.49644799628526e-11,
+    "state_overlap_hc_h3": 0.9999999999999982
+   },
+   "worst_dF0_total": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "lattice": "2x4",
+    "dE_measured": 2.1316282072803006e-14,
+    "dE_bound": 6.173732407015295e-12,
+    "dE_total": 6.195048689088098e-12,
+    "dE_bound_crude_v8": 1.373943765201611e-09,
+    "dF0_measured": 4.218847493575595e-15,
+    "dF0_bound": 5.801631793452362e-11,
+    "dF0_total": 5.8020536782017194e-11,
+    "state_overlap_hc_h3": 1.000000000000001
+   },
+   "worst_dE_measured": {
+    "id": "dupflux_2x4_U3_2x4_B0_HPD_L1_s0",
+    "lattice": "2x4",
+    "dE_measured": 2.930988785010413e-14,
+    "dE_bound": 8.474364824671373e-12,
+    "dE_total": 8.503674712521477e-12,
+    "dE_bound_crude_v8": 3.1069996759670944e-10,
+    "dF0_measured": 3.4416913763379853e-15,
+    "dF0_bound": 1.2955297236634984e-11,
+    "dF0_total": 1.2958738928011321e-11,
+    "state_overlap_hc_h3": 1.0000000000000029
+   },
+   "worst_dE_bound": {
+    "id": "dupflux_2x4_U4_2x4_B0_HD_L3_s0",
+    "lattice": "2x4",
+    "dE_measured": 1.1546319456101628e-14,
+    "dE_bound": 1.4756704805880233e-11,
+    "dE_total": 1.4768251125336335e-11,
+    "dE_bound_crude_v8": 8.297524141928759e-10,
+    "dF0_measured": 4.440892098500626e-15,
+    "dF0_bound": 3.49600390707541e-11,
+    "dF0_total": 3.49644799628526e-11,
+    "state_overlap_hc_h3": 0.9999999999999982
+   },
+   "worst_dF0_bound": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "lattice": "2x4",
+    "dE_measured": 2.1316282072803006e-14,
+    "dE_bound": 6.173732407015295e-12,
+    "dE_total": 6.195048689088098e-12,
+    "dE_bound_crude_v8": 1.373943765201611e-09,
+    "dF0_measured": 4.218847493575595e-15,
+    "dF0_bound": 5.801631793452362e-11,
+    "dF0_total": 5.8020536782017194e-11,
+    "state_overlap_hc_h3": 1.000000000000001
+   },
+   "worst_dE_bound_crude_v8": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "lattice": "2x4",
+    "dE_measured": 2.1316282072803006e-14,
+    "dE_bound": 6.173732407015295e-12,
+    "dE_total": 6.195048689088098e-12,
+    "dE_bound_crude_v8": 1.373943765201611e-09,
+    "dF0_measured": 4.218847493575595e-15,
+    "dF0_bound": 5.801631793452362e-11,
+    "dF0_total": 5.8020536782017194e-11,
+    "state_overlap_hc_h3": 1.000000000000001
+   },
+   "min_state_overlap": 0.9999999999999982,
+   "bound_part_exceeds_at_2x4": [],
+   "status": "PASS"
+  },
+  "P3": {
+   "rule": "V8 (PLAN-H-vqe.md): 1 - w <= 1e-10, 1 - fidelity(engine state) <= 1e-09, |E - E_engine| <= 1e-09 (conservative, B = prune + rounding bound), every P1 circuit",
+   "n": 96,
+   "v8_selection": [
+    "dupflux_2x3_U4_2x3_B0_HPD_L3_s0",
+    "dupflux_2x3_U4_2x3_B1_HPD_L3_sp",
+    "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "dupflux_2x4_U4_2x4_B1_HPD_L3_smm",
+    "spinnet_2x3_U4_2x3_B0_HPD_L3_s0",
+    "spinnet_2x3_U4_2x3_B1_HPD_L3_sp",
+    "spinnet_2x4_U4_2x4_B0_HPD_L3_s0",
+    "spinnet_2x4_U4_2x4_B1_HPD_L3_smm"
+   ],
+   "worst_weight": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "one_minus_weight_conservative": 1.4856116337114145e-11,
+    "one_minus_fidelity_conservative": 2.9535485168707964e-11,
+    "abs_dE_conservative": 6.992828415324062e-10,
+    "v8_selection": true
+   },
+   "worst_fidelity": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "one_minus_weight_conservative": 1.4856116337114145e-11,
+    "one_minus_fidelity_conservative": 2.9535485168707964e-11,
+    "abs_dE_conservative": 6.992828415324062e-10,
+    "v8_selection": true
+   },
+   "worst_energy": {
+    "id": "dupflux_2x4_U4_2x4_B0_HPD_L3_s0",
+    "one_minus_weight_conservative": 1.4856116337114145e-11,
+    "one_minus_fidelity_conservative": 2.9535485168707964e-11,
+    "abs_dE_conservative": 6.992828415324062e-10,
+    "v8_selection": true
+   },
+   "tolerances": {
+    "weight": 1e-10,
+    "fidelity": 1e-09,
+    "energy": 1e-09
+   },
+   "status": "PASS"
+  },
+  "P4": {
+   "rule": "hc_evaluate.evaluate_program full mode on the frozen assembly spec, fresh angle sets (P4 seed rule), tolerances X1 1e-10, X3 1e-09, X4 cover 1e-06",
+   "n": 36,
+   "n_expected": 64,
+   "missing": [
+    "dupflux_2x4_U1_2x4_HPD",
+    "dupflux_2x4_U2_2x4_HD",
+    "dupflux_2x4_U2_2x4_HPD",
+    "dupflux_2x4_U3_2x4_B0_HD_L1",
+    "dupflux_2x4_U3_2x4_B0_HPD_L1",
+    "dupflux_2x4_U3_2x4_B1_HD_L1",
+    "dupflux_2x4_U3_2x4_B1_HPD_L1",
+    "dupflux_2x4_U4_2x4_B0_HD_L3",
+    "dupflux_2x4_U4_2x4_B0_HPD_L2",
+    "dupflux_2x4_U4_2x4_B0_HPD_L3",
+    "dupflux_2x4_U4_2x4_B1_HD_L2",
+    "dupflux_2x4_U4_2x4_B1_HD_L3",
+    "dupflux_2x4_U4_2x4_B1_HPD_L2",
+    "dupflux_2x4_U4_2x4_B1_HPD_L3",
+    "spinnet_2x4_U1_2x4_HPD",
+    "spinnet_2x4_U2_2x4_HD",
+    "spinnet_2x4_U2_2x4_HPD",
+    "spinnet_2x4_U3_2x4_B0_HD_L1",
+    "spinnet_2x4_U3_2x4_B0_HPD_L1",
+    "spinnet_2x4_U3_2x4_B1_HD_L1",
+    "spinnet_2x4_U3_2x4_B1_HPD_L1",
+    "spinnet_2x4_U4_2x4_B0_HD_L2",
+    "spinnet_2x4_U4_2x4_B0_HPD_L2",
+    "spinnet_2x4_U4_2x4_B0_HPD_L3",
+    "spinnet_2x4_U4_2x4_B1_HD_L2",
+    "spinnet_2x4_U4_2x4_B1_HD_L3",
+    "spinnet_2x4_U4_2x4_B1_HPD_L2",
+    "spinnet_2x4_U4_2x4_B1_HPD_L3"
+   ],
+   "failed": [],
+   "worst_X1": {
+    "id": "dupflux_2x4_U1_2x4_HD",
+    "max_error": 4.7517176981676125e-12
+   },
+   "max_X5": 9.061180022026789e-28,
+   "seed_rule": "numpy.random.default_rng(30261215 + 100000 Lx + 1000 case_index + set_index), uniform [-pi, pi] per label then a; 5 random sets (+ coverage extension up to 10); X3, s10 and a-affinity sets derived from them as in hc_units",
+   "freshness_pass": true,
+   "measured_vs_projected": [
+    {
+     "id": "dupflux_2x3_U1_2x3_HD",
+     "core_s": 242.63155499999996,
+     "projected_core_s": 299.03209350912846
+    },
+    {
+     "id": "dupflux_2x3_U1_2x3_HPD",
+     "core_s": 1117.9714820000002,
+     "projected_core_s": 1474.5303090379662
+    },
+    {
+     "id": "dupflux_2x3_U2_2x3_HD",
+     "core_s": 1030.360339,
+     "projected_core_s": 1450.5057117274423
+    },
+    {
+     "id": "dupflux_2x3_U2_2x3_HPD",
+     "core_s": 2030.5246810000003,
+     "projected_core_s": 2645.445673847328
+    },
+    {
+     "id": "dupflux_2x3_U3_2x3_B0_HD_L1",
+     "core_s": 586.3215869999999,
+     "projected_core_s": 669.0788141738617
+    },
+    {
+     "id": "dupflux_2x3_U3_2x3_B0_HPD_L1",
+     "core_s": 1226.5468480000009,
+     "projected_core_s": 1412.1883985536817
+    },
+    {
+     "id": "dupflux_2x3_U3_2x3_B1_HD_L1",
+     "core_s": 942.3623359999999,
+     "projected_core_s": 1142.5548861074442
+    },
+    {
+     "id": "dupflux_2x3_U3_2x3_B1_HPD_L1",
+     "core_s": 1881.0391689999997,
+     "projected_core_s": 2109.388381971933
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B0_HD_L2",
+     "core_s": 888.7533239999993,
+     "projected_core_s": 671.0298616368806
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B0_HD_L3",
+     "core_s": 1317.1034670000008,
+     "projected_core_s": 1585.827763112489
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B0_HPD_L2",
+     "core_s": 2010.9966889999978,
+     "projected_core_s": 2374.046512466396
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B0_HPD_L3",
+     "core_s": 2545.884444000001,
+     "projected_core_s": 3237.600137091561
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B1_HD_L2",
+     "core_s": 1432.3948189999992,
+     "projected_core_s": 1679.951888867624
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B1_HD_L3",
+     "core_s": 2089.9356169999974,
+     "projected_core_s": 2521.741679159747
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B1_HPD_L2",
+     "core_s": 3012.411076999997,
+     "projected_core_s": 3416.7268995622385
+    },
+    {
+     "id": "dupflux_2x3_U4_2x3_B1_HPD_L3",
+     "core_s": 3592.8902070000004,
+     "projected_core_s": 4497.850482091064
+    },
+    {
+     "id": "dupflux_2x4_U1_2x4_HD",
+     "core_s": 1122.6910680000037,
+     "projected_core_s": 1201.03702896565
+    },
+    {
+     "id": "dupflux_2x4_U4_2x4_B0_HD_L2",
+     "core_s": 2006.2746770000012,
+     "projected_core_s": 1983.24766189514
+    },
+    {
+     "id": "spinnet_2x3_U1_2x3_HD",
+     "core_s": 97.28576699999985,
+     "projected_core_s": 25.343172825159254
+    },
+    {
+     "id": "spinnet_2x3_U1_2x3_HPD",
+     "core_s": 373.70025599999644,
+     "projected_core_s": 293.8639179374042
+    },
+    {
+     "id": "spinnet_2x3_U2_2x3_HD",
+     "core_s": 235.64807800000017,
+     "projected_core_s": 165.5289330722999
+    },
+    {
+     "id": "spinnet_2x3_U2_2x3_HPD",
+     "core_s": 590.3591310000011,
+     "projected_core_s": 578.2770536103056
+    },
+    {
+     "id": "spinnet_2x3_U3_2x3_B0_HD_L1",
+     "core_s": 535.4714989999993,
+     "projected_core_s": 527.708657634913
+    },
+    {
+     "id": "spinnet_2x3_U3_2x3_B0_HPD_L1",
+     "core_s": 1362.6559820000002,
+     "projected_core_s": 1461.1788741209994
+    },
+    {
+     "id": "spinnet_2x3_U3_2x3_B1_HD_L1",
+     "core_s": 1392.2012369999975,
+     "projected_core_s": 966.3911190610331
+    },
+    {
+     "id": "spinnet_2x3_U3_2x3_B1_HPD_L1",
+     "core_s": 2943.1468580000037,
+     "projected_core_s": 3119.1706402192603
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B0_HD_L2",
+     "core_s": 609.371259,
+     "projected_core_s": 343.44760482837404
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B0_HD_L3",
+     "core_s": 629.512612999999,
+     "projected_core_s": 533.2017745041319
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B0_HPD_L2",
+     "core_s": 1635.5619649999935,
+     "projected_core_s": 1090.520583831419
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B0_HPD_L3",
+     "core_s": 1672.2731370000038,
+     "projected_core_s": 1707.7684856917506
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B1_HD_L2",
+     "core_s": 1456.342875000002,
+     "projected_core_s": 1437.98608142516
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B1_HD_L3",
+     "core_s": 1482.9579670000094,
+     "projected_core_s": 1139.6233418339673
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B1_HPD_L2",
+     "core_s": 3159.879169,
+     "projected_core_s": 3390.4202746621922
+    },
+    {
+     "id": "spinnet_2x3_U4_2x3_B1_HPD_L3",
+     "core_s": 2933.3497579999967,
+     "projected_core_s": 3500.5160986210085
+    },
+    {
+     "id": "spinnet_2x4_U1_2x4_HD",
+     "core_s": 385.3164499999998,
+     "projected_core_s": 296.873424575536
+    },
+    {
+     "id": "spinnet_2x4_U4_2x4_B0_HD_L3",
+     "core_s": 7367.938288999998,
+     "projected_core_s": 5368.709691050876
+    }
+   ],
+   "measured_over_projected": 0.9605717056232298,
+   "projection_total_core_h": 165.18500909989612,
+   "projection_scaled_by_measured_core_h": 158.67204593447596,
+   "status": "PASS (subset)",
+   "blocked_reason": "28 of 64 cases not run: the projected cost of all cases (158.7 core-h, record-based projection x measured/projected ratio of the cases run) exceeds the 25 core-h limit of the HC8 brief; capacity decision for the planner / owner (plan Amendment A1.6 HC-D12)",
+   "p4_subset": {
+    "rule": "owner decision 2026-12-15: every 2x3 unit case of both encodings (U1-U4, all sign patterns) plus, at 2x4, per encoding the U1 case and the U4 case with the smallest projected core-h in verify_parts/p4_projection.json (the selection rule of P6)",
+    "picks_2x4": {
+     "dupflux 2x4 U1": "dupflux_2x4_U1_2x4_HD",
+     "dupflux 2x4 U4": "dupflux_2x4_U4_2x4_B0_HD_L2",
+     "spinnet 2x4 U1": "spinnet_2x4_U1_2x4_HD",
+     "spinnet 2x4 U4": "spinnet_2x4_U4_2x4_B0_HD_L3"
+    },
+    "cases": [
+     "dupflux_2x3_U1_2x3_HD",
+     "dupflux_2x3_U1_2x3_HPD",
+     "dupflux_2x3_U2_2x3_HD",
+     "dupflux_2x3_U2_2x3_HPD",
+     "dupflux_2x3_U3_2x3_B0_HD_L1",
+     "dupflux_2x3_U3_2x3_B0_HPD_L1",
+     "dupflux_2x3_U3_2x3_B1_HD_L1",
+     "dupflux_2x3_U3_2x3_B1_HPD_L1",
+     "dupflux_2x3_U4_2x3_B0_HD_L2",
+     "dupflux_2x3_U4_2x3_B0_HD_L3",
+     "dupflux_2x3_U4_2x3_B0_HPD_L2",
+     "dupflux_2x3_U4_2x3_B0_HPD_L3",
+     "dupflux_2x3_U4_2x3_B1_HD_L2",
+     "dupflux_2x3_U4_2x3_B1_HD_L3",
+     "dupflux_2x3_U4_2x3_B1_HPD_L2",
+     "dupflux_2x3_U4_2x3_B1_HPD_L3",
+     "spinnet_2x3_U1_2x3_HD",
+     "spinnet_2x3_U1_2x3_HPD",
+     "spinnet_2x3_U2_2x3_HD",
+     "spinnet_2x3_U2_2x3_HPD",
+     "spinnet_2x3_U3_2x3_B0_HD_L1",
+     "spinnet_2x3_U3_2x3_B0_HPD_L1",
+     "spinnet_2x3_U3_2x3_B1_HD_L1",
+     "spinnet_2x3_U3_2x3_B1_HPD_L1",
+     "spinnet_2x3_U4_2x3_B0_HD_L2",
+     "spinnet_2x3_U4_2x3_B0_HD_L3",
+     "spinnet_2x3_U4_2x3_B0_HPD_L2",
+     "spinnet_2x3_U4_2x3_B0_HPD_L3",
+     "spinnet_2x3_U4_2x3_B1_HD_L2",
+     "spinnet_2x3_U4_2x3_B1_HD_L3",
+     "spinnet_2x3_U4_2x3_B1_HPD_L2",
+     "spinnet_2x3_U4_2x3_B1_HPD_L3",
+     "dupflux_2x4_U1_2x4_HD",
+     "dupflux_2x4_U4_2x4_B0_HD_L2",
+     "spinnet_2x4_U1_2x4_HD",
+     "spinnet_2x4_U4_2x4_B0_HD_L3"
+    ],
+    "n_cases": 36,
+    "cases_run": [
+     "dupflux_2x3_U1_2x3_HD",
+     "dupflux_2x3_U1_2x3_HPD",
+     "dupflux_2x3_U2_2x3_HD",
+     "dupflux_2x3_U2_2x3_HPD",
+     "dupflux_2x3_U3_2x3_B0_HD_L1",
+     "dupflux_2x3_U3_2x3_B0_HPD_L1",
+     "dupflux_2x3_U3_2x3_B1_HD_L1",
+     "dupflux_2x3_U3_2x3_B1_HPD_L1",
+     "dupflux_2x3_U4_2x3_B0_HD_L2",
+     "dupflux_2x3_U4_2x3_B0_HD_L3",
+     "dupflux_2x3_U4_2x3_B0_HPD_L2",
+     "dupflux_2x3_U4_2x3_B0_HPD_L3",
+     "dupflux_2x3_U4_2x3_B1_HD_L2",
+     "dupflux_2x3_U4_2x3_B1_HD_L3",
+     "dupflux_2x3_U4_2x3_B1_HPD_L2",
+     "dupflux_2x3_U4_2x3_B1_HPD_L3",
+     "spinnet_2x3_U1_2x3_HD",
+     "spinnet_2x3_U1_2x3_HPD",
+     "spinnet_2x3_U2_2x3_HD",
+     "spinnet_2x3_U2_2x3_HPD",
+     "spinnet_2x3_U3_2x3_B0_HD_L1",
+     "spinnet_2x3_U3_2x3_B0_HPD_L1",
+     "spinnet_2x3_U3_2x3_B1_HD_L1",
+     "spinnet_2x3_U3_2x3_B1_HPD_L1",
+     "spinnet_2x3_U4_2x3_B0_HD_L2",
+     "spinnet_2x3_U4_2x3_B0_HD_L3",
+     "spinnet_2x3_U4_2x3_B0_HPD_L2",
+     "spinnet_2x3_U4_2x3_B0_HPD_L3",
+     "spinnet_2x3_U4_2x3_B1_HD_L2",
+     "spinnet_2x3_U4_2x3_B1_HD_L3",
+     "spinnet_2x3_U4_2x3_B1_HPD_L2",
+     "spinnet_2x3_U4_2x3_B1_HPD_L3",
+     "dupflux_2x4_U1_2x4_HD",
+     "dupflux_2x4_U4_2x4_B0_HD_L2",
+     "spinnet_2x4_U1_2x4_HD",
+     "spinnet_2x4_U4_2x4_B0_HD_L3"
+    ],
+    "cases_failed": [],
+    "subset_missing": [],
+    "not_run": [
+     "dupflux_2x4_U1_2x4_HPD",
+     "dupflux_2x4_U2_2x4_HD",
+     "dupflux_2x4_U2_2x4_HPD",
+     "dupflux_2x4_U3_2x4_B0_HD_L1",
+     "dupflux_2x4_U3_2x4_B0_HPD_L1",
+     "dupflux_2x4_U3_2x4_B1_HD_L1",
+     "dupflux_2x4_U3_2x4_B1_HPD_L1",
+     "dupflux_2x4_U4_2x4_B0_HD_L3",
+     "dupflux_2x4_U4_2x4_B0_HPD_L2",
+     "dupflux_2x4_U4_2x4_B0_HPD_L3",
+     "dupflux_2x4_U4_2x4_B1_HD_L2",
+     "dupflux_2x4_U4_2x4_B1_HD_L3",
+     "dupflux_2x4_U4_2x4_B1_HPD_L2",
+     "dupflux_2x4_U4_2x4_B1_HPD_L3",
+     "spinnet_2x4_U1_2x4_HPD",
+     "spinnet_2x4_U2_2x4_HD",
+     "spinnet_2x4_U2_2x4_HPD",
+     "spinnet_2x4_U3_2x4_B0_HD_L1",
+     "spinnet_2x4_U3_2x4_B0_HPD_L1",
+     "spinnet_2x4_U3_2x4_B1_HD_L1",
+     "spinnet_2x4_U3_2x4_B1_HPD_L1",
+     "spinnet_2x4_U4_2x4_B0_HD_L2",
+     "spinnet_2x4_U4_2x4_B0_HPD_L2",
+     "spinnet_2x4_U4_2x4_B0_HPD_L3",
+     "spinnet_2x4_U4_2x4_B1_HD_L2",
+     "spinnet_2x4_U4_2x4_B1_HD_L3",
+     "spinnet_2x4_U4_2x4_B1_HPD_L2",
+     "spinnet_2x4_U4_2x4_B1_HPD_L3"
+    ],
+    "core_h": 16.094462687777778,
+    "projected_core_h": 16.75508719813427,
+    "worst_X1": {
+     "id": "dupflux_2x4_U1_2x4_HD",
+     "max_error": 4.7517176981676125e-12
+    },
+    "full_P4_status": "BLOCKED"
+   }
+  },
+  "P5": {
+   "rule": "native ZZ count (compile_native H2-2, level 0) == IR n_2q, exact",
+   "n_circuits": 208,
+   "n_equal": 208,
+   "missing_groups": [],
+   "mismatches": [],
+   "versions": {
+    "pytket": "2.18.5",
+    "pytket-quantinuum": "0.59.3",
+    "pytket-qiskit": "0.79.0",
+    "qnexus": "0.52.0",
+    "quantinuum-schemas": "8.1.1"
+   },
+   "status": "PASS"
+  }
+ },
+ "missing_phys": [],
+ "phys_errors": {},
+ "family": {
+  "name": "hc_v1",
+  "freeze": "results/hc/frozen/freeze.json",
+  "freeze_status": "PASS",
+  "freeze_commit": "d25470d9",
+  "headers": {
+   "dupflux_2x3": "307c1bb0c711ca5d7a1f330786f9293b8ad4475cba0911a14ae40925ffdcb07e",
+   "dupflux_2x4": "93b100d95600669169c936c310ba8d23c19533614f6a3ecffcdda9f924d21c21",
+   "spinnet_2x3": "100905c4b5b521cb18e2fbcbea4eebe09048a7e0a96c7de6c0116dc5e8987236",
+   "spinnet_2x4": "8a7410fddc0ece9a61d503a9e1c908418c4d83b2dedf0fa69872026a5d4d130a"
+  }
+ },
+ "tolerances": {
+  "P1": 1e-10,
+  "P2": 1e-10,
+  "P3": {
+   "weight": 1e-10,
+   "fidelity": 1e-09,
+   "energy": 1e-09
+  },
+  "P4": {
+   "X1": 1e-10,
+   "X3": 1e-09,
+   "X4_cover": 1e-06,
+   "X4_zero": 1e-12
+  },
+  "P5": "exact"
+ },
+ "seeds": {
+  "P4": {
+   "rule": "numpy.random.default_rng(30261215 + 100000 Lx + 1000 case_index + set_index), uniform [-pi, pi] per label then a; 5 random sets (+ coverage extension up to 10); X3, s10 and a-affinity sets derived from them as in hc_units",
+   "seed_base": 30261215,
+   "pass": true,
+   "seed_collisions": [],
+   "scalar_coincidences": 0,
+   "per_case_min_linf_worst": {
+    "id": "dupflux_2x4_U1_2x4_HD",
+    "random_min_linf": 0.18116402504319584,
+    "random_closest_pair": [
+     "r2",
+     "r8"
+    ],
+    "derived_min_rel_linf": 0.39883303692004723,
+    "derived_closest": "x3:z",
+    "n_new_random": 10,
+    "n_new_derived": 18,
+    "n_old_compared": 29
+   },
+   "per_case_derived_min_rel_linf_worst": {
+    "id": "dupflux_2x3_U4_2x3_B1_HPD_L2",
+    "random_min_linf": 1.6748462079915152,
+    "random_closest_pair": [
+     "r9",
+     "r6"
+    ],
+    "derived_min_rel_linf": 0.06756095785898272,
+    "derived_closest": "s10",
+    "n_new_random": 10,
+    "n_new_derived": 22,
+    "n_old_compared": 34
+   }
+  },
+  "angles_P1_P3": "H2 best_x (results/h/noiseless), no random numbers"
+ },
+ "simulation": {
+  "tau": 1e-14,
+  "every": 32,
+  "engine": "skqd.sparse_sim via h_circuits.simulate_pruned; bound B = certified prune + rounding (hc_evaluate)"
+ },
+ "P2_bound_pending_signoff": {
+  "used": "per circuit 2 sigma delta + rho delta^2 (energy), (2 |<g|bhat>| + delta) delta (F0); delta = 2 B / ||Pv||, sigma = ||(H - E) bhat||, rho = ||H - E I||_inf",
+  "alongside": "crude V8-style energy bound 4 ||H||_inf B / (||Pv|| - B) (dE_bound_crude_v8)",
+  "worst_dE_bound_used": 1.4756704805880233e-11,
+  "worst_dE_bound_crude_v8": 1.373943765201611e-09,
+  "tolerance": 1e-10,
+  "tolerance_changed": false,
+  "note": "P2 passes with the bound used; with the crude bound the bound part exceeds the tolerance (2x3 and 2x4).  Pending the planner's sign-off (coordinator, 2026-12-15)."
+ },
+ "interpretations": [
+  "P1-P3 are evaluated on every frozen start-exact circuit (U3 = U4 at L = 1, U4 at L = 2, 3; every sign pattern), not only on U4 at L = 2, 3",
+  "P2 energy bound: 2 sigma delta + rho delta^2 (first-order perturbation with the computed energy spread, rigorous); the cruder V8 form is recorded as dE_bound_crude_v8",
+  "P3 is judged on every P1 circuit (a superset of V8's selection) with B including the rounding bound",
+  "P4 fresh sets: P4 seed rule; 5 random sets plus the evaluator's derived sets; X1 states at 2x4 are the evaluator's seeded states (unchanged)",
+  "P5 on the 112 reference circuits and on every P1 circuit"
+ ],
+ "core_hours": 21.003226495,
+ "provenance": {
+  "git": {
+   "commit": "fc920914",
+   "hc_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/hc_verify_frozen.py merge",
+  "utc": "2026-12-15T19:25:42Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   2
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null
+  },
+  "wall_s_this_command": 0.0332484245300293
+ },
+ "nonfinite_fields": []
+}

@@ -1,0 +1,3528 @@
+{
+ "what": "H4 timing pass: seconds per faulty trajectory (incl. fault sampling and projection) and peak memory per (encoding, lattice, variant, L) cell of PLAN-H-vqe.md section 4; predicted cost of the plan's N_f faulty trajectories for each of 2 sectors x 2 devices",
+ "label": "OPTIMISTIC FOR VQE: ideal measurement of hop/plaquette sets (no basis-rotation circuits, no readout error)",
+ "cost_rule": "predicted_core_h = sum over (sector, device) of (N_f x s_per_trajectory + engine_init_s + circuit_build_s) / 3600; where = desktop if <= 6 else perlmutter; spin network: the faster engine decides",
+ "not_included": [
+  "N4 doubling of N_f (would double the cost of a flagged cell)",
+  "the noise-aware optimisation (H7)",
+  "check N6 (H5)"
+ ],
+ "uncertainty_note": "predicted_core_h_se = sqrt(sum over (sector, device) of (N_f x SEM of the trajectory time)^2) / 3600; trajectory times are heavy-tailed and some cells rest on 8-11 trajectories, so the SE is itself rough (an underestimate when no rare slow trajectory was drawn); where_within_2se_of_limit flags cells whose placement could change",
+ "budget_s_per_cell": 60.0,
+ "cells": [
+  {
+   "encoding": "dupflux",
+   "lattice": "2x3",
+   "variant": "HPD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 8000,
+   "n_2q": {
+    "B=0": 234,
+    "B=1": 245
+   },
+   "trajectories_timed": 3526,
+   "timed_s": 60.03083157539368,
+   "s_per_trajectory": 0.017304406147870394,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.02010015790242268,
+     747
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.018794787258731394,
+     798
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.01551965005395331,
+     967
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.014803029376374194,
+     1014
+    ]
+   },
+   "s_per_trajectory_max": 0.0565943717956543,
+   "peak_rss_MiB": 137.92578125,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.1546047176623607,
+   "predicted_core_h_se": 0.0013678764615049212,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 62.89058518409729,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HPD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x3_B1sm_HPD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.031052563712559718,
+     "trajectories_timed": 2011,
+     "peak_rss_MiB": 126.55859375,
+     "predicted_core_h": 0.27682247698803814,
+     "predicted_core_h_se": 0.0033368124573979058
+    },
+    "block": {
+     "s_per_trajectory": 0.017304406147870394,
+     "trajectories_timed": 3526,
+     "peak_rss_MiB": 137.92578125,
+     "predicted_core_h": 0.1546047176623607,
+     "predicted_core_h_se": 0.0013678764615049212
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x3",
+   "variant": "HD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 8000,
+   "n_2q": {
+    "B=0": 103,
+    "B=1": 114
+   },
+   "trajectories_timed": 8913,
+   "timed_s": 59.99682545661926,
+   "s_per_trajectory": 0.006753536155246195,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.007372108532615819,
+     2034
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.00656850868265182,
+     2284
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.006766244103685929,
+     2217
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.006307283302031213,
+     2378
+    ]
+   },
+   "s_per_trajectory_max": 0.017274856567382812,
+   "peak_rss_MiB": 126.58203125,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.060775349585413904,
+   "predicted_core_h_se": 0.00021933318745945933,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 62.71363401412964,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x3_B1sm_HD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__3__HD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.008415545522807747,
+     "trajectories_timed": 7151,
+     "peak_rss_MiB": 126.78125,
+     "predicted_core_h": 0.07555294824652063,
+     "predicted_core_h_se": 0.0004752911685594434
+    },
+    "block": {
+     "s_per_trajectory": 0.006753536155246195,
+     "trajectories_timed": 8913,
+     "peak_rss_MiB": 126.58203125,
+     "predicted_core_h": 0.060775349585413904,
+     "predicted_core_h_se": 0.00021933318745945933
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x3",
+   "variant": "HPD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 8000,
+   "n_2q": {
+    "B=0": 989,
+    "B=1": 1001
+   },
+   "trajectories_timed": 984,
+   "timed_s": 60.07911014556885,
+   "s_per_trajectory": 0.06144041670597442,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.06501876843440069,
+     231
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.0672788598612285,
+     223
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.055593887081852665,
+     270
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.05787015144641583,
+     260
+    ]
+   },
+   "s_per_trajectory_max": 0.20308589935302734,
+   "peak_rss_MiB": 163.06640625,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.5470316989321927,
+   "predicted_core_h_se": 0.009527745111051181,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 63.328136920928955,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.16934142402914582,
+     "trajectories_timed": 365,
+     "peak_rss_MiB": 138.83203125,
+     "predicted_core_h": 1.5062195439124475,
+     "predicted_core_h_se": 0.057577989779600026
+    },
+    "block": {
+     "s_per_trajectory": 0.06144041670597442,
+     "trajectories_timed": 984,
+     "peak_rss_MiB": 163.06640625,
+     "predicted_core_h": 0.5470316989321927,
+     "predicted_core_h_se": 0.009527745111051181
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x3",
+   "variant": "HD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 8000,
+   "n_2q": {
+    "B=0": 721,
+    "B=1": 732
+   },
+   "trajectories_timed": 2133,
+   "timed_s": 60.05837082862854,
+   "s_per_trajectory": 0.028940438938490527,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.0340662235035107,
+     441
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.03328796342312629,
+     451
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.02366298079866716,
+     634
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.024744588028657966,
+     607
+    ]
+   },
+   "s_per_trajectory_max": 0.12621688842773438,
+   "peak_rss_MiB": 139.5859375,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.25807468113945126,
+   "predicted_core_h_se": 0.003847289563593864,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 63.055681228637695,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x3_B1sp_HD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__3__HD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.08279326270410468,
+     "trajectories_timed": 731,
+     "peak_rss_MiB": 130.02734375,
+     "predicted_core_h": 0.7368304045897104,
+     "predicted_core_h_se": 0.01822178697878104
+    },
+    "block": {
+     "s_per_trajectory": 0.028940438938490527,
+     "trajectories_timed": 2133,
+     "peak_rss_MiB": 139.5859375,
+     "predicted_core_h": 0.25807468113945126,
+     "predicted_core_h_se": 0.003847289563593864
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x3",
+   "variant": "HPD",
+   "L": 3,
+   "engine": "block",
+   "N_f_per_sector_device": 8000,
+   "n_2q": {
+    "B=0": 1726,
+    "B=1": 1734
+   },
+   "trajectories_timed": 433,
+   "timed_s": 60.38701415061951,
+   "s_per_trajectory": 0.1404843681781413,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.14623242905996378,
+     103
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.1568902482589086,
+     96
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.1323608871091876,
+     114
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.1264539082845052,
+     120
+    ]
+   },
+   "s_per_trajectory_max": 0.4952964782714844,
+   "peak_rss_MiB": 185.984375,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 1.2496938734839773,
+   "predicted_core_h_se": 0.030338262266824106,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 63.81521821022034,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HPD_tied.json levels[3].best_x",
+    "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[3].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__3__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.44697587520300924,
+     "trajectories_timed": 137,
+     "peak_rss_MiB": 156.87109375,
+     "predicted_core_h": 3.9741910540765817,
+     "predicted_core_h_se": 0.28810588935184883
+    },
+    "block": {
+     "s_per_trajectory": 0.1404843681781413,
+     "trajectories_timed": 433,
+     "peak_rss_MiB": 185.984375,
+     "predicted_core_h": 1.2496938734839773,
+     "predicted_core_h_se": 0.030338262266824106
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x3",
+   "variant": "HD",
+   "L": 3,
+   "engine": "block",
+   "N_f_per_sector_device": 8000,
+   "n_2q": {
+    "B=0": 1337,
+    "B=1": 1348
+   },
+   "trajectories_timed": 802,
+   "timed_s": 60.432626247406006,
+   "s_per_trajectory": 0.08125493240201379,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.05620032104093637,
+     268
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.06392813335030766,
+     236
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.09302643493369774,
+     162
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.11186484028311337,
+     136
+    ]
+   },
+   "s_per_trajectory_max": 0.2966430187225342,
+   "peak_rss_MiB": 169.15625,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.7232508436038674,
+   "predicted_core_h_se": 0.018519466587578824,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 64.0077793598175,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HD_tied.json levels[3].best_x",
+    "results/h/noiseless/2x3_B1sp_HD_tied.json levels[3].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__3__HD__3__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.24479417058782452,
+     "trajectories_timed": 248,
+     "peak_rss_MiB": 139.69140625,
+     "predicted_core_h": 2.1769520455560576,
+     "predicted_core_h_se": 0.09665982170025021
+    },
+    "block": {
+     "s_per_trajectory": 0.08125493240201379,
+     "trajectories_timed": 802,
+     "peak_rss_MiB": 169.15625,
+     "predicted_core_h": 0.7232508436038674,
+     "predicted_core_h_se": 0.018519466587578824
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x3",
+   "variant": "HPD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 263,
+    "B=1": 282
+   },
+   "trajectories_timed": 3178,
+   "timed_s": 60.02043080329895,
+   "s_per_trajectory": 0.01916331123928111,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.017173190138705535,
+     874
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.016593912006479448,
+     904
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.02105330986194156,
+     713
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.021832832949997903,
+     687
+    ]
+   },
+   "s_per_trajectory_max": 0.05520510673522949,
+   "peak_rss_MiB": 306.26953125,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.04884112032739943,
+   "predicted_core_h_se": 0.00028962670758869296,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 82.57055044174194,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HPD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x3_B1sm_HPD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.03744294117184549,
+     "trajectories_timed": 1608,
+     "peak_rss_MiB": 306.42578125,
+     "predicted_core_h": 0.0894006131377942,
+     "predicted_core_h_se": 0.0009454725955854907
+    },
+    "block": {
+     "s_per_trajectory": 0.01916331123928111,
+     "trajectories_timed": 3178,
+     "peak_rss_MiB": 306.26953125,
+     "predicted_core_h": 0.04884112032739943,
+     "predicted_core_h_se": 0.00028962670758869296
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x3",
+   "variant": "HD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 148,
+    "B=1": 166
+   },
+   "trajectories_timed": 12860,
+   "timed_s": 59.98116207122803,
+   "s_per_trajectory": 0.0047112899163232955,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.004344585286607193,
+     3451
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.004177937702934667,
+     3589
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.005362614333991882,
+     2797
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.0049600223417594425,
+     3023
+    ]
+   },
+   "s_per_trajectory_max": 0.01901412010192871,
+   "peak_rss_MiB": 306.63671875,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.016622469764918466,
+   "predicted_core_h_se": 4.541672696843788e-05,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 82.1837170124054,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x3_B1sm_HD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__spinnet__3__HD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.00608603775894835,
+     "trajectories_timed": 9923,
+     "peak_rss_MiB": 306.4609375,
+     "predicted_core_h": 0.019831017396984153,
+     "predicted_core_h_se": 5.671740704878433e-05
+    },
+    "block": {
+     "s_per_trajectory": 0.0047112899163232955,
+     "trajectories_timed": 12860,
+     "peak_rss_MiB": 306.63671875,
+     "predicted_core_h": 0.016622469764918466,
+     "predicted_core_h_se": 4.541672696843788e-05
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x3",
+   "variant": "HPD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 656,
+    "B=1": 675
+   },
+   "trajectories_timed": 1756,
+   "timed_s": 60.12140154838562,
+   "s_per_trajectory": 0.034263581111405074,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.03483344728598185,
+     431
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.034621508440114385,
+     434
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.03493994847804377,
+     431
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.03265942024148029,
+     460
+    ]
+   },
+   "s_per_trajectory_max": 0.1412961483001709,
+   "peak_rss_MiB": 306.25,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.08236787865421016,
+   "predicted_core_h_se": 0.0010307683014160747,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 82.55926299095154,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.09903145962314633,
+     "trajectories_timed": 610,
+     "peak_rss_MiB": 306.765625,
+     "predicted_core_h": 0.22652398836517393,
+     "predicted_core_h_se": 0.006217873048970376
+    },
+    "block": {
+     "s_per_trajectory": 0.034263581111405074,
+     "trajectories_timed": 1756,
+     "peak_rss_MiB": 306.25,
+     "predicted_core_h": 0.08236787865421016,
+     "predicted_core_h_se": 0.0010307683014160747
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x3",
+   "variant": "HD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 421,
+    "B=1": 440
+   },
+   "trajectories_timed": 4567,
+   "timed_s": 60.01165294647217,
+   "s_per_trajectory": 0.013145195549644157,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.013161495484803852,
+     1140
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.013515424084019017,
+     1110
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.013107394130989974,
+     1145
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.012796468498763777,
+     1172
+    ]
+   },
+   "s_per_trajectory_max": 0.044705867767333984,
+   "peak_rss_MiB": 306.49609375,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.035422890133144945,
+   "predicted_core_h_se": 0.00018538823142737602,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 82.40110683441162,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x3_B1sp_HD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__spinnet__3__HD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.03538998158374679,
+     "trajectories_timed": 1699,
+     "peak_rss_MiB": 306.5625,
+     "predicted_core_h": 0.08504629132039573,
+     "predicted_core_h_se": 0.001046445781568994
+    },
+    "block": {
+     "s_per_trajectory": 0.013145195549644157,
+     "trajectories_timed": 4567,
+     "peak_rss_MiB": 306.49609375,
+     "predicted_core_h": 0.035422890133144945,
+     "predicted_core_h_se": 0.00018538823142737602
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x3",
+   "variant": "HPD",
+   "L": 3,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 1049,
+    "B=1": 1068
+   },
+   "trajectories_timed": 973,
+   "timed_s": 60.146942377090454,
+   "s_per_trajectory": 0.061830862258040756,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.06160371713950986,
+     244
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.06349096117140371,
+     237
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.06103344176842914,
+     246
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.06119532895282032,
+     246
+    ]
+   },
+   "s_per_trajectory_max": 0.2203371524810791,
+   "peak_rss_MiB": 306.06640625,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.1438529420653181,
+   "predicted_core_h_se": 0.002749898850136929,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 83.39232182502747,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HPD_tied.json levels[3].best_x",
+    "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[3].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__3__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.23831880200588232,
+     "trajectories_timed": 257,
+     "peak_rss_MiB": 306.4609375,
+     "predicted_core_h": 0.5362537184839674,
+     "predicted_core_h_se": 0.02762156279197006
+    },
+    "block": {
+     "s_per_trajectory": 0.061830862258040756,
+     "trajectories_timed": 973,
+     "peak_rss_MiB": 306.06640625,
+     "predicted_core_h": 0.1438529420653181,
+     "predicted_core_h_se": 0.002749898850136929
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x3",
+   "variant": "HD",
+   "L": 3,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 695,
+    "B=1": 714
+   },
+   "trajectories_timed": 2801,
+   "timed_s": 60.03968787193298,
+   "s_per_trajectory": 0.02144406329278612,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.021774757756204147,
+     689
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.02196161649380511,
+     684
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.020885994106075195,
+     719
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.021153884815060035,
+     709
+    ]
+   },
+   "s_per_trajectory_max": 0.09122252464294434,
+   "peak_rss_MiB": 306.58984375,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.05385160019407591,
+   "predicted_core_h_se": 0.00048714827003436566,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 82.37643218040466,
+   "angles_source": [
+    "results/h/noiseless/2x3_B0_HD_tied.json levels[3].best_x",
+    "results/h/noiseless/2x3_B1sp_HD_tied.json levels[3].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__spinnet__3__HD__3__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.07841277834659276,
+     "trajectories_timed": 771,
+     "peak_rss_MiB": 306.62109375,
+     "predicted_core_h": 0.18069860881976413,
+     "predicted_core_h_se": 0.004401226874673937
+    },
+    "block": {
+     "s_per_trajectory": 0.02144406329278612,
+     "trajectories_timed": 2801,
+     "peak_rss_MiB": 306.58984375,
+     "predicted_core_h": 0.05385160019407591,
+     "predicted_core_h_se": 0.00048714827003436566
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x4",
+   "variant": "HPD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 408,
+    "B=1": 426
+   },
+   "trajectories_timed": 164,
+   "timed_s": 60.98491358757019,
+   "s_per_trajectory": 0.37778214893325857,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.44242795535496304,
+     35
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.32849624364272406,
+     46
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.40669936747164337,
+     37
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.33350502926370373,
+     46
+    ]
+   },
+   "s_per_trajectory_max": 1.4310994148254395,
+   "peak_rss_MiB": 443.953125,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.8496803783837223,
+   "predicted_core_h_se": 0.053435954322729226,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 97.60322904586792,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HPD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 4.048292553424835,
+     "trajectories_timed": 20,
+     "peak_rss_MiB": 460.70703125,
+     "predicted_core_h": 9.010655006766319,
+     "predicted_core_h_se": 1.3958194330813374
+    },
+    "block": {
+     "s_per_trajectory": 0.37778214893325857,
+     "trajectories_timed": 164,
+     "peak_rss_MiB": 443.953125,
+     "predicted_core_h": 0.8496803783837223,
+     "predicted_core_h_se": 0.053435954322729226
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x4",
+   "variant": "HD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 2000,
+   "n_2q": {
+    "B=0": 155,
+    "B=1": 175
+   },
+   "trajectories_timed": 2164,
+   "timed_s": 60.028931617736816,
+   "s_per_trajectory": 0.02988630908287391,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.023456085473299026,
+     640
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.020602163136904786,
+     729
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.03712675299974951,
+     404
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.03836023472154232,
+     391
+    ]
+   },
+   "s_per_trajectory_max": 0.14624643325805664,
+   "peak_rss_MiB": 347.484375,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.07634733808386822,
+   "predicted_core_h_se": 0.0008763546898469908,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 95.81773495674133,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x4_B1smm_HD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "desktop",
+   "part": "results/hc/frozen/parts/timing__dupflux__4__HD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.12774553201629713,
+     "trajectories_timed": 526,
+     "peak_rss_MiB": 346.33203125,
+     "predicted_core_h": 0.2937167832152488,
+     "predicted_core_h_se": 0.008844091059408164
+    },
+    "block": {
+     "s_per_trajectory": 0.02988630908287391,
+     "trajectories_timed": 2164,
+     "peak_rss_MiB": 347.484375,
+     "predicted_core_h": 0.07634733808386822,
+     "predicted_core_h_se": 0.0008763546898469908
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x4",
+   "variant": "HPD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 1663,
+    "B=1": 1683
+   },
+   "trajectories_timed": 28,
+   "timed_s": 74.42112278938293,
+   "s_per_trajectory": 2.701658006674714,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     3.0981371879577635,
+     5
+    ],
+    "B=0 quantinuum_helios_1": [
+     2.4689727127552032,
+     8
+    ],
+    "B=1 quantinuum_h2_2": [
+     2.5805074638790555,
+     9
+    ],
+    "B=1 quantinuum_helios_1": [
+     2.659014662106832,
+     6
+    ]
+   },
+   "s_per_trajectory_max": 8.639813423156738,
+   "peak_rss_MiB": 1552.6875,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 1.2112669124500253,
+   "predicted_core_h_se": 0.2089340511405194,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 112.37399744987488,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HPD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "perlmutter",
+   "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 96.6467817723751,
+     "trajectories_timed": 8,
+     "peak_rss_MiB": 1525.7265625,
+     "predicted_core_h": 42.989941725929576,
+     "predicted_core_h_se": 5.426907008781924
+    },
+    "block": {
+     "s_per_trajectory": 2.701658006674714,
+     "trajectories_timed": 28,
+     "peak_rss_MiB": 1552.6875,
+     "predicted_core_h": 1.2112669124500253,
+     "predicted_core_h_se": 0.2089340511405194
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x4",
+   "variant": "HD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 1150,
+    "B=1": 1170
+   },
+   "trajectories_timed": 225,
+   "timed_s": 60.587295055389404,
+   "s_per_trajectory": 0.27095062728996333,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.2846303031129657,
+     53
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.2440375524853903,
+     63
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.25937940745518123,
+     58
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.29575524610631604,
+     51
+    ]
+   },
+   "s_per_trajectory_max": 1.3601610660552979,
+   "peak_rss_MiB": 441.06640625,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.1304406298366973,
+   "predicted_core_h_se": 0.007221080944467044,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 96.67927432060242,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x4_B1smm_HD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "perlmutter",
+   "part": "results/hc/frozen/parts/timing__dupflux__4__HD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 8.488349929451942,
+     "trajectories_timed": 14,
+     "peak_rss_MiB": 474.203125,
+     "predicted_core_h": 3.786803281704585,
+     "predicted_core_h_se": 1.6905042447006793
+    },
+    "block": {
+     "s_per_trajectory": 0.27095062728996333,
+     "trajectories_timed": 225,
+     "peak_rss_MiB": 441.06640625,
+     "predicted_core_h": 0.1304406298366973,
+     "predicted_core_h_se": 0.007221080944467044
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x4",
+   "variant": "HPD",
+   "L": 3,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 2863,
+    "B=1": 2885
+   },
+   "trajectories_timed": 10,
+   "timed_s": 112.75342655181885,
+   "s_per_trajectory": 12.37299477060636,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     21.24752640724182,
+     2
+    ],
+    "B=0 quantinuum_helios_1": [
+     14.474984288215637,
+     2
+    ],
+    "B=1 quantinuum_h2_2": [
+     8.11601742108663,
+     3
+    ],
+    "B=1 quantinuum_helios_1": [
+     5.653450965881348,
+     3
+    ]
+   },
+   "s_per_trajectory_max": 32.4546422958374,
+   "peak_rss_MiB": 3329.54296875,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 5.511164796043325,
+   "predicted_core_h_se": 1.7907854866380257,
+   "where_within_2se_of_limit": true,
+   "unit_wall_s": 156.20582604408264,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HPD_tied.json levels[3].best_x",
+    "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[3].best_x"
+   ],
+   "plan_section4_where": "perlmutter (only if owner decision D5 allows)",
+   "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__3__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 359.84013310074806,
+     "trajectories_timed": 8,
+     "peak_rss_MiB": 5158.15234375,
+     "predicted_core_h": 159.97746432324251,
+     "predicted_core_h_se": 55.33327230306685
+    },
+    "block": {
+     "s_per_trajectory": 12.37299477060636,
+     "trajectories_timed": 10,
+     "peak_rss_MiB": 3329.54296875,
+     "predicted_core_h": 5.511164796043325,
+     "predicted_core_h_se": 1.7907854866380257
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "dupflux",
+   "lattice": "2x4",
+   "variant": "HD",
+   "L": 3,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 2143,
+    "B=1": 2162
+   },
+   "trajectories_timed": 51,
+   "timed_s": 69.21984815597534,
+   "s_per_trajectory": 1.4035197704061957,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.9961997480953441,
+     17
+    ],
+    "B=0 quantinuum_helios_1": [
+     1.5765938208653376,
+     13
+    ],
+    "B=1 quantinuum_h2_2": [
+     1.6654078722000123,
+     10
+    ],
+    "B=1 quantinuum_helios_1": [
+     1.3758776404640891,
+     11
+    ]
+   },
+   "s_per_trajectory_max": 6.7103917598724365,
+   "peak_rss_MiB": 795.41796875,
+   "rss_MiB_after_imports": 79.25,
+   "predicted_core_h": 0.6347468683686562,
+   "predicted_core_h_se": 0.06696422589517416,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 108.71309328079224,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HD_tied.json levels[3].best_x",
+    "results/h/noiseless/2x4_B1smm_HD_tied.json levels[3].best_x"
+   ],
+   "plan_section4_where": "perlmutter (only if owner decision D5 allows)",
+   "part": "results/hc/frozen/parts/timing__dupflux__4__HD__3__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 19.96879804134369,
+     "trajectories_timed": 8,
+     "peak_rss_MiB": 600.15625,
+     "predicted_core_h": 8.893169157372581,
+     "predicted_core_h_se": 1.5648055984886022
+    },
+    "block": {
+     "s_per_trajectory": 1.4035197704061957,
+     "trajectories_timed": 51,
+     "peak_rss_MiB": 795.41796875,
+     "predicted_core_h": 0.6347468683686562,
+     "predicted_core_h_se": 0.06696422589517416
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x4",
+   "variant": "HPD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 444,
+    "B=1": 488
+   },
+   "trajectories_timed": 24,
+   "timed_s": 63.03030514717102,
+   "s_per_trajectory": 3.081848155458768,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     3.3247760772705077,
+     5
+    ],
+    "B=0 quantinuum_helios_1": [
+     5.1229015191396075,
+     3
+    ],
+    "B=1 quantinuum_h2_2": [
+     1.9026595950126648,
+     8
+    ],
+    "B=1 quantinuum_helios_1": [
+     1.9770554304122925,
+     8
+    ]
+   },
+   "s_per_trajectory_max": 9.008679389953613,
+   "peak_rss_MiB": 1692.984375,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 1.3896691802695944,
+   "predicted_core_h_se": 0.22108017924374873,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 134.90913367271423,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HPD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "perlmutter, optional (owner decision D3)",
+   "part": "results/hc/frozen/parts/timing__spinnet__4__HPD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 18.694205909967422,
+     "trajectories_timed": 8,
+     "peak_rss_MiB": 1243.28515625,
+     "predicted_core_h": 8.358024576769935,
+     "predicted_core_h_se": 1.486901420296847
+    },
+    "block": {
+     "s_per_trajectory": 3.081848155458768,
+     "trajectories_timed": 24,
+     "peak_rss_MiB": 1692.984375,
+     "predicted_core_h": 1.3896691802695944,
+     "predicted_core_h_se": 0.22108017924374873
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x4",
+   "variant": "HD",
+   "L": 1,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 226,
+    "B=1": 270
+   },
+   "trajectories_timed": 6132,
+   "timed_s": 60.00010848045349,
+   "s_per_trajectory": 0.010186254017508247,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.00845564419682964,
+     1774
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.007904797776724454,
+     1897
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.012255681885613335,
+     1224
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.01212889221086556,
+     1237
+    ]
+   },
+   "s_per_trajectory_max": 0.044774770736694336,
+   "peak_rss_MiB": 577.390625,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.023237885538276132,
+   "predicted_core_h_se": 2.715049235622456e-05,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 127.40553545951843,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HD_tied.json levels[1].best_x",
+    "results/h/noiseless/2x4_B1smm_HD_tied.json levels[1].best_x"
+   ],
+   "plan_section4_where": "perlmutter, optional (owner decision D3)",
+   "part": "results/hc/frozen/parts/timing__spinnet__4__HD__1__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 0.05624839285779009,
+     "trajectories_timed": 1282,
+     "peak_rss_MiB": 577.51171875,
+     "predicted_core_h": 0.04327053961828024,
+     "predicted_core_h_se": 0.0004307586029919805
+    },
+    "block": {
+     "s_per_trajectory": 0.010186254017508247,
+     "trajectories_timed": 6132,
+     "peak_rss_MiB": 577.390625,
+     "predicted_core_h": 0.023237885538276132,
+     "predicted_core_h_se": 2.715049235622456e-05
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x4",
+   "variant": "HPD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 1143,
+    "B=1": 1187
+   },
+   "trajectories_timed": 18,
+   "timed_s": 64.06046915054321,
+   "s_per_trajectory": 3.5956749856472014,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     3.8579541444778442,
+     4
+    ],
+    "B=0 quantinuum_helios_1": [
+     3.262968397140503,
+     5
+    ],
+    "B=1 quantinuum_h2_2": [
+     3.2667009830474854,
+     5
+    ],
+    "B=1 quantinuum_helios_1": [
+     3.9950764179229736,
+     4
+    ]
+   },
+   "s_per_trajectory_max": 13.526694059371948,
+   "peak_rss_MiB": 1570.3515625,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 1.618088709447119,
+   "predicted_core_h_se": 0.3736774117972648,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 136.12988781929016,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HPD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "perlmutter, optional (owner decision D3)",
+   "part": "results/hc/frozen/parts/timing__spinnet__4__HPD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 16.706898093223572,
+     "trajectories_timed": 9,
+     "peak_rss_MiB": 1202.35546875,
+     "predicted_core_h": 7.47664563563135,
+     "predicted_core_h_se": 3.7047120356829493
+    },
+    "block": {
+     "s_per_trajectory": 3.5956749856472014,
+     "trajectories_timed": 18,
+     "peak_rss_MiB": 1570.3515625,
+     "predicted_core_h": 1.618088709447119,
+     "predicted_core_h_se": 0.3736774117972648
+    }
+   },
+   "where": "desktop"
+  },
+  {
+   "encoding": "spinnet",
+   "lattice": "2x4",
+   "variant": "HD",
+   "L": 2,
+   "engine": "block",
+   "N_f_per_sector_device": 400,
+   "n_2q": {
+    "B=0": 678,
+    "B=1": 722
+   },
+   "trajectories_timed": 557,
+   "timed_s": 60.285399198532104,
+   "s_per_trajectory": 0.10870315677400094,
+   "s_per_trajectory_by_sub": {
+    "B=0 quantinuum_h2_2": [
+     0.10738270793642317,
+     140
+    ],
+    "B=0 quantinuum_helios_1": [
+     0.09753939238461581,
+     154
+    ],
+    "B=1 quantinuum_h2_2": [
+     0.11479587409332509,
+     131
+    ],
+    "B=1 quantinuum_helios_1": [
+     0.1150946526816397,
+     132
+    ]
+   },
+   "s_per_trajectory_max": 0.6487419605255127,
+   "peak_rss_MiB": 576.75,
+   "rss_MiB_after_imports": 79.5625,
+   "predicted_core_h": 0.06710746562690938,
+   "predicted_core_h_se": 0.0014977297166461983,
+   "where_within_2se_of_limit": false,
+   "unit_wall_s": 127.97764015197754,
+   "angles_source": [
+    "results/h/noiseless/2x4_B0_HD_tied.json levels[2].best_x",
+    "results/h/noiseless/2x4_B1smm_HD_tied.json levels[2].best_x"
+   ],
+   "plan_section4_where": "perlmutter, optional (owner decision D3)",
+   "part": "results/hc/frozen/parts/timing__spinnet__4__HD__2__block.json",
+   "engine_chosen": "block",
+   "engines_timed": {
+    "fast": {
+     "s_per_trajectory": 1.4669399032990136,
+     "trajectories_timed": 44,
+     "peak_rss_MiB": 576.6796875,
+     "predicted_core_h": 0.6703844541752779,
+     "predicted_core_h_se": 0.08527189632588796
+    },
+    "block": {
+     "s_per_trajectory": 0.10870315677400094,
+     "trajectories_timed": 557,
+     "peak_rss_MiB": 576.75,
+     "predicted_core_h": 0.06710746562690938,
+     "predicted_core_h_se": 0.0014977297166461983
+    }
+   },
+   "where": "desktop"
+  }
+ ],
+ "engines": {
+  "dupflux 2x3 HPD L=1": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 234,
+     "B=1": 245
+    },
+    "trajectories_timed": 2011,
+    "timed_s": 60.1054527759552,
+    "s_per_trajectory": 0.031052563712559718,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.03774630963502817,
+      398
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.0363385377149605,
+      413
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.02495619788098691,
+      603
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.02516920961926331,
+      597
+     ]
+    },
+    "s_per_trajectory_max": 0.08841133117675781,
+    "peak_rss_MiB": 126.55859375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.27682247698803814,
+    "predicted_core_h_se": 0.0033368124573979058,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 62.999659299850464,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__1__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 234,
+     "B=1": 245
+    },
+    "trajectories_timed": 3526,
+    "timed_s": 60.03083157539368,
+    "s_per_trajectory": 0.017304406147870394,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.02010015790242268,
+      747
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.018794787258731394,
+      798
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.01551965005395331,
+      967
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.014803029376374194,
+      1014
+     ]
+    },
+    "s_per_trajectory_max": 0.0565943717956543,
+    "peak_rss_MiB": 137.92578125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.1546047176623607,
+    "predicted_core_h_se": 0.0013678764615049212,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 62.89058518409729,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__1__block.json"
+   }
+  },
+  "dupflux 2x3 HD L=1": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 103,
+     "B=1": 114
+    },
+    "trajectories_timed": 7151,
+    "timed_s": 60.003283739089966,
+    "s_per_trajectory": 0.008415545522807747,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.007912427941455117,
+      1896
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.008031763024707933,
+      1868
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.00899920194679631,
+      1667
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.008718789178271626,
+      1720
+     ]
+    },
+    "s_per_trajectory_max": 0.021724462509155273,
+    "peak_rss_MiB": 126.78125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.07555294824652063,
+    "predicted_core_h_se": 0.0004752911685594434,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 62.72831058502197,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HD__1__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 103,
+     "B=1": 114
+    },
+    "trajectories_timed": 8913,
+    "timed_s": 59.99682545661926,
+    "s_per_trajectory": 0.006753536155246195,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.007372108532615819,
+      2034
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.00656850868265182,
+      2284
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.006766244103685929,
+      2217
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.006307283302031213,
+      2378
+     ]
+    },
+    "s_per_trajectory_max": 0.017274856567382812,
+    "peak_rss_MiB": 126.58203125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.060775349585413904,
+    "predicted_core_h_se": 0.00021933318745945933,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 62.71363401412964,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HD__1__block.json"
+   }
+  },
+  "dupflux 2x3 HPD L=2": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 989,
+     "B=1": 1001
+    },
+    "trajectories_timed": 365,
+    "timed_s": 60.59077835083008,
+    "s_per_trajectory": 0.16934142402914582,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.20372841517130533,
+      75
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.1753264721049819,
+      86
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.1613198975299267,
+      94
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.1369909113103693,
+      110
+     ]
+    },
+    "s_per_trajectory_max": 0.7677602767944336,
+    "peak_rss_MiB": 138.83203125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 1.5062195439124475,
+    "predicted_core_h_se": 0.057577989779600026,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 64.0705873966217,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__2__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 989,
+     "B=1": 1001
+    },
+    "trajectories_timed": 984,
+    "timed_s": 60.07911014556885,
+    "s_per_trajectory": 0.06144041670597442,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.06501876843440069,
+      231
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.0672788598612285,
+      223
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.055593887081852665,
+      270
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.05787015144641583,
+      260
+     ]
+    },
+    "s_per_trajectory_max": 0.20308589935302734,
+    "peak_rss_MiB": 163.06640625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.5470316989321927,
+    "predicted_core_h_se": 0.009527745111051181,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 63.328136920928955,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__2__block.json"
+   }
+  },
+  "dupflux 2x3 HD L=2": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 721,
+     "B=1": 732
+    },
+    "trajectories_timed": 731,
+    "timed_s": 60.25471258163452,
+    "s_per_trajectory": 0.08279326270410468,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.08931070248756183,
+      169
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.08344615962770251,
+      180
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.08406629908684246,
+      179
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.07434988961431194,
+      203
+     ]
+    },
+    "s_per_trajectory_max": 0.3123464584350586,
+    "peak_rss_MiB": 130.02734375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.7368304045897104,
+    "predicted_core_h_se": 0.01822178697878104,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 63.47451138496399,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HD__2__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 721,
+     "B=1": 732
+    },
+    "trajectories_timed": 2133,
+    "timed_s": 60.05837082862854,
+    "s_per_trajectory": 0.028940438938490527,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.0340662235035107,
+      441
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.03328796342312629,
+      451
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.02366298079866716,
+      634
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.024744588028657966,
+      607
+     ]
+    },
+    "s_per_trajectory_max": 0.12621688842773438,
+    "peak_rss_MiB": 139.5859375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.25807468113945126,
+    "predicted_core_h_se": 0.003847289563593864,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 63.055681228637695,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HD__2__block.json"
+   }
+  },
+  "dupflux 2x3 HPD L=3": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 3,
+    "engine": "fast",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 1726,
+     "B=1": 1734
+    },
+    "trajectories_timed": 137,
+    "timed_s": 60.833388566970825,
+    "s_per_trajectory": 0.44697587520300924,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.4666260372508656,
+      33
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.3848145925081693,
+      39
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.476314514875412,
+      32
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.4601483561775901,
+      33
+     ]
+    },
+    "s_per_trajectory_max": 2.362252950668335,
+    "peak_rss_MiB": 156.87109375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 3.9741910540765817,
+    "predicted_core_h_se": 0.28810588935184883,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 64.70847845077515,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__3__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 3,
+    "engine": "block",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 1726,
+     "B=1": 1734
+    },
+    "trajectories_timed": 433,
+    "timed_s": 60.38701415061951,
+    "s_per_trajectory": 0.1404843681781413,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.14623242905996378,
+      103
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.1568902482589086,
+      96
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.1323608871091876,
+      114
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.1264539082845052,
+      120
+     ]
+    },
+    "s_per_trajectory_max": 0.4952964782714844,
+    "peak_rss_MiB": 185.984375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 1.2496938734839773,
+    "predicted_core_h_se": 0.030338262266824106,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 63.81521821022034,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HPD__3__block.json"
+   }
+  },
+  "dupflux 2x3 HD L=3": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 3,
+    "engine": "fast",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 1337,
+     "B=1": 1348
+    },
+    "trajectories_timed": 248,
+    "timed_s": 60.66838002204895,
+    "s_per_trajectory": 0.24479417058782452,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.2522923509279887,
+      60
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.23680809885263443,
+      64
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.24984100607574963,
+      61
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.24023522649492537,
+      63
+     ]
+    },
+    "s_per_trajectory_max": 0.9481210708618164,
+    "peak_rss_MiB": 139.69140625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 2.1769520455560576,
+    "predicted_core_h_se": 0.09665982170025021,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 64.30095052719116,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HD__3__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 3,
+    "engine": "block",
+    "N_f_per_sector_device": 8000,
+    "n_2q": {
+     "B=0": 1337,
+     "B=1": 1348
+    },
+    "trajectories_timed": 802,
+    "timed_s": 60.432626247406006,
+    "s_per_trajectory": 0.08125493240201379,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.05620032104093637,
+      268
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.06392813335030766,
+      236
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.09302643493369774,
+      162
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.11186484028311337,
+      136
+     ]
+    },
+    "s_per_trajectory_max": 0.2966430187225342,
+    "peak_rss_MiB": 169.15625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.7232508436038674,
+    "predicted_core_h_se": 0.018519466587578824,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 64.0077793598175,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__3__HD__3__block.json"
+   }
+  },
+  "spinnet 2x3 HPD L=1": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 263,
+     "B=1": 282
+    },
+    "trajectories_timed": 1608,
+    "timed_s": 60.07129669189453,
+    "s_per_trajectory": 0.03744294117184549,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.03855955447513217,
+      389
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.03931275774671145,
+      382
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.03718297847426764,
+      404
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.0347164739912707,
+      433
+     ]
+    },
+    "s_per_trajectory_max": 0.1310868263244629,
+    "peak_rss_MiB": 306.42578125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.0894006131377942,
+    "predicted_core_h_se": 0.0009454725955854907,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.38793110847473,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__1__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 263,
+     "B=1": 282
+    },
+    "trajectories_timed": 3178,
+    "timed_s": 60.02043080329895,
+    "s_per_trajectory": 0.01916331123928111,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.017173190138705535,
+      874
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.016593912006479448,
+      904
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.02105330986194156,
+      713
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.021832832949997903,
+      687
+     ]
+    },
+    "s_per_trajectory_max": 0.05520510673522949,
+    "peak_rss_MiB": 306.26953125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.04884112032739943,
+    "predicted_core_h_se": 0.00028962670758869296,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.57055044174194,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__1__block.json"
+   }
+  },
+  "spinnet 2x3 HD L=1": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 148,
+     "B=1": 166
+    },
+    "trajectories_timed": 9923,
+    "timed_s": 59.98868775367737,
+    "s_per_trajectory": 0.00608603775894835,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.005618104420158469,
+      2669
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.0055607541826507715,
+      2697
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.006609266368551578,
+      2269
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.006556026064432585,
+      2288
+     ]
+    },
+    "s_per_trajectory_max": 0.015289545059204102,
+    "peak_rss_MiB": 306.4609375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.019831017396984153,
+    "predicted_core_h_se": 5.671740704878433e-05,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.73362851142883,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HD__1__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 148,
+     "B=1": 166
+    },
+    "trajectories_timed": 12860,
+    "timed_s": 59.98116207122803,
+    "s_per_trajectory": 0.0047112899163232955,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.004344585286607193,
+      3451
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.004177937702934667,
+      3589
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.005362614333991882,
+      2797
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.0049600223417594425,
+      3023
+     ]
+    },
+    "s_per_trajectory_max": 0.01901412010192871,
+    "peak_rss_MiB": 306.63671875,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.016622469764918466,
+    "predicted_core_h_se": 4.541672696843788e-05,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.1837170124054,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x3_B1sm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HD__1__block.json"
+   }
+  },
+  "spinnet 2x3 HPD L=2": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 656,
+     "B=1": 675
+    },
+    "trajectories_timed": 610,
+    "timed_s": 60.29121232032776,
+    "s_per_trajectory": 0.09903145962314633,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.10644200150395783,
+      142
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.0987160723460348,
+      152
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.09483303064070407,
+      159
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.09613473400188859,
+      157
+     ]
+    },
+    "s_per_trajectory_max": 0.33943605422973633,
+    "peak_rss_MiB": 306.765625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.22652398836517393,
+    "predicted_core_h_se": 0.006217873048970376,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 83.53895044326782,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__2__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 656,
+     "B=1": 675
+    },
+    "trajectories_timed": 1756,
+    "timed_s": 60.12140154838562,
+    "s_per_trajectory": 0.034263581111405074,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.03483344728598185,
+      431
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.034621508440114385,
+      434
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.03493994847804377,
+      431
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.03265942024148029,
+      460
+     ]
+    },
+    "s_per_trajectory_max": 0.1412961483001709,
+    "peak_rss_MiB": 306.25,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.08236787865421016,
+    "predicted_core_h_se": 0.0010307683014160747,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.55926299095154,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__2__block.json"
+   }
+  },
+  "spinnet 2x3 HD L=2": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 421,
+     "B=1": 440
+    },
+    "trajectories_timed": 1699,
+    "timed_s": 60.037116289138794,
+    "s_per_trajectory": 0.03538998158374679,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.03778714977523842,
+      397
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.034436218235470835,
+      436
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.034451099710726955,
+      436
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.03488545861355094,
+      430
+     ]
+    },
+    "s_per_trajectory_max": 0.12461590766906738,
+    "peak_rss_MiB": 306.5625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.08504629132039573,
+    "predicted_core_h_se": 0.001046445781568994,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 83.1003167629242,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HD__2__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 421,
+     "B=1": 440
+    },
+    "trajectories_timed": 4567,
+    "timed_s": 60.01165294647217,
+    "s_per_trajectory": 0.013145195549644157,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.013161495484803852,
+      1140
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.013515424084019017,
+      1110
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.013107394130989974,
+      1145
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.012796468498763777,
+      1172
+     ]
+    },
+    "s_per_trajectory_max": 0.044705867767333984,
+    "peak_rss_MiB": 306.49609375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.035422890133144945,
+    "predicted_core_h_se": 0.00018538823142737602,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.40110683441162,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HD__2__block.json"
+   }
+  },
+  "spinnet 2x3 HPD L=3": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 3,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 1049,
+     "B=1": 1068
+    },
+    "trajectories_timed": 257,
+    "timed_s": 60.981579065322876,
+    "s_per_trajectory": 0.23831880200588232,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.23616774007678032,
+      64
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.24923573978363522,
+      63
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.2544917171284304,
+      59
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.21338001103468343,
+      71
+     ]
+    },
+    "s_per_trajectory_max": 1.1104514598846436,
+    "peak_rss_MiB": 306.4609375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.5362537184839674,
+    "predicted_core_h_se": 0.02762156279197006,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 84.95853853225708,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__3__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HPD",
+    "L": 3,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 1049,
+     "B=1": 1068
+    },
+    "trajectories_timed": 973,
+    "timed_s": 60.146942377090454,
+    "s_per_trajectory": 0.061830862258040756,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.06160371713950986,
+      244
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.06349096117140371,
+      237
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.06103344176842914,
+      246
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.06119532895282032,
+      246
+     ]
+    },
+    "s_per_trajectory_max": 0.2203371524810791,
+    "peak_rss_MiB": 306.06640625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.1438529420653181,
+    "predicted_core_h_se": 0.002749898850136929,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 83.39232182502747,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HPD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HPD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HPD__3__block.json"
+   }
+  },
+  "spinnet 2x3 HD L=3": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 3,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 695,
+     "B=1": 714
+    },
+    "trajectories_timed": 771,
+    "timed_s": 60.22820711135864,
+    "s_per_trajectory": 0.07841277834659276,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.08494547779640454,
+      178
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.08027754692321128,
+      188
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.07694435853224535,
+      195
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.07148373013450986,
+      210
+     ]
+    },
+    "s_per_trajectory_max": 0.3921470642089844,
+    "peak_rss_MiB": 306.62109375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.18069860881976413,
+    "predicted_core_h_se": 0.004401226874673937,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 83.45591902732849,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HD__3__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x3",
+    "variant": "HD",
+    "L": 3,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 695,
+     "B=1": 714
+    },
+    "trajectories_timed": 2801,
+    "timed_s": 60.03968787193298,
+    "s_per_trajectory": 0.02144406329278612,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.021774757756204147,
+      689
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.02196161649380511,
+      684
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.020885994106075195,
+      719
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.021153884815060035,
+      709
+     ]
+    },
+    "s_per_trajectory_max": 0.09122252464294434,
+    "peak_rss_MiB": 306.58984375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.05385160019407591,
+    "predicted_core_h_se": 0.00048714827003436566,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 82.37643218040466,
+    "angles_source": [
+     "results/h/noiseless/2x3_B0_HD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x3_B1sp_HD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__spinnet__3__HD__3__block.json"
+   }
+  },
+  "dupflux 2x4 HPD L=1": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 408,
+     "B=1": 426
+    },
+    "trajectories_timed": 20,
+    "timed_s": 80.9658510684967,
+    "s_per_trajectory": 4.048292553424835,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      3.0391844272613526,
+      5
+     ],
+     "B=0 quantinuum_helios_1": [
+      3.888348913192749,
+      5
+     ],
+     "B=1 quantinuum_h2_2": [
+      3.961190128326416,
+      5
+     ],
+     "B=1 quantinuum_helios_1": [
+      5.304446744918823,
+      5
+     ]
+    },
+    "s_per_trajectory_max": 11.902602434158325,
+    "peak_rss_MiB": 460.70703125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 9.010655006766319,
+    "predicted_core_h_se": 1.3958194330813374,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 132.99935603141785,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__1__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 408,
+     "B=1": 426
+    },
+    "trajectories_timed": 164,
+    "timed_s": 60.98491358757019,
+    "s_per_trajectory": 0.37778214893325857,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.44242795535496304,
+      35
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.32849624364272406,
+      46
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.40669936747164337,
+      37
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.33350502926370373,
+      46
+     ]
+    },
+    "s_per_trajectory_max": 1.4310994148254395,
+    "peak_rss_MiB": 443.953125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.8496803783837223,
+    "predicted_core_h_se": 0.053435954322729226,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 97.60322904586792,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__1__block.json"
+   }
+  },
+  "dupflux 2x4 HD L=1": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 155,
+     "B=1": 175
+    },
+    "trajectories_timed": 526,
+    "timed_s": 60.65771245956421,
+    "s_per_trajectory": 0.12774553201629713,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.09865372944501491,
+      153
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.07969303232021432,
+      189
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.17471309595329818,
+      86
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.157922270346661,
+      98
+     ]
+    },
+    "s_per_trajectory_max": 0.5347392559051514,
+    "peak_rss_MiB": 346.33203125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.2937167832152488,
+    "predicted_core_h_se": 0.008844091059408164,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 96.08910608291626,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HD__1__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 2000,
+    "n_2q": {
+     "B=0": 155,
+     "B=1": 175
+    },
+    "trajectories_timed": 2164,
+    "timed_s": 60.028931617736816,
+    "s_per_trajectory": 0.02988630908287391,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.023456085473299026,
+      640
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.020602163136904786,
+      729
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.03712675299974951,
+      404
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.03836023472154232,
+      391
+     ]
+    },
+    "s_per_trajectory_max": 0.14624643325805664,
+    "peak_rss_MiB": 347.484375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.07634733808386822,
+    "predicted_core_h_se": 0.0008763546898469908,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 95.81773495674133,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "desktop",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HD__1__block.json"
+   }
+  },
+  "dupflux 2x4 HPD L=2": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 1663,
+     "B=1": 1683
+    },
+    "trajectories_timed": 8,
+    "timed_s": 773.1742541790009,
+    "s_per_trajectory": 96.6467817723751,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      169.72621715068817,
+      2
+     ],
+     "B=0 quantinuum_helios_1": [
+      89.68410444259644,
+      2
+     ],
+     "B=1 quantinuum_h2_2": [
+      39.02957487106323,
+      2
+     ],
+     "B=1 quantinuum_helios_1": [
+      88.14723062515259,
+      2
+     ]
+    },
+    "s_per_trajectory_max": 171.84574031829834,
+    "peak_rss_MiB": 1525.7265625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 42.989941725929576,
+    "predicted_core_h_se": 5.426907008781924,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 902.1400775909424,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__2__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 1663,
+     "B=1": 1683
+    },
+    "trajectories_timed": 28,
+    "timed_s": 74.42112278938293,
+    "s_per_trajectory": 2.701658006674714,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      3.0981371879577635,
+      5
+     ],
+     "B=0 quantinuum_helios_1": [
+      2.4689727127552032,
+      8
+     ],
+     "B=1 quantinuum_h2_2": [
+      2.5805074638790555,
+      9
+     ],
+     "B=1 quantinuum_helios_1": [
+      2.659014662106832,
+      6
+     ]
+    },
+    "s_per_trajectory_max": 8.639813423156738,
+    "peak_rss_MiB": 1552.6875,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 1.2112669124500253,
+    "predicted_core_h_se": 0.2089340511405194,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 112.37399744987488,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__2__block.json"
+   }
+  },
+  "dupflux 2x4 HD L=2": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 1150,
+     "B=1": 1170
+    },
+    "trajectories_timed": 14,
+    "timed_s": 101.5878095626831,
+    "s_per_trajectory": 8.488349929451942,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      3.912118434906006,
+      4
+     ],
+     "B=0 quantinuum_helios_1": [
+      8.294432699680328,
+      4
+     ],
+     "B=1 quantinuum_h2_2": [
+      4.633953928947449,
+      4
+     ],
+     "B=1 quantinuum_helios_1": [
+      17.112894654273987,
+      2
+     ]
+    },
+    "s_per_trajectory_max": 31.520648956298828,
+    "peak_rss_MiB": 474.203125,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 3.786803281704585,
+    "predicted_core_h_se": 1.6905042447006793,
+    "where_within_2se_of_limit": true,
+    "unit_wall_s": 152.74324679374695,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HD__2__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 1150,
+     "B=1": 1170
+    },
+    "trajectories_timed": 225,
+    "timed_s": 60.587295055389404,
+    "s_per_trajectory": 0.27095062728996333,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.2846303031129657,
+      53
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.2440375524853903,
+      63
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.25937940745518123,
+      58
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.29575524610631604,
+      51
+     ]
+    },
+    "s_per_trajectory_max": 1.3601610660552979,
+    "peak_rss_MiB": 441.06640625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.1304406298366973,
+    "predicted_core_h_se": 0.007221080944467044,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 96.67927432060242,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HD__2__block.json"
+   }
+  },
+  "dupflux 2x4 HPD L=3": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 3,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 2863,
+     "B=1": 2885
+    },
+    "trajectories_timed": 8,
+    "timed_s": 2878.7210648059845,
+    "s_per_trajectory": 359.84013310074806,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      489.65125691890717,
+      2
+     ],
+     "B=0 quantinuum_helios_1": [
+      386.95053708553314,
+      2
+     ],
+     "B=1 quantinuum_h2_2": [
+      372.420716881752,
+      2
+     ],
+     "B=1 quantinuum_helios_1": [
+      190.33802151679993,
+      2
+     ]
+    },
+    "s_per_trajectory_max": 785.6634891033173,
+    "peak_rss_MiB": 5158.15234375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 159.97746432324251,
+    "predicted_core_h_se": 55.33327230306685,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 3053.4095067977905,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "perlmutter (only if owner decision D5 allows)",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__3__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 3,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 2863,
+     "B=1": 2885
+    },
+    "trajectories_timed": 10,
+    "timed_s": 112.75342655181885,
+    "s_per_trajectory": 12.37299477060636,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      21.24752640724182,
+      2
+     ],
+     "B=0 quantinuum_helios_1": [
+      14.474984288215637,
+      2
+     ],
+     "B=1 quantinuum_h2_2": [
+      8.11601742108663,
+      3
+     ],
+     "B=1 quantinuum_helios_1": [
+      5.653450965881348,
+      3
+     ]
+    },
+    "s_per_trajectory_max": 32.4546422958374,
+    "peak_rss_MiB": 3329.54296875,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 5.511164796043325,
+    "predicted_core_h_se": 1.7907854866380257,
+    "where_within_2se_of_limit": true,
+    "unit_wall_s": 156.20582604408264,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "perlmutter (only if owner decision D5 allows)",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HPD__3__block.json"
+   }
+  },
+  "dupflux 2x4 HD L=3": {
+   "fast": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 3,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 2143,
+     "B=1": 2162
+    },
+    "trajectories_timed": 8,
+    "timed_s": 159.7503843307495,
+    "s_per_trajectory": 19.96879804134369,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      18.922436714172363,
+      2
+     ],
+     "B=0 quantinuum_helios_1": [
+      13.054035663604736,
+      2
+     ],
+     "B=1 quantinuum_h2_2": [
+      12.43425989151001,
+      2
+     ],
+     "B=1 quantinuum_helios_1": [
+      35.46445989608765,
+      2
+     ]
+    },
+    "s_per_trajectory_max": 39.657580852508545,
+    "peak_rss_MiB": 600.15625,
+    "rss_MiB_after_imports": 79.40625,
+    "predicted_core_h": 8.893169157372581,
+    "predicted_core_h_se": 1.5648055984886022,
+    "where_within_2se_of_limit": true,
+    "unit_wall_s": 225.1069483757019,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "perlmutter (only if owner decision D5 allows)",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HD__3__fast.json"
+   },
+   "block": {
+    "encoding": "dupflux",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 3,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 2143,
+     "B=1": 2162
+    },
+    "trajectories_timed": 51,
+    "timed_s": 69.21984815597534,
+    "s_per_trajectory": 1.4035197704061957,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.9961997480953441,
+      17
+     ],
+     "B=0 quantinuum_helios_1": [
+      1.5765938208653376,
+      13
+     ],
+     "B=1 quantinuum_h2_2": [
+      1.6654078722000123,
+      10
+     ],
+     "B=1 quantinuum_helios_1": [
+      1.3758776404640891,
+      11
+     ]
+    },
+    "s_per_trajectory_max": 6.7103917598724365,
+    "peak_rss_MiB": 795.41796875,
+    "rss_MiB_after_imports": 79.25,
+    "predicted_core_h": 0.6347468683686562,
+    "predicted_core_h_se": 0.06696422589517416,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 108.71309328079224,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[3].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[3].best_x"
+    ],
+    "plan_section4_where": "perlmutter (only if owner decision D5 allows)",
+    "part": "results/hc/frozen/parts/timing__dupflux__4__HD__3__block.json"
+   }
+  },
+  "spinnet 2x4 HPD L=1": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 444,
+     "B=1": 488
+    },
+    "trajectories_timed": 8,
+    "timed_s": 149.55364727973938,
+    "s_per_trajectory": 18.694205909967422,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      27.753296375274658,
+      2
+     ],
+     "B=0 quantinuum_helios_1": [
+      19.791454792022705,
+      2
+     ],
+     "B=1 quantinuum_h2_2": [
+      15.692968249320984,
+      2
+     ],
+     "B=1 quantinuum_helios_1": [
+      11.539104223251343,
+      2
+     ]
+    },
+    "s_per_trajectory_max": 32.63523745536804,
+    "peak_rss_MiB": 1243.28515625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 8.358024576769935,
+    "predicted_core_h_se": 1.486901420296847,
+    "where_within_2se_of_limit": true,
+    "unit_wall_s": 327.7306821346283,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HPD__1__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 444,
+     "B=1": 488
+    },
+    "trajectories_timed": 24,
+    "timed_s": 63.03030514717102,
+    "s_per_trajectory": 3.081848155458768,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      3.3247760772705077,
+      5
+     ],
+     "B=0 quantinuum_helios_1": [
+      5.1229015191396075,
+      3
+     ],
+     "B=1 quantinuum_h2_2": [
+      1.9026595950126648,
+      8
+     ],
+     "B=1 quantinuum_helios_1": [
+      1.9770554304122925,
+      8
+     ]
+    },
+    "s_per_trajectory_max": 9.008679389953613,
+    "peak_rss_MiB": 1692.984375,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 1.3896691802695944,
+    "predicted_core_h_se": 0.22108017924374873,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 134.90913367271423,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HPD__1__block.json"
+   }
+  },
+  "spinnet 2x4 HD L=1": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 1,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 226,
+     "B=1": 270
+    },
+    "trajectories_timed": 1282,
+    "timed_s": 60.06748080253601,
+    "s_per_trajectory": 0.05624839285779009,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.034644656588794454,
+      433
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.03205068702371711,
+      468
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.07490199833960082,
+      201
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.08339622947904798,
+      180
+     ]
+    },
+    "s_per_trajectory_max": 0.23483872413635254,
+    "peak_rss_MiB": 577.51171875,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.04327053961828024,
+    "predicted_core_h_se": 0.0004307586029919805,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 125.86868906021118,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HD__1__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 1,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 226,
+     "B=1": 270
+    },
+    "trajectories_timed": 6132,
+    "timed_s": 60.00010848045349,
+    "s_per_trajectory": 0.010186254017508247,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.00845564419682964,
+      1774
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.007904797776724454,
+      1897
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.012255681885613335,
+      1224
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.01212889221086556,
+      1237
+     ]
+    },
+    "s_per_trajectory_max": 0.044774770736694336,
+    "peak_rss_MiB": 577.390625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.023237885538276132,
+    "predicted_core_h_se": 2.715049235622456e-05,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 127.40553545951843,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[1].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[1].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HD__1__block.json"
+   }
+  },
+  "spinnet 2x4 HPD L=2": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 1143,
+     "B=1": 1187
+    },
+    "trajectories_timed": 9,
+    "timed_s": 138.89438557624817,
+    "s_per_trajectory": 16.706898093223572,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      26.5820130109787,
+      2
+     ],
+     "B=0 quantinuum_helios_1": [
+      23.170080423355103,
+      2
+     ],
+     "B=1 quantinuum_h2_2": [
+      5.239200830459595,
+      3
+     ],
+     "B=1 quantinuum_helios_1": [
+      11.836298108100891,
+      2
+     ]
+    },
+    "s_per_trajectory_max": 50.27174210548401,
+    "peak_rss_MiB": 1202.35546875,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 7.47664563563135,
+    "predicted_core_h_se": 3.7047120356829493,
+    "where_within_2se_of_limit": true,
+    "unit_wall_s": 323.81114292144775,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HPD__2__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HPD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 1143,
+     "B=1": 1187
+    },
+    "trajectories_timed": 18,
+    "timed_s": 64.06046915054321,
+    "s_per_trajectory": 3.5956749856472014,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      3.8579541444778442,
+      4
+     ],
+     "B=0 quantinuum_helios_1": [
+      3.262968397140503,
+      5
+     ],
+     "B=1 quantinuum_h2_2": [
+      3.2667009830474854,
+      5
+     ],
+     "B=1 quantinuum_helios_1": [
+      3.9950764179229736,
+      4
+     ]
+    },
+    "s_per_trajectory_max": 13.526694059371948,
+    "peak_rss_MiB": 1570.3515625,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 1.618088709447119,
+    "predicted_core_h_se": 0.3736774117972648,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 136.12988781929016,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HPD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HPD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HPD__2__block.json"
+   }
+  },
+  "spinnet 2x4 HD L=2": {
+   "fast": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 2,
+    "engine": "fast",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 678,
+     "B=1": 722
+    },
+    "trajectories_timed": 44,
+    "timed_s": 64.25121665000916,
+    "s_per_trajectory": 1.4669399032990136,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      1.2912929852803547,
+      12
+     ],
+     "B=0 quantinuum_helios_1": [
+      1.5277613639831542,
+      10
+     ],
+     "B=1 quantinuum_h2_2": [
+      1.5531879901885985,
+      10
+     ],
+     "B=1 quantinuum_helios_1": [
+      1.4955172737439473,
+      12
+     ]
+    },
+    "s_per_trajectory_max": 5.360546827316284,
+    "peak_rss_MiB": 576.6796875,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.6703844541752779,
+    "predicted_core_h_se": 0.08527189632588796,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 130.55159258842468,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HD__2__fast.json"
+   },
+   "block": {
+    "encoding": "spinnet",
+    "lattice": "2x4",
+    "variant": "HD",
+    "L": 2,
+    "engine": "block",
+    "N_f_per_sector_device": 400,
+    "n_2q": {
+     "B=0": 678,
+     "B=1": 722
+    },
+    "trajectories_timed": 557,
+    "timed_s": 60.285399198532104,
+    "s_per_trajectory": 0.10870315677400094,
+    "s_per_trajectory_by_sub": {
+     "B=0 quantinuum_h2_2": [
+      0.10738270793642317,
+      140
+     ],
+     "B=0 quantinuum_helios_1": [
+      0.09753939238461581,
+      154
+     ],
+     "B=1 quantinuum_h2_2": [
+      0.11479587409332509,
+      131
+     ],
+     "B=1 quantinuum_helios_1": [
+      0.1150946526816397,
+      132
+     ]
+    },
+    "s_per_trajectory_max": 0.6487419605255127,
+    "peak_rss_MiB": 576.75,
+    "rss_MiB_after_imports": 79.5625,
+    "predicted_core_h": 0.06710746562690938,
+    "predicted_core_h_se": 0.0014977297166461983,
+    "where_within_2se_of_limit": false,
+    "unit_wall_s": 127.97764015197754,
+    "angles_source": [
+     "results/h/noiseless/2x4_B0_HD_tied.json levels[2].best_x",
+     "results/h/noiseless/2x4_B1smm_HD_tied.json levels[2].best_x"
+    ],
+    "plan_section4_where": "perlmutter, optional (owner decision D3)",
+    "part": "results/hc/frozen/parts/timing__spinnet__4__HD__2__block.json"
+   }
+  }
+ },
+ "H5_desktop_predicted_core_h": 14.886140229594526,
+ "H5_desktop_predicted_core_h_se": 1.8568392436980052,
+ "cells_near_limit": [
+  "dupflux 2x4 HPD L=3"
+ ],
+ "perlmutter_cells": [],
+ "n_cells": 22,
+ "n_cells_expected": 22,
+ "status": "DONE",
+ "provenance": {
+  "git": {
+   "commit": "fc920914",
+   "h_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/h_noisy_eval.py run --circuits hc_v1 --workers 2",
+  "utc": "2026-12-15T19:04:53Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   0,
+   1
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "core_hours_used_by_units": 2.5130602798859276,
+  "merge_wall_s": 4556.692718744278
+ },
+ "core_hours_used": 2.5130602798859276
+}

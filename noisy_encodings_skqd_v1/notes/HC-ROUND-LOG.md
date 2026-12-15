@@ -387,3 +387,14 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   P0 much higher (e.g. dupflux 2x3 B0 HPD L1 0.321 -> 0.744 on H2-2) but ~2.3x more seconds per faulty trajectory;
   traj_sparse charges some exactly-diagonal merged 1q runs (rounding), <= 0.5% of -ln P0, h3 and hc_v1 alike: planner
   matter if ever fixed.  H6/H7 scripts not adapted.  tests_h/ is untracked in git (committed now with this step).
+- 2026-12-15: HC8 P1-P3 PASS (96 start-exact circuits, worst P3 energy 6.99e-10 vs 1e-9), P5 PASS (208/208); P4 full
+  projected 174 core-h -> owner chose a documented subset (all 2x3 + one U1 and one U4 per encoding at 2x4), running on
+  cores 2-6.  P2 uses the bound 2*sigma*delta + rho*delta^2 (cruder V8-style bound recorded alongside): pending the
+  planner's sign-off.  HC9 (timing + N1 on hc_v1) started 12:50 on cores 0-1 (scope skqd-hc9, log
+  results/hc/frozen/logs/hc9_timing.log).  Paper v6 written (paper/v6, 3 Fable review rounds, Overleaf zip
+  paper/overleaf/su2qc_skqd_paper_v6.zip); not committed (owner to approve push).
+- 2026-12-15 14:05: HC9 DONE (validity N1-N3 + commuting_sets PASS, timing 22/22 cells, 2.51 core-h, results/hc/frozen/timing.json). H5 rerun on hc_v1 started 14:07 on cores 0-1 (88 cells, 234 chunks, predicted 15.0 core-h; scope skqd-h5hc, --no-perlmutter-hook).
+- 2026-12-15 ~16:30: HC8 DONE: verify.json "PASS (P1-P3 and P5 PASS; P4 PASS on the owner's subset only, full P4 not run)".
+  P4 subset 36/36 PASS (X1 worst 4.75e-12 vs 1e-10), 16.09 core-h; 28 unrun 2x4 cases (~157 core-h) remain open
+  (planner decision HC-D12). P2 bound 2*sigma*delta + rho*delta^2 (worst 1.48e-11) pending planner sign-off; the cruder
+  V8-style bound would be 1.37e-9 > 1e-10.  Merge exit code 3 = subset pass by design.  HC8 total 21.0 core-h.
