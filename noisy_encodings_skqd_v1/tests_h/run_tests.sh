@@ -6,4 +6,4 @@ set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="${H_PYTHON:-/home/digimonk/miniforge3/envs/coding/bin/python}"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-cd "$HERE" && exec taskset -c "${H_TEST_CORE:-9}" "$PY" -m pytest -q -p no:cacheprovider --durations=5 "$@" test_h_ansatz.py test_h_circuits.py test_h_noisy.py test_h_chunk.py test_h_spsa.py test_h_report.py test_h_hc_v1.py 2>&1
+cd "$HERE" && exec taskset -c "${H_TEST_CORE:-9}" "$PY" -m pytest -q -p no:cacheprovider --durations=5 "$@" test_h_ansatz.py test_h_circuits.py test_h_noisy.py test_h_chunk.py test_h_spsa.py test_h_report.py test_h_hc_v1.py test_h_queue_caps.py 2>&1

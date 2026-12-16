@@ -398,3 +398,15 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   P4 subset 36/36 PASS (X1 worst 4.75e-12 vs 1e-10), 16.09 core-h; 28 unrun 2x4 cases (~157 core-h) remain open
   (planner decision HC-D12). P2 bound 2*sigma*delta + rho*delta^2 (worst 1.48e-11) pending planner sign-off; the cruder
   V8-style bound would be 1.37e-9 > 1e-10.  Merge exit code 3 = subset pass by design.  HC8 total 21.0 core-h.
+- 2026-12-15 18:30 planner ruling on the H5 hc_v1 block (prompts/001-h5-hc-v1-group-cap-ruling.md; probe
+  results/h/probe/p4_h5hc_cap.{py,json}, read-only).  Cause: NOT a slowdown -- group dupflux 2x4 HPD L3 ran at 0.970 of
+  the timing.json rates (6.009 core-h used vs 6.194 predicted for the same chunks); the 6 core-h stop fired because N4
+  doubled both B=1 cells (1.596 core-h of doubling chunks; timing.json lists "N4 doubling" under not_included).  Both
+  B=0 cells will double too (se 0.2935 at 380/400 and 0.345 at 280/400 vs 0.2).  Decision: (a) continue on the desktop.
+  Stop for this group 12.5 core-h, default 6 for all others incl. the last group (which under hc_v1 must block, not
+  label cells "moved to Perlmutter"), new run-total stop 22 core-h (H5 row of PLAN-H); all in queue/caps.json, needs a
+  small h_queue.py change (executor) + tester before the runner resumes; N4, tolerances, seeds, plan.json, h_chunk.py
+  untouched.  Remaining (scenarios, not results): 9.8 core-h at measured rates, 10.9 at timing rates, 14.2 at 1.3x;
+  run total 18.2-21.3 expected (8.463 spent: summary's 9.23 includes 0.768 of the inherited H3 N6).  Owner: approval
+  needed only above 22 core-h (recommended now: 26).  Side finding: scope skqd-h5hc2 hit 8G RAM + 7G swap, so the
+  logged peak_rss (<= 8081 MiB) is a lower bound; CPU/wall 0.991, swap cost no time.  Not committed, queue not run.

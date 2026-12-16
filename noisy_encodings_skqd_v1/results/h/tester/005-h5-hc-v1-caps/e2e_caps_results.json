@@ -1,0 +1,172 @@
+{
+ "A1 no caps: both exit 0": {
+  "ok": true,
+  "got": null
+ },
+ "A2 no caps: BLOCKED reason identical": {
+  "ok": true,
+  "got": "desktop group exceeded 6 core-hours"
+ },
+ "A3 no caps: BLOCKED detail old keys equal, new adds cap_core_h/cap_source only": {
+  "ok": true,
+  "got": {
+   "old": {
+    "group": "dupflux__4__HPD__3",
+    "used_core_h": 6.075833333333334
+   },
+   "new": {
+    "group": "dupflux__4__HPD__3",
+    "used_core_h": 6.075833333333334,
+    "cap_core_h": 6.0,
+    "cap_source": "default"
+   }
+  }
+ },
+ "A4 no caps: rule text identical": {
+  "ok": true,
+  "got": null
+ },
+ "A5 no caps: state.json identical apart from utc/capped_at_core_h(time dependent)": {
+  "ok": true,
+  "got": null
+ },
+ "A6 no caps: same tasks started in same order": {
+  "ok": true,
+  "got": 4
+ },
+ "A7 no caps: summary: only new top keys are caps, core_hours_used_this_tree, n6_inherited_core_hours": {
+  "ok": true,
+  "got": [
+   "caps",
+   "core_hours_used_this_tree",
+   "n6_inherited_core_hours"
+  ]
+ },
+ "A8 no caps: all other old top-level summary keys equal after path/utc normalisation (incl core_hours_used, status, rows, events)": {
+  "ok": true,
+  "got": []
+ },
+ "A9 no caps: per-group summary old fields equal; new = cap_core_h 6.0/default": {
+  "ok": true,
+  "got": null
+ },
+ "A10 no caps: Sn.caps is None": {
+  "ok": true,
+  "got": null
+ },
+ "B1 override 12.5: no BLOCKED.json, group not capped, all chunks done": {
+  "ok": true,
+  "got": [
+   "dupflux__4__HPD__3",
+   "spinnet__3__HD__1",
+   "dupflux__4__HD__3"
+  ]
+ },
+ "B2 override: no cap/BLOCKED events": {
+  "ok": true,
+  "got": []
+ },
+ "B3 summary reports cap 12.5/authority for G_BIG only, caps echoed": {
+  "ok": true,
+  "got": null
+ },
+ "C1 uncap rc 0, BLOCKED renamed": {
+  "ok": true,
+  "got": null
+ },
+ "C2 rerun finishes: all chunks done, no BLOCKED.json": {
+  "ok": true,
+  "got": [
+   "BLOCKED",
+   "uncap"
+  ]
+ },
+ "C3 exactly one uncap event; none of BLOCKED/cap/worker_killed/task_error after it": {
+  "ok": true,
+  "got": [
+   "BLOCKED",
+   "uncap"
+  ]
+ },
+ "C4 G_BIG state: no capped/cap_handled flags left": {
+  "ok": true,
+  "got": {}
+ },
+ "D1 run total: exactly 1 chunk started (second pass already at/above 1.8 h)": {
+  "ok": true,
+  "got": [
+   "chunk|h_vqe_dupflux_2x4|quantinuum_h2_2|B0_HPD_L3|0"
+  ]
+ },
+ "D2 BLOCKED reason/detail": {
+  "ok": true,
+  "got": {
+   "used_core_h": 1.8341666666666667,
+   "used_core_h_at_stop": 1.8341666666666667,
+   "run_total_core_h": 1.8,
+   "authority": "noisy_encodings_skqd_v1/prompts/001-h5-hc-v1-group-cap-ruling.md"
+  }
+ },
+ "D3 total at block = finished chunks + exports (script recount)": {
+  "ok": true,
+  "got": 1.8341666666666667
+ },
+ "D4 in-flight chunk files on disk are complete (npz+json) and run ended exit 0": {
+  "ok": true,
+  "got": null
+ },
+ "D5 BLOCKED rule names coordinator/owner, not planner": {
+  "ok": true,
+  "got": "prompts/001-h5-hc-v1-group-cap-ruling.md R6: run-total stop; to the coordinator and the owner (not the planner)"
+ },
+ "E1 run total already exceeded at start: no task started": {
+  "ok": true,
+  "got": []
+ },
+ "E2 BLOCKED = run total (no group cap fired since nothing ran)": {
+  "ok": true,
+  "got": "run total core-hours reached"
+ },
+ "E3 group stop and run-total in one run: BLOCKED.json is the group stop; state has exactly 1 BLOCKED event": {
+  "ok": true,
+  "got": {
+   "reason": "desktop group exceeded 6 core-hours",
+   "events": [
+    "desktop group exceeded 6 core-hours"
+   ]
+  }
+ },
+ "F1 bad caps raises in run()": {
+  "ok": true,
+  "got": "/tmp/claude-1000/s/777463290331/scratchpad/e2e/F_m1avxdz1/noisy_hc_v1/queue/caps"
+ },
+ "F2 bad caps: no task started": {
+  "ok": true,
+  "got": null
+ },
+ "G1 HEAD code, hc_v1 last group capped: PARTIAL_DESKTOP_MOVED... label applied (the bug R4 removes)": {
+  "ok": true,
+  "got": [
+   "PARTIAL_DESKTOP_MOVED_TO_PERLMUTTER"
+  ]
+ },
+ "G2 new code: no merge with that label, BLOCKED.json written": {
+  "ok": true,
+  "got": []
+ },
+ "D6 run total, 2 workers: 2 chunks started in pass 1, both finished, none after the crossing": {
+  "ok": true,
+  "got": {
+   "started": 2,
+   "done_incl_prefinished": 3
+  }
+ },
+ "D7 BLOCKED used_core_h counts the in-flight chunk that finished": {
+  "ok": true,
+  "got": 2.6675
+ },
+ "G3 h3 branch: handle_cap last group and non-last group give identical returns, merges, flags, events, reason": {
+  "ok": true,
+  "got": "[False, [['B0_HD_L3.json', 'PARTIAL_DESKTOP_MOVED_TO_PERLMUTTER']], {'cells': {'../../../../..<SB>/noisy_hc_v1/cells/dupflux/2x4/quantinuum_h2_2/B0_HD_L3.json': {'flags': ['group stopped on the deskto"
+ }
+}

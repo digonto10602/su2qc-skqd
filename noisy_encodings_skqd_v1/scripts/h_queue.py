@@ -46,6 +46,19 @@ Circuit source (`--circuits h3|hc_v1`, default h3; plan notes/PLAN-HC-vqe-compre
 The choice reaches the spawned workers through the environment (H_CIRCUITS, H_QUEUE_TIMING, H_QUEUE_N6, H_HCV1_WMAX);
 a plan.json written for one source refuses to run under another.  H_QUEUE_SANDBOX=<dir> (hc_v1 only; tests and smoke
 runs) puts the hc_v1 queue and export trees under <dir>.
+
+Group stops and run total (prompts/001-h5-hc-v1-group-cap-ruling.md, rulings R2-R4, R6): the control file
+<queue>/caps.json, read and validated in every loop pass like ctl.json (absent = the 6 core-hour default for every group,
+no run-total stop; a bad file raises):
+  {"authority": "<who/which prompt>", "group_cap_core_h": {"<group key>": 12.5}, "run_total_core_h": 22.0}
+  group_cap_core_h  per-group stop replacing CAP_CORE_H (keys must be group keys of plan.json);
+  run_total_core_h  sum over groups of the finished chunk + export seconds plus the running seconds of the tasks in
+                    flight; at or above it no new task is started, the running ones finish, then BLOCKED.json.
+  python scripts/h_queue.py uncap --group <key>   clears the stop of a capped group when caps.json gives it a stop
+                    above its used core-hours (event "uncap" in state.json; BLOCKED.json of that group is renamed
+                    BLOCKED.resolved-<UTC stamp>.json).
+Under any circuit source other than h3 a capped last group blocks like every other group (ruling R4): its cells are
+never labelled as moved to Perlmutter, because the Perlmutter hook is off there.
 """
 from __future__ import annotations
 
@@ -63,7 +76,7 @@ def _configure():
     """Module paths from the environment (H_CIRCUITS default h3, H_QUEUE_TIMING, H_QUEUE_N6, H_HCV1_WMAX); h3 gives
     exactly the paths of before."""
     global CIRCUITS, WMAX, N6_MODE, NOISY, TMP, QDIR, PLAN, STATE, CTL, STOPF, CHUNKS, CELLS, SUMMARY, N6_JSON
-    global BLOCKED, TIMING, EXPORT
+    global BLOCKED, TIMING, EXPORT, CAPS, _CAPS
     CIRCUITS = os.environ.get("H_CIRCUITS", "h3")
     if CIRCUITS not in CIRCUITS_CHOICES:
         raise ValueError(f"H_CIRCUITS={CIRCUITS!r} not in {CIRCUITS_CHOICES}")
@@ -82,6 +95,8 @@ def _configure():
     STATE = os.path.join(QDIR, "state.json")
     CTL = os.path.join(QDIR, "ctl.json")
     STOPF = os.path.join(QDIR, "STOP")
+    CAPS = os.path.join(QDIR, "caps.json")
+    _CAPS = None                                     # content of CAPS at its last read (load_caps), None = absent
     CHUNKS = os.path.join(NOISY, "chunks")
     CELLS = os.path.join(NOISY, "cells")
     SUMMARY = os.path.join(NOISY, "h5_summary.json")
@@ -103,6 +118,7 @@ def _configure():
         os.environ["TMPDIR"] = TMP
         QDIR, CHUNKS, CELLS = (os.path.join(NOISY, x) for x in ("queue", "chunks", "cells"))
         PLAN, STATE, CTL, STOPF = (os.path.join(QDIR, x) for x in ("plan.json", "state.json", "ctl.json", "STOP"))
+        CAPS = os.path.join(QDIR, "caps.json")
         SUMMARY, N6_JSON, BLOCKED = (os.path.join(NOISY, x) for x in ("h5_summary.json", "n6.json", "BLOCKED.json"))
         TIMING = os.environ.get("H_QUEUE_TIMING") or os.path.join(NOISY, "timing.json")
 
@@ -170,6 +186,61 @@ def gkey(g):
 
 def cell_path(enc, Lx, dev, twoB, var, L):
     return os.path.join(CELLS, enc, f"2x{Lx}", dev, f"B{twoB // 2}_{var}_L{L}.json")
+
+
+# ------------------------------------------------------------------------------------------------ caps (control file)
+CAPS_KEYS = ("authority", "group_cap_core_h", "run_total_core_h")
+
+
+def _positive_finite(v, what):
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0:
+        raise ValueError(f"{CAPS}: {what} must be a finite positive number, got {v!r}")
+    return float(v)
+
+
+def load_caps(plan):
+    """Read and validate CAPS (every call; a bad file raises, nothing is ignored).  Returns its content, or None when
+    the file is absent (then every group has the default CAP_CORE_H and there is no run-total stop).  The result is
+    also kept for cap_of / cap_source."""
+    global _CAPS
+    if not os.path.exists(CAPS):
+        _CAPS = None
+        return None
+    with open(CAPS) as fh:
+        raw = json.load(fh)
+    if not isinstance(raw, dict):
+        raise ValueError(f"{CAPS}: a JSON object is required")
+    extra = sorted(set(raw) - set(CAPS_KEYS))
+    if extra:
+        raise ValueError(f"{CAPS}: unknown keys {extra} (allowed {list(CAPS_KEYS)})")
+    if not isinstance(raw.get("authority"), str) or not raw["authority"].strip():
+        raise ValueError(f"{CAPS}: 'authority' must be a non-empty string")
+    gc = raw.get("group_cap_core_h", {})
+    if not isinstance(gc, dict):
+        raise ValueError(f"{CAPS}: 'group_cap_core_h' must be an object")
+    keys = {g["key"] for g in plan["groups"]}
+    for k, v in gc.items():
+        if k not in keys:
+            raise ValueError(f"{CAPS}: group_cap_core_h key {k!r} is not a group of {PLAN}")
+        _positive_finite(v, f"group_cap_core_h[{k!r}]")
+    if "run_total_core_h" in raw:
+        _positive_finite(raw["run_total_core_h"], "run_total_core_h")
+    _CAPS = raw
+    return raw
+
+
+def cap_of(plan_group_key):
+    """Core-hour stop of a group: the caps.json override if present (as of the last load_caps), else CAP_CORE_H."""
+    if _CAPS is not None and plan_group_key in _CAPS.get("group_cap_core_h", {}):
+        return float(_CAPS["group_cap_core_h"][plan_group_key])
+    return CAP_CORE_H
+
+
+def cap_source(plan_group_key):
+    """"default" or the authority string of caps.json (as of the last load_caps)."""
+    if _CAPS is not None and plan_group_key in _CAPS.get("group_cap_core_h", {}):
+        return _CAPS["authority"]
+    return "default"
 
 
 # ------------------------------------------------------------------------------------------------ plan
@@ -525,10 +596,12 @@ def write_summary(plan, state, t_run=None):
             return r["N5"] != "FAIL" and r["N7"] != "FAIL"
         return False
     n6 = load(N6_JSON) if N6_MODE == "run" else load(os.path.join(H3_NOISY, "n6.json"))
+    caps = load_caps(plan)
     groups = {}
     for g in plan["groups"]:
         groups[g["key"]] = {"used_core_h": group_used_s(plan, state, g["key"]) / 3600,
                             "predicted_core_h_timing": g["predicted_core_h_timing"],
+                            "cap_core_h": cap_of(g["key"]), "cap_source": cap_source(g["key"]),
                             "state": state["groups"].get(g["key"], {})}
     all_ok = all(ok(r) for r in rows)
     status = "PASS" if all_ok and n6 is not None and n6["status"] == "PASS" else (
@@ -548,16 +621,20 @@ def write_summary(plan, state, t_run=None):
                          "N6 run on the hc_v1 circuit")}),
          "events": state.get("events", []), "predicted_desktop_core_h_plan": plan["predicted_desktop_core_h"],
          "core_hours_used": sum(g["used_core_h"] for g in groups.values()) + (0 if n6 is None else n6["core_hours"]),
+         **({} if N6_MODE != "inherit" else {
+             "core_hours_used_this_tree": sum(g["used_core_h"] for g in groups.values()),
+             "n6_inherited_core_hours": None if n6 is None else n6["core_hours"]}),
+         "caps": caps,
          "provenance": HA.provenance(merge_wall_s=t_run)}
     dump(S, SUMMARY)
     return S
 
 
 # ------------------------------------------------------------------------------------------------ main loop
-def blocked(reason, detail, state):
+def blocked(reason, detail, state, rule="PLAN-H-vqe.md section 6 escalation: stop, return to the planner"):
     import h_ansatz as HA
     dump({"step": "H5", "reason": reason, "detail": detail,
-          "rule": "PLAN-H-vqe.md section 6 escalation: stop, return to the planner",
+          "rule": rule,
           "provenance": HA.provenance()}, BLOCKED)
     state.setdefault("events", []).append({"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                            "event": "BLOCKED", "reason": reason})
@@ -631,15 +708,20 @@ def cell_complete(c, state):
 
 
 def handle_cap(plan, state, gk, a):
-    """A group passed CAP_CORE_H (no chunk of it in flight any more)."""
+    """A group passed its stop cap_of(gk) (no chunk of it in flight any more).  Under h3 the coordinator's last group
+    is flagged and moved to Perlmutter; any other group, and every group under another circuit source (ruling R4 of
+    prompts/001: the Perlmutter hook is off there), blocks the queue."""
     g = next(g for g in plan["groups"] if g["key"] == gk)
     gs = state["groups"].setdefault(gk, {})
     if gs.get("cap_handled"):
         return False
     gs["cap_handled"] = True
     used = group_used_s(plan, state, gk) / 3600
-    if not g["last"]:
-        blocked("desktop group exceeded 6 core-hours", {"group": gk, "used_core_h": used}, state)
+    load_caps(plan)
+    cap = cap_of(gk)
+    if not g["last"] or CIRCUITS != "h3":
+        blocked(f"desktop group exceeded {cap:g} core-hours",
+                {"group": gk, "used_core_h": used, "cap_core_h": cap, "cap_source": cap_source(gk)}, state)
         return True
     missing = []
     for c in plan["cells"]:
@@ -650,17 +732,14 @@ def handle_cap(plan, state, gk, a):
             missing.append({"device": c["device"], "cid": c["cid"], "chunks": miss})
         st = state["cells"].setdefault(c["path"], {})
         st.setdefault("flags", []).append(
-            f"group stopped on the desktop at {used:.2f} core-hours (cap {CAP_CORE_H}, coordinator rule for the last "
+            f"group stopped on the desktop at {used:.2f} core-hours (cap {cap}, coordinator rule for the last "
             f"group); {len(miss)} chunks left -> Perlmutter package (scripts/h_perlmutter.py remaining)")
         merge_cell(plan, state, c, final_reason="PARTIAL_DESKTOP_MOVED_TO_PERLMUTTER")
     state.setdefault("events", []).append({"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                            "event": "cap", "group": gk, "used_core_h": used, "missing": missing})
     log(f"CAP: group {gk} stopped at {used:.2f} core-hours; {sum(len(m['chunks']) for m in missing)} chunks left "
         "-> Perlmutter (h_perlmutter.py remaining)")
-    if CIRCUITS != "h3":
-        log("Perlmutter hook off for --circuits %s (h_perlmutter.py packages h3 exports only)" % CIRCUITS)
-        state["events"].append({"event": "perlmutter_hook_skipped", "circuits": CIRCUITS})
-    elif not a.no_perlmutter_hook:
+    if not a.no_perlmutter_hook:                     # h3 only (other circuit sources blocked above)
         cmd = [sys.executable, os.path.join(HERE, "h_perlmutter.py"), "remaining", "--group", gk]
         p = subprocess.run(cmd, capture_output=True, text=True, cwd=STUDY)
         log(f"h_perlmutter remaining: rc {p.returncode}\n{p.stdout[-2000:]}\n{p.stderr[-2000:]}")
@@ -680,7 +759,8 @@ def run(a):
     state = load(STATE) or {"cells": {}, "groups": {}, "events": [], "worker_deaths": 0}
     if not os.path.exists(CTL):
         dump({"workers": a.workers}, CTL)
-    stopping = {"flag": False, "why": None}
+    stopping = {"flag": False, "why": None, "blocked": False}
+    run_total_hit = None                             # caps.json run_total_core_h reached (prompts/001 R6)
 
     def on_sig(signum, frame):
         stopping["flag"], stopping["why"] = True, f"signal {signal.Signals(signum).name}"
@@ -702,6 +782,7 @@ def run(a):
             log("stop file present: no new task; waiting for the running ones")
         ctl = load(CTL, {}) or {}
         nw = max(0, min(a.workers, int(ctl.get("workers", a.workers))))
+        caps = load_caps(plan)
         # cap of the groups (finished + running time)
         now = time.time()
         for g in plan["groups"]:
@@ -712,17 +793,29 @@ def run(a):
             if run_s == 0:
                 continue                          # checked while the group has tasks in flight
             used = group_used_s(plan, state, g["key"])
-            if used + run_s >= CAP_CORE_H * 3600:
+            cap = cap_of(g["key"])
+            if used + run_s >= cap * 3600:
                 gs["capped"] = True
                 gs["capped_at_core_h"] = (used + run_s) / 3600
-                log(f"group {g['key']} reached {(used + run_s) / 3600:.2f} core-hours (finished + running): no new "
-                    "chunk of it is started")
+                log(f"group {g['key']} reached {(used + run_s) / 3600:.2f} core-hours (finished + running) against its "
+                    f"stop {cap:g} ({cap_source(g['key'])}): no new chunk of it is started")
+        # run total (finished chunks + exports of every group, plus the running seconds of all tasks in flight)
+        if run_total_hit is None and caps is not None and "run_total_core_h" in caps:
+            tot_s = (sum(group_used_s(plan, state, g["key"]) for g in plan["groups"])
+                     + sum(now - ts for _, ts in inflight.values()))
+            if tot_s >= caps["run_total_core_h"] * 3600:
+                run_total_hit = {"used_core_h_at_stop": tot_s / 3600, "run_total_core_h": caps["run_total_core_h"],
+                                 "authority": caps["authority"]}
+                if not stopping["flag"]:
+                    stopping["flag"], stopping["why"] = True, "run total core-hours reached"
+                log(f"run total {tot_s / 3600:.2f} core-hours (finished + running) reached the stop "
+                    f"{caps['run_total_core_h']:g} ({caps['authority']}): no new task; waiting for the running ones")
         for g in plan["groups"]:
             gs = state["groups"][g["key"]]
             if gs.get("capped") and not gs.get("cap_handled") and not any(
                     t["group"] == g["key"] for t, _ in inflight.values()):
                 if handle_cap(plan, state, g["key"], a):
-                    stopping["flag"], stopping["why"] = True, "blocked"
+                    stopping["flag"], stopping["why"], stopping["blocked"] = True, "blocked", True
                 dump(state, STATE)
         if not stopping["flag"]:
             keys = {t["key"] for t, _ in inflight.values()}
@@ -758,7 +851,7 @@ def run(a):
                 log(f"pool restarted; {len(lost)} other in-flight tasks lost (they are rerun)")
                 if state["worker_deaths"] >= 2:
                     blocked("a worker was killed twice (memory cap of the scope)", state["events"][-1], state)
-                    stopping["flag"], stopping["why"] = True, "blocked"
+                    stopping["flag"], stopping["why"], stopping["blocked"] = True, "blocked", True
                 break
             except Exception:                         # recorded and the queue stops (never swallowed)
                 tb = traceback.format_exc()
@@ -786,16 +879,60 @@ def run(a):
                     write_summary(plan, state)
                     if r6["status"] == "FAIL":
                         blocked("N6 failed", {"n6": rel(N6_JSON)}, state)
-                        stopping["flag"], stopping["why"] = True, "blocked"
+                        stopping["flag"], stopping["why"], stopping["blocked"] = True, "blocked", True
             dump(state, STATE)
         if time.time() - last_status > 600:
             last_status = time.time()
             print_status(plan, state, inflight)
     pool.shutdown(wait=True)
+    if run_total_hit is not None and not stopping["blocked"]:
+        blocked("run total core-hours reached",
+                {"used_core_h": sum(group_used_s(plan, state, g["key"]) for g in plan["groups"]) / 3600,
+                 **run_total_hit},
+                state, rule="prompts/001-h5-hc-v1-group-cap-ruling.md R6: run-total stop; to the coordinator and the "
+                            "owner (not the planner)")
+        stopping["why"] = "run total core-hours reached"
     S = write_summary(plan, state, time.time() - t0)
     dump(state, STATE)
     log(f"queue ends ({stopping['why'] or 'all tasks done'}): summary {S['status']} {S['cells_ok']}/{S['cells_total']} "
         f"cells ok, N6 {None if S['N6'] is None else S['N6']['status']}, core-hours used {S['core_hours_used']:.2f}")
+    return 0
+
+
+def uncap(plan, state, gk):
+    """Clear the stop of group gk, allowed only when caps.json gives gk a stop above its used core-hours.  Returns the
+    exit code (0 done, 2 refused with state.json untouched)."""
+    caps = load_caps(plan)
+    if gk not in {g["key"] for g in plan["groups"]}:
+        print(f"uncap refused: {gk!r} is not a group of {PLAN}", file=sys.stderr)
+        return 2
+    used = group_used_s(plan, state, gk) / 3600
+    new = None if caps is None else caps.get("group_cap_core_h", {}).get(gk)
+    if new is None:
+        print(f"uncap refused: {CAPS} holds no stop for {gk}", file=sys.stderr)
+        return 2
+    if not float(new) > used:
+        print(f"uncap refused: stop {new} for {gk} in {CAPS} is not above its used {used:.4f} core-hours",
+              file=sys.stderr)
+        return 2
+    target = None
+    b = load(BLOCKED)
+    if isinstance(b, dict) and isinstance(b.get("detail"), dict) and b["detail"].get("group") == gk:
+        target = os.path.join(os.path.dirname(BLOCKED),
+                              "BLOCKED.resolved-" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + ".json")
+        if os.path.exists(target):
+            raise FileExistsError(f"{target} exists; retry in a second (nothing was changed)")
+    gs = state.setdefault("groups", {}).setdefault(gk, {})
+    for k in ("capped", "capped_at_core_h", "cap_handled"):
+        gs.pop(k, None)
+    state.setdefault("events", []).append({"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                           "event": "uncap", "group": gk, "used_core_h": used,
+                                           "new_cap_core_h": float(new), "authority": caps["authority"]})
+    dump(state, STATE)
+    print(f"uncap {gk}: used {used:.4f} core-hours, new stop {float(new):g} ({caps['authority']}); wrote {STATE}")
+    if target is not None:
+        os.rename(BLOCKED, target)
+        print(f"renamed {BLOCKED} -> {target}")
     return 0
 
 
@@ -830,7 +967,8 @@ def print_status(plan, state, inflight=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "plan", "status", "merge", "stop"])
+    ap.add_argument("cmd", choices=["run", "plan", "status", "merge", "stop", "uncap"])
+    ap.add_argument("--group", default=None, help="uncap: the group key (plan.json) whose stop is cleared")
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--no-perlmutter-hook", action="store_true")
     ap.add_argument("--circuits", choices=CIRCUITS_CHOICES, default=None,
@@ -839,6 +977,8 @@ def main():
     ap.add_argument("--n6", choices=("run", "inherit"), default=None, help="hc_v1: N6 (default inherit from h3)")
     ap.add_argument("--wmax", type=int, default=None, help="hc_v1 block width (default h_hcv1.WMAX)")
     a = ap.parse_args()
+    if (a.cmd == "uncap") != (a.group is not None):
+        ap.error("--group is required by uncap and used by uncap only")
     for opt, env in ((a.circuits, "H_CIRCUITS"), (a.timing, "H_QUEUE_TIMING"), (a.n6, "H_QUEUE_N6"),
                      (a.wmax, "H_HCV1_WMAX")):
         if opt is not None:
@@ -866,6 +1006,8 @@ def main():
     if a.cmd == "status":
         print_status(plan, state)
         return 0
+    if a.cmd == "uncap":
+        return uncap(plan, state, a.group)
     if a.cmd == "merge":
         for c in plan["cells"]:
             if any(chunk_done(c, k) for k, _, _, _ in cell_chunks(c, state)):
