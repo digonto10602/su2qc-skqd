@@ -1,0 +1,786 @@
+{
+ "what": "H5 noisy VQE cell: stratified post-selected exact expectation per trajectory (PLAN-H-vqe.md section 4)",
+ "label": "OPTIMISTIC FOR VQE: ideal measurement of hop/plaquette sets (no basis-rotation circuits, no readout error)",
+ "optimistic_for_vqe": true,
+ "encoding": "dupflux",
+ "lattice": "2x4",
+ "device": "quantinuum_h2_2",
+ "sector": "B=0",
+ "variant": "HPD",
+ "mode": "tied",
+ "L": 3,
+ "engine": "block",
+ "cell": "h_vqe_dupflux_2x4",
+ "cid": "B0_HPD_L3",
+ "status": "COMPLETE",
+ "chunks_done": 58,
+ "chunks_planned": 58,
+ "E0_exact": -7.565214073937267,
+ "E_noiseless_ansatz": -7.563113932581132,
+ "E_noiseless_minus_E0": 0.0021001413561352322,
+ "angles_source": "results/h/noiseless/2x4_B0_HPD_tied.json levels[3].best_x",
+ "n_2q": 2863,
+ "n_gates": 5850,
+ "n_wires": 28,
+ "P0": 0.023103642784735024,
+ "N_f": 800,
+ "Y": 0.10554208495916442,
+ "se_Y": 0.0075610709231738365,
+ "E_PS": -5.24580970444721,
+ "se_E_PS": 0.20863025180736766,
+ "E_PS_minus_E0": 2.319404369490057,
+ "E_clean": -7.563113932581133,
+ "mean_w_faulty": 0.084388115039583,
+ "clean_share_of_kept": 0.218904551617226,
+ "estimator": {
+  "P0": 0.023103642784735024,
+  "N_f": 800,
+  "w_clean": 0.9999999999999151,
+  "e_clean": -7.563113932580491,
+  "E_clean": -7.563113932581133,
+  "mean_w_faulty": 0.084388115039583,
+  "mean_e_faulty": -0.3878796435969181,
+  "Y": 0.10554208495916442,
+  "E_PS": -5.24580970444721,
+  "nboot": 200,
+  "bootstrap_seed": 76602726,
+  "se_Y": 0.0075610709231738365,
+  "se_E_PS": 0.20863025180736766,
+  "se_Y_analytic": 0.008651242732576378,
+  "sum_set_mean_minus_E_PS": 0.0
+ },
+ "sets": [
+  "diag",
+  "hops0",
+  "hops1",
+  "hops2",
+  "plaqs0",
+  "plaqs1"
+ ],
+ "set_mean": [
+  -3.108956607999673,
+  -0.8426363526957933,
+  -0.8683703234367992,
+  -0.3720236156365338,
+  -0.03671187254136164,
+  -0.01711093213704946
+ ],
+ "set_var": [
+  7.7952604427322445,
+  1.759382903015027,
+  1.6910316176997462,
+  0.7995178199154871,
+  0.10055497438777504,
+  0.05111011874317664
+ ],
+ "sigma_shot": {
+  "rule": "sqrt(sum_s sigma_s^2 / ((N / n_sets) Y)) (PLAN section 4): shot noise of ONE energy evaluation with N shots",
+  "coef_sqrtN": 26.332177392970713,
+  "N_skqd_plan": null,
+  "N_source": null,
+  "at_skqd_plan_shots": null,
+  "note": "no 2x4 SKQD plan in results/f (owner decision D7)"
+ },
+ "checks": {
+  "N4": {
+   "rule": "bootstrap se(E_PS) <= 0.2 (2x4); if not, double N_f once and flag the cell",
+   "tolerance": 0.2,
+   "se_E_PS": 0.20863025180736766,
+   "N_f_planned": 400,
+   "N_f_used": 800,
+   "doubled": true,
+   "status": "FLAGGED"
+  },
+  "N5": {
+   "rule": "E_PS >= E0 - 3 se(E_PS)",
+   "E0": -7.565214073937267,
+   "E_PS": -5.24580970444721,
+   "se_E_PS": 0.20863025180736766,
+   "margin_in_se": 11.117296506125141,
+   "status": "PASS"
+  },
+  "N7": {
+   "rule": "noise spec sha256 of every chunk == the one in the SKQD sample metadata of the same device (campaign cell dupflux_classA_v2_2x4)",
+   "chunks_sha256": [
+    "90dd6204acdafe5d71ebd4b6d2ef9b692f20c734aa9b3fa8dba3d087484d4886"
+   ],
+   "skqd_sample_sha256": "90dd6204acdafe5d71ebd4b6d2ef9b692f20c734aa9b3fa8dba3d087484d4886",
+   "skqd_sample_file": "noisy_encodings_skqd_v1/results/campaign/samples/dupflux_classA_v2_2x4/quantinuum_h2_2/B0_ref102_k1/c000.json",
+   "status": "PASS"
+  }
+ },
+ "faults_per_trajectory_mean": 3.855,
+ "support_mean": 233193.78875,
+ "prune_bound_max": 1.495812782130661e-08,
+ "chunks": [
+  {
+   "chunk": 0,
+   "start": 0,
+   "trajectories": 14,
+   "seed": 861556964,
+   "wall_s": 249.73367524147034,
+   "s_per_trajectory": 17.660889778818404,
+   "peak_rss_MiB": 7274.13671875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 1,
+   "start": 14,
+   "trajectories": 14,
+   "seed": 1146970226,
+   "wall_s": 159.47377061843872,
+   "s_per_trajectory": 11.19232428073883,
+   "peak_rss_MiB": 4261.5625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 2,
+   "start": 28,
+   "trajectories": 14,
+   "seed": 1565798856,
+   "wall_s": 158.0496470928192,
+   "s_per_trajectory": 11.08881860119956,
+   "peak_rss_MiB": 3859.7109375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 3,
+   "start": 42,
+   "trajectories": 14,
+   "seed": 710082910,
+   "wall_s": 260.80970311164856,
+   "s_per_trajectory": 18.44023925917489,
+   "peak_rss_MiB": 5684.48828125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 4,
+   "start": 56,
+   "trajectories": 14,
+   "seed": 876057853,
+   "wall_s": 184.56209444999695,
+   "s_per_trajectory": 12.997308543750218,
+   "peak_rss_MiB": 7570.046875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 5,
+   "start": 70,
+   "trajectories": 14,
+   "seed": 1127261291,
+   "wall_s": 167.51206827163696,
+   "s_per_trajectory": 11.767277445111956,
+   "peak_rss_MiB": 4360.984375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 6,
+   "start": 84,
+   "trajectories": 14,
+   "seed": 1513747921,
+   "wall_s": 160.94838643074036,
+   "s_per_trajectory": 11.280768394470215,
+   "peak_rss_MiB": 3071.515625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 7,
+   "start": 98,
+   "trajectories": 14,
+   "seed": 759088455,
+   "wall_s": 215.89653396606445,
+   "s_per_trajectory": 15.215504441942487,
+   "peak_rss_MiB": 5395.50390625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 8,
+   "start": 112,
+   "trajectories": 14,
+   "seed": 1031919830,
+   "wall_s": 319.4418601989746,
+   "s_per_trajectory": 22.6096453666687,
+   "peak_rss_MiB": 8050.76171875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 9,
+   "start": 126,
+   "trajectories": 14,
+   "seed": 1250355264,
+   "wall_s": 225.56420254707336,
+   "s_per_trajectory": 15.908624121120997,
+   "peak_rss_MiB": 5604.01953125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 10,
+   "start": 140,
+   "trajectories": 14,
+   "seed": 1242862161,
+   "wall_s": 173.59820938110352,
+   "s_per_trajectory": 12.20582457951137,
+   "peak_rss_MiB": 4241.33203125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 11,
+   "start": 154,
+   "trajectories": 14,
+   "seed": 1024697031,
+   "wall_s": 115.14239192008972,
+   "s_per_trajectory": 8.018781508718218,
+   "peak_rss_MiB": 5469.94921875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 12,
+   "start": 168,
+   "trajectories": 14,
+   "seed": 605746045,
+   "wall_s": 181.86833310127258,
+   "s_per_trajectory": 12.78540131023952,
+   "peak_rss_MiB": 7625.83984375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 13,
+   "start": 182,
+   "trajectories": 14,
+   "seed": 1394459627,
+   "wall_s": 205.13168048858643,
+   "s_per_trajectory": 14.4628894839968,
+   "peak_rss_MiB": 4485.015625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 14,
+   "start": 196,
+   "trajectories": 14,
+   "seed": 1299797576,
+   "wall_s": 265.3521246910095,
+   "s_per_trajectory": 18.760658655847823,
+   "peak_rss_MiB": 5403.84765625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 15,
+   "start": 210,
+   "trajectories": 14,
+   "seed": 981362398,
+   "wall_s": 255.53460264205933,
+   "s_per_trajectory": 18.062769021306718,
+   "peak_rss_MiB": 7809.6875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 16,
+   "start": 224,
+   "trajectories": 14,
+   "seed": 595015524,
+   "wall_s": 174.34078550338745,
+   "s_per_trajectory": 12.272508178438459,
+   "peak_rss_MiB": 5610.0546875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 17,
+   "start": 238,
+   "trajectories": 14,
+   "seed": 1416628210,
+   "wall_s": 182.53130960464478,
+   "s_per_trajectory": 12.855854988098145,
+   "peak_rss_MiB": 7904.5390625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 18,
+   "start": 252,
+   "trajectories": 14,
+   "seed": 1154423395,
+   "wall_s": 140.91543698310852,
+   "s_per_trajectory": 9.872888803482056,
+   "peak_rss_MiB": 3935.390625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 19,
+   "start": 266,
+   "trajectories": 14,
+   "seed": 868756213,
+   "wall_s": 364.27266693115234,
+   "s_per_trajectory": 25.83417306627546,
+   "peak_rss_MiB": 8080.69921875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 20,
+   "start": 280,
+   "trajectories": 14,
+   "seed": 1631175058,
+   "wall_s": 242.72904062271118,
+   "s_per_trajectory": 17.154991694859095,
+   "peak_rss_MiB": 7555.6171875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 21,
+   "start": 294,
+   "trajectories": 14,
+   "seed": 373223684,
+   "wall_s": 235.35284328460693,
+   "s_per_trajectory": 16.624072858265468,
+   "peak_rss_MiB": 7490.2265625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 22,
+   "start": 308,
+   "trajectories": 14,
+   "seed": 255303870,
+   "wall_s": 150.27706336975098,
+   "s_per_trajectory": 10.54286687714713,
+   "peak_rss_MiB": 5533.46484375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 23,
+   "start": 322,
+   "trajectories": 14,
+   "seed": 2016448552,
+   "wall_s": 177.29734587669373,
+   "s_per_trajectory": 12.47467931679317,
+   "peak_rss_MiB": 5270.09375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 24,
+   "start": 336,
+   "trajectories": 14,
+   "seed": 1716782475,
+   "wall_s": 160.44992113113403,
+   "s_per_trajectory": 11.271159308297294,
+   "peak_rss_MiB": 6361.34375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 25,
+   "start": 350,
+   "trajectories": 14,
+   "seed": 290665757,
+   "wall_s": 166.00380516052246,
+   "s_per_trajectory": 11.670697603906904,
+   "peak_rss_MiB": 6566.95703125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 26,
+   "start": 364,
+   "trajectories": 14,
+   "seed": 140141735,
+   "wall_s": 147.15210461616516,
+   "s_per_trajectory": 10.326628684997559,
+   "peak_rss_MiB": 3764.015625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 27,
+   "start": 378,
+   "trajectories": 14,
+   "seed": 2136822833,
+   "wall_s": 140.35339546203613,
+   "s_per_trajectory": 9.84187228339059,
+   "peak_rss_MiB": 4829.078125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 28,
+   "start": 392,
+   "trajectories": 8,
+   "seed": 1877100960,
+   "wall_s": 80.85364317893982,
+   "s_per_trajectory": 9.76140010356903,
+   "peak_rss_MiB": 3276.9140625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 29,
+   "start": 400,
+   "trajectories": 14,
+   "seed": 417691958,
+   "wall_s": 226.87578415870667,
+   "s_per_trajectory": 16.017399294035776,
+   "peak_rss_MiB": 7567.078125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 30,
+   "start": 414,
+   "trajectories": 14,
+   "seed": 2015555795,
+   "wall_s": 199.24195456504822,
+   "s_per_trajectory": 14.050275785582405,
+   "peak_rss_MiB": 5016.87109375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 31,
+   "start": 428,
+   "trajectories": 14,
+   "seed": 254132293,
+   "wall_s": 188.76229906082153,
+   "s_per_trajectory": 13.295745594160897,
+   "peak_rss_MiB": 5538.71484375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 32,
+   "start": 442,
+   "trajectories": 14,
+   "seed": 372019711,
+   "wall_s": 191.30947875976562,
+   "s_per_trajectory": 13.4723140001297,
+   "peak_rss_MiB": 5044.19921875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 33,
+   "start": 456,
+   "trajectories": 14,
+   "seed": 1630249321,
+   "wall_s": 149.45757460594177,
+   "s_per_trajectory": 10.492024677140373,
+   "peak_rss_MiB": 3453.984375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 34,
+   "start": 470,
+   "trajectories": 14,
+   "seed": 2135897290,
+   "wall_s": 187.25673246383667,
+   "s_per_trajectory": 13.19901350566319,
+   "peak_rss_MiB": 5359.96875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 35,
+   "start": 484,
+   "trajectories": 14,
+   "seed": 138937436,
+   "wall_s": 263.4934456348419,
+   "s_per_trajectory": 18.632850425583975,
+   "peak_rss_MiB": 8080.76953125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 36,
+   "start": 498,
+   "trajectories": 14,
+   "seed": 289494502,
+   "wall_s": 139.49808716773987,
+   "s_per_trajectory": 9.77639125074659,
+   "peak_rss_MiB": 4830.671875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 37,
+   "start": 512,
+   "trajectories": 14,
+   "seed": 1715889520,
+   "wall_s": 219.18180012702942,
+   "s_per_trajectory": 15.464216130120414,
+   "peak_rss_MiB": 5501.96875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 38,
+   "start": 526,
+   "trajectories": 14,
+   "seed": 1996060897,
+   "wall_s": 144.79925680160522,
+   "s_per_trajectory": 10.158944232123238,
+   "peak_rss_MiB": 2969.875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 39,
+   "start": 540,
+   "trajectories": 14,
+   "seed": 33441911,
+   "wall_s": 117.69371318817139,
+   "s_per_trajectory": 8.226661239351545,
+   "peak_rss_MiB": 4342.55859375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 40,
+   "start": 554,
+   "trajectories": 14,
+   "seed": 929261076,
+   "wall_s": 231.98592591285706,
+   "s_per_trajectory": 16.396051372800553,
+   "peak_rss_MiB": 8191.4765625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 41,
+   "start": 568,
+   "trajectories": 14,
+   "seed": 1080317570,
+   "wall_s": 172.37039709091187,
+   "s_per_trajectory": 12.134755253791809,
+   "peak_rss_MiB": 6467.0546875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 42,
+   "start": 582,
+   "trajectories": 14,
+   "seed": 1500317496,
+   "wall_s": 234.97331380844116,
+   "s_per_trajectory": 16.611832806042262,
+   "peak_rss_MiB": 8196.62109375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 43,
+   "start": 596,
+   "trajectories": 14,
+   "seed": 778713006,
+   "wall_s": 166.18127870559692,
+   "s_per_trajectory": 11.699244499206543,
+   "peak_rss_MiB": 4817.40234375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 44,
+   "start": 610,
+   "trajectories": 14,
+   "seed": 806265357,
+   "wall_s": 179.63975524902344,
+   "s_per_trajectory": 12.660160865102496,
+   "peak_rss_MiB": 5162.26171875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 45,
+   "start": 624,
+   "trajectories": 14,
+   "seed": 1191809691,
+   "wall_s": 189.78637766838074,
+   "s_per_trajectory": 13.384773322514125,
+   "peak_rss_MiB": 8105.07421875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 46,
+   "start": 638,
+   "trajectories": 14,
+   "seed": 1577108257,
+   "wall_s": 168.5451352596283,
+   "s_per_trajectory": 11.86802009173802,
+   "peak_rss_MiB": 5126.74609375,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 47,
+   "start": 652,
+   "trajectories": 14,
+   "seed": 688386999,
+   "wall_s": 117.86162567138672,
+   "s_per_trajectory": 8.249410203524999,
+   "peak_rss_MiB": 3679.640625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 48,
+   "start": 666,
+   "trajectories": 14,
+   "seed": 968420902,
+   "wall_s": 117.7449598312378,
+   "s_per_trajectory": 8.24056191103799,
+   "peak_rss_MiB": 4267.671875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 49,
+   "start": 680,
+   "trajectories": 14,
+   "seed": 1321197232,
+   "wall_s": 164.81897854804993,
+   "s_per_trajectory": 11.604004893984113,
+   "peak_rss_MiB": 5534.2421875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 50,
+   "start": 694,
+   "trajectories": 14,
+   "seed": 779638613,
+   "wall_s": 165.68072295188904,
+   "s_per_trajectory": 11.66450309753418,
+   "peak_rss_MiB": 8195.1953125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 51,
+   "start": 708,
+   "trajectories": 14,
+   "seed": 1501521859,
+   "wall_s": 147.3348605632782,
+   "s_per_trajectory": 10.353102156094142,
+   "peak_rss_MiB": 5033.2421875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 52,
+   "start": 722,
+   "trajectories": 14,
+   "seed": 1081489017,
+   "wall_s": 181.22663402557373,
+   "s_per_trajectory": 12.768439020429339,
+   "peak_rss_MiB": 6382.01953125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 53,
+   "start": 736,
+   "trajectories": 14,
+   "seed": 930154223,
+   "wall_s": 148.58264350891113,
+   "s_per_trajectory": 10.43978909083775,
+   "peak_rss_MiB": 3823.01171875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 54,
+   "start": 750,
+   "trajectories": 14,
+   "seed": 689279820,
+   "wall_s": 204.14783215522766,
+   "s_per_trajectory": 14.410801836422511,
+   "peak_rss_MiB": 5086.60546875,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 55,
+   "start": 764,
+   "trajectories": 14,
+   "seed": 1578279898,
+   "wall_s": 180.31573057174683,
+   "s_per_trajectory": 12.710118310792106,
+   "peak_rss_MiB": 8110.59765625,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 56,
+   "start": 778,
+   "trajectories": 14,
+   "seed": 1193013856,
+   "wall_s": 218.62872743606567,
+   "s_per_trajectory": 15.445870058877128,
+   "peak_rss_MiB": 8110.703125,
+   "host": "omnicommander"
+  },
+  {
+   "chunk": 57,
+   "start": 792,
+   "trajectories": 8,
+   "seed": 807191286,
+   "wall_s": 82.35423231124878,
+   "s_per_trajectory": 9.993439316749573,
+   "peak_rss_MiB": 4067.5390625,
+   "host": "omnicommander"
+  }
+ ],
+ "seed_rule": "zlib.crc32(f\"H|{cell}|{device}|{cid}|{tag}|{chunk}\".encode()) % 2**31",
+ "bootstrap_seed": 76602726,
+ "nboot": 200,
+ "noise_spec": {
+  "file": "2x4_compression_using_ai_v1/noise/data/device_specs_quantinuum.json",
+  "sha256": "90dd6204acdafe5d71ebd4b6d2ef9b692f20c734aa9b3fa8dba3d087484d4886"
+ },
+ "export": {
+  "dir": "results/h/export_hc_v1/h_vqe_dupflux_2x4/B0_HPD_L3",
+  "files_sha256": {
+   "circuit.json.gz": "df56bdb43de8fa5f90470465821ef0b298f43ce07ebbf23e9ad4b0f244b1e037",
+   "sector.npz": "0448cbe327da33cc1171bae9fa43704cf397a58ac752a53858338e28d4212231"
+  }
+ },
+ "core_hours_chunks": 2.9891383065780004,
+ "s_per_trajectory_measured": 13.26352777838707,
+ "s_per_trajectory_timing": 21.24752640724182,
+ "peak_rss_MiB_max": 8196.62109375,
+ "flags": [
+  "N4: se(E_PS) 0.2952 > 0.2 with N_f 400: N_f doubled once (plan section 4, N4)",
+  "N4 FLAGGED: se(E_PS) 0.2086 > 0.2 after doubling N_f"
+ ],
+ "provenance": {
+  "git": {
+   "commit": "fd941975",
+   "h_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/h_queue.py run --circuits hc_v1 --timing /home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/results/hc/frozen/timing.json --workers 5 --no-perlmutter-hook",
+  "utc": "2026-12-16T04:32:45Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "cores_note": "chunk workers' cores: see each chunk's host; queue cores here"
+ },
+ "circuits": "hc_v1",
+ "frozen": {
+  "unit": "U4 2x4 B0 HPD L=3",
+  "case": "2x4:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>hop7>hop8>hop9>plaq0>plaq1>plaq2>diag",
+  "signs": [],
+  "contract": "start-exact",
+  "ir_sha256_hc": "197c13fc13bfd02520e7f02d149c1a758d0a385ba44c987a450b1e475c334bd0",
+  "frozen_counts": {
+   "n_2q": 2863,
+   "depth_2q": 1760,
+   "n_1q": 2986,
+   "n_gates": 5850,
+   "gate_hist": {
+    "cp": 14,
+    "cx": 2742,
+    "cz": 28,
+    "gphase": 1,
+    "h": 293,
+    "p": 535,
+    "rx": 131,
+    "ry": 1528,
+    "rz": 261,
+    "rzz": 79,
+    "unitary": 118,
+    "x": 120
+   }
+  },
+  "cached": true,
+  "cache_key": "f96bcfa70272821f057f91b41fb653c0048c322436f728e362646f33253b48a1",
+  "at_reference_angles": false
+ },
+ "block_rule": {
+  "rule": "d_block.split_blocks(ir, [(0, n_gates)], wmax): consecutive pieces of <= wmax wires, cut greedily in gate order; gphase (no wires) rides with its block",
+  "wmax": 10,
+  "wmax_source": "default h_hcv1.WMAX"
+ },
+ "n_blocks": 138
+}

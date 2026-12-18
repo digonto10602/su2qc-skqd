@@ -1,0 +1,212 @@
+{
+ "what": "H5 noisy VQE cell: stratified post-selected exact expectation per trajectory (PLAN-H-vqe.md section 4)",
+ "label": "OPTIMISTIC FOR VQE: ideal measurement of hop/plaquette sets (no basis-rotation circuits, no readout error)",
+ "optimistic_for_vqe": true,
+ "encoding": "spinnet",
+ "lattice": "2x3",
+ "device": "quantinuum_helios_1",
+ "sector": "B=0",
+ "variant": "HPD",
+ "mode": "tied",
+ "L": 2,
+ "engine": "block",
+ "cell": "h_vqe_spinnet_2x3",
+ "cid": "B0_HPD_L2",
+ "status": "COMPLETE",
+ "chunks_done": 1,
+ "chunks_planned": 1,
+ "E0_exact": -5.602600457881766,
+ "E_noiseless_ansatz": -5.592238540733417,
+ "E_noiseless_minus_E0": 0.010361917148348887,
+ "angles_source": "results/h/noiseless/2x3_B0_HPD_tied.json levels[2].best_x",
+ "n_2q": 656,
+ "n_gates": 1645,
+ "n_wires": 20,
+ "P0": 0.24489741983421923,
+ "N_f": 2000,
+ "Y": 0.6223175714772442,
+ "se_Y": 0.006982586656179425,
+ "E_PS": -4.5423173388782105,
+ "se_E_PS": 0.03403040050202181,
+ "E_PS_minus_E0": 1.0602831190035555,
+ "E_clean": -5.592238540733409,
+ "mean_w_faulty": 0.4998263302982946,
+ "clean_share_of_kept": 0.3935248353230262,
+ "estimator": {
+  "P0": 0.24489741983421923,
+  "N_f": 2000,
+  "w_clean": 0.9999999999999546,
+  "e_clean": -5.592238540733155,
+  "E_clean": -5.592238540733409,
+  "mean_w_faulty": 0.4998263302982946,
+  "mean_e_faulty": -1.9298558153075105,
+  "Y": 0.6223175714772442,
+  "E_PS": -4.5423173388782105,
+  "nboot": 200,
+  "bootstrap_seed": 143882464,
+  "se_Y": 0.006982586656179425,
+  "se_E_PS": 0.03403040050202181,
+  "se_Y_analytic": 0.007777363248798266,
+  "sum_set_mean_minus_E_PS": 1.7763568394002505e-15
+ },
+ "sets": [
+  "diag",
+  "hops0",
+  "hops1",
+  "hops2",
+  "plaqs0",
+  "plaqs1"
+ ],
+ "set_mean": [
+  -2.848656559058998,
+  -0.7270288403886325,
+  -0.7353087831879032,
+  -0.2079950897198322,
+  -0.011313058340718838,
+  -0.012015008182124323
+ ],
+ "set_var": [
+  4.9874148357739205,
+  1.325888493929913,
+  1.3245837405060785,
+  0.4186601598469462,
+  0.05150284732617169,
+  0.051205869564560136
+ ],
+ "sigma_shot": {
+  "rule": "sqrt(sum_s sigma_s^2 / ((N / n_sets) Y)) (PLAN section 4): shot noise of ONE energy evaluation with N shots",
+  "coef_sqrtN": 8.869412869306332,
+  "N_skqd_plan": 57600,
+  "N_source": "results/f/physics_E.json datasets[quantinuum_helios_1|B=0].plan_total_shots",
+  "at_skqd_plan_shots": 0.036955886955443044,
+  "note": null
+ },
+ "checks": {
+  "N4": {
+   "rule": "bootstrap se(E_PS) <= 0.05 (2x3); if not, double N_f once and flag the cell",
+   "tolerance": 0.05,
+   "se_E_PS": 0.03403040050202181,
+   "N_f_planned": 2000,
+   "N_f_used": 2000,
+   "doubled": false,
+   "status": "PASS"
+  },
+  "N5": {
+   "rule": "E_PS >= E0 - 3 se(E_PS)",
+   "E0": -5.602600457881766,
+   "E_PS": -4.5423173388782105,
+   "se_E_PS": 0.03403040050202181,
+   "margin_in_se": 31.15693918855178,
+   "status": "PASS"
+  },
+  "N7": {
+   "rule": "noise spec sha256 of every chunk == the one in the SKQD sample metadata of the same device (campaign cell spinnet_m7_2x3)",
+   "chunks_sha256": [
+    "90dd6204acdafe5d71ebd4b6d2ef9b692f20c734aa9b3fa8dba3d087484d4886"
+   ],
+   "skqd_sample_sha256": "90dd6204acdafe5d71ebd4b6d2ef9b692f20c734aa9b3fa8dba3d087484d4886",
+   "skqd_sample_file": "noisy_encodings_skqd_v1/results/campaign/samples/spinnet_m7_2x3/quantinuum_helios_1/B0_ref117_k1/c000.json",
+   "status": "PASS"
+  }
+ },
+ "faults_per_trajectory_mean": 1.8585,
+ "support_mean": 2631.0685,
+ "prune_bound_max": 5.57944115604042e-11,
+ "chunks": [
+  {
+   "chunk": 0,
+   "start": 0,
+   "trajectories": 2000,
+   "seed": 1124360324,
+   "wall_s": 40.53167104721069,
+   "s_per_trajectory": 0.020218440771102904,
+   "peak_rss_MiB": 107.61328125,
+   "host": "omnicommander"
+  }
+ ],
+ "seed_rule": "zlib.crc32(f\"H|{cell}|{device}|{cid}|{tag}|{chunk}\".encode()) % 2**31",
+ "bootstrap_seed": 143882464,
+ "nboot": 200,
+ "noise_spec": {
+  "file": "2x4_compression_using_ai_v1/noise/data/device_specs_quantinuum.json",
+  "sha256": "90dd6204acdafe5d71ebd4b6d2ef9b692f20c734aa9b3fa8dba3d087484d4886"
+ },
+ "export": {
+  "dir": "results/h/export_hc_v1/h_vqe_spinnet_2x3/B0_HPD_L2",
+  "files_sha256": {
+   "circuit.json.gz": "ff0550f242486b4424ea15a7b998d34e029e333d64af2503cd22c892c6147325",
+   "sector.npz": "b557d85e5ba9ef138d0d1a7403fae495f4fa5008633e4cda0f1a1692921f9234"
+  }
+ },
+ "core_hours_chunks": 0.011258797513114082,
+ "s_per_trajectory_measured": 0.020218440771102904,
+ "s_per_trajectory_timing": 0.034621508440114385,
+ "peak_rss_MiB_max": 107.61328125,
+ "flags": [],
+ "provenance": {
+  "git": {
+   "commit": "acd8ee94",
+   "h_code_untracked_or_dirty": true
+  },
+  "command": "/home/digimonk/miniforge3/envs/coding/bin/python scripts/h_queue.py run --circuits hc_v1 --timing /home/digimonk/Projects/su2qc-skqd/noisy_encodings_skqd_v1/results/hc/frozen/timing.json --workers 5 --no-perlmutter-hook",
+  "utc": "2026-12-15T19:36:41Z",
+  "machine": {
+   "node": "omnicommander",
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "cores": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "cores_note": "chunk workers' cores: see each chunk's host; queue cores here"
+ },
+ "circuits": "hc_v1",
+ "frozen": {
+  "unit": "U4 2x3 B0 HPD L=2",
+  "case": "2x3:B0:start+hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag|hop0>hop1>hop2>hop3>hop4>hop5>hop6>plaq0>plaq1>diag",
+  "signs": [],
+  "contract": "start-exact",
+  "ir_sha256_hc": "3707aba927430d751bda53eec7a66aa66d8638e57ae965dc8a0b39dfaa123a7d",
+  "frozen_counts": {
+   "n_2q": 656,
+   "depth_2q": 418,
+   "n_1q": 988,
+   "n_gates": 1645,
+   "gate_hist": {
+    "cx": 609,
+    "cz": 13,
+    "gphase": 1,
+    "h": 214,
+    "p": 451,
+    "rx": 28,
+    "ry": 36,
+    "rz": 189,
+    "rzz": 34,
+    "unitary": 30,
+    "x": 40
+   }
+  },
+  "cached": true,
+  "cache_key": "570e362b5e2f709a732b9ec5f496b64262cfc19cb93b286bffc25071339d7e22",
+  "at_reference_angles": false
+ },
+ "block_rule": {
+  "rule": "d_block.split_blocks(ir, [(0, n_gates)], wmax): consecutive pieces of <= wmax wires, cut greedily in gate order; gphase (no wires) rides with its block",
+  "wmax": 10,
+  "wmax_source": "default h_hcv1.WMAX"
+ },
+ "n_blocks": 26
+}

@@ -410,3 +410,18 @@ Kept by the coordinator session.  Facts only; every number is from the file name
   run total 18.2-21.3 expected (8.463 spent: summary's 9.23 includes 0.768 of the inherited H3 N6).  Owner: approval
   needed only above 22 core-h (recommended now: 26).  Side finding: scope skqd-h5hc2 hit 8G RAM + 7G swap, so the
   logged peak_rss (<= 8081 MiB) is a lower bound; CPU/wall 0.991, swap cost no time.  Not committed, queue not run.
+
+### 2026-12-15 22:34 coordinator: H5 hc_v1 worker-kill block -> 1 worker
+- Run of 21:14 blocked at 22:34: kernel OOM killer twice in scope skqd-h5hc3 (8G memory peak, 8G swap peak, journal), on B0_HPD_L3 doubling chunks whose single-chunk peaks reach about 8 GiB (log: up to 7958 MiB).
+- Action: queue/ctl.json workers 2 -> 1 (memory limit 8G, caps.json, N4, tolerances, seeds unchanged); BLOCKED.json renamed BLOCKED.resolved-20261216T033446Z.json; restarted as scope skqd-h5hc4.
+- State at block: chunks 189/303, cells 52/88, 11.74 core-h used (summary formula), queue prediction 7.57 core-h remaining.
+
+### 2026-12-18 09:05 coordinator: H5 hc_v1 third worker-kill block -> fresh scope
+- Run skqd-h5hc4 blocked 2026-12-16 02:41 at 84/88 cells (15.82 core-h, summary formula) on chunk dupflux 2x4 h2_2 B0_HD_L3|1; scope journal: 8G memory peak, 7.9G swap peak over 4h07 wall. This group's finished chunks peaked at 380-682 MiB, so the scope's accumulated memory, not this chunk, is the likely cause (not verified).
+- Owner instruction 2026-12-18: "finish the noisy vqe runs". BLOCKED.json renamed BLOCKED.resolved-20261218T140528Z.json; restarted as fresh scope skqd-h5hc5, 1 worker, limits unchanged.
+
+### 2026-12-18 09:16 coordinator: H5 hc_v1 COMPLETE
+- Queue ended 2026-12-18 09:15: summary PASS 88/88 cells ok, N6 PASS, 15.99 core-h (summary formula, inside the 22 core-h run total of prompts/001). Last scope skqd-h5hc5: 10 min wall, 835 MiB peak.
+- Part C6: scope journals of skqd-h5hc3/4/5 appended to logs/scope_journal.txt; sha256sum -c of results/h/tester/005-h5-hc-v1-caps/chunks_before.sha256: 148 OK, 0 failed.
+- Committed: h5_summary.json, cells/, logs/, queue/, BLOCKED.resolved-*.json. Not committed: chunks/ (23 MB raw per-chunk records, as for the uncompressed H5 run).
+- Next: HC10 (tester P6), HC11 (report).
