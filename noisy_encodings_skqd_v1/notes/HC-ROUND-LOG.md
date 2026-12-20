@@ -425,3 +425,10 @@ Kept by the coordinator session.  Facts only; every number is from the file name
 - Part C6: scope journals of skqd-h5hc3/4/5 appended to logs/scope_journal.txt; sha256sum -c of results/h/tester/005-h5-hc-v1-caps/chunks_before.sha256: 148 OK, 0 failed.
 - Committed: h5_summary.json, cells/, logs/, queue/, BLOCKED.resolved-*.json. Not committed: chunks/ (23 MB raw per-chunk records, as for the uncompressed H5 run).
 - Next: HC10 (tester P6), HC11 (report).
+
+### 2026-12-20 coordinator: HC10 independent check P6 PASS (reports/tests/006-hc10-p6.md)
+- Aer double-precision statevector, tester's own converter/target/comparison: 202 runs, 202 pass; max deviation 1.00e-13 against X1 = 1e-10 (2x3 all 36 U3/U4 circuits at record + 2 fresh angle sets: 5.08e-14; 2x4 one U1 and U4 cases per encoding: <= 1.00e-13); leakage <= 9.7e-29; 112/112 frozen files recounted by sha256 and gate counts; negative controls fail as they should.
+- Level-T trace item: no adopted entry is level T (all 53 are level N); the only level-T trace on disk (pp2_dupflux_2x3_HPD) replayed with the tester's own checker: 29 steps, 444 commutation claims, 0 false. Coordinator accepts this as meeting the intent.
+- acceptance-check exit 1 ("tests/acceptance/ does not exist"): the study has no locked acceptance folder; not applicable to HC10.
+- Cost about 5.6 core-h (plan estimate 4); one short counting script ran on core 7 for seconds (rule slip, logged).
+- Next: HC11 report.
