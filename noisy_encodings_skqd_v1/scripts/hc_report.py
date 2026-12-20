@@ -1,6 +1,11 @@
 """Workstream HC, steps HC3 / HC5 / HC11: the level printout of a round (plan section 5).
 
   python scripts/hc_report.py --round N [--print]
+  python scripts/hc_report.py --final --out <report path> [--check-out <json>] [--print]
+
+--final (step HC11, plan section 7): the final report, rendered by src/hc_final_report.py from JSON under
+results/hc/, compress_h/ and results/h/ only; every number traced to a file + JSON pointer (or a derivation from such
+keys) in results/hc/final/report_check.json; verdict wording of plan section 1; nothing written if a check fails.
 
 Reads ONLY JSON: compress_h/levels/assembly-r<NN>.json (and r<NN-1>, the level before), the archive entries and
 loop.json of the four tasks, compress_h/lean_rules.json (rule registry of a clean Lean build, with its log sha256),
@@ -267,9 +272,26 @@ def render(d) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--round", type=int, required=True)
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--round", type=int)
+    mode.add_argument("--final", action="store_true", help="step HC11: the final report (needs --out)")
+    ap.add_argument("--out", help="--final: report path (from ~/.claude/bin/next-num)")
+    ap.add_argument("--check-out", default=None, help="--final: number-check record (default "
+                    "results/hc/final/report_check.json)")
     ap.add_argument("--print", action="store_true")
     a = ap.parse_args(argv)
+    if a.final:
+        import hc_final_report as FR
+        if not a.out:
+            ap.error("--final needs --out")
+        text, facts, check, _ = FR.generate(a.out, a.check_out or FR.CHECK_OUT)
+        if a.print:
+            print(text)
+        print(f"wrote {a.out} ({check['n_records']} numbers traced, status {check['status']}); "
+              f"check record {a.check_out or FR.CHECK_OUT}")
+        for line in facts["verdict_lines"]:
+            print(line)
+        return 0
     d = build(a.round)
     C.dump(d, LEVELS / f"round-{a.round:02d}.json")
     d = _load(LEVELS / f"round-{a.round:02d}.json")
